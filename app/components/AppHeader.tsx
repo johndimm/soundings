@@ -2,8 +2,6 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import FilmMusicHomeLink from '@/app/components/FilmMusicHomeLink'
-
 const NAV_LINKS = [
   { href: '/player', label: 'Player' },
   { href: '/channels', label: 'Channels' },
@@ -51,7 +49,6 @@ export default function AppHeader({ ytSearchesRemaining }: AppHeaderProps) {
               : 'border-zinc-200 bg-white/95 shadow-[6px_0_12px_rgba(0,0,0,0.06)]'
           }`}
         >
-          <FilmMusicHomeLink variant={isPlayer ? 'playerDark' : 'surfaceLight'} />
           <span
             className={`hidden text-sm font-bold tracking-tight whitespace-nowrap sm:inline ${
               isPlayer ? 'text-zinc-100' : 'text-zinc-900'
