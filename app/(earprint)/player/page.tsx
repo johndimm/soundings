@@ -1,6 +1,5 @@
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
-import { getBaseUrl } from '@/app/lib/baseUrl'
 import { kvGet } from '@/app/lib/kvStore'
 import { parseShareId } from '@/app/lib/shareId'
 import { YOUTUBE_MODE_COOKIE } from '@/app/api/auth/youtube/route'
@@ -58,27 +57,7 @@ export default async function PlayerPage({
     }
   }
 
-  const allowWithoutSpotify =
-    Boolean(accessToken) ||
-    Boolean(guideDemo) ||
-    youtubeOnly ||
-    youtubeCookieMode ||
-    Boolean(shareId)
-
-  if (!allowWithoutSpotify) {
-    const base = getBaseUrl()
-    const loginUrl = base ? `${base}/api/auth/login` : '/api/auth/login'
-    return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center">
-        <div className="text-center px-4">
-          <p className="text-xl font-semibold">No Spotify session detected.</p>
-          <p className="text-sm text-zinc-400 mt-2">
-            <a href={loginUrl} className="underline text-emerald-400">Log in with Spotify</a>
-          </p>
-        </div>
-      </div>
-    )
-  }
-
+  // YouTube is the default playback mode — no login required.
+  // If the user has a Spotify token, they can switch to Spotify in Settings.
   return null
 }
