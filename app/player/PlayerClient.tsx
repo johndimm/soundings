@@ -6010,7 +6010,11 @@ export default function PlayerClient({
             className="text-zinc-300 text-xs italic mt-1 leading-relaxed line-clamp-3"
             title={currentCard.reason}
           >
-            {currentCard.reason}
+            {currentCard.reason.split(/(https?:\/\/[^\s]+)/g).map((part, i) =>
+              /^https?:\/\//.test(part) ? (
+                <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="text-emerald-400 underline not-italic">{part}</a>
+              ) : part
+            )}
           </p>
           <div className="flex items-center gap-2 mt-1 sm:mt-3">
             <span className="text-zinc-400 text-xs w-8 text-right tabular-nums">
