@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getBaseUrl } from '@/app/lib/baseUrl'
 
 /**
  * Enables YouTube-only mode without a Spotify account.
@@ -13,8 +12,7 @@ import { getBaseUrl } from '@/app/lib/baseUrl'
 export const YOUTUBE_MODE_COOKIE = 'earprint_youtube_mode'
 
 export async function GET(req: NextRequest) {
-  const base = getBaseUrl() || req.nextUrl.origin
-  const target = new URL('/player', base)
+  const target = new URL('/player', req.nextUrl.origin)
   // Symmetric with the Spotify callback's `?spotify_login=1`: signals to the client that
   // this is a fresh YouTube login, so leftover Spotify-era localStorage (source field,
   // per-channel queues full of Spotify tracks) should be reset.
