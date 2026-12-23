@@ -1,0 +1,176 @@
+{
+  "category": "Synthwave",
+  "slug": "synthwave",
+  "sets": [
+    {
+      "title": "Neon Nights",
+      "description": "The classic synthwave sound — 80s nostalgia through a modern lens.",
+      "flow": "Chrome, neon, and endless highway. These tracks capture the mythical 1980s that never quite existed — a retro-future of fast cars and city lights.",
+      "songs": [
+        { "title": "Nightcall", "artist": "Kavinsky", "album": "OutRun", "year": 2010, "note": "The Drive soundtrack made this a cultural landmark. That pulsing bass line is the sound of LA at midnight." },
+        { "title": "A Real Hero", "artist": "College ft. Electric Youth", "album": "Drive OST", "year": 2011, "note": "Whispered vocals over shimmering synths. The Drive soundtrack's emotional core." },
+        { "title": "Tech Noir", "artist": "Gunship", "album": "Gunship", "year": 2015, "note": "Named after the bar in The Terminator. Gunship merge synthwave with rock guitars and cinematic scope." },
+        { "title": "Turbo Killer", "artist": "Carpenter Brut", "album": "Trilogy", "year": 2015, "note": "The video is a metal opera in space. The music matches — aggressive, pounding, relentless." },
+        { "title": "Blinding Lights", "artist": "The Weeknd", "album": "After Hours", "year": 2020, "note": "Synthwave went mainstream. That a-ha-inspired synth riff conquered the world." },
+        { "title": "Midnight City", "artist": "M83", "album": "Hurry Up, We're Dreaming", "year": 2011, "note": "That saxophone. Anthony Gonzalez turned nostalgia into a physical sensation." },
+        { "title": "Crystals", "artist": "M.O.O.N.", "album": "Hotline Miami OST", "year": 2012, "note": "The Hotline Miami soundtrack brought synthwave to the gaming generation. Violent and hypnotic." },
+        { "title": "The Stitch", "artist": "Perturbator", "album": "Dangerous Days", "year": 2014, "note": "Cyberpunk noir in audio form. Perturbator's dark synthwave is cinematic and menacing." },
+        { "title": "Pacific Coast Highway", "artist": "Kavinsky", "album": "OutRun", "year": 2013, "note": "Driving music for a coast that only exists after sundown. The arpeggios shimmer." },
+        { "title": "Resonance", "artist": "Home", "album": "Odyssey", "year": 2014, "note": "The unofficial anthem of vaporwave-adjacent internet culture. Melancholy and beautiful." }
+      ]
+    },
+    {
+      "title": "Retrowave Running",
+      "description": "High-energy synthwave for late-night drives and workouts.",
+      "flow": "BPM climbs steadily. Opens with a cruising rhythm and builds to full sprint by the end. Pure adrenaline in synthesizer form.",
+      "songs": [
+        { "title": "Roller Mobster", "artist": "Carpenter Brut", "album": "Trilogy", "year": 2015, "note": "Distorted synths and breakneck speed. This is what a car chase sounds like inside the driver's head." },
+        { "title": "Le Perv", "artist": "Carpenter Brut", "album": "EP II", "year": 2013, "note": "Sleazy and aggressive. The bass line prowls while the synths scream." },
+        { "title": "Dust", "artist": "M.O.O.N.", "album": "Hotline Miami OST", "year": 2012, "note": "Another Hotline Miami classic. The beat is relentless and the synths are apocalyptic." },
+        { "title": "Hydrogen", "artist": "M.O.O.N.", "album": "Hotline Miami OST", "year": 2012, "note": "The track that plays when you kick down the door. Pulsing, menacing, addictive." },
+        { "title": "Perturbator's Theme", "artist": "Perturbator", "album": "Terror 404", "year": 2012, "note": "Dark, fast, and merciless. Perturbator's signature sound at its purest." },
+        { "title": "Future Club", "artist": "Perturbator", "album": "Dangerous Days", "year": 2014, "note": "If a nightclub existed in Blade Runner's world, this would be playing." },
+        { "title": "Blood Red", "artist": "Lazerhawk", "album": "Redline", "year": 2012, "note": "Lazerhawk's Ferrari Testarossa energy. Chrome and speed and neon reflections." },
+        { "title": "Overdrive", "artist": "Lazerhawk", "album": "Redline", "year": 2012, "note": "The name says it all. Synth arpeggios racing at impossible speed." },
+        { "title": "Sexualizer", "artist": "Perturbator", "album": "Sexualizer EP", "year": 2013, "note": "The title track is as provocative as the name suggests. Dark synths and heavy bass." },
+        { "title": "Paradise Warfare", "artist": "Carpenter Brut", "album": "EP III", "year": 2015, "note": "Military rhythms meet synthwave excess. The build to the drop is immense." }
+      ]
+    },
+    {
+      "title": "Dreamwave",
+      "description": "The softer side of synthwave — ambient textures and emotional melodies.",
+      "flow": "Slower tempos, deeper reverbs, more space. These tracks replace aggression with atmosphere and speed with feeling.",
+      "songs": [
+        { "title": "Resonance", "artist": "Home", "album": "Odyssey", "year": 2014, "note": "An internet sensation for good reason. The melody is instantly nostalgic for a time you never lived." },
+        { "title": "Decay", "artist": "Home", "album": "Odyssey", "year": 2014, "note": "Melancholy arpeggios and warm pads. Home's lo-fi approach gives synthwave a bedroom intimacy." },
+        { "title": "Timecop1983", "artist": "Timecop1983", "album": "Reflections", "year": 2015, "note": "Dutch dreamwave with aching melodies. The synth pads are like warm blankets of sound." },
+        { "title": "Lovers", "artist": "Timecop1983 ft. Seaway", "album": "Night Drive", "year": 2017, "note": "Vocals over dreamy synths. The chorus lifts like a sunrise over a sleeping city." },
+        { "title": "On the Run", "artist": "Timecop1983", "album": "Night Drive", "year": 2017, "note": "Driving at dawn. The energy is gentle but propulsive — cruise control, not racing." },
+        { "title": "Affection", "artist": "FM-84", "album": "Atlas", "year": 2016, "note": "Ollie Wride's vocal over FM-84's production is the gold standard of vocal synthwave." },
+        { "title": "Running in the Night", "artist": "FM-84 ft. Ollie Wride", "album": "Atlas", "year": 2016, "note": "Sounds like a lost 80s pop hit that was actually recorded in 2016. Perfectly crafted." },
+        { "title": "Accelerated", "artist": "Miami Nights 1984", "album": "Turbulence", "year": 2012, "note": "Early synthwave — when the genre was still defining itself. Miami Nights 1984 helped draw the blueprint." },
+        { "title": "Sunset", "artist": "The Midnight", "album": "Days of Thunder", "year": 2014, "note": "Tim McEwan and Tyler Lyle merge synthwave with indie pop. The sax is a gorgeous touch." },
+        { "title": "Gloria", "artist": "The Midnight", "album": "Endless Summer", "year": 2016, "note": "Vocal synthwave with real songcraft. The chorus belongs in a John Hughes movie." }
+      ]
+    },
+    {
+      "title": "Carpenter Brut Live",
+      "description": "The heaviest synthwave — where electronic meets metal.",
+      "flow": "Carpenter Brut's sound is industrial-strength synthwave. These tracks work as both electronic music and heavy rock.",
+      "songs": [
+        { "title": "Turbo Killer", "artist": "Carpenter Brut", "album": "Trilogy", "year": 2015, "note": "The riff is as heavy as any metal band. Carpenter Brut proves synths can headbang." },
+        { "title": "Roller Mobster", "artist": "Carpenter Brut", "album": "Trilogy", "year": 2015, "note": "Violent speed and distorted synths. The live show version features real guitars." },
+        { "title": "Le Perv", "artist": "Carpenter Brut", "album": "EP II", "year": 2013, "note": "Bass-heavy and sleazy. The beat hits like a hammer wrapped in leather." },
+        { "title": "347 Aidan", "artist": "Carpenter Brut", "album": "EP I", "year": 2012, "note": "Early Carpenter Brut — the template was already there. Cinematic and aggressive." },
+        { "title": "Hang'em All", "artist": "Carpenter Brut", "album": "EP I", "year": 2012, "note": "Western horror meets synthwave. Spaghetti western samples over pounding beats." },
+        { "title": "Looking for Tracy Tzu", "artist": "Carpenter Brut", "album": "EP II", "year": 2013, "note": "Film noir energy. The sax sample adds a detective-movie sleaze." },
+        { "title": "Escape from Midwich Valley", "artist": "Carpenter Brut", "album": "EP III", "year": 2015, "note": "John Carpenter meets heavy metal. The reference is deliberate and the execution is flawless." },
+        { "title": "Anarchy Road", "artist": "Carpenter Brut", "album": "EP III", "year": 2015, "note": "Guest vocals add a human element. The song structure is more rock than electronic." },
+        { "title": "Leather Teeth", "artist": "Carpenter Brut", "album": "Leather Teeth", "year": 2018, "note": "The concept album. A glam-rock serial killer story told through synthwave." },
+        { "title": "Monday Hunt", "artist": "Carpenter Brut", "album": "EP II", "year": 2013, "note": "Closes the set with controlled menace. The rhythm is methodical and predatory." }
+      ]
+    },
+    {
+      "title": "The Midnight Hour",
+      "description": "The Midnight's blend of synthwave, pop, and genuine songwriting.",
+      "flow": "The Midnight brought real songs to synthwave — verses, choruses, bridges, and feelings. Each track has a human center.",
+      "songs": [
+        { "title": "Sunset", "artist": "The Midnight", "album": "Days of Thunder", "year": 2014, "note": "Their signature sound in embryo — saxophone, synths, and yearning." },
+        { "title": "Jason", "artist": "The Midnight", "album": "Nocturnal", "year": 2017, "note": "A story about a friend lost to addiction. The warmth of the production makes the sadness bearable." },
+        { "title": "Los Angeles", "artist": "The Midnight", "album": "Endless Summer", "year": 2016, "note": "An ode to the city of dreams. The sax solo is pure 80s magic." },
+        { "title": "Vampires", "artist": "The Midnight", "album": "Monsters", "year": 2020, "note": "Tim McEwan's vocal is at its most powerful. A genre highlight." },
+        { "title": "Days of Thunder", "artist": "The Midnight", "album": "Days of Thunder", "year": 2014, "note": "The title track. Arpeggiated synths and a driving rhythm — classic Midnight." },
+        { "title": "Crystalline", "artist": "The Midnight", "album": "Kids", "year": 2018, "note": "Dreamy and ethereal. The production shimmers like its name." },
+        { "title": "America Online", "artist": "The Midnight", "album": "Kids", "year": 2018, "note": "Nostalgia for dial-up internet and teenage possibility. Specific and universal at once." },
+        { "title": "River of Darkness", "artist": "The Midnight", "album": "Monsters", "year": 2020, "note": "Darker territory. The Midnight prove they can do menace alongside their usual warmth." },
+        { "title": "Neon Medusa", "artist": "The Midnight", "album": "Monsters", "year": 2020, "note": "Female vocals add a new dimension. The chorus is massive." },
+        { "title": "Gloria", "artist": "The Midnight", "album": "Endless Summer", "year": 2016, "note": "The ultimate Midnight anthem. If you only hear one of their songs, make it this one." }
+      ]
+    },
+    {
+      "title": "Film Score Synths",
+      "description": "Synthwave inspired by and used in film — the cinematic side.",
+      "flow": "These tracks tell stories without words. Each one sounds like the score to a movie that may or may not exist.",
+      "songs": [
+        { "title": "Nightcall", "artist": "Kavinsky", "album": "OutRun", "year": 2010, "note": "The song that launched a thousand synthwave careers. Drive made this the genre's anthem." },
+        { "title": "M83 Outro", "artist": "M83", "album": "Hurry Up, We're Dreaming", "year": 2011, "note": "The album closer builds to a crescendo of cosmic proportions. Cinematic barely covers it." },
+        { "title": "Oblivion", "artist": "M83", "album": "Oblivion OST", "year": 2013, "note": "M83's actual film score work. The boundary between synthwave and cinema dissolves." },
+        { "title": "Together We Will Live Forever", "artist": "Clint Mansell", "album": "The Fountain OST", "year": 2006, "note": "Not synthwave per se, but the electronic orchestral blend influenced countless synthwave artists." },
+        { "title": "Main Theme", "artist": "Stranger Things", "album": "Stranger Things OST", "year": 2016, "note": "Kyle Dixon and Michael Stein made synthesizers scary again. The Upside Down has a sound." },
+        { "title": "Kids", "artist": "Stranger Things", "album": "Stranger Things OST", "year": 2016, "note": "The gentler side of the Stranger Things score. Nostalgia and wonder." },
+        { "title": "Daydream", "artist": "Tycho", "album": "Dive", "year": 2011, "note": "Tycho's warm, organic electronic sound. Somewhere between synthwave and ambient." },
+        { "title": "Awake", "artist": "Tycho", "album": "Awake", "year": 2014, "note": "Guitar meets synthesizer meets Pacific coast sunrise. Tycho is an aesthetic as much as a sound." },
+        { "title": "Dust", "artist": "M83", "album": "Hurry Up, We're Dreaming", "year": 2011, "note": "Choral vocals and massive synths. M83 makes electronic music feel like a religious experience." },
+        { "title": "Wait", "artist": "M83", "album": "Hurry Up, We're Dreaming", "year": 2011, "note": "The vocal is pleading and the production surrounds you. Cinema for the ears." }
+      ]
+    },
+    {
+      "title": "Outrun Arcade",
+      "description": "Video game-inspired synthwave — 16-bit aesthetics in HD sound.",
+      "flow": "These tracks sound like they belong in an arcade from an alternate timeline where everything is neon and the games never ended.",
+      "songs": [
+        { "title": "Crystals", "artist": "M.O.O.N.", "album": "Hotline Miami OST", "year": 2012, "note": "The Hotline Miami soundtrack defined gaming synthwave. This track is the purest distillation." },
+        { "title": "Hydrogen", "artist": "M.O.O.N.", "album": "Hotline Miami OST", "year": 2012, "note": "Pulsing and predatory. The game made you a killer; this track made you feel like one." },
+        { "title": "Miami Disco", "artist": "Perturbator", "album": "Hotline Miami OST", "year": 2012, "note": "Perturbator's contribution to Hotline Miami. Sleek and dangerous." },
+        { "title": "Dust", "artist": "M.O.O.N.", "album": "Hotline Miami OST", "year": 2012, "note": "Post-carnage comedown. The beat slows but the tension remains." },
+        { "title": "Deep Cover", "artist": "Sun Araw", "album": "Hotline Miami OST", "year": 2012, "note": "Psychedelic rather than pure synthwave. The Hotline Miami soundtrack was broader than people remember." },
+        { "title": "ProtoStar", "artist": "Kavinsky", "album": "OutRun", "year": 2013, "note": "Kavinsky's album is literally named after a racing game. This track captures that pixel-art speed." },
+        { "title": "Rampage", "artist": "Kavinsky", "album": "OutRun", "year": 2013, "note": "Hard-hitting and urgent. The synth bass is a weapon." },
+        { "title": "Odd Look", "artist": "Kavinsky", "album": "OutRun", "year": 2013, "note": "The Weeknd features on the vocal version. Two worlds collide perfectly." },
+        { "title": "Blood and Thunder", "artist": "Mega Drive", "album": "198XAD", "year": 2014, "note": "Mega Drive takes the name literally — heavy, fast, and merciless." },
+        { "title": "Neo Tokyo", "artist": "Scandroid", "album": "Scandroid", "year": 2016, "note": "Anime-influenced synthwave. Klayton brings the Celldweller production to retro synths." }
+      ]
+    },
+    {
+      "title": "Chillwave Drift",
+      "description": "Where synthwave meets lo-fi and chillwave — hazy and warm.",
+      "flow": "The boundaries blur between synthwave, chillwave, and lo-fi. These tracks share a warm, fuzzy, nostalgic quality.",
+      "songs": [
+        { "title": "Intro", "artist": "The xx", "album": "xx", "year": 2009, "note": "Not synthwave, but its minimalism and atmosphere influenced the dreamier side of the genre." },
+        { "title": "Resonance", "artist": "Home", "album": "Odyssey", "year": 2014, "note": "The internet's favorite synthwave track. Lo-fi, melancholic, and endlessly replayable." },
+        { "title": "Decay", "artist": "Home", "album": "Odyssey", "year": 2014, "note": "Warmer and sadder than Resonance. Home's bedroom production is an aesthetic choice." },
+        { "title": "Before", "artist": "Washed Out", "album": "Within and Without", "year": 2011, "note": "Ernest Greene's chillwave is a close cousin to synthwave. The production dissolves like memory." },
+        { "title": "Feel It All Around", "artist": "Washed Out", "album": "Life of Leisure EP", "year": 2009, "note": "The Portlandia theme. Lo-fi synths and a sampled Italian disco beat — chillwave's thesis statement." },
+        { "title": "Deadbeat Summer", "artist": "Neon Indian", "album": "Psychic Chasms", "year": 2009, "note": "Alan Palomo's synths sound like they're melting in the Texas heat. Intentionally degraded and gorgeous." },
+        { "title": "Polish Girl", "artist": "Neon Indian", "album": "Era Extraña", "year": 2011, "note": "Cleaner production but the same nostalgic ache. The arpeggios are hypnotic." },
+        { "title": "Myth", "artist": "Beach House", "album": "Bloom", "year": 2012, "note": "Dream pop that shares synthwave's reverence for atmosphere. Victoria Legrand's voice floats." },
+        { "title": "Space Song", "artist": "Beach House", "album": "Depression Cherry", "year": 2015, "note": "Another TikTok-viral track that earned it. The reverb is infinite and the feeling is weightless." },
+        { "title": "Teen Dream", "artist": "Beach House", "album": "Teen Dream", "year": 2010, "note": "The bridge between dream pop and the synthwave world. Warm, hazy, and emotionally vast." }
+      ]
+    },
+    {
+      "title": "Dark Synth",
+      "description": "The horror side of synthwave — John Carpenter's children.",
+      "flow": "These tracks are the reason people associate synthwave with horror. Dark, pulsing, and full of dread.",
+      "songs": [
+        { "title": "Halloween Theme", "artist": "John Carpenter", "album": "Halloween OST", "year": 1978, "note": "The grandfather of all dark synth. Carpenter composed it in three days. It's been terrifying people for decades." },
+        { "title": "Escape from New York Theme", "artist": "John Carpenter", "album": "Escape from New York OST", "year": 1981, "note": "Carpenter's synth scores defined an aesthetic that an entire genre would rediscover thirty years later." },
+        { "title": "The Thing Main Theme", "artist": "Ennio Morricone", "album": "The Thing OST", "year": 1982, "note": "Morricone wrote it to sound like Carpenter. That pulsing bass note is pure paranoia." },
+        { "title": "Perturbator's Theme", "artist": "Perturbator", "album": "Terror 404", "year": 2012, "note": "If Carpenter scored a cyberpunk film. Perturbator is the master of dark synthwave." },
+        { "title": "She Is Young She Is Beautiful", "artist": "Perturbator", "album": "Dangerous Days", "year": 2014, "note": "The title is ironic and sinister. The track builds dread through repetition." },
+        { "title": "Humans Are Such Easy Prey", "artist": "Perturbator", "album": "The Uncanny Valley", "year": 2016, "note": "The title track of Perturbator's most ambitious album. Industrial-strength terror." },
+        { "title": "Demons", "artist": "GosT", "album": "Behemoth", "year": 2016, "note": "GosT pushes synthwave into black metal territory. The result is genuinely unsettling." },
+        { "title": "Blood", "artist": "Dance with the Dead", "album": "Out of Body", "year": 2013, "note": "Real guitars over synths. Dance with the Dead split the difference between metal and synthwave." },
+        { "title": "Andromeda", "artist": "Dance with the Dead", "album": "Near Dark", "year": 2014, "note": "More melodic than most dark synth but still eerie. The guitar work is impressive." },
+        { "title": "Assault", "artist": "John Carpenter", "album": "Assault on Precinct 13 OST", "year": 1976, "note": "Before Halloween. Carpenter's first great synth theme — the DNA of everything that followed." }
+      ]
+    },
+    {
+      "title": "Sunrise Strip",
+      "description": "Uplifting synthwave for dawn drives and new beginnings.",
+      "flow": "After all the darkness, the sun comes up. These tracks capture the optimism and beauty that synthwave can achieve.",
+      "songs": [
+        { "title": "Affection", "artist": "FM-84", "album": "Atlas", "year": 2016, "note": "The most beautiful vocal synthwave track. Ollie Wride's voice over FM-84's production is pure warmth." },
+        { "title": "Running in the Night", "artist": "FM-84 ft. Ollie Wride", "album": "Atlas", "year": 2016, "note": "It could be 1986. The songcraft is so authentic it transcends pastiche." },
+        { "title": "Everything", "artist": "FM-84", "album": "Atlas", "year": 2016, "note": "Dreamy and optimistic. FM-84's atlas of feelings reaches its warmest coordinates." },
+        { "title": "Memories", "artist": "Timecop1983", "album": "Reflections", "year": 2015, "note": "Dutch dreamwave at its most tender. The pads wrap around you like morning light." },
+        { "title": "Lovers", "artist": "Timecop1983 ft. Seaway", "album": "Night Drive", "year": 2017, "note": "The vocal adds human warmth to Timecop's already emotional production." },
+        { "title": "Yours", "artist": "Timecop1983", "album": "Night Drive", "year": 2017, "note": "Gentle arpeggios and lush pads. The tempo is a slow heartbeat." },
+        { "title": "A Real Hero", "artist": "College ft. Electric Youth", "album": "Drive OST", "year": 2011, "note": "A real human being and a real hero. The simplicity is devastating." },
+        { "title": "Teenage Color", "artist": "College", "album": "Secret Diary", "year": 2008, "note": "Early French synthwave. College helped define the sound before it had a name." },
+        { "title": "Pacific Coast Highway", "artist": "Kavinsky", "album": "OutRun", "year": 2013, "note": "Windows down, coast on the left. Kavinsky's most serene moment." },
+        { "title": "My Love", "artist": "The Midnight", "album": "Nocturnal", "year": 2017, "note": "Closes the set with warmth and hope. Synthwave's future is as bright as its neon past." }
+      ]
+    }
+  ]
+}

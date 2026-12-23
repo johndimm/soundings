@@ -1,0 +1,876 @@
+{
+  "category": "Classic Country",
+  "slug": "classic-country",
+  "sets": [
+    {
+      "title": "Outlaw Sessions",
+      "description": "The outlaws who broke Nashville's rules — Willie, Waylon, Merle, and their allies.",
+      "flow": "These artists told Nashville to go to hell, then made the best country music of the 70s. Raw, honest, and free.",
+      "songs": [
+        {
+          "title": "Pancho and Lefty",
+          "artist": "Townes Van Zandt",
+          "album": "The Late Great Townes Van Zandt",
+          "year": 1972,
+          "note": "Willie and Merle had the hit. Townes wrote the perfect song — a ballad about betrayal that never judges.",
+          "videoId": "zprRZ2wFQD4"
+        },
+        {
+          "title": "Waiting Around to Die",
+          "artist": "Townes Van Zandt",
+          "album": "Townes Van Zandt",
+          "year": 1968,
+          "note": "Townes' debut album opener. He was 24 and already singing about losing everything. Spare and devastating.",
+          "videoId": "v-Rq-4spRz4"
+        },
+        {
+          "title": "Mama Tried",
+          "artist": "Merle Haggard",
+          "album": "Mama Tried",
+          "year": 1968,
+          "note": "Written from San Quentin. Two minutes of autobiography that say more than most memoirs.",
+          "videoId": "loT_pYzi3Vw"
+        },
+        {
+          "title": "If We Make It Through December",
+          "artist": "Merle Haggard",
+          "album": "If We Make It Through December",
+          "year": 1973,
+          "note": "Working-class desperation. Haggard makes economic anxiety into something deeply personal.",
+          "videoId": "_w397SIxbDo"
+        },
+        {
+          "title": "Luckenbach, Texas",
+          "artist": "Waylon Jennings",
+          "album": "Ol' Waylon",
+          "year": 1977,
+          "note": "Let's go to Luckenbach. Waylon's rejection of Nashville's polish is a philosophy of life.",
+          "videoId": "fJIFt9AsjqE"
+        },
+        {
+          "title": "Are You Sure Hank Done It This Way",
+          "artist": "Waylon Jennings",
+          "album": "Dreaming My Dreams",
+          "year": 1975,
+          "note": "Waylon asks Nashville the hard question. The beat is relentless and the answer is no.",
+          "videoId": "6PLPmmfeNd4"
+        },
+        {
+          "title": "Blue Eyes Crying in the Rain",
+          "artist": "Willie Nelson",
+          "album": "Red Headed Stranger",
+          "year": 1975,
+          "note": "Fred Rose wrote it in 1945. Willie made it sound like it was always his.",
+          "videoId": "JA644rSZX1A"
+        },
+        {
+          "title": "Red Headed Stranger",
+          "artist": "Willie Nelson",
+          "album": "Red Headed Stranger",
+          "year": 1975,
+          "note": "The concept album Nashville didn't want. Willie recorded it sparse and acoustic. It went platinum.",
+          "videoId": "ieFkYPOawro"
+        },
+        {
+          "title": "Sunday Mornin' Comin' Down",
+          "artist": "Kris Kristofferson",
+          "album": "Kristofferson",
+          "year": 1970,
+          "note": "Kristofferson's songwriting is literary. The hungover Sunday morning is the whole human condition.",
+          "videoId": "vbqGWTxwZEA"
+        },
+        {
+          "title": "To Beat the Devil",
+          "artist": "Kris Kristofferson",
+          "album": "Kristofferson",
+          "year": 1970,
+          "note": "A spoken intro and a song about why songwriters keep going. Kristofferson at his most self-aware.",
+          "videoId": "faF0wOsVucw"
+        }
+      ]
+    },
+    {
+      "title": "Honky Tonk Angels",
+      "description": "The women who defined country music — before and after Nashville tried to control them.",
+      "flow": "These voices refused to be background singers or eye candy. They wrote, they sang, they ran the show — and changed what country could say.",
+      "songs": [
+        {
+          "title": "Coal Miner's Daughter",
+          "artist": "Loretta Lynn",
+          "album": "Coal Miner's Daughter",
+          "year": 1970,
+          "note": "Loretta's autobiography in three minutes. She came from nothing and became everything.",
+          "videoId": "f9eHp7JJgq8"
+        },
+        {
+          "title": "You Ain't Woman Enough",
+          "artist": "Loretta Lynn",
+          "album": "You Ain't Woman Enough",
+          "year": 1966,
+          "note": "Loretta tells the other woman to back off. The directness was radical for 1966.",
+          "videoId": "8_wwP8UZR1o"
+        },
+        {
+          "title": "The Pill",
+          "artist": "Loretta Lynn",
+          "album": "Back to the Country",
+          "year": 1975,
+          "note": "Banned by radio stations. Loretta celebrates birth control and Nashville clutches its pearls.",
+          "videoId": "E2pd1l0i0A8"
+        },
+        {
+          "title": "Stand by Your Man",
+          "artist": "Tammy Wynette",
+          "album": "Stand by Your Man",
+          "year": 1968,
+          "note": "The most controversial country song. Tammy's voice turns a polarizing message into pure emotion.",
+          "videoId": "AM-b8P1yj9w"
+        },
+        {
+          "title": "D-I-V-O-R-C-E",
+          "artist": "Tammy Wynette",
+          "album": "D-I-V-O-R-C-E",
+          "year": 1968,
+          "note": "Spelling out the word so the child doesn't understand. The concept is heartbreaking.",
+          "videoId": "AM-b8P1yj9w"
+        },
+        {
+          "title": "9 to 5",
+          "artist": "Dolly Parton",
+          "album": "9 to 5 and Odd Jobs",
+          "year": 1980,
+          "note": "Dolly typed the rhythm on her acrylic nails. The working-class anthem country needed.",
+          "videoId": "UbxUSsFXYo4"
+        },
+        {
+          "title": "Jolene",
+          "artist": "Dolly Parton",
+          "album": "Jolene",
+          "year": 1974,
+          "note": "Pleading with the other woman. Dolly's voice trembles with real fear. The melody is haunting.",
+          "videoId": "Ixrje2rXLMA"
+        },
+        {
+          "title": "Coat of Many Colors",
+          "artist": "Dolly Parton",
+          "album": "Coat of Many Colors",
+          "year": 1971,
+          "note": "Poverty as love story. Dolly's mama sewed that coat from rags, and Dolly wore it like Joseph.",
+          "videoId": "SyP0Sy9KFf0"
+        },
+        {
+          "title": "I Fall to Pieces",
+          "artist": "Patsy Cline",
+          "album": "Showcase",
+          "year": 1961,
+          "note": "Patsy's voice is so controlled it sounds effortless. The emotion is anything but.",
+          "videoId": "gEcZ8BlsJhI"
+        },
+        {
+          "title": "Crazy",
+          "artist": "Patsy Cline",
+          "album": "Showcase",
+          "year": 1961,
+          "note": "Willie Nelson wrote it. Patsy Cline made it immortal. The definitive country ballad performance.",
+          "videoId": "MbnrdCS57d0"
+        }
+      ]
+    },
+    {
+      "title": "Hank's Ghost",
+      "description": "Hank Williams and the music that haunts country to this day.",
+      "flow": "Hank died at 29 and left behind songs that feel like they've always existed. This set traces his influence from the originals to the inheritors.",
+      "songs": [
+        {
+          "title": "I'm So Lonesome I Could Cry",
+          "artist": "Hank Williams",
+          "album": "Single",
+          "year": 1949,
+          "note": "The saddest song ever written. The whippoorwill, the midnight train — every image is perfect.",
+          "videoId": "4WXYjm74WFI"
+        },
+        {
+          "title": "Cold Cold Heart",
+          "artist": "Hank Williams",
+          "album": "Single",
+          "year": 1951,
+          "note": "Tony Bennett covered it. Norah Jones covered it. The song belongs to everyone who's been hurt.",
+          "videoId": "Wn2e4Dhod7M"
+        },
+        {
+          "title": "Your Cheatin' Heart",
+          "artist": "Hank Williams",
+          "album": "Single",
+          "year": 1953,
+          "note": "Released posthumously. Hank sang about cheating with the authority of personal experience.",
+          "videoId": "6bPNcBxTNVM"
+        },
+        {
+          "title": "I Saw the Light",
+          "artist": "Hank Williams",
+          "album": "Single",
+          "year": 1948,
+          "note": "Gospel joy from a man who couldn't stop suffering. The contradiction is the whole Hank Williams story.",
+          "videoId": "3VoWqGhLvF8"
+        },
+        {
+          "title": "Hey Good Lookin'",
+          "artist": "Hank Williams",
+          "album": "Single",
+          "year": 1951,
+          "note": "Hank's lightest, bounciest moment. Even his fun songs have an undercurrent of desperation.",
+          "videoId": "bjCoKslQOEs"
+        },
+        {
+          "title": "Long Gone Lonesome Blues",
+          "artist": "Hank Williams",
+          "album": "Single",
+          "year": 1950,
+          "note": "The yodel is joyful. The lyrics are miserable. That's Hank.",
+          "videoId": "UDRzixp1Fvw"
+        },
+        {
+          "title": "Alone and Forsaken",
+          "artist": "Hank Williams",
+          "album": "Unreleased Recordings",
+          "year": 1955,
+          "note": "Unreleased until after his death. The darkest song in his catalog — and that's saying something.",
+          "videoId": "O_yijYyjltI"
+        },
+        {
+          "title": "Lost Highway",
+          "artist": "Hank Williams",
+          "album": "Single",
+          "year": 1949,
+          "note": "David Lynch named a movie after it. The highway as metaphor for self-destruction.",
+          "videoId": "92dezZCxer8"
+        },
+        {
+          "title": "Ramblin' Man",
+          "artist": "Hank Williams",
+          "album": "Single",
+          "year": 1953,
+          "note": "Hank couldn't stay anywhere. This song is both excuse and confession.",
+          "videoId": "EF5umv7OtzU"
+        },
+        {
+          "title": "Lovesick Blues",
+          "artist": "Hank Williams",
+          "album": "Single",
+          "year": 1949,
+          "note": "He didn't write it, but he owned it. The Grand Ole Opry gave him six encores.",
+          "videoId": "wjvn28M-lQY"
+        }
+      ]
+    },
+    {
+      "title": "Bakersfield Sound",
+      "description": "The California answer to Nashville — raw, electric, and working class.",
+      "flow": "Bakersfield country was born in the honky-tonks of California's Central Valley. Telecaster guitars, no strings sections, and lyrics about real work.",
+      "songs": [
+        {
+          "title": "Streets of Bakersfield",
+          "artist": "Buck Owens",
+          "album": "Hot Dog!",
+          "year": 1973,
+          "note": "Later a hit with Dwight Yoakam. Buck Owens' love letter to his adopted home.",
+          "videoId": "nIm37NvuCkY"
+        },
+        {
+          "title": "Together Again",
+          "artist": "Buck Owens",
+          "album": "Together Again/My Heart Skips a Beat",
+          "year": 1964,
+          "note": "The smoothest Bakersfield moment. Don Rich's harmony vocal is Buck's secret weapon.",
+          "videoId": "h6-wKFK4sQM"
+        },
+        {
+          "title": "Act Naturally",
+          "artist": "Buck Owens",
+          "album": "I Don't Care",
+          "year": 1963,
+          "note": "The Beatles covered it. Buck's self-deprecating humor is country at its most charming.",
+          "videoId": "__SMDtF_DsY"
+        },
+        {
+          "title": "Tiger by the Tail",
+          "artist": "Buck Owens",
+          "album": "I've Got a Tiger by the Tail",
+          "year": 1965,
+          "note": "Uptempo Telecaster country. The Buckaroos' rhythm section swings harder than Nashville ever did.",
+          "videoId": "UGYE77y4qY4"
+        },
+        {
+          "title": "Sing Me Back Home",
+          "artist": "Merle Haggard",
+          "album": "Sing Me Back Home",
+          "year": 1967,
+          "note": "A death row ballad from a man who served time. The sincerity is unquestionable.",
+          "videoId": "W-ofzciulJU"
+        },
+        {
+          "title": "Workin' Man Blues",
+          "artist": "Merle Haggard",
+          "album": "A Portrait of Merle Haggard",
+          "year": 1969,
+          "note": "Nine to five, working man blues. Merle speaks for everyone who ever clocked in.",
+          "videoId": "EVA35dI0MTk"
+        },
+        {
+          "title": "The Bottle Let Me Down",
+          "artist": "Merle Haggard",
+          "album": "Swinging Doors",
+          "year": 1966,
+          "note": "Even whiskey can't help. Merle's drinking songs are country's most honest.",
+          "videoId": "2PCL9W54QVw"
+        },
+        {
+          "title": "Swinging Doors",
+          "artist": "Merle Haggard",
+          "album": "Swinging Doors",
+          "year": 1966,
+          "note": "The honky-tonk as home. Haggard's Telecaster tone defines the Bakersfield sound.",
+          "videoId": "J-lohQ8w9EQ"
+        },
+        {
+          "title": "Guitars Cadillacs",
+          "artist": "Dwight Yoakam",
+          "album": "Guitars, Cadillacs, Etc., Etc.",
+          "year": 1986,
+          "note": "Yoakam brought Bakersfield back in the 80s. Punk-country energy over traditional form.",
+          "videoId": "q6F7xMRWB10"
+        },
+        {
+          "title": "Honky Tonk Man",
+          "artist": "Dwight Yoakam",
+          "album": "Guitars, Cadillacs, Etc., Etc.",
+          "year": 1986,
+          "note": "Johnny Horton's song filtered through Yoakam's lean, mean Bakersfield revival.",
+          "videoId": "-PGkKyB8v8Y"
+        }
+      ]
+    },
+    {
+      "title": "Nashville Skyline",
+      "description": "The country-rock crossover — when Nashville met the counterculture.",
+      "flow": "Bob Dylan went to Nashville. The Byrds followed. Gram Parsons invented cosmic American music. The boundaries between country and rock dissolved.",
+      "songs": [
+        {
+          "title": "Girl from the North Country",
+          "artist": "Bob Dylan & Johnny Cash",
+          "album": "Nashville Skyline",
+          "year": 1969,
+          "note": "Dylan and Cash duet. Two American originals, one borrowed melody, and genuine warmth.",
+          "videoId": "Je4Eg77YSSA"
+        },
+        {
+          "title": "Lay Lady Lay",
+          "artist": "Bob Dylan",
+          "album": "Nashville Skyline",
+          "year": 1969,
+          "note": "Dylan's Nashville croon. The pedal steel and his new smooth voice confused everyone. It still works.",
+          "videoId": "LhzEsb2tNbI"
+        },
+        {
+          "title": "Hickory Wind",
+          "artist": "The Byrds",
+          "album": "Sweetheart of the Rodeo",
+          "year": 1968,
+          "note": "Gram Parsons wrote it at 22. Homesick for a South Carolina childhood that may have been a fiction.",
+          "videoId": "4D8-5w1gQHA"
+        },
+        {
+          "title": "Sin City",
+          "artist": "The Flying Burrito Brothers",
+          "album": "The Gilded Palace of Sin",
+          "year": 1969,
+          "note": "Gram and Chris Hillman harmonize over a song about Las Vegas and moral decay. Country noir.",
+          "videoId": "UcU04NGMQb8"
+        },
+        {
+          "title": "Love Hurts",
+          "artist": "Gram Parsons & Emmylou Harris",
+          "album": "Grievous Angel",
+          "year": 1974,
+          "note": "The Everly Brothers' song reborn. Gram and Emmylou's harmony is the gold standard.",
+          "videoId": "LUr9X3mic_U"
+        },
+        {
+          "title": "Return of the Grievous Angel",
+          "artist": "Gram Parsons",
+          "album": "Grievous Angel",
+          "year": 1974,
+          "note": "Gram died at 26 in Joshua Tree. This posthumous album is his masterpiece.",
+          "videoId": "4r-VwSRzXbk"
+        },
+        {
+          "title": "Boulder to Birmingham",
+          "artist": "Emmylou Harris",
+          "album": "Pieces of the Sky",
+          "year": 1975,
+          "note": "Emmylou's eulogy for Gram Parsons. The grief is vast and the voice is pure.",
+          "videoId": "xaIe_e4nxBY"
+        },
+        {
+          "title": "Luxury Liner",
+          "artist": "Emmylou Harris",
+          "album": "Luxury Liner",
+          "year": 1977,
+          "note": "Gram Parsons wrote it. Emmylou rides the song like a freight train — full speed, no brakes.",
+          "videoId": "1rCsHuqwa2c"
+        },
+        {
+          "title": "Wheels",
+          "artist": "The Flying Burrito Brothers",
+          "album": "Burrito Deluxe",
+          "year": 1970,
+          "note": "Gram Parsons and Chris Hillman's cosmic American music at its most wistful.",
+          "videoId": "kF_jPD5BhZE"
+        },
+        {
+          "title": "Teach Your Children",
+          "artist": "Crosby, Stills, Nash & Young",
+          "album": "Déjà Vu",
+          "year": 1970,
+          "note": "Jerry Garcia plays pedal steel. The hippie-country crossover at its most earnest.",
+          "videoId": "EkaKwXddT_I"
+        }
+      ]
+    },
+    {
+      "title": "Johnny Cash's America",
+      "description": "The Man in Black — from Sun Records to American Recordings.",
+      "flow": "Cash spoke for prisoners, workers, Native Americans, and outsiders. His voice carried the weight of a country's contradictions.",
+      "songs": [
+        {
+          "title": "Folsom Prison Blues",
+          "artist": "Johnny Cash",
+          "album": "With His Hot and Blue Guitar!",
+          "year": 1956,
+          "note": "I shot a man in Reno just to watch him die. Cash never did, but he made you believe it.",
+          "videoId": "AeZRYhLDLeU"
+        },
+        {
+          "title": "Ring of Fire",
+          "artist": "Johnny Cash",
+          "album": "Ring of Fire: The Best of Johnny Cash",
+          "year": 1963,
+          "note": "June Carter wrote it about falling in love with John. The Mexican horns were his idea.",
+          "videoId": "1WaV2x8GXj0"
+        },
+        {
+          "title": "I Walk the Line",
+          "artist": "Johnny Cash",
+          "album": "With His Hot and Blue Guitar!",
+          "year": 1956,
+          "note": "Cash changes key in every verse. The discipline of the song mirrors the discipline of the promise.",
+          "videoId": "J-6fW66IUY4"
+        },
+        {
+          "title": "Sunday Morning Coming Down",
+          "artist": "Johnny Cash",
+          "album": "The Johnny Cash Show",
+          "year": 1970,
+          "note": "Kristofferson wrote it. Cash performed it on TV, keeping the drug references Nashville wanted cut.",
+          "videoId": "gYSVdEVgIiI"
+        },
+        {
+          "title": "Man in Black",
+          "artist": "Johnny Cash",
+          "album": "Man in Black",
+          "year": 1971,
+          "note": "Cash explains why he wears black. For the poor, the beaten down, the prisoner. A manifesto.",
+          "videoId": "oDd32K-mOVw"
+        },
+        {
+          "title": "Hurt",
+          "artist": "Johnny Cash",
+          "album": "American IV: The Man Comes Around",
+          "year": 2002,
+          "note": "Nine Inch Nails' song made into the most devastating music video ever. Trent Reznor said it was Cash's song now.",
+          "videoId": "8AHCfZTRGiI"
+        },
+        {
+          "title": "The Man Comes Around",
+          "artist": "Johnny Cash",
+          "album": "American IV: The Man Comes Around",
+          "year": 2002,
+          "note": "Revelation set to finger-picked acoustic guitar. Cash's voice at 70 carries more authority than ever.",
+          "videoId": "k9IfHDi-2EA"
+        },
+        {
+          "title": "Give My Love to Rose",
+          "artist": "Johnny Cash",
+          "album": "With His Hot and Blue Guitar!",
+          "year": 1957,
+          "note": "A dying man's last request. Cash's early storytelling is already masterful.",
+          "videoId": "D1LBKTONZ0M"
+        },
+        {
+          "title": "Cocaine Blues",
+          "artist": "Johnny Cash",
+          "album": "At Folsom Prison",
+          "year": 1968,
+          "note": "Live at Folsom. The prisoners roar at 'shot her down.' Cash grins. American mythology in real time.",
+          "videoId": "qrhO6VZTJA4"
+        },
+        {
+          "title": "Rusty Cage",
+          "artist": "Johnny Cash",
+          "album": "American III: Solitary Man",
+          "year": 2000,
+          "note": "Soundgarden's song stripped to acoustic guitar and Cash's growl. Rick Rubin knew exactly what he was doing.",
+          "videoId": "9CrBqRb3VGM"
+        }
+      ]
+    },
+    {
+      "title": "Alt-Country Pioneers",
+      "description": "The misfits who kept country weird when Nashville went pop.",
+      "flow": "While Nashville chased arena-country, these artists kept the spirit of Hank and Townes alive in dive bars and indie labels.",
+      "songs": [
+        {
+          "title": "Tecumseh Valley",
+          "artist": "Townes Van Zandt",
+          "album": "Our Mother the Mountain",
+          "year": 1969,
+          "note": "A young woman's descent into poverty. Townes' writing is novelistic in its compassion.",
+          "videoId": "Kc6AsDmuD2U"
+        },
+        {
+          "title": "If I Needed You",
+          "artist": "Townes Van Zandt",
+          "album": "The Late Great Townes Van Zandt",
+          "year": 1972,
+          "note": "Emmylou Harris covered it. The simplicity hides sophisticated chord movement.",
+          "videoId": "zaP8NGML_QE"
+        },
+        {
+          "title": "L.A. Freeway",
+          "artist": "Guy Clark",
+          "album": "Old No. 1",
+          "year": 1975,
+          "note": "Pack up all your dishes. Guy Clark's songwriting is the bridge between Townes and the modern era.",
+          "videoId": "sa7EkXpy8jE"
+        },
+        {
+          "title": "Desperados Waiting for a Train",
+          "artist": "Guy Clark",
+          "album": "Old No. 1",
+          "year": 1975,
+          "note": "A boy and an old man. Clark's character sketches are country's finest short fiction.",
+          "videoId": "0bIeJUxl_RE"
+        },
+        {
+          "title": "Passion",
+          "artist": "Lucinda Williams",
+          "album": "Car Wheels on a Gravel Road",
+          "year": 1998,
+          "note": "Lucinda spent years on this album. Every word is deliberate. The Southern Gothic detail is exquisite.",
+          "videoId": "PfFtcu9F6Xw"
+        },
+        {
+          "title": "Car Wheels on a Gravel Road",
+          "artist": "Lucinda Williams",
+          "album": "Car Wheels on a Gravel Road",
+          "year": 1998,
+          "note": "The title track. Memory, displacement, and the sound of leaving. Williams' masterpiece.",
+          "videoId": "7tUzhodl_rw"
+        },
+        {
+          "title": "Souvenirs",
+          "artist": "John Prine",
+          "album": "John Prine",
+          "year": 1971,
+          "note": "Prine's debut — Kristofferson brought him to Nashville. The songwriting maturity at 24 is startling.",
+          "videoId": "lccFpJjS3N8"
+        },
+        {
+          "title": "Speed of the Sound of Loneliness",
+          "artist": "John Prine",
+          "album": "German Afternoons",
+          "year": 1986,
+          "note": "Nanci Griffith covered it. Prine makes physics into heartbreak.",
+          "videoId": "i7Gv7UNX2X4"
+        },
+        {
+          "title": "Wichita Lineman",
+          "artist": "Glen Campbell",
+          "album": "Wichita Lineman",
+          "year": 1968,
+          "note": "Jimmy Webb's song about a telephone worker who needs you more than want you. Working-class poetry.",
+          "videoId": "Q8P_xTBpAcY"
+        },
+        {
+          "title": "Galveston",
+          "artist": "Glen Campbell",
+          "album": "Galveston",
+          "year": 1969,
+          "note": "Another Webb masterpiece. A soldier thinks of his Gulf Coast hometown. The strings ache.",
+          "videoId": "HhKZLhxFFUY"
+        }
+      ]
+    },
+    {
+      "title": "Cosmic Country",
+      "description": "Where country meets psychedelia and the desert highway stretches to infinity.",
+      "flow": "These tracks float between country, folk, and something harder to name — music for driving through the Southwest at night.",
+      "songs": [
+        {
+          "title": "Ooh Las Vegas",
+          "artist": "Gram Parsons",
+          "album": "GP",
+          "year": 1973,
+          "note": "Gram's first solo album. The country-rock is loose and lived-in.",
+          "videoId": "mAp4JD4tC7k"
+        },
+        {
+          "title": "A Song for You",
+          "artist": "Gram Parsons",
+          "album": "GP",
+          "year": 1973,
+          "note": "Leon Russell wrote it. Gram's version is fragile where others are bold.",
+          "videoId": "98Ow_Jav_eo"
+        },
+        {
+          "title": "Blue Moon of Kentucky",
+          "artist": "Elvis Presley",
+          "album": "Single",
+          "year": 1954,
+          "note": "Bill Monroe's waltz turned into rockabilly. The Sun Records moment where country became something else.",
+          "videoId": "RIyNJHwfmak"
+        },
+        {
+          "title": "Dark End of the Street",
+          "artist": "James Carr",
+          "album": "You Got My Mind Messed Up",
+          "year": 1967,
+          "note": "The greatest cheating song ever recorded. Carr's voice is wounded and guilty and unable to stop.",
+          "videoId": "HC3AXQ8dPJM"
+        },
+        {
+          "title": "Deeper Well",
+          "artist": "Emmylou Harris",
+          "album": "Wrecking Ball",
+          "year": 1995,
+          "note": "Daniel Lanois produced Emmylou into atmospheric territory. Country as ambient music.",
+          "videoId": "v8fOzb0m41c"
+        },
+        {
+          "title": "Wrecking Ball",
+          "artist": "Emmylou Harris",
+          "album": "Wrecking Ball",
+          "year": 1995,
+          "note": "Neil Young's song in Emmylou's hands becomes something ghostly and beautiful.",
+          "videoId": "p3bzl8LbsC4"
+        },
+        {
+          "title": "Poncho & Lefty",
+          "artist": "Merle Haggard & Willie Nelson",
+          "album": "Poncho & Lefty",
+          "year": 1983,
+          "note": "Two legends singing Townes Van Zandt's perfect song. The harmonies are casual and masterful.",
+          "videoId": "UoKvUYbGu7A"
+        },
+        {
+          "title": "Blue Bayou",
+          "artist": "Roy Orbison",
+          "album": "Single",
+          "year": 1963,
+          "note": "Orbison's voice carries longing like no one else. The Big O makes a swamp sound like paradise.",
+          "videoId": "kri4VH_Mdd4"
+        },
+        {
+          "title": "In Dreams",
+          "artist": "Roy Orbison",
+          "album": "In Dreams",
+          "year": 1963,
+          "note": "David Lynch used it in Blue Velvet. Orbison's operatic tenor turns country-pop into dark fantasy.",
+          "videoId": "MVRunwyoTMA"
+        },
+        {
+          "title": "Night Moves",
+          "artist": "Bob Seger",
+          "album": "Night Moves",
+          "year": 1976,
+          "note": "Not strictly country, but the storytelling is Nashville-caliber. Teenage memory as American mythology.",
+          "videoId": "xH7cSSKnkL4"
+        }
+      ]
+    },
+    {
+      "title": "Bluegrass Roots",
+      "description": "The acoustic side — mandolins, fiddles, and high lonesome harmonies.",
+      "flow": "Before country went electric, it was this — string bands playing faster than should be possible, singing harmony about murder and God.",
+      "songs": [
+        {
+          "title": "Blue Moon of Kentucky",
+          "artist": "Bill Monroe",
+          "album": "Single",
+          "year": 1946,
+          "note": "The father of bluegrass. Monroe's mandolin and that high harmony defined a genre.",
+          "videoId": "4syA9aNnNa0"
+        },
+        {
+          "title": "Foggy Mountain Breakdown",
+          "artist": "Flatt & Scruggs",
+          "album": "Single",
+          "year": 1949,
+          "note": "Earl Scruggs' three-finger banjo roll. The technique that made bluegrass possible.",
+          "videoId": "i8wZ8U5wQi0"
+        },
+        {
+          "title": "Rocky Top",
+          "artist": "Osborne Brothers",
+          "album": "Single",
+          "year": 1967,
+          "note": "Tennessee's unofficial state song. The melody is ancient but the energy is electric.",
+          "videoId": "_n9prNixjbg"
+        },
+        {
+          "title": "I Am a Man of Constant Sorrow",
+          "artist": "The Soggy Bottom Boys",
+          "album": "O Brother, Where Art Thou? OST",
+          "year": 2000,
+          "note": "Dan Tyminski's voice for George Clooney. The O Brother soundtrack brought bluegrass to millions.",
+          "videoId": "zHamgwlQ1yo"
+        },
+        {
+          "title": "If I Needed You",
+          "artist": "Doc Watson",
+          "album": "Doc Watson",
+          "year": 1972,
+          "note": "Doc's flat-picking is a miracle. Blind from birth, he plays guitar like he can see the music.",
+          "videoId": "RACSOFo2HR0"
+        },
+        {
+          "title": "Shady Grove",
+          "artist": "Doc Watson & Clarence Ashley",
+          "album": "Original Folkways Recordings",
+          "year": 1960,
+          "note": "An Appalachian standard. The minor key and modal melody are centuries old.",
+          "videoId": "YNOXF6y_3UY"
+        },
+        {
+          "title": "Orange Blossom Special",
+          "artist": "Johnny Cash",
+          "album": "Orange Blossom Special",
+          "year": 1965,
+          "note": "The showpiece for country fiddlers. Cash's version is iconic but every bluegrass band has their own.",
+          "videoId": "Xhs5j7HN8wM"
+        },
+        {
+          "title": "Will the Circle Be Unbroken",
+          "artist": "Nitty Gritty Dirt Band",
+          "album": "Will the Circle Be Unbroken",
+          "year": 1972,
+          "note": "Young hippies recorded with country legends. The generational bridge that validated both sides.",
+          "videoId": "T6UDEkqCPE4"
+        },
+        {
+          "title": "Long Journey Home",
+          "artist": "Doc Watson",
+          "album": "Doc Watson",
+          "year": 1964,
+          "note": "Traditional melody, Watson's guitar. The Appalachian tradition flowing through one man's fingers.",
+          "videoId": "0IDqxYdOCV8"
+        },
+        {
+          "title": "I'll Fly Away",
+          "artist": "Alison Krauss & Gillian Welch",
+          "album": "O Brother, Where Art Thou? OST",
+          "year": 2000,
+          "note": "Albert Brumley's gospel hymn as duet. Two voices, pure as mountain water.",
+          "videoId": "uz-0C2dhKlg"
+        }
+      ]
+    },
+    {
+      "title": "Truck Stop Jukebox",
+      "description": "The songs that played in every roadhouse and diner — country's greatest jukebox singles.",
+      "flow": "Quarter in the slot, beer on the bar. These songs are the soundtrack of American highways and Saturday nights.",
+      "songs": [
+        {
+          "title": "He Stopped Loving Her Today",
+          "artist": "George Jones",
+          "album": "I Am What I Am",
+          "year": 1980,
+          "note": "The greatest country song. Jones refused to record it. When he finally did, he was crying.",
+          "videoId": "zpEew3M-Kvg"
+        },
+        {
+          "title": "The Grand Tour",
+          "artist": "George Jones",
+          "album": "The Grand Tour",
+          "year": 1974,
+          "note": "Jones gives you a tour of his empty house. Each room is a memory. The vocal is devastating.",
+          "videoId": "VnFIKFcyY7M"
+        },
+        {
+          "title": "Hello Walls",
+          "artist": "Faron Young",
+          "album": "Hello Walls",
+          "year": 1961,
+          "note": "Willie Nelson wrote it. A man talks to the walls because nobody else is there to listen.",
+          "videoId": "HMSWAUAKJn0"
+        },
+        {
+          "title": "Crazy Arms",
+          "artist": "Ray Price",
+          "album": "Single",
+          "year": 1956,
+          "note": "The shuffle that influenced every country artist after it. Ray Price's voice is smooth steel.",
+          "videoId": "GurizZaR0Ms"
+        },
+        {
+          "title": "El Paso",
+          "artist": "Marty Robbins",
+          "album": "Gunfighter Ballads and Trail Songs",
+          "year": 1959,
+          "note": "A cowboy ballad that tells a full story in four minutes. Robbins' narrative skill is cinematic.",
+          "videoId": "zWm5WErkffQ"
+        },
+        {
+          "title": "Big Bad John",
+          "artist": "Jimmy Dean",
+          "album": "Big Bad John and Other Fabulous Songs and Tales",
+          "year": 1961,
+          "note": "Spoken-word country storytelling. The mining disaster and the mysterious giant.",
+          "videoId": "KnnHprUGKF0"
+        },
+        {
+          "title": "Settin' the Woods on Fire",
+          "artist": "Hank Williams",
+          "album": "Single",
+          "year": 1952,
+          "note": "Hank at his most uptempo and reckless. The energy is boozy and joyful.",
+          "videoId": "JvUvq_7x8m4"
+        },
+        {
+          "title": "Jackson",
+          "artist": "Johnny Cash & June Carter",
+          "album": "Carryin' On with Johnny Cash & June Carter",
+          "year": 1967,
+          "note": "John and June's sparring duet. The chemistry crackles. They married a year later.",
+          "videoId": "m67eqm0mNCQ"
+        },
+        {
+          "title": "Behind Closed Doors",
+          "artist": "Charlie Rich",
+          "album": "Behind Closed Doors",
+          "year": 1973,
+          "note": "The Silver Fox. Rich's smooth voice over a gentle arrangement — Nashville sophistication at its best.",
+          "videoId": "Rf_baiRNUYU"
+        },
+        {
+          "title": "Tennessee Whiskey",
+          "artist": "David Allan Coe",
+          "album": "Tennessee Whiskey",
+          "year": 1981,
+          "note": "Before Chris Stapleton. Coe's version is rawer and more country. The original outlaw recording.",
+          "videoId": "UC9hR_F0qyI"
+        }
+      ]
+    }
+  ]
+}

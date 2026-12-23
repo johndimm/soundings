@@ -1,0 +1,876 @@
+{
+  "category": "Bossa Nova",
+  "slug": "bossa-nova",
+  "sets": [
+    {
+      "title": "Ipanema Sunset",
+      "description": "The classic bossa sound — gentle guitars, whispered vocals, the sea at dusk.",
+      "flow": "Opens with the most famous bossa ever, then spirals deeper into quieter, more intimate territory. The rhythm never pushes — it sways.",
+      "songs": [
+        {
+          "title": "The Girl from Ipanema",
+          "artist": "Stan Getz & Joao Gilberto",
+          "album": "Getz/Gilberto",
+          "year": 1964,
+          "note": "Astrud Gilberto's accidental vocal take became the most famous bossa recording. That sleepy cool is unreproducible.",
+          "videoId": "sx0TLkdWFEU"
+        },
+        {
+          "title": "Corcovado",
+          "artist": "Stan Getz & Joao Gilberto",
+          "album": "Getz/Gilberto",
+          "year": 1964,
+          "note": "Quiet night of quiet stars. Getz's tenor melts into Gilberto's guitar like warm honey.",
+          "videoId": "W-YnyZG8fNU"
+        },
+        {
+          "title": "Desafinado",
+          "artist": "Joao Gilberto",
+          "album": "Chega de Saudade",
+          "year": 1959,
+          "note": "A song about singing out of tune that is itself perfectly in tune. Jobim's wit in a nutshell.",
+          "videoId": "g6w3a2v_50U"
+        },
+        {
+          "title": "Chega de Saudade",
+          "artist": "Joao Gilberto",
+          "album": "Chega de Saudade",
+          "year": 1959,
+          "note": "The first bossa nova recording. Gilberto's guitar reinvented Brazilian music with this one track.",
+          "videoId": "gzxVBXCP1jg"
+        },
+        {
+          "title": "Wave",
+          "artist": "Antonio Carlos Jobim",
+          "album": "Wave",
+          "year": 1967,
+          "note": "Jobim's melody is so natural it feels like it was always there, waiting to be found.",
+          "videoId": "JGqzKmp_5Bg"
+        },
+        {
+          "title": "Meditation",
+          "artist": "Antonio Carlos Jobim",
+          "album": "The Composer of Desafinado Plays",
+          "year": 1963,
+          "note": "Spare, beautiful, with that descending melody that tugs at the heart.",
+          "videoId": "ZSBzmjddZzw"
+        },
+        {
+          "title": "One Note Samba",
+          "artist": "Antonio Carlos Jobim",
+          "album": "The Composer of Desafinado Plays",
+          "year": 1963,
+          "note": "A song built on one note — Jobim proves that rhythm and harmony can carry everything.",
+          "videoId": "9HRu3_S9N5Y"
+        },
+        {
+          "title": "Insensatez",
+          "artist": "Antonio Carlos Jobim",
+          "album": "The Composer of Desafinado Plays",
+          "year": 1963,
+          "note": "How Insensitive — the English title says it all. The chord changes are achingly beautiful.",
+          "videoId": "PHIe9B5plDI"
+        },
+        {
+          "title": "Agua de Beber",
+          "artist": "Antonio Carlos Jobim",
+          "album": "The Composer of Desafinado Plays",
+          "year": 1963,
+          "note": "A simple folk-like melody elevated by Jobim's sophisticated harmony.",
+          "videoId": "KWUy9qtAgW0"
+        },
+        {
+          "title": "Quiet Nights of Quiet Stars",
+          "artist": "Antonio Carlos Jobim",
+          "album": "The Composer of Desafinado Plays",
+          "year": 1963,
+          "note": "The English version of Corcovado. Even translated, the magic holds.",
+          "videoId": "uU1mz6WburU"
+        }
+      ]
+    },
+    {
+      "title": "Rio After Midnight",
+      "description": "Deeper, moodier bossa — late-night intimacy and saudade.",
+      "flow": "The party's over, the beach is empty. These tracks live in that bittersweet space between melancholy and contentment that the Portuguese call saudade.",
+      "songs": [
+        {
+          "title": "Eu Sei Que Vou Te Amar",
+          "artist": "Joao Gilberto",
+          "album": "Joao Gilberto",
+          "year": 1973,
+          "note": "Gilberto's voice barely rises above a whisper. The intimacy is almost too much.",
+          "videoId": "WGIF8v6aGeY"
+        },
+        {
+          "title": "Luiza",
+          "artist": "Antonio Carlos Jobim",
+          "album": "Terra Brasilis",
+          "year": 1980,
+          "note": "Late Jobim — the melody aches with a lifetime of love and loss.",
+          "videoId": "EmjiSI3Fyic"
+        },
+        {
+          "title": "Fotografia",
+          "artist": "Antonio Carlos Jobim",
+          "album": "Wave",
+          "year": 1967,
+          "note": "A photograph fading in the drawer. Jobim captures nostalgia in four minutes.",
+          "videoId": "H1YhRQziqVU"
+        },
+        {
+          "title": "Aguas de Marco",
+          "artist": "Elis Regina & Antonio Carlos Jobim",
+          "album": "Elis & Tom",
+          "year": 1974,
+          "note": "A duet that lists the small things that make up life. Deceptively simple, profoundly moving.",
+          "videoId": "9rCsgegyfLo"
+        },
+        {
+          "title": "Chovendo na Roseira",
+          "artist": "Elis Regina & Antonio Carlos Jobim",
+          "album": "Elis & Tom",
+          "year": 1974,
+          "note": "Elis and Tom together — her fiery voice balanced by his gentleness. Perfect partnership.",
+          "videoId": "QGPc5hOphyM"
+        },
+        {
+          "title": "Triste",
+          "artist": "Antonio Carlos Jobim",
+          "album": "Wave",
+          "year": 1967,
+          "note": "The title means 'sad.' The melody rises hopefully before falling back. Gorgeous.",
+          "videoId": "vhTH-Fv-c-g"
+        },
+        {
+          "title": "Dindi",
+          "artist": "Antonio Carlos Jobim",
+          "album": "The Wonderful World of Antonio Carlos Jobim",
+          "year": 1965,
+          "note": "A love song to nature and a person at once. The arrangement is minimal and perfect.",
+          "videoId": "1xtH7wXS0TA"
+        },
+        {
+          "title": "So Danco Samba",
+          "artist": "Stan Getz & Joao Gilberto",
+          "album": "Getz/Gilberto",
+          "year": 1964,
+          "note": "A slightly more upbeat moment — but still gentle. The rhythm section whispers.",
+          "videoId": "POXvY53pJcQ"
+        },
+        {
+          "title": "Bonita",
+          "artist": "Antonio Carlos Jobim",
+          "album": "Stone Flower",
+          "year": 1970,
+          "note": "Late-period Jobim with Claus Ogerman's orchestration. Cinematic and deeply romantic.",
+          "videoId": "34n2N58Fs-E"
+        },
+        {
+          "title": "Olha Maria",
+          "artist": "Antonio Carlos Jobim",
+          "album": "Stone Flower",
+          "year": 1970,
+          "note": "Closes on a note of quiet wonder. Jobim's last decade produced his most personal music.",
+          "videoId": "maGrV410OPA"
+        }
+      ]
+    },
+    {
+      "title": "Samba Jazz Fusion",
+      "description": "Where bossa nova meets American jazz — the cross-pollination.",
+      "flow": "These are the tracks where Brazilian rhythm and American improvisation collided and created something new. More energy than pure bossa, more groove than pure jazz.",
+      "songs": [
+        {
+          "title": "Manha de Carnaval",
+          "artist": "Luiz Bonfa",
+          "album": "Black Orpheus Soundtrack",
+          "year": 1959,
+          "note": "The Black Orpheus theme — the song that introduced bossa nova to the world outside Brazil.",
+          "videoId": "FNK-OaWhwGU"
+        },
+        {
+          "title": "Samba de Uma Nota So",
+          "artist": "Stan Getz & Charlie Byrd",
+          "album": "Jazz Samba",
+          "year": 1962,
+          "note": "The album that started the American bossa craze. Byrd's nylon-string guitar meets Getz's breathy tenor.",
+          "videoId": "8xkLF33eghI"
+        },
+        {
+          "title": "Recado Bossa Nova",
+          "artist": "Hank Mobley",
+          "album": "Dippin'",
+          "year": 1965,
+          "note": "Hard bop tenor meets bossa rhythm. Mobley proves the fusion works in both directions.",
+          "videoId": "_JwZSnEb3Yo"
+        },
+        {
+          "title": "Black Orpheus",
+          "artist": "Vince Guaraldi",
+          "album": "Jazz Impressions of Black Orpheus",
+          "year": 1962,
+          "note": "The Peanuts composer in his jazz element. His piano treatment of Bonfa's theme is enchanting.",
+          "videoId": "TXZaJ_8npq0"
+        },
+        {
+          "title": "Jazz 'n' Samba",
+          "artist": "Stan Getz",
+          "album": "Getz Au Go Go",
+          "year": 1964,
+          "note": "Jobim's uptempo samba given the full Getz treatment. Astrud sings, the band cooks.",
+          "videoId": "YJMEu1oxLjA"
+        },
+        {
+          "title": "Mas Que Nada",
+          "artist": "Sergio Mendes & Brasil '66",
+          "album": "Herb Alpert Presents Sergio Mendes & Brasil '66",
+          "year": 1966,
+          "note": "Jorge Ben's composition became Sergio Mendes' signature. That piano intro is instant sunshine.",
+          "videoId": "05w5ch9l6zI"
+        },
+        {
+          "title": "Berimbau",
+          "artist": "Sergio Mendes & Brasil '66",
+          "album": "Herb Alpert Presents Sergio Mendes & Brasil '66",
+          "year": 1966,
+          "note": "Named for the bow-like instrument. The rhythm shifts between samba and jazz time.",
+          "videoId": "GzH7oOfLHTs"
+        },
+        {
+          "title": "Summer Samba",
+          "artist": "Walter Wanderley",
+          "album": "Rain Forest",
+          "year": 1966,
+          "note": "Wanderley's organ brings a playful, pop sensibility to bossa. Lightweight but irresistible.",
+          "videoId": "jJtK9YoaPwQ"
+        },
+        {
+          "title": "Orfeu Negro",
+          "artist": "Antonio Carlos Jobim",
+          "album": "The Composer of Desafinado Plays",
+          "year": 1963,
+          "note": "Jobim revisiting the film theme that made him famous. Piano trio treatment — elegant and direct.",
+          "videoId": "R4u0FYoR4NY"
+        },
+        {
+          "title": "Doralice",
+          "artist": "Stan Getz & Joao Gilberto",
+          "album": "Getz/Gilberto",
+          "year": 1964,
+          "note": "Pure bossa groove with Getz improvising freely over it. The two traditions breathing as one.",
+          "videoId": "hU3IUUIZxEg"
+        }
+      ]
+    },
+    {
+      "title": "Elis and the Voices",
+      "description": "The great Brazilian vocalists — passion, precision, and soul.",
+      "flow": "From Elis Regina's fire to Astrud's cool to Nara Leao's intimate whisper. Each voice is a different facet of Brazilian musical identity.",
+      "songs": [
+        {
+          "title": "Aguas de Marco",
+          "artist": "Elis Regina",
+          "album": "Elis & Tom",
+          "year": 1974,
+          "note": "Elis alone is a force of nature — when she sings with Jobim, it's lightning in a bottle.",
+          "videoId": "E1tOV7y94DY"
+        },
+        {
+          "title": "Arrastao",
+          "artist": "Elis Regina",
+          "album": "Samba Eu Canto Assim",
+          "year": 1965,
+          "note": "The song that made Elis a star. Her vocal power was unprecedented in Brazilian pop.",
+          "videoId": "KfP7oVwHI7c"
+        },
+        {
+          "title": "Garota de Ipanema",
+          "artist": "Astrud Gilberto",
+          "album": "Getz/Gilberto",
+          "year": 1964,
+          "note": "Astrud's untrained voice is bossa nova's greatest accident — cool, detached, hypnotic.",
+          "videoId": "sVdaFQhS86E"
+        },
+        {
+          "title": "Corcovado",
+          "artist": "Nara Leao",
+          "album": "Nara",
+          "year": 1964,
+          "note": "Nara was bossa nova's muse. Her voice is intimate enough for a living room concert.",
+          "videoId": "5lbSbnfzPHc"
+        },
+        {
+          "title": "O Barquinho",
+          "artist": "Maysa",
+          "album": "Barquinho",
+          "year": 1961,
+          "note": "My Little Boat — Maysa's smoky voice rides the gentle samba rhythm like waves.",
+          "videoId": "hrrmxFKl_a0"
+        },
+        {
+          "title": "Brigas Nunca Mais",
+          "artist": "Elis Regina & Antonio Carlos Jobim",
+          "album": "Elis & Tom",
+          "year": 1974,
+          "note": "No more fights — Elis and Tom duet with the ease of old lovers.",
+          "videoId": "hYVwJkIsj7M"
+        },
+        {
+          "title": "So Tinha de Ser com Voce",
+          "artist": "Elis Regina & Antonio Carlos Jobim",
+          "album": "Elis & Tom",
+          "year": 1974,
+          "note": "It could only be you. The chemistry between these two is audible.",
+          "videoId": "vOuxEAsrhFA"
+        },
+        {
+          "title": "Felicidade",
+          "artist": "Agostinho dos Santos",
+          "album": "Black Orpheus Soundtrack",
+          "year": 1959,
+          "note": "From the Black Orpheus film — 'sadness has no end, happiness does.' Profoundly Brazilian.",
+          "videoId": "R5_QgZN9ANE"
+        },
+        {
+          "title": "Voce e Eu",
+          "artist": "Elis Regina",
+          "album": "Elis & Tom",
+          "year": 1974,
+          "note": "You and I. Elis transforms a simple love song into something extraordinary.",
+          "videoId": "hW9tiq4ih2c"
+        },
+        {
+          "title": "Retrato em Branco e Preto",
+          "artist": "Elis Regina & Antonio Carlos Jobim",
+          "album": "Elis & Tom",
+          "year": 1974,
+          "note": "Portrait in black and white. The album's emotional centerpiece — devastating and beautiful.",
+          "videoId": "tG4Bi0zKp9k"
+        }
+      ]
+    },
+    {
+      "title": "Guitar Meditations",
+      "description": "Solo and duo guitar — bossa at its most stripped-down.",
+      "flow": "Nothing but strings and silence. Each track is a meditation, the guitar carrying melody, harmony, and rhythm simultaneously.",
+      "songs": [
+        {
+          "title": "Chega de Saudade",
+          "artist": "Joao Gilberto",
+          "album": "Chega de Saudade",
+          "year": 1959,
+          "note": "Where it all began. Gilberto's right hand invented a new guitar rhythm — a compressed samba in miniature.",
+          "videoId": "Y0a0QuLEC8A"
+        },
+        {
+          "title": "Desafinado",
+          "artist": "Joao Gilberto",
+          "album": "Chega de Saudade",
+          "year": 1959,
+          "note": "Gilberto's voice and guitar are so intertwined they're one instrument.",
+          "videoId": "g6w3a2v_50U"
+        },
+        {
+          "title": "Corcovado",
+          "artist": "Joao Gilberto",
+          "album": "Joao Gilberto",
+          "year": 1973,
+          "note": "Recorded fourteen years after the original. Gilberto has grown even more minimal, even more perfect.",
+          "videoId": "FCcGSSe64Ng"
+        },
+        {
+          "title": "Wave",
+          "artist": "Laurindo Almeida",
+          "album": "Duets with the Spanish Guitar",
+          "year": 1968,
+          "note": "Almeida's classical technique brings a new dimension to Jobim's melody.",
+          "videoId": "zYt6s5ic1rI"
+        },
+        {
+          "title": "Samba de Uma Nota So",
+          "artist": "Charlie Byrd",
+          "album": "Jazz Samba",
+          "year": 1962,
+          "note": "Byrd's nylon-string guitar brought bossa to American ears. Clean, warm, perfectly placed.",
+          "videoId": "d3uWyvo0XGs"
+        },
+        {
+          "title": "Meditation",
+          "artist": "Charlie Byrd",
+          "album": "Bossa Nova Pelos Passaros",
+          "year": 1963,
+          "note": "Byrd alone with the melody. His touch is lighter than any jazz guitarist before him.",
+          "videoId": "KZVn9nfl4aI"
+        },
+        {
+          "title": "Insensatez",
+          "artist": "Joao Gilberto",
+          "album": "Joao Gilberto",
+          "year": 1973,
+          "note": "How Insensitive played with devastating simplicity. Every chord placement is deliberate.",
+          "videoId": "nW6agN1KH8o"
+        },
+        {
+          "title": "Triste",
+          "artist": "Joao Gilberto",
+          "album": "Joao Gilberto",
+          "year": 1973,
+          "note": "Gilberto's most melancholy recording. The guitar barely moves but says everything.",
+          "videoId": "d2Zl0BiSCUs"
+        },
+        {
+          "title": "Estate",
+          "artist": "Joao Gilberto",
+          "album": "Joao Gilberto",
+          "year": 1973,
+          "note": "An Italian song given the Gilberto treatment — proving his approach transcends language.",
+          "videoId": "wC2K5xiBj1I"
+        },
+        {
+          "title": "Eu Sei Que Vou Te Amar",
+          "artist": "Joao Gilberto",
+          "album": "Joao Gilberto",
+          "year": 1973,
+          "note": "I know I will love you. The last whisper of the set — so quiet you have to lean in.",
+          "videoId": "WGIF8v6aGeY"
+        }
+      ]
+    },
+    {
+      "title": "Jobim's Songbook",
+      "description": "The essential compositions of Antonio Carlos Jobim.",
+      "flow": "A journey through the greatest songbook in Brazilian music. Each melody is unforgettable, and together they tell the story of a genius.",
+      "songs": [
+        {
+          "title": "Garota de Ipanema",
+          "artist": "Antonio Carlos Jobim",
+          "album": "The Composer of Desafinado Plays",
+          "year": 1963,
+          "note": "Jobim plays his most famous song himself — stripped of vocals, the harmony is even more visible.",
+          "videoId": "uW5acE-5280"
+        },
+        {
+          "title": "Desafinado",
+          "artist": "Antonio Carlos Jobim",
+          "album": "The Composer of Desafinado Plays",
+          "year": 1963,
+          "note": "Slightly out of tune — the song that defined bossa's cool irony.",
+          "videoId": "3BFK1_sW01w"
+        },
+        {
+          "title": "Wave",
+          "artist": "Antonio Carlos Jobim",
+          "album": "Wave",
+          "year": 1967,
+          "note": "Claus Ogerman's string arrangement floats Jobim's piano melody skyward.",
+          "videoId": "JGqzKmp_5Bg"
+        },
+        {
+          "title": "Corcovado",
+          "artist": "Antonio Carlos Jobim",
+          "album": "The Composer of Desafinado Plays",
+          "year": 1963,
+          "note": "Quiet nights, quiet stars. Jobim's piano version reveals the song's skeletal beauty.",
+          "videoId": "6QnnJq4I6ek"
+        },
+        {
+          "title": "One Note Samba",
+          "artist": "Antonio Carlos Jobim",
+          "album": "The Composer of Desafinado Plays",
+          "year": 1963,
+          "note": "The wit is in the concept — one note, infinite variations.",
+          "videoId": "9HRu3_S9N5Y"
+        },
+        {
+          "title": "How Insensitive",
+          "artist": "Antonio Carlos Jobim",
+          "album": "The Wonderful World of Antonio Carlos Jobim",
+          "year": 1965,
+          "note": "Those descending chromatic chords are some of the most beautiful in all of popular music.",
+          "videoId": "UFGA1f8dnA4"
+        },
+        {
+          "title": "Meditation",
+          "artist": "Antonio Carlos Jobim",
+          "album": "The Composer of Desafinado Plays",
+          "year": 1963,
+          "note": "A melody that seems to float in midair, neither rising nor falling.",
+          "videoId": "ZSBzmjddZzw"
+        },
+        {
+          "title": "So Danco Samba",
+          "artist": "Antonio Carlos Jobim",
+          "album": "The Composer of Desafinado Plays",
+          "year": 1963,
+          "note": "Uptempo and playful — Jobim proving he could write a groove too.",
+          "videoId": "FkO7iAGqsnE"
+        },
+        {
+          "title": "Triste",
+          "artist": "Antonio Carlos Jobim",
+          "album": "Wave",
+          "year": 1967,
+          "note": "Sad in name, achingly beautiful in execution. The strings are tears.",
+          "videoId": "vhTH-Fv-c-g"
+        },
+        {
+          "title": "Sabiá",
+          "artist": "Antonio Carlos Jobim",
+          "album": "Stone Flower",
+          "year": 1970,
+          "note": "Named for a Brazilian bird. Late Jobim at his most personal and beautiful.",
+          "videoId": "fhtzTTnt1Dw"
+        }
+      ]
+    },
+    {
+      "title": "Tropical Impressions",
+      "description": "Bossa-adjacent Brazilian jazz — MPB, tropicalia, and samba-jazz.",
+      "flow": "Steps beyond pure bossa into the broader world of Brazilian popular music. More rhythmic variety, more vocal intensity, more color.",
+      "songs": [
+        {
+          "title": "Mais Que Nada",
+          "artist": "Jorge Ben",
+          "album": "Samba Esquema Novo",
+          "year": 1963,
+          "note": "Jorge Ben's original — rawer and funkier than Sergio Mendes' version. Infectious from the first bar.",
+          "videoId": "hg0XftC43Zo"
+        },
+        {
+          "title": "Taj Mahal",
+          "artist": "Jorge Ben",
+          "album": "Africa Brasil",
+          "year": 1976,
+          "note": "Samba-funk with African rhythms. Ben bridges continents with one groove.",
+          "videoId": "c8AuG1W59ig"
+        },
+        {
+          "title": "Baby",
+          "artist": "Gal Costa",
+          "album": "Tropicalia",
+          "year": 1968,
+          "note": "Tropicalia's sweetest moment. Gal's voice is pure and cutting through Caetano's arrangement.",
+          "videoId": "b7d6wnaRm2E"
+        },
+        {
+          "title": "Alegria Alegria",
+          "artist": "Caetano Veloso",
+          "album": "Caetano Veloso",
+          "year": 1968,
+          "note": "Caetano declared war on musical convention with electric guitars and pop sensibility.",
+          "videoId": "DDq8jnf1RS8"
+        },
+        {
+          "title": "Aquarela do Brasil",
+          "artist": "Gal Costa",
+          "album": "Gal Costa",
+          "year": 1969,
+          "note": "The unofficial Brazilian national anthem, sung with the fire of the tropicalia movement.",
+          "videoId": "mvdKz4VPPq0"
+        },
+        {
+          "title": "Construcao",
+          "artist": "Chico Buarque",
+          "album": "Construcao",
+          "year": 1971,
+          "note": "A construction worker's last day, told in increasingly long lines. Genius wordplay meets gorgeous melody.",
+          "videoId": "OgTkOpfR88Q"
+        },
+        {
+          "title": "Essa Moca Ta Diferente",
+          "artist": "Chico Buarque",
+          "album": "Chico Buarque de Hollanda",
+          "year": 1970,
+          "note": "Chico's melodic gift rivals Jobim's. This samba is irresistible.",
+          "videoId": "mLk4EH9FWwI"
+        },
+        {
+          "title": "Coracão Vagabundo",
+          "artist": "Gal Costa",
+          "album": "Gal Costa",
+          "year": 1969,
+          "note": "Wandering heart — Gal's interpretation of Caetano's song is both fierce and tender.",
+          "videoId": "qzg-9ff_8IM"
+        },
+        {
+          "title": "Samba de Verao",
+          "artist": "Marcos Valle",
+          "album": "Samba de Verao",
+          "year": 1966,
+          "note": "Summer Samba by its composer. Valle's piano and voice carry pure Brazilian sunshine.",
+          "videoId": "RtaAD6UemFQ"
+        },
+        {
+          "title": "Preciso Aprender a So Ser",
+          "artist": "Gilberto Gil",
+          "album": "Gilberto Gil",
+          "year": 1969,
+          "note": "Gil's voice and guitar close with the warmth that defines Brazilian music at its best.",
+          "videoId": "zNDXi9KCBL8"
+        }
+      ]
+    },
+    {
+      "title": "Bossa and Beyond",
+      "description": "Modern artists keeping the bossa spirit alive.",
+      "flow": "From classic interpretations to contemporary reimagining. The thread is that gentle rhythm, those unexpected chords, that Brazilian feeling.",
+      "songs": [
+        {
+          "title": "Corcovado",
+          "artist": "Diana Krall",
+          "album": "The Look of Love",
+          "year": 2001,
+          "note": "Krall's smoky voice and spare piano bring a jazz-club intimacy to Jobim's classic.",
+          "videoId": "Xat10YJ6q9U"
+        },
+        {
+          "title": "Waters of March",
+          "artist": "Susannah McCorkle",
+          "album": "From Bessie to Brazil",
+          "year": 1993,
+          "note": "The English version captures the playful list-poem spirit of the original.",
+          "videoId": "Sa2kuAYOpBE"
+        },
+        {
+          "title": "Desafinado",
+          "artist": "Ella Fitzgerald",
+          "album": "Ella Abraca Jobim",
+          "year": 1981,
+          "note": "Ella meets Jobim — her pitch is perfect singing a song about being off-key.",
+          "videoId": "UiOVouZEFEQ"
+        },
+        {
+          "title": "Dindi",
+          "artist": "Frank Sinatra & Antonio Carlos Jobim",
+          "album": "Francis Albert Sinatra & Antonio Carlos Jobim",
+          "year": 1967,
+          "note": "Sinatra and Jobim together is improbable perfection. Frank whispers over Tom's guitar.",
+          "videoId": "tjphZl8KX64"
+        },
+        {
+          "title": "The Girl from Ipanema",
+          "artist": "Frank Sinatra & Antonio Carlos Jobim",
+          "album": "Francis Albert Sinatra & Antonio Carlos Jobim",
+          "year": 1967,
+          "note": "Sinatra's version swings a little more. The two legends find common ground effortlessly.",
+          "videoId": "NldPFVKYmiw"
+        },
+        {
+          "title": "Wave",
+          "artist": "Oscar Peterson",
+          "album": "Motions and Emotions",
+          "year": 1969,
+          "note": "Peterson's virtuosity meets bossa nova's restraint. He resists the temptation to overplay.",
+          "videoId": "5IAg6XY-0rI"
+        },
+        {
+          "title": "One Note Samba",
+          "artist": "Ella Fitzgerald",
+          "album": "Ella Abraca Jobim",
+          "year": 1981,
+          "note": "Ella scats through Jobim's deceptively simple melody. Pure joy.",
+          "videoId": "Xa5PO5BpfkY"
+        },
+        {
+          "title": "Meditation",
+          "artist": "Pat Metheny",
+          "album": "What's It All About",
+          "year": 2011,
+          "note": "Metheny's guitar is warm and introspective. A modern take that honors the original.",
+          "videoId": "PGyvE9eQw58"
+        },
+        {
+          "title": "Triste",
+          "artist": "Sarah Vaughan",
+          "album": "I Love Brazil!",
+          "year": 1977,
+          "note": "Sassy in Brazil — her voice brings an emotional weight that transforms the song.",
+          "videoId": "k3UKKR_JtsQ"
+        },
+        {
+          "title": "How Insensitive",
+          "artist": "Wes Montgomery",
+          "album": "Tequila",
+          "year": 1966,
+          "note": "Montgomery's octave technique on Jobim's melody. The warmest guitar tone in jazz meets bossa.",
+          "videoId": "jdO6wP3CqqQ"
+        }
+      ]
+    },
+    {
+      "title": "Beach at Dawn",
+      "description": "The lightest, airiest bossa — music as gentle as morning light.",
+      "flow": "Barely there. Each track is softer than the last, like waves receding. The set dissolves rather than ends.",
+      "songs": [
+        {
+          "title": "Meditacao",
+          "artist": "Joao Gilberto",
+          "album": "O Amor, o Sorriso e a Flor",
+          "year": 1960,
+          "note": "Gilberto's second album refined everything. His voice and guitar are indistinguishable.",
+          "videoId": "mzWjCElF6kY"
+        },
+        {
+          "title": "O Pato",
+          "artist": "Joao Gilberto",
+          "album": "O Amor, o Sorriso e a Flor",
+          "year": 1960,
+          "note": "A silly song about a duck, played with absolute seriousness. That's bossa humor.",
+          "videoId": "jq2f0jhFl6c"
+        },
+        {
+          "title": "Samba do Aviao",
+          "artist": "Antonio Carlos Jobim",
+          "album": "The Composer of Desafinado Plays",
+          "year": 1963,
+          "note": "Song of the jet — Jobim's view of Rio from the air. The melody soars.",
+          "videoId": "_PQ0HxBnUWs"
+        },
+        {
+          "title": "Se Todos Fossem Iguais a Voce",
+          "artist": "Joao Gilberto",
+          "album": "O Amor, o Sorriso e a Flor",
+          "year": 1960,
+          "note": "If everyone were like you — optimistic, tender, completely sincere.",
+          "videoId": "fFybqMWfaAY"
+        },
+        {
+          "title": "Amor em Paz",
+          "artist": "Joao Gilberto",
+          "album": "Joao Gilberto",
+          "year": 1973,
+          "note": "Love in peace. Gilberto's guitar barely moves, his voice barely whispers. Perfect.",
+          "videoId": "xHh3chO2g-o"
+        },
+        {
+          "title": "Aos Pes da Cruz",
+          "artist": "Joao Gilberto",
+          "album": "O Amor, o Sorriso e a Flor",
+          "year": 1960,
+          "note": "An older samba given the bossa treatment. Gilberto proves any song can be reinvented.",
+          "videoId": "e5O7UPmOL7s"
+        },
+        {
+          "title": "Ligia",
+          "artist": "Antonio Carlos Jobim",
+          "album": "Tide",
+          "year": 1970,
+          "note": "Late Jobim — simpler, sadder, more personal than his early work.",
+          "videoId": "9a7NKgBXvAw"
+        },
+        {
+          "title": "Caminhos Cruzados",
+          "artist": "Joao Gilberto",
+          "album": "Joao Gilberto",
+          "year": 1973,
+          "note": "Crossed paths. The harmony shifts unexpectedly, beautifully.",
+          "videoId": "gRdXY1uIp2I"
+        },
+        {
+          "title": "Este Seu Olhar",
+          "artist": "Antonio Carlos Jobim",
+          "album": "Stone Flower",
+          "year": 1970,
+          "note": "Your gaze. Jobim's late orchestral work is contemplative and lush.",
+          "videoId": "ZeQG39TWhZQ"
+        },
+        {
+          "title": "Falando de Amor",
+          "artist": "Antonio Carlos Jobim",
+          "album": "Wave",
+          "year": 1967,
+          "note": "Speaking of love — the gentlest possible ending. Jobim whispers goodbye.",
+          "videoId": "Qm4PS_YXKNM"
+        }
+      ]
+    },
+    {
+      "title": "Saudade Sessions",
+      "description": "The melancholy beauty at the heart of Brazilian music.",
+      "flow": "Saudade — the longing for something beautiful that's gone. Each track carries that weight differently, but the feeling never lifts entirely.",
+      "songs": [
+        {
+          "title": "Chega de Saudade",
+          "artist": "Joao Gilberto",
+          "album": "Chega de Saudade",
+          "year": 1959,
+          "note": "No more longing — but the song itself is full of it. The paradox of bossa nova in one title.",
+          "videoId": "Y0a0QuLEC8A"
+        },
+        {
+          "title": "Eu Sei Que Vou Te Amar",
+          "artist": "Vinicius de Moraes & Toquinho",
+          "album": "Vinicius & Toquinho",
+          "year": 1971,
+          "note": "The poet himself sings his lyrics. His voice is rough, honest, deeply moving.",
+          "videoId": "10bntxy4848"
+        },
+        {
+          "title": "Insensatez",
+          "artist": "Joao Gilberto",
+          "album": "O Amor, o Sorriso e a Flor",
+          "year": 1960,
+          "note": "How insensitive — Gilberto's reading is so gentle it could break.",
+          "videoId": "nW6agN1KH8o"
+        },
+        {
+          "title": "Luiza",
+          "artist": "Antonio Carlos Jobim",
+          "album": "Terra Brasilis",
+          "year": 1980,
+          "note": "Jobim's late masterpiece. The melody aches with accumulated saudade.",
+          "videoId": "EmjiSI3Fyic"
+        },
+        {
+          "title": "Modinha",
+          "artist": "Antonio Carlos Jobim",
+          "album": "Tide",
+          "year": 1970,
+          "note": "A nod to 19th-century Brazilian salon music. Intimate and timeless.",
+          "videoId": "lEjzFYy3knQ"
+        },
+        {
+          "title": "Retrato em Branco e Preto",
+          "artist": "Antonio Carlos Jobim",
+          "album": "Tide",
+          "year": 1970,
+          "note": "Portrait in black and white. Chico Buarque's lyrics are poetry of the highest order.",
+          "videoId": "Ruattga3j38"
+        },
+        {
+          "title": "Olha Maria",
+          "artist": "Antonio Carlos Jobim",
+          "album": "Stone Flower",
+          "year": 1970,
+          "note": "Look, Maria. Jobim calls out across the years to someone fading from memory.",
+          "videoId": "maGrV410OPA"
+        },
+        {
+          "title": "Sabia",
+          "artist": "Antonio Carlos Jobim",
+          "album": "Stone Flower",
+          "year": 1970,
+          "note": "The thrush — a bird whose song means home. Exile and longing.",
+          "videoId": "fhtzTTnt1Dw"
+        },
+        {
+          "title": "Dindi",
+          "artist": "Antonio Carlos Jobim",
+          "album": "The Wonderful World of Antonio Carlos Jobim",
+          "year": 1965,
+          "note": "A love letter to a person and a river at once. Pure, unhurried tenderness.",
+          "videoId": "1xtH7wXS0TA"
+        },
+        {
+          "title": "Eu e a Brisa",
+          "artist": "Johnny Alf",
+          "album": "Johnny Alf",
+          "year": 1972,
+          "note": "Me and the breeze. Alf was the proto-bossa genius — his harmonic ideas preceded Jobim's.",
+          "videoId": "fBE4Y8yOPyE"
+        }
+      ]
+    }
+  ]
+}

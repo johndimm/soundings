@@ -1,0 +1,872 @@
+{
+  "category": "Blues",
+  "slug": "blues",
+  "sets": [
+    {
+      "title": "Delta Origins",
+      "description": "Where the blues began — the Mississippi Delta sound.",
+      "flow": "Raw, unfiltered, often just voice and guitar. These recordings capture the blues at its most elemental — one person, one instrument, the whole human condition.",
+      "songs": [
+        {
+          "title": "Cross Road Blues",
+          "artist": "Robert Johnson",
+          "album": "King of the Delta Blues Singers",
+          "year": 1936,
+          "note": "The crossroads legend. Johnson's slide guitar and desperate vocal launched a mythology.",
+          "videoId": "MFLUyyrPbHw"
+        },
+        {
+          "title": "Hellhound on My Trail",
+          "artist": "Robert Johnson",
+          "album": "King of the Delta Blues Singers",
+          "year": 1937,
+          "note": "Paranoia and pursuit. Johnson's highest, most anguished vocal.",
+          "videoId": "OHAIgpih86E"
+        },
+        {
+          "title": "Love in Vain",
+          "artist": "Robert Johnson",
+          "album": "King of the Delta Blues Singers",
+          "year": 1937,
+          "note": "A train station goodbye. The Rolling Stones covered it; nobody matches the original's loneliness.",
+          "videoId": "07T3h0b93Rg"
+        },
+        {
+          "title": "Rollin' Stone",
+          "artist": "Muddy Waters",
+          "album": "Single",
+          "year": 1950,
+          "note": "Named a band, a magazine, and a song. Muddy took the Delta to Chicago and electrified it.",
+          "videoId": "gwJZcNNxdck"
+        },
+        {
+          "title": "I Can't Be Satisfied",
+          "artist": "Muddy Waters",
+          "album": "Single",
+          "year": 1948,
+          "note": "Muddy's first hit. The slide guitar sounds like it's crying. It is.",
+          "videoId": "CakqPuwFAIc"
+        },
+        {
+          "title": "Death Letter",
+          "artist": "Son House",
+          "album": "Father of the Delta Blues",
+          "year": 1965,
+          "note": "Son House attacks his guitar. The fury and grief are inseparable.",
+          "videoId": "NdgrQoZHnNY"
+        },
+        {
+          "title": "Pony Blues",
+          "artist": "Charley Patton",
+          "album": "Single",
+          "year": 1929,
+          "note": "Patton is the father of Delta blues. The recording is scratchy; the music is eternal.",
+          "videoId": "sdytu2e3v6Y"
+        },
+        {
+          "title": "Dust My Broom",
+          "artist": "Elmore James",
+          "album": "Single",
+          "year": 1951,
+          "note": "That opening riff — the most copied lick in blues history. Elmore's slide guitar is electrifying.",
+          "videoId": "p2CaORNRkO8"
+        },
+        {
+          "title": "Smokestack Lightnin'",
+          "artist": "Howlin' Wolf",
+          "album": "Moanin' in the Moonlight",
+          "year": 1956,
+          "note": "One chord, one riff, one of the most powerful voices in music. Wolf is elemental.",
+          "videoId": "VMUt8KdDtTY"
+        },
+        {
+          "title": "Hoochie Coochie Man",
+          "artist": "Muddy Waters",
+          "album": "Single",
+          "year": 1954,
+          "note": "Willie Dixon's songwriting meets Muddy's swagger. The stop-time riff became a blues standard."
+        }
+      ]
+    },
+    {
+      "title": "Chicago Electric",
+      "description": "The blues went north and plugged in — the Chicago sound.",
+      "flow": "Amplified guitars, full bands, and songs about city life. The Great Migration brought the blues to Chicago and the city gave it electricity.",
+      "songs": [
+        {
+          "title": "The Thrill Is Gone",
+          "artist": "B.B. King",
+          "album": "Completely Well",
+          "year": 1969,
+          "note": "Lucille sings. B.B.'s vibrato on that opening note is the most expressive single note in music.",
+          "videoId": "UIM429YTrMY"
+        },
+        {
+          "title": "Sweet Home Chicago",
+          "artist": "Robert Johnson",
+          "album": "King of the Delta Blues Singers",
+          "year": 1936,
+          "note": "The anthem. Everyone from the Blues Brothers to Eric Clapton has covered it.",
+          "videoId": "O8hqGu-leFc"
+        },
+        {
+          "title": "Mannish Boy",
+          "artist": "Muddy Waters",
+          "album": "Single",
+          "year": 1955,
+          "note": "Muddy's declaration of virility. The one-chord groove is hypnotic and unstoppable.",
+          "videoId": "bSfqNEvykv0"
+        },
+        {
+          "title": "Spoonful",
+          "artist": "Howlin' Wolf",
+          "album": "Single",
+          "year": 1960,
+          "note": "Hubert Sumlin's guitar is jagged and unpredictable. Wolf's voice is an earthquake.",
+          "videoId": "s0aIjyX7vwI"
+        },
+        {
+          "title": "Killing Floor",
+          "artist": "Howlin' Wolf",
+          "album": "Single",
+          "year": 1964,
+          "note": "Led Zeppelin borrowed this for 'The Lemon Song.' The original is rawer and better.",
+          "videoId": "EGIE28q3fEA"
+        },
+        {
+          "title": "Wang Dang Doodle",
+          "artist": "Howlin' Wolf",
+          "album": "Single",
+          "year": 1960,
+          "note": "Koko Taylor later made it her own, but Wolf's original has an irresistible momentum.",
+          "videoId": "y4b-vwuzjBM"
+        },
+        {
+          "title": "I'm Your Hoochie Coochie Man",
+          "artist": "Muddy Waters",
+          "album": "Single",
+          "year": 1954,
+          "note": "Willie Dixon wrote the template for blues bravado. Muddy delivers it with absolute authority."
+        },
+        {
+          "title": "Messin' with the Kid",
+          "artist": "Junior Wells",
+          "album": "Hoodoo Man Blues",
+          "year": 1965,
+          "note": "Buddy Guy's guitar and Junior Wells' harmonica. The Chicago blues partnership.",
+          "videoId": "cWTieCjUhVw"
+        },
+        {
+          "title": "Hoodoo Man Blues",
+          "artist": "Junior Wells",
+          "album": "Hoodoo Man Blues",
+          "year": 1965,
+          "note": "One of the great blues albums, recorded in a day. Raw and real.",
+          "videoId": "47djAb6jVJk"
+        },
+        {
+          "title": "Born Under a Bad Sign",
+          "artist": "Albert King",
+          "album": "Born Under a Bad Sign",
+          "year": 1967,
+          "note": "Albert's left-handed guitar on an upside-down instrument gives him a tone no one can copy.",
+          "videoId": "uIPGhI7Gl_0"
+        }
+      ]
+    },
+    {
+      "title": "Texas Flood",
+      "description": "Texas blues — bigger, louder, and drenched in guitar.",
+      "flow": "Texas blues is wilder and louder than its Chicago cousin. Big amplifiers, big tone, and guitarists who play like they're in a duel with God.",
+      "songs": [
+        {
+          "title": "Texas Flood",
+          "artist": "Stevie Ray Vaughan",
+          "album": "Texas Flood",
+          "year": 1983,
+          "note": "SRV's signature tune. The tone is massive, the phrasing is perfect, the feeling is overwhelming.",
+          "videoId": "OQuY7dHfWrM"
+        },
+        {
+          "title": "Pride and Joy",
+          "artist": "Stevie Ray Vaughan",
+          "album": "Texas Flood",
+          "year": 1983,
+          "note": "Texas shuffle with SRV's fire. That Stratocaster through a cranked Fender — the Texas blues sound.",
+          "videoId": "kfjXp4KTTY8"
+        },
+        {
+          "title": "Tin Pan Alley",
+          "artist": "Stevie Ray Vaughan",
+          "album": "Texas Flood",
+          "year": 1983,
+          "note": "SRV's slow blues masterpiece. The dynamics — from whisper to scream — are breathtaking.",
+          "videoId": "LNX4Bl4T1q0"
+        },
+        {
+          "title": "Crossfire",
+          "artist": "Stevie Ray Vaughan",
+          "album": "In Step",
+          "year": 1989,
+          "note": "SRV's commercial peak. The riff is tight and the solo is volcanic.",
+          "videoId": "F73EcycGCO8"
+        },
+        {
+          "title": "Cold Shot",
+          "artist": "Stevie Ray Vaughan",
+          "album": "Couldn't Stand the Weather",
+          "year": 1984,
+          "note": "A clean tone for once. SRV proves he doesn't need distortion to burn.",
+          "videoId": "m2ou-WIxfLY"
+        },
+        {
+          "title": "La Grange",
+          "artist": "ZZ Top",
+          "album": "Tres Hombres",
+          "year": 1973,
+          "note": "John Lee Hooker's boogie through a Texas lens. The Reverend Billy Gibbons' guitar is relentless.",
+          "videoId": "Vppbdf-qtGU"
+        },
+        {
+          "title": "Tush",
+          "artist": "ZZ Top",
+          "album": "Fandango!",
+          "year": 1975,
+          "note": "Two minutes of pure Texas boogie blues. No fat, no filler.",
+          "videoId": "s5WB5ouP-8c"
+        },
+        {
+          "title": "T-Bone Shuffle",
+          "artist": "T-Bone Walker",
+          "album": "T-Bone Blues",
+          "year": 1955,
+          "note": "T-Bone invented electric blues guitar. Without him, there's no B.B., no SRV, no Hendrix.",
+          "videoId": "PwMC3W3BE4c"
+        },
+        {
+          "title": "Stormy Monday",
+          "artist": "T-Bone Walker",
+          "album": "T-Bone Blues",
+          "year": 1947,
+          "note": "The original. That 9th chord voicing became the vocabulary of modern blues.",
+          "videoId": "vWiCu4MAS68"
+        },
+        {
+          "title": "Boom Boom",
+          "artist": "John Lee Hooker",
+          "album": "Burnin'",
+          "year": 1962,
+          "note": "Hooker's one-chord boogie groove. The rhythm is primal and the vocal is pure authority.",
+          "videoId": "nUUyFrHERpU"
+        }
+      ]
+    },
+    {
+      "title": "Women of the Blues",
+      "description": "The queens who defined the genre from the very beginning.",
+      "flow": "Women created the blues recording industry. These voices — powerful, raw, and uncompromising — deserve their place at the top.",
+      "songs": [
+        {
+          "title": "Wang Dang Doodle",
+          "artist": "Koko Taylor",
+          "album": "Wang Dang Doodle",
+          "year": 1966,
+          "note": "Koko took Wolf's song and made it her own. The Queen of Chicago Blues earns the title here.",
+          "videoId": "ckFAdkGT8m4"
+        },
+        {
+          "title": "I'd Rather Go Blind",
+          "artist": "Etta James",
+          "album": "Tell Mama",
+          "year": 1968,
+          "note": "Etta's voice breaks on 'baby.' The heartbreak is so real it's almost too much to hear.",
+          "videoId": "Bcus42ihkTI"
+        },
+        {
+          "title": "At Last",
+          "artist": "Etta James",
+          "album": "At Last!",
+          "year": 1960,
+          "note": "The wedding song everyone knows. Etta's voice is rich, warm, and impossibly romantic.",
+          "videoId": "S-cbOl96RFM"
+        },
+        {
+          "title": "Downhearted Blues",
+          "artist": "Bessie Smith",
+          "album": "Single",
+          "year": 1923,
+          "note": "The Empress of the Blues' first hit. She sold 800,000 copies and saved Columbia Records.",
+          "videoId": "4Ob_sW2_2Zw"
+        },
+        {
+          "title": "St. Louis Blues",
+          "artist": "Bessie Smith",
+          "album": "Single",
+          "year": 1925,
+          "note": "W.C. Handy's composition performed by the greatest voice in early blues. Louis Armstrong accompanies.",
+          "videoId": "cwRbsULaQIo"
+        },
+        {
+          "title": "Hound Dog",
+          "artist": "Big Mama Thornton",
+          "album": "Single",
+          "year": 1952,
+          "note": "Before Elvis, Big Mama sang it first. Her version is rawer, meaner, and arguably better.",
+          "videoId": "BmpwvxW0gW0"
+        },
+        {
+          "title": "Ball 'n' Chain",
+          "artist": "Big Mama Thornton",
+          "album": "Ball 'n' Chain",
+          "year": 1968,
+          "note": "Janis Joplin made it famous at Monterey, but Big Mama wrote it and sang it with deeper authority.",
+          "videoId": "TixL6Tycgho"
+        },
+        {
+          "title": "Trouble in Mind",
+          "artist": "Sister Rosetta Tharpe",
+          "album": "Single",
+          "year": 1946,
+          "note": "Sister Rosetta invented rock and roll guitar. Her distorted playing predates everyone.",
+          "videoId": "U3PNc_cWv9M"
+        },
+        {
+          "title": "My Man Rocks Me",
+          "artist": "Sister Rosetta Tharpe",
+          "album": "Single",
+          "year": 1938,
+          "note": "Gospel and blues merged in one woman's hands. Tharpe's guitar playing is decades ahead of its time.",
+          "videoId": "Y9a49oFalZE"
+        },
+        {
+          "title": "I'm a Woman",
+          "artist": "Koko Taylor",
+          "album": "I Got What It Takes",
+          "year": 1969,
+          "note": "Declaration of power and independence. Koko's growl could shake foundations.",
+          "videoId": "w_fygyQiHoA"
+        }
+      ]
+    },
+    {
+      "title": "British Blues Boom",
+      "description": "When young Brits discovered American blues and sent it back transformed.",
+      "flow": "British teenagers found Muddy Waters records in import shops and changed the world. This set traces the transatlantic conversation.",
+      "songs": [
+        {
+          "title": "Smokestack Lightning",
+          "artist": "The Yardbirds",
+          "album": "Five Live Yardbirds",
+          "year": 1964,
+          "note": "Wolf's song through young British hands. Eric Clapton plays guitar. The energy is phenomenal.",
+          "videoId": "Oe2gIwk9LuQ"
+        },
+        {
+          "title": "All Your Love",
+          "artist": "John Mayall's Bluesbreakers",
+          "album": "Blues Breakers",
+          "year": 1966,
+          "note": "Clapton's tone on this album — the 'Beano' tone — set the standard for blues guitar.",
+          "videoId": "rUUEtCBhn_Q"
+        },
+        {
+          "title": "Hideaway",
+          "artist": "John Mayall's Bluesbreakers",
+          "album": "Blues Breakers",
+          "year": 1966,
+          "note": "Freddie King's instrumental given the full Clapton treatment. Pure guitar worship.",
+          "videoId": "m9N8Qi6zLSU"
+        },
+        {
+          "title": "Red House",
+          "artist": "Jimi Hendrix",
+          "album": "Are You Experienced (UK)",
+          "year": 1967,
+          "note": "Hendrix playing straight blues. The tone, the phrasing, the authority — a master at 24.",
+          "videoId": "_whI9m0SFys"
+        },
+        {
+          "title": "Since I've Been Loving You",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin III",
+          "year": 1970,
+          "note": "Page and Plant channel the Delta through Marshall amplifiers. The organ adds churchy weight.",
+          "videoId": "vcIem-L398w"
+        },
+        {
+          "title": "Have You Ever Loved a Woman",
+          "artist": "Derek and the Dominos",
+          "album": "Layla and Other Assorted Love Songs",
+          "year": 1970,
+          "note": "Clapton and Duane Allman trading blues licks over Freddie King's song. Guitar heaven.",
+          "videoId": "HhObJK26vhQ"
+        },
+        {
+          "title": "I'm Tore Down",
+          "artist": "Eric Clapton",
+          "album": "From the Cradle",
+          "year": 1994,
+          "note": "Clapton's all-blues album. He returned to his roots with passion and precision.",
+          "videoId": "vRcUufCKwOo"
+        },
+        {
+          "title": "Need Your Love So Bad",
+          "artist": "Fleetwood Mac",
+          "album": "English Rose",
+          "year": 1969,
+          "note": "Before Rumours, Fleetwood Mac was a blues band. Peter Green's playing is achingly lyrical.",
+          "videoId": "iuVcp_XbaTI"
+        },
+        {
+          "title": "Albatross",
+          "artist": "Fleetwood Mac",
+          "album": "Single",
+          "year": 1968,
+          "note": "Peter Green's instrumental. It's closer to a dream than a blues song, but the DNA is there.",
+          "videoId": "UkHgUc6bOgU"
+        },
+        {
+          "title": "Oh Well",
+          "artist": "Fleetwood Mac",
+          "album": "Then Play On",
+          "year": 1969,
+          "note": "Acoustic intro to electric explosion. Peter Green's most dynamic performance.",
+          "videoId": "0yq-Fw7C26Y"
+        }
+      ]
+    },
+    {
+      "title": "Slow Burn",
+      "description": "Slow blues — the deep cuts that take their time.",
+      "flow": "The tempo drops and every note counts more. Slow blues is about space, sustain, and letting the feeling build.",
+      "songs": [
+        {
+          "title": "The Thrill Is Gone",
+          "artist": "B.B. King",
+          "album": "Completely Well",
+          "year": 1969,
+          "note": "The strings were B.B.'s idea. The arrangement elevates a great blues into something orchestral.",
+          "videoId": "oica5jG7FpU"
+        },
+        {
+          "title": "Still Got the Blues",
+          "artist": "Gary Moore",
+          "album": "Still Got the Blues",
+          "year": 1990,
+          "note": "An Irish rock guitarist plays the blues. Moore's Les Paul sings with enormous sustain.",
+          "videoId": "8HgpUuItyZE"
+        },
+        {
+          "title": "Red House",
+          "artist": "Jimi Hendrix",
+          "album": "Are You Experienced",
+          "year": 1967,
+          "note": "Hendrix at his most relaxed. The bends and vibratos are effortless and devastating.",
+          "videoId": "60z4Atv-uu0"
+        },
+        {
+          "title": "Five Long Years",
+          "artist": "Eddie Boyd",
+          "album": "Single",
+          "year": 1952,
+          "note": "The original slow blues heartbreaker. Eric Clapton covered it for good reason.",
+          "videoId": "5aP3xSAdNc4"
+        },
+        {
+          "title": "I'd Rather Go Blind",
+          "artist": "Etta James",
+          "album": "Tell Mama",
+          "year": 1968,
+          "note": "Etta sings about watching her love walk away. Every syllable carries the weight of loss.",
+          "videoId": "Bcus42ihkTI"
+        },
+        {
+          "title": "Tin Pan Alley",
+          "artist": "Stevie Ray Vaughan",
+          "album": "Texas Flood",
+          "year": 1983,
+          "note": "SRV's dynamics here are the definition of less is more. Each note is placed with surgical precision.",
+          "videoId": "LNX4Bl4T1q0"
+        },
+        {
+          "title": "Three Hours Past Midnight",
+          "artist": "Johnny Guitar Watson",
+          "album": "Single",
+          "year": 1956,
+          "note": "Watson's tone is aggressive for a slow blues. The guitar sound anticipates Hendrix by a decade.",
+          "videoId": "jF6cZTlWfow"
+        },
+        {
+          "title": "As the Years Go Passing By",
+          "artist": "Albert King",
+          "album": "Born Under a Bad Sign",
+          "year": 1967,
+          "note": "Albert King's heavy vibrato sustains forever. Each bend pulls at something inside you.",
+          "videoId": "eCwNyjza-bA"
+        },
+        {
+          "title": "Ain't No Sunshine",
+          "artist": "Bill Withers",
+          "album": "Just as I Am",
+          "year": 1971,
+          "note": "Not traditional blues, but the feeling is pure blues. 'I know' repeated 26 times — each one hurts more.",
+          "videoId": "Nuanwn3v-2I"
+        },
+        {
+          "title": "Since I've Been Loving You",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin III",
+          "year": 1970,
+          "note": "Seven minutes of slow-burn intensity. Plant's vocal is his most impassioned.",
+          "videoId": "vcIem-L398w"
+        }
+      ]
+    },
+    {
+      "title": "Juke Joint Shuffle",
+      "description": "Upbeat blues — the party side of the music.",
+      "flow": "Blues isn't all sadness. These shuffles and boogies were made for dancing, drinking, and forgetting your troubles for a night.",
+      "songs": [
+        {
+          "title": "Sweet Home Chicago",
+          "artist": "Robert Johnson",
+          "album": "King of the Delta Blues Singers",
+          "year": 1936,
+          "note": "Everyone knows this song. It's been an anthem for so long that people forget it started as Delta blues.",
+          "videoId": "O8hqGu-leFc"
+        },
+        {
+          "title": "Pride and Joy",
+          "artist": "Stevie Ray Vaughan",
+          "album": "Texas Flood",
+          "year": 1983,
+          "note": "Texas shuffle at its finest. SRV's right hand is a rhythm machine.",
+          "videoId": "r0bLcXI9C1c"
+        },
+        {
+          "title": "Mustang Sally",
+          "artist": "Wilson Pickett",
+          "album": "The Wicked Pickett",
+          "year": 1966,
+          "note": "Every bar band in America plays this. Pickett's vocal has the authority they're all chasing.",
+          "videoId": "16u6w0cjjrU"
+        },
+        {
+          "title": "Let the Good Times Roll",
+          "artist": "Louis Jordan",
+          "album": "Single",
+          "year": 1946,
+          "note": "Jump blues — the bridge between big band jazz and rock and roll. Jordan was the original entertainer.",
+          "videoId": "YdQJ3Q0uhYE"
+        },
+        {
+          "title": "Johnny B. Goode",
+          "artist": "Chuck Berry",
+          "album": "Single",
+          "year": 1958,
+          "note": "The opening riff launched rock and roll. Berry was a bluesman who invented a new genre.",
+          "videoId": "Y-9Y4CCIWnM"
+        },
+        {
+          "title": "Caldonia",
+          "artist": "Louis Jordan",
+          "album": "Single",
+          "year": 1945,
+          "note": "Caldonia! What makes your big head so hard? Jump blues comedy at its finest.",
+          "videoId": "PR6pHtiNT_k"
+        },
+        {
+          "title": "Shake Your Moneymaker",
+          "artist": "Elmore James",
+          "album": "Single",
+          "year": 1961,
+          "note": "The title says it all. Elmore's slide guitar drives a perfect dance-floor blues.",
+          "videoId": "837GaWUZ4Yk"
+        },
+        {
+          "title": "I'm a Man",
+          "artist": "Bo Diddley",
+          "album": "Bo Diddley",
+          "year": 1955,
+          "note": "The Bo Diddley beat — shave and a haircut — changed popular music. Primal and unstoppable.",
+          "videoId": "jTRx5diic0c"
+        },
+        {
+          "title": "Boom Boom",
+          "artist": "John Lee Hooker",
+          "album": "Burnin'",
+          "year": 1962,
+          "note": "Hooker's boogie is the simplest and most effective rhythm in blues. One chord, infinite groove.",
+          "videoId": "nUUyFrHERpU"
+        },
+        {
+          "title": "The House Is Rockin'",
+          "artist": "Stevie Ray Vaughan",
+          "album": "In Step",
+          "year": 1989,
+          "note": "SRV throws a party. The energy is contagious and the guitar is on fire.",
+          "videoId": "-G84P5K-W1c"
+        }
+      ]
+    },
+    {
+      "title": "B.B. King's Court",
+      "description": "The King of the Blues and his royal company.",
+      "flow": "B.B. King played with more emotion in one note than most guitarists play in a solo. His influence shaped every blues player who came after.",
+      "songs": [
+        {
+          "title": "The Thrill Is Gone",
+          "artist": "B.B. King",
+          "album": "Completely Well",
+          "year": 1969,
+          "note": "The definitive B.B. performance. Lucille cries and B.B. tells her story.",
+          "videoId": "oica5jG7FpU"
+        },
+        {
+          "title": "Every Day I Have the Blues",
+          "artist": "B.B. King",
+          "album": "Live at the Regal",
+          "year": 1965,
+          "note": "The Live at the Regal version — B.B. in front of an audience is a force of nature.",
+          "videoId": "NZpevSkpLiI"
+        },
+        {
+          "title": "Sweet Sixteen",
+          "artist": "B.B. King",
+          "album": "Live at the Regal",
+          "year": 1965,
+          "note": "B.B.'s vibrato on the live version is impossibly expressive. Each note says everything.",
+          "videoId": "7qPCT6OKuTg"
+        },
+        {
+          "title": "How Blue Can You Get",
+          "artist": "B.B. King",
+          "album": "Live at the Regal",
+          "year": 1965,
+          "note": "The audience response tells you everything. B.B. and the crowd are in conversation.",
+          "videoId": "P27tTNP7SFc"
+        },
+        {
+          "title": "Paying the Cost to Be the Boss",
+          "artist": "B.B. King",
+          "album": "Lucille",
+          "year": 1968,
+          "note": "B.B. gets funky. The horn arrangement punches while Lucille stings.",
+          "videoId": "oUTwVtS_-NA"
+        },
+        {
+          "title": "Three O'Clock Blues",
+          "artist": "B.B. King",
+          "album": "Single",
+          "year": 1951,
+          "note": "B.B.'s first #1. The gospel inflection in his voice is already there.",
+          "videoId": "d9ozjCQkqZs"
+        },
+        {
+          "title": "Caldonia",
+          "artist": "B.B. King",
+          "album": "Live at the Regal",
+          "year": 1965,
+          "note": "B.B. turns Louis Jordan's jump blues into a guitar showcase. The audience goes wild.",
+          "videoId": "g3jILPOgTsY"
+        },
+        {
+          "title": "Born Under a Bad Sign",
+          "artist": "Albert King",
+          "album": "Born Under a Bad Sign",
+          "year": 1967,
+          "note": "Albert influenced B.B. and vice versa. This is Stax meets blues — horns and guitar in perfect balance.",
+          "videoId": "uIPGhI7Gl_0"
+        },
+        {
+          "title": "Personal Manager",
+          "artist": "Albert King",
+          "album": "I'll Play the Blues for You",
+          "year": 1972,
+          "note": "Albert's biting tone cuts through the soul arrangement. His bends are unmistakable.",
+          "videoId": "-A7K7eNF7mc"
+        },
+        {
+          "title": "Hide Away",
+          "artist": "Freddie King",
+          "album": "Single",
+          "year": 1961,
+          "note": "The third King. Freddie's instrumental technique influenced Clapton, SRV, and everyone who followed.",
+          "videoId": "wEmGbMd2duk"
+        }
+      ]
+    },
+    {
+      "title": "Modern Blues",
+      "description": "Contemporary artists keeping the blues alive and evolving.",
+      "flow": "The blues didn't die — it adapted. These modern artists honor the tradition while pushing it into new territory.",
+      "songs": [
+        {
+          "title": "Smokin' Gun",
+          "artist": "Robert Cray",
+          "album": "Strong Persuader",
+          "year": 1986,
+          "note": "Cray brought blues back to the charts. His clean tone and precise phrasing are his signature.",
+          "videoId": "2gQEDwjhaDE"
+        },
+        {
+          "title": "Bad Influence",
+          "artist": "Robert Cray",
+          "album": "Bad Influence",
+          "year": 1983,
+          "note": "Cray proves blues can be sophisticated without losing its edge.",
+          "videoId": "mgP46hYu3wY"
+        },
+        {
+          "title": "Damn Your Eyes",
+          "artist": "Etta James",
+          "album": "Seven Year Itch",
+          "year": 1988,
+          "note": "Etta's late-career comeback. The voice matured into something even richer.",
+          "videoId": "BkZGCjT4JVc"
+        },
+        {
+          "title": "Dust My Broom",
+          "artist": "ZZ Top",
+          "album": "Fandango!",
+          "year": 1975,
+          "note": "Elmore James' classic through ZZ Top's Texas-sized amplifiers.",
+          "videoId": "Oqx8jeVFsjI"
+        },
+        {
+          "title": "If Heartaches Were Nickels",
+          "artist": "Joe Bonamassa",
+          "album": "Blues of Desperation",
+          "year": 2016,
+          "note": "Modern blues guitar virtuosity. Bonamassa has chops to spare but knows when to hold back.",
+          "videoId": "CEnLwMVxjkM"
+        },
+        {
+          "title": "Black Lung Heartache",
+          "artist": "Joe Bonamassa",
+          "album": "Black Rock",
+          "year": 2010,
+          "note": "Bonamassa in heavy mode. The tone is thick and the attack is aggressive.",
+          "videoId": "FpSqPNhOZRU"
+        },
+        {
+          "title": "Bad as Me",
+          "artist": "Tom Waits",
+          "album": "Bad as Me",
+          "year": 2011,
+          "note": "Waits' gravelly voice and junkyard percussion are blues in spirit if not in form.",
+          "videoId": "zfIRR2VeyEc"
+        },
+        {
+          "title": "Done Somebody Wrong",
+          "artist": "Gary Clark Jr.",
+          "album": "Blak and Blu",
+          "year": 2012,
+          "note": "Clark updates blues for the hip-hop generation. His guitar tone bridges eras.",
+          "videoId": "OFIWstcaoLc"
+        },
+        {
+          "title": "Bright Lights",
+          "artist": "Gary Clark Jr.",
+          "album": "Blak and Blu",
+          "year": 2012,
+          "note": "Big city blues for the 21st century. Clark's distorted guitar is massive.",
+          "videoId": "x_ZeDn-hHGE"
+        },
+        {
+          "title": "Black Betty",
+          "artist": "Ram Jam",
+          "album": "Ram Jam",
+          "year": 1977,
+          "note": "Lead Belly's song turned into a rock-blues anthem. The riff is irresistible.",
+          "videoId": "KnpY0MWCGgU"
+        }
+      ]
+    },
+    {
+      "title": "Harmonica Highway",
+      "description": "The blues harp — from pocket instrument to amplified weapon.",
+      "flow": "The harmonica is the most portable blues instrument. These players made it sing, scream, and talk.",
+      "songs": [
+        {
+          "title": "Juke",
+          "artist": "Little Walter",
+          "album": "Single",
+          "year": 1952,
+          "note": "Little Walter amplified the harmonica and changed its possibilities forever. This instrumental is a landmark.",
+          "videoId": "HxkqDe7DN8g"
+        },
+        {
+          "title": "My Babe",
+          "artist": "Little Walter",
+          "album": "Single",
+          "year": 1955,
+          "note": "Willie Dixon wrote it. Little Walter blows it into orbit. The harp is a lead instrument here.",
+          "videoId": "ERBPdJ57D-s"
+        },
+        {
+          "title": "Help Me",
+          "artist": "Sonny Boy Williamson II",
+          "album": "Single",
+          "year": 1963,
+          "note": "Sonny Boy's harp playing is sly and conversational. The instrument talks between his vocal lines.",
+          "videoId": "ucEvfPoLknI"
+        },
+        {
+          "title": "Bring It On Home",
+          "artist": "Sonny Boy Williamson II",
+          "album": "The Real Folk Blues",
+          "year": 1966,
+          "note": "Led Zeppelin borrowed it. Sonny Boy's original has more personality in one note.",
+          "videoId": "nHpqQaf0EK8"
+        },
+        {
+          "title": "Good Morning Little Schoolgirl",
+          "artist": "Sonny Boy Williamson I",
+          "album": "Single",
+          "year": 1937,
+          "note": "The first Sonny Boy. His harmonica style was gentler but equally influential.",
+          "videoId": "Zj293l5w2MU"
+        },
+        {
+          "title": "Messin' with the Kid",
+          "artist": "Junior Wells",
+          "album": "Hoodoo Man Blues",
+          "year": 1965,
+          "note": "Junior Wells and Buddy Guy — the greatest blues duo of their generation.",
+          "videoId": "cWTieCjUhVw"
+        },
+        {
+          "title": "Done Got Old",
+          "artist": "Junior Wells",
+          "album": "Hoodoo Man Blues",
+          "year": 1965,
+          "note": "Hoodoo Man Blues is the perfect Chicago blues album. This track captures its loose, live energy.",
+          "videoId": "pgufTUefVB8"
+        },
+        {
+          "title": "Blow Wind Blow",
+          "artist": "Muddy Waters",
+          "album": "Hard Again",
+          "year": 1977,
+          "note": "James Cotton plays harp. The whole Hard Again album is a late-career masterpiece."
+        },
+        {
+          "title": "Red Rooster",
+          "artist": "Howlin' Wolf",
+          "album": "Single",
+          "year": 1961,
+          "note": "Wolf's slide guitar mimics a rooster. The Stones covered it; Wolf's version is primal.",
+          "videoId": "6Vr-DR5HdKw"
+        },
+        {
+          "title": "Sugar Mama",
+          "artist": "John Lee Hooker",
+          "album": "Burnin'",
+          "year": 1962,
+          "note": "Hooker's one-man-band approach — stomping foot, droning guitar, and that voice from the deep."
+        }
+      ]
+    }
+  ]
+}

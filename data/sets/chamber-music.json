@@ -1,0 +1,876 @@
+{
+  "category": "Chamber Music",
+  "slug": "chamber-music",
+  "sets": [
+    {
+      "title": "Moonlit Quartets",
+      "description": "Late-night string quartets — intimate, intense, deeply personal.",
+      "flow": "Opens with Beethoven's most famous slow movement, moves through the great quartet literature's most emotional pages, and closes in stillness.",
+      "songs": [
+        {
+          "title": "String Quartet No. 14 - Molto Adagio",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Late String Quartets",
+          "year": 1826,
+          "note": "The Heiliger Dankgesang — a holy song of thanksgiving from a man who'd been desperately ill. Transcendent.",
+          "videoId": "gumi5pEpOaA"
+        },
+        {
+          "title": "String Quartet No. 8 - Largo",
+          "artist": "Dmitri Shostakovich",
+          "album": "Shostakovich: String Quartets",
+          "year": 1960,
+          "note": "Shostakovich's autobiography in music. Written in three days while contemplating suicide. Devastating.",
+          "videoId": "-0nKJoZY64A"
+        },
+        {
+          "title": "Death and the Maiden - Andante con moto",
+          "artist": "Franz Schubert",
+          "album": "Schubert: String Quartet No. 14",
+          "year": 1824,
+          "note": "Death knocks gently. Schubert's variations on his own song are terrifying and beautiful.",
+          "videoId": "xqLkGyDRsh4"
+        },
+        {
+          "title": "String Quartet No. 1 - Molto espressivo",
+          "artist": "Bela Bartok",
+          "album": "Bartok: String Quartets",
+          "year": 1909,
+          "note": "Bartok's first quartet is surprisingly romantic — late Beethoven filtered through Hungarian folk song.",
+          "videoId": "PUAWTjv7Kv0"
+        },
+        {
+          "title": "String Quartet in F Major - Assez vif",
+          "artist": "Maurice Ravel",
+          "album": "Ravel: String Quartet",
+          "year": 1903,
+          "note": "Ravel's only quartet — the pizzicato section is magical. French impressionism in four strings.",
+          "videoId": "ieRQyyPowH0"
+        },
+        {
+          "title": "String Quartet No. 2 - Andante",
+          "artist": "Alexander Borodin",
+          "album": "Borodin: String Quartet No. 2",
+          "year": 1881,
+          "note": "The Nocturne — one of the most beautiful melodies in all chamber music. Pure Russian romanticism.",
+          "videoId": "2YAzUC6LzNk"
+        },
+        {
+          "title": "String Quartet No. 12 - Lento",
+          "artist": "Antonin Dvorak",
+          "album": "Dvorak: American Quartet",
+          "year": 1893,
+          "note": "Written in Iowa, inspired by birdsong and spirituals. Dvorak finds America's musical soul.",
+          "videoId": "muCGueV3fbE"
+        },
+        {
+          "title": "String Quartet No. 15 - Cavatina",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Late String Quartets",
+          "year": 1826,
+          "note": "Beethoven wept while writing this. NASA put it on the Voyager Golden Record. It speaks for humanity.",
+          "videoId": "8VHldgzW60I"
+        },
+        {
+          "title": "Verklarte Nacht - Sehr langsam",
+          "artist": "Arnold Schoenberg",
+          "album": "Schoenberg: Verklarte Nacht",
+          "year": 1899,
+          "note": "Transfigured Night — Schoenberg before atonality. Lush, romantic, telling a story of love and forgiveness.",
+          "videoId": "RsWRlqSp8mU"
+        },
+        {
+          "title": "String Quartet No. 14 - Presto",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Late String Quartets",
+          "year": 1826,
+          "note": "The final movement resolves in unexpected peace. Beethoven's last word in the quartet medium.",
+          "videoId": "zp3i4JuYwHM"
+        }
+      ]
+    },
+    {
+      "title": "Piano Trios After Dark",
+      "description": "Piano, violin, and cello — the most intimate of classical ensembles.",
+      "flow": "Three instruments, three voices, one conversation. Each piece builds on the emotional landscape of the last.",
+      "songs": [
+        {
+          "title": "Piano Trio No. 7 - Andante cantabile",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Archduke Trio",
+          "year": 1811,
+          "note": "The Archduke — Beethoven's grandest piano trio. This slow movement sings with operatic beauty.",
+          "videoId": "n2xfFlPRgIU"
+        },
+        {
+          "title": "Piano Trio No. 2 - Andante con moto",
+          "artist": "Franz Schubert",
+          "album": "Schubert: Piano Trio No. 2",
+          "year": 1828,
+          "note": "The Andante that Kubrick used in Barry Lyndon. The cello melody is heartbreaking.",
+          "videoId": "nioKJNp8ADE"
+        },
+        {
+          "title": "Piano Trio in A Minor - Passionato",
+          "artist": "Peter Ilyich Tchaikovsky",
+          "album": "Tchaikovsky: Piano Trio",
+          "year": 1882,
+          "note": "Written in memory of Nikolai Rubinstein. Tchaikovsky pours his grief into fifty minutes of music.",
+          "videoId": "tR9YpApPKkw"
+        },
+        {
+          "title": "Piano Trio No. 1 - Molto allegro",
+          "artist": "Felix Mendelssohn",
+          "album": "Mendelssohn: Piano Trio No. 1",
+          "year": 1839,
+          "note": "Mendelssohn at his most passionate. The piano and strings chase each other with breathless energy.",
+          "videoId": "-PAFzEnJ6NU"
+        },
+        {
+          "title": "Piano Trio No. 1 - Allegro con brio",
+          "artist": "Johannes Brahms",
+          "album": "Brahms: Piano Trio No. 1",
+          "year": 1854,
+          "note": "Young Brahms at 20 — already writing with the depth of a master. The cello theme is gorgeous.",
+          "videoId": "viPLLjpujOU"
+        },
+        {
+          "title": "Piano Trio - Modere",
+          "artist": "Maurice Ravel",
+          "album": "Ravel: Piano Trio",
+          "year": 1914,
+          "note": "Ravel wrote this as war broke out. Basque rhythms and impressionist harmony — unique and unforgettable.",
+          "videoId": "3QzLA5se4co"
+        },
+        {
+          "title": "Piano Trio No. 2 - Allegro non troppo",
+          "artist": "Johannes Brahms",
+          "album": "Brahms: Piano Trio No. 2",
+          "year": 1882,
+          "note": "Mature Brahms — autumnal warmth and incredible structural mastery.",
+          "videoId": "niPvQFJUwWU"
+        },
+        {
+          "title": "Piano Trio - Passacaille",
+          "artist": "Maurice Ravel",
+          "album": "Ravel: Piano Trio",
+          "year": 1914,
+          "note": "A passacaglia of increasing intensity. Ravel builds to a shattering climax.",
+          "videoId": "cQJNLLjheRY"
+        },
+        {
+          "title": "Dumky Trio - Lento maestoso",
+          "artist": "Antonin Dvorak",
+          "album": "Dvorak: Piano Trio No. 4",
+          "year": 1891,
+          "note": "Dumky — Ukrainian laments that shift from deep melancholy to wild dancing. Pure emotion.",
+          "videoId": "pJ7BBb9jSaY"
+        },
+        {
+          "title": "Piano Trio No. 2 - Adagio",
+          "artist": "Franz Schubert",
+          "album": "Schubert: Piano Trio No. 2",
+          "year": 1828,
+          "note": "The slow movement returns to close the set. That cello melody, once heard, never leaves you.",
+          "videoId": "nioKJNp8ADE"
+        }
+      ]
+    },
+    {
+      "title": "Winds and Friends",
+      "description": "Chamber music with winds — clarinet, oboe, horn, and mixed ensembles.",
+      "flow": "The colors of the wind instruments add warmth and variety. From Mozart's sunny clarinet to Brahms' autumnal horn, each piece paints a different scene.",
+      "songs": [
+        {
+          "title": "Clarinet Quintet - Adagio",
+          "artist": "Wolfgang Amadeus Mozart",
+          "album": "Mozart: Clarinet Quintet",
+          "year": 1789,
+          "note": "Mozart's clarinet sings with the purity of a human voice. This slow movement is heaven on earth.",
+          "videoId": "F-KeKdEBCLk"
+        },
+        {
+          "title": "Clarinet Quintet - Allegretto con variazioni",
+          "artist": "Johannes Brahms",
+          "album": "Brahms: Clarinet Quintet",
+          "year": 1891,
+          "note": "Brahms' farewell to chamber music. The autumnal glow of the clarinet against warm strings.",
+          "videoId": "1Gw8JU53SWY"
+        },
+        {
+          "title": "Oboe Quartet - Adagio",
+          "artist": "Wolfgang Amadeus Mozart",
+          "album": "Mozart: Oboe Quartet",
+          "year": 1781,
+          "note": "The oboe floats above violin, viola, and cello. Mozart's melodic gift at its purest.",
+          "videoId": "SwTmzmi4AkQ"
+        },
+        {
+          "title": "Horn Trio - Adagio mesto",
+          "artist": "Johannes Brahms",
+          "album": "Brahms: Horn Trio",
+          "year": 1865,
+          "note": "Written after his mother's death. The horn calls echo through forest and memory.",
+          "videoId": "rxOpsbKOIDg"
+        },
+        {
+          "title": "Serenade No. 10 - Adagio",
+          "artist": "Wolfgang Amadeus Mozart",
+          "album": "Mozart: Gran Partita",
+          "year": 1781,
+          "note": "The Gran Partita for thirteen winds. The Adagio made the character in Amadeus weep — it might make you weep too.",
+          "videoId": "NecLh4YOT9M"
+        },
+        {
+          "title": "Septet - Adagio cantabile",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Septet",
+          "year": 1800,
+          "note": "Strings and winds together in Beethoven's most charming piece. He later hated its popularity.",
+          "videoId": "26o7w82DZn8"
+        },
+        {
+          "title": "Clarinet Trio - Adagio",
+          "artist": "Johannes Brahms",
+          "album": "Brahms: Clarinet Trio",
+          "year": 1891,
+          "note": "Brahms and his clarinetist friend Richard Muhlfeld. The intimacy of three instruments is perfect.",
+          "videoId": "mP5vWqmiWfU"
+        },
+        {
+          "title": "Serenade No. 12 - Adagio",
+          "artist": "Wolfgang Amadeus Mozart",
+          "album": "Mozart: Serenade for Winds",
+          "year": 1782,
+          "note": "Night music for winds. The harmonies shift like shadows in moonlight.",
+          "videoId": "NecLh4YOT9M"
+        },
+        {
+          "title": "Piano Quintet - Largo",
+          "artist": "Johannes Brahms",
+          "album": "Brahms: Piano Quintet",
+          "year": 1864,
+          "note": "Not winds but deserves its place — the slow movement's poco a poco animato is one of Brahms' greatest builds.",
+          "videoId": "33bTtSu_G1s"
+        },
+        {
+          "title": "Clarinet Quintet - Adagio",
+          "artist": "Johannes Brahms",
+          "album": "Brahms: Clarinet Quintet",
+          "year": 1891,
+          "note": "Returns to where we paused. The clarinet's final phrases dissolve into the strings like twilight.",
+          "videoId": "GpvTaFtIk-s"
+        }
+      ]
+    },
+    {
+      "title": "Schubert's World",
+      "description": "Franz Schubert — the supreme melodist in his most intimate music.",
+      "flow": "No one wrote melody like Schubert. This set traces his chamber music from youthful joy through the shadow of his final year.",
+      "songs": [
+        {
+          "title": "String Quintet - Adagio",
+          "artist": "Franz Schubert",
+          "album": "Schubert: String Quintet",
+          "year": 1828,
+          "note": "Written two months before his death at 31. The adagio is the most beautiful slow movement in all chamber music.",
+          "videoId": "-FEODPzkKSw"
+        },
+        {
+          "title": "Trout Quintet - Andante",
+          "artist": "Franz Schubert",
+          "album": "Schubert: Trout Quintet",
+          "year": 1819,
+          "note": "Variations on his song The Trout. The double bass adds a warmth no string quartet can match.",
+          "videoId": "2-4ePDuq3pQ"
+        },
+        {
+          "title": "Trout Quintet - Allegro vivace",
+          "artist": "Franz Schubert",
+          "album": "Schubert: Trout Quintet",
+          "year": 1819,
+          "note": "Young Schubert at his most carefree. The piano sparkles like sunlight on the stream.",
+          "videoId": "-7sX58cQTdU"
+        },
+        {
+          "title": "String Quartet No. 13 - Andante un poco moto",
+          "artist": "Franz Schubert",
+          "album": "Schubert: Rosamunde Quartet",
+          "year": 1824,
+          "note": "The Rosamunde theme — gentle, singing, deeply Viennese.",
+          "videoId": "l51a0_XlVU8"
+        },
+        {
+          "title": "Death and the Maiden - Allegro",
+          "artist": "Franz Schubert",
+          "album": "Schubert: String Quartet No. 14",
+          "year": 1824,
+          "note": "Furious and desperate. The opening D minor chords announce something urgent and dark.",
+          "videoId": "CSdlrvC08lM"
+        },
+        {
+          "title": "Arpeggione Sonata - Allegro moderato",
+          "artist": "Franz Schubert",
+          "album": "Schubert: Arpeggione Sonata",
+          "year": 1824,
+          "note": "Written for a now-extinct instrument, usually played on cello. The melody is quintessentially Schubertian.",
+          "videoId": "8CW6S4gRahY"
+        },
+        {
+          "title": "Piano Trio No. 1 - Andante un poco mosso",
+          "artist": "Franz Schubert",
+          "album": "Schubert: Piano Trio No. 1",
+          "year": 1827,
+          "note": "Swedish folk melody transformed into something sublime. The violin and cello intertwine.",
+          "videoId": "9HKVa9P4Pf0"
+        },
+        {
+          "title": "String Quintet - Allegretto",
+          "artist": "Franz Schubert",
+          "album": "Schubert: String Quintet",
+          "year": 1828,
+          "note": "The scherzo — wild energy after the adagio's stillness. Schubert was never more alive.",
+          "videoId": "EKdeJ5Tzh_k"
+        },
+        {
+          "title": "Octet - Andante",
+          "artist": "Franz Schubert",
+          "album": "Schubert: Octet",
+          "year": 1824,
+          "note": "An ensemble of winds and strings. The theme and variations are warm and companionable.",
+          "videoId": "N2Fx3OfZwMc"
+        },
+        {
+          "title": "String Quintet - Adagio ma non troppo",
+          "artist": "Franz Schubert",
+          "album": "Schubert: String Quintet",
+          "year": 1828,
+          "note": "The slow introduction to the finale. Schubert reaches through time to hold your hand. Then the music dances away.",
+          "videoId": "-FEODPzkKSw"
+        }
+      ]
+    },
+    {
+      "title": "Beethoven's Voices",
+      "description": "Beethoven's chamber music — from youthful energy to late-period transcendence.",
+      "flow": "Early Beethoven is witty and bold. Middle Beethoven is heroic. Late Beethoven speaks from another world. This set covers all three.",
+      "songs": [
+        {
+          "title": "String Quartet No. 7 - Allegro",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Razumovsky Quartets",
+          "year": 1806,
+          "note": "The first Razumovsky — Beethoven explodes the quartet form. The opening theme is vast and confident.",
+          "videoId": "aG89Fdc1jk0"
+        },
+        {
+          "title": "Piano Sonata No. 8 - Adagio cantabile",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Pathetique Sonata",
+          "year": 1798,
+          "note": "The Pathetique — one of the most famous melodies Beethoven ever wrote. Singing, tender, unforgettable.",
+          "videoId": "BuN3yCmHb_U"
+        },
+        {
+          "title": "Violin Sonata No. 5 - Allegro",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Spring Sonata",
+          "year": 1801,
+          "note": "The Spring Sonata — Beethoven at his most radiant. The violin blooms over flowing piano.",
+          "videoId": "kwVXdam7-9g"
+        },
+        {
+          "title": "Piano Sonata No. 14 - Adagio sostenuto",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Moonlight Sonata",
+          "year": 1801,
+          "note": "The Moonlight — those triplets create a hypnotic, watery atmosphere. Everyone knows it; it still moves.",
+          "videoId": "OX8YFyI9JdA"
+        },
+        {
+          "title": "Violin Sonata No. 9 - Adagio sostenuto",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Kreutzer Sonata",
+          "year": 1803,
+          "note": "The Kreutzer — Tolstoy wrote a novella about it. The slow introduction is majestic and foreboding.",
+          "videoId": "COGcCBJAC6I"
+        },
+        {
+          "title": "Piano Trio No. 5 - Poco allegretto",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Ghost Trio",
+          "year": 1808,
+          "note": "The Ghost — that eerie slow movement supposedly sketched for a Macbeth opera. Mysterious and haunting.",
+          "videoId": "UMCU_wpCn3c"
+        },
+        {
+          "title": "String Quartet No. 11 - Molto adagio",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Serioso Quartet",
+          "year": 1810,
+          "note": "The Serioso — fierce, compressed, deeply emotional. Middle-period Beethoven at maximum intensity.",
+          "videoId": "3bMjjutNqxE"
+        },
+        {
+          "title": "String Quartet No. 13 - Cavatina",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Late String Quartets",
+          "year": 1826,
+          "note": "The Cavatina — Beethoven's most tender, most human slow movement. He said it always made him cry.",
+          "videoId": "8VHldgzW60I"
+        },
+        {
+          "title": "String Quartet No. 16 - Lento assai",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Late String Quartets",
+          "year": 1826,
+          "note": "His last completed work. The inscription reads: Must it be? It must be! Acceptance and peace.",
+          "videoId": "oEBVUGRN_QY"
+        },
+        {
+          "title": "Piano Sonata No. 32 - Arietta",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Piano Sonata No. 32",
+          "year": 1822,
+          "note": "His last piano sonata. The variations seem to look forward to jazz, to boogie-woogie, to everything that came after.",
+          "videoId": "oV0yojV1Lhg"
+        }
+      ]
+    },
+    {
+      "title": "French Impressions",
+      "description": "French chamber music — Debussy, Ravel, Faure, and their shimmering world.",
+      "flow": "Colors, textures, and atmospheres rather than dramatic narratives. The music shimmers and shifts like light on water.",
+      "songs": [
+        {
+          "title": "String Quartet - Anime et tres decide",
+          "artist": "Claude Debussy",
+          "album": "Debussy: String Quartet",
+          "year": 1893,
+          "note": "Debussy's only quartet — the opening theme cycles through every color the four strings can produce.",
+          "videoId": "uun23KhbBI8"
+        },
+        {
+          "title": "String Quartet - Assez vif",
+          "artist": "Maurice Ravel",
+          "album": "Ravel: String Quartet",
+          "year": 1903,
+          "note": "Ravel's response to Debussy. The pizzicato section dances with delicate precision.",
+          "videoId": "0VVYFlbLDOI"
+        },
+        {
+          "title": "Piano Trio - Pantoun",
+          "artist": "Maurice Ravel",
+          "album": "Ravel: Piano Trio",
+          "year": 1914,
+          "note": "Named for a Malay poetic form. Two themes alternate in a hypnotic, interlocking pattern.",
+          "videoId": "V8Iyr9hKeU4"
+        },
+        {
+          "title": "Cello Sonata - Prologue",
+          "artist": "Claude Debussy",
+          "album": "Debussy: Cello Sonata",
+          "year": 1915,
+          "note": "Late Debussy — spare, mysterious, almost atonal. The cello speaks in riddles.",
+          "videoId": "uXyhsrp8R08"
+        },
+        {
+          "title": "Piano Quartet No. 1 - Allegro molto moderato",
+          "artist": "Gabriel Faure",
+          "album": "Faure: Piano Quartet No. 1",
+          "year": 1879,
+          "note": "Faure's piano quartets are severely underrated. The opening theme flows like a river.",
+          "videoId": "ghFjvs4AEU0"
+        },
+        {
+          "title": "Violin Sonata No. 1 - Allegretto ben moderato",
+          "artist": "Gabriel Faure",
+          "album": "Faure: Violin Sonata No. 1",
+          "year": 1876,
+          "note": "Young Faure — passionate, lyrical, with that distinctively French harmonic language.",
+          "videoId": "UONOwUL514g"
+        },
+        {
+          "title": "Introduction and Allegro",
+          "artist": "Maurice Ravel",
+          "album": "Ravel: Introduction and Allegro",
+          "year": 1905,
+          "note": "Harp, flute, clarinet, and string quartet. The harp glissandos are like waterfalls of sound.",
+          "videoId": "rv5vXFaKkIg"
+        },
+        {
+          "title": "Syrinx",
+          "artist": "Claude Debussy",
+          "album": "Debussy: Solo Flute Works",
+          "year": 1913,
+          "note": "Three minutes of solo flute — Pan's last breath. The most atmospheric piece for a single instrument.",
+          "videoId": "RNjroFNi7mA"
+        },
+        {
+          "title": "Piano Quartet No. 2 - Adagio non troppo",
+          "artist": "Gabriel Faure",
+          "album": "Faure: Piano Quartet No. 2",
+          "year": 1886,
+          "note": "The slow movement glows with warmth and tenderness. Faure at his most emotionally direct.",
+          "videoId": "a5_ioRAtO5Y"
+        },
+        {
+          "title": "Pavane",
+          "artist": "Gabriel Faure",
+          "album": "Faure: Pavane",
+          "year": 1887,
+          "note": "Originally for orchestra, beautiful in chamber arrangement. That melody is dignified, melancholy, and timeless.",
+          "videoId": "mpgyTl8yqbw"
+        }
+      ]
+    },
+    {
+      "title": "Russian Passions",
+      "description": "Chamber music from Russia — intensity, melody, and emotional depth.",
+      "flow": "Russian chamber music doesn't do understatement. These works burn with passion, from Tchaikovsky's romanticism to Shostakovich's anguished modernism.",
+      "songs": [
+        {
+          "title": "String Quartet No. 1 - Andante cantabile",
+          "artist": "Peter Ilyich Tchaikovsky",
+          "album": "Tchaikovsky: String Quartet No. 1",
+          "year": 1871,
+          "note": "Tolstoy wept when he heard this. Tchaikovsky based it on a folk song he heard a carpenter singing.",
+          "videoId": "soPEnq--hPw"
+        },
+        {
+          "title": "Piano Trio - Pezzo elegiaco",
+          "artist": "Peter Ilyich Tchaikovsky",
+          "album": "Tchaikovsky: Piano Trio",
+          "year": 1882,
+          "note": "An elegy for Nikolai Rubinstein. The opening cello melody is one of the most sorrowful in music.",
+          "videoId": "od9xJxZkuqY"
+        },
+        {
+          "title": "String Quartet No. 2 - Nocturne",
+          "artist": "Alexander Borodin",
+          "album": "Borodin: String Quartet No. 2",
+          "year": 1881,
+          "note": "The cello sings a love song of extraordinary tenderness. Russian romanticism at its finest.",
+          "videoId": "oQHBbhMwaK4"
+        },
+        {
+          "title": "Cello Sonata - Allegro non troppo",
+          "artist": "Sergei Rachmaninoff",
+          "album": "Rachmaninoff: Cello Sonata",
+          "year": 1901,
+          "note": "Rachmaninoff's piano and the cello share one of the most sweeping romantic themes ever written.",
+          "videoId": "ZmX0b2Ztt-I"
+        },
+        {
+          "title": "String Quartet No. 8 - Allegro molto",
+          "artist": "Dmitri Shostakovich",
+          "album": "Shostakovich: String Quartets",
+          "year": 1960,
+          "note": "Written in three days in a state of creative fury. The personal monogram DSCH haunts every movement.",
+          "videoId": "-0nKJoZY64A"
+        },
+        {
+          "title": "Piano Quintet - Lento",
+          "artist": "Dmitri Shostakovich",
+          "album": "Shostakovich: Piano Quintet",
+          "year": 1940,
+          "note": "The slow movement is a funeral march of devastating simplicity. Each note weighs a ton.",
+          "videoId": "xbwsmKUVx9o"
+        },
+        {
+          "title": "Vocalise",
+          "artist": "Sergei Rachmaninoff",
+          "album": "Rachmaninoff: Vocalise",
+          "year": 1912,
+          "note": "No words — just a voice singing pure melody. Works equally well on any instrument. Achingly beautiful.",
+          "videoId": "hiT_v5DOsUw"
+        },
+        {
+          "title": "String Quartet No. 15 - Adagio",
+          "artist": "Dmitri Shostakovich",
+          "album": "Shostakovich: String Quartets",
+          "year": 1974,
+          "note": "Six slow movements. Shostakovich's last quartet is a meditation on death — calm, resigned, final.",
+          "videoId": "COhubDrf_bE"
+        },
+        {
+          "title": "Souvenir de Florence - Adagio cantabile",
+          "artist": "Peter Ilyich Tchaikovsky",
+          "album": "Tchaikovsky: Souvenir de Florence",
+          "year": 1890,
+          "note": "A string sextet recalling Italian sunshine. The slow movement is pure nostalgia.",
+          "videoId": "BM7EQz-vl4s"
+        },
+        {
+          "title": "Cello Sonata - Adagio",
+          "artist": "Sergei Rachmaninoff",
+          "album": "Rachmaninoff: Cello Sonata",
+          "year": 1901,
+          "note": "The slow movement — Rachmaninoff at his most intimate. The piano and cello breathe as one.",
+          "videoId": "ewhO30BrOSU"
+        }
+      ]
+    },
+    {
+      "title": "Mozart's Grace",
+      "description": "Mozart's chamber music — effortless elegance and hidden depths.",
+      "flow": "Mozart's chamber works sound easy and natural, but beneath the graceful surface lies extraordinary emotional complexity.",
+      "songs": [
+        {
+          "title": "Clarinet Quintet - Allegro",
+          "artist": "Wolfgang Amadeus Mozart",
+          "album": "Mozart: Clarinet Quintet",
+          "year": 1789,
+          "note": "Written for his friend Anton Stadler. The clarinet enters like a warm voice in conversation.",
+          "videoId": "xTNbclgU3h4"
+        },
+        {
+          "title": "String Quartet No. 19 - Menuetto",
+          "artist": "Wolfgang Amadeus Mozart",
+          "album": "Mozart: Dissonance Quartet",
+          "year": 1785,
+          "note": "The Dissonance — the introduction is shockingly chromatic for 1785. Then the sun breaks through.",
+          "videoId": "f3oK4XVMARs"
+        },
+        {
+          "title": "Serenade No. 13 - Allegro",
+          "artist": "Wolfgang Amadeus Mozart",
+          "album": "Mozart: Eine kleine Nachtmusik",
+          "year": 1787,
+          "note": "A Little Night Music — the most famous serenade ever written. That opening is pure joy.",
+          "videoId": "YJlAMuuFrEs"
+        },
+        {
+          "title": "Piano Quartet No. 1 - Andante",
+          "artist": "Wolfgang Amadeus Mozart",
+          "album": "Mozart: Piano Quartet No. 1",
+          "year": 1785,
+          "note": "Dark G minor — Mozart's tragic key. The slow movement offers consolation before the storm returns.",
+          "videoId": "FpK1tjbeeA0"
+        },
+        {
+          "title": "String Quintet No. 4 - Adagio",
+          "artist": "Wolfgang Amadeus Mozart",
+          "album": "Mozart: String Quintet in G Minor",
+          "year": 1787,
+          "note": "The G minor quintet's slow movement is heartbreakingly beautiful. Two violas add warmth to the texture.",
+          "videoId": "ARo6DAea6t8"
+        },
+        {
+          "title": "Divertimento in E-flat - Adagio",
+          "artist": "Wolfgang Amadeus Mozart",
+          "album": "Mozart: Divertimento K.563",
+          "year": 1788,
+          "note": "String trio — Mozart's most intimate ensemble. The adagio is a conversation between three equal voices.",
+          "videoId": "H2RA7AFTIbs"
+        },
+        {
+          "title": "Flute Quartet No. 1 - Adagio",
+          "artist": "Wolfgang Amadeus Mozart",
+          "album": "Mozart: Flute Quartets",
+          "year": 1778,
+          "note": "Mozart claimed to hate the flute, yet wrote some of its most beautiful music.",
+          "videoId": "GdXUPwxLLhQ"
+        },
+        {
+          "title": "Horn Quintet - Andante",
+          "artist": "Wolfgang Amadeus Mozart",
+          "album": "Mozart: Horn Quintet",
+          "year": 1782,
+          "note": "Written for his friend Joseph Leutgeb. The horn sings with warmth and humor.",
+          "videoId": "td91bLV_UCg"
+        },
+        {
+          "title": "String Quartet No. 23 - Andante cantabile",
+          "artist": "Wolfgang Amadeus Mozart",
+          "album": "Mozart: Prussian Quartets",
+          "year": 1790,
+          "note": "Late Mozart — the simplicity is deceptive. Every note is exactly where it needs to be.",
+          "videoId": "Ksxk8ZdWSTg"
+        },
+        {
+          "title": "Clarinet Quintet - Adagio",
+          "artist": "Wolfgang Amadeus Mozart",
+          "album": "Mozart: Clarinet Quintet",
+          "year": 1789,
+          "note": "The slow movement — the clarinet's melody is so natural it sounds like breathing.",
+          "videoId": "F-KeKdEBCLk"
+        }
+      ]
+    },
+    {
+      "title": "Cello Conversations",
+      "description": "The cello as the heart of chamber music — sonatas and suites.",
+      "flow": "The cello's range from baritone warmth to tenor sweetness makes it the most vocal of instruments. These pieces let it sing.",
+      "songs": [
+        {
+          "title": "Cello Suite No. 1 - Prelude",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Cello Suites",
+          "year": 1720,
+          "note": "The arpeggios unfold like a flower opening. The first notes every cellist learns to love.",
+          "videoId": "1prweT95Mo0"
+        },
+        {
+          "title": "Cello Sonata No. 3 - Adagio",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Cello Sonatas",
+          "year": 1808,
+          "note": "The slow introduction is majestic. Beethoven treats the cello as an equal partner to the piano.",
+          "videoId": "qokpAPozdkA"
+        },
+        {
+          "title": "Cello Sonata No. 1 - Allegro non troppo",
+          "artist": "Johannes Brahms",
+          "album": "Brahms: Cello Sonatas",
+          "year": 1865,
+          "note": "Dark E minor — Brahms gives the cello a theme of extraordinary breadth and passion.",
+          "videoId": "6oyLJHpe8Z8"
+        },
+        {
+          "title": "Cello Suite No. 3 - Bourree",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Cello Suites",
+          "year": 1720,
+          "note": "The most dance-like movement in the suites. The cello bounces with rhythmic energy.",
+          "videoId": "xR4IElye7eg"
+        },
+        {
+          "title": "Cello Concerto - Adagio",
+          "artist": "Edward Elgar",
+          "album": "Elgar: Cello Concerto",
+          "year": 1919,
+          "note": "Elgar's farewell to the world before the war changed everything. Jacqueline du Pre made it immortal.",
+          "videoId": "8V41D0Uczf0"
+        },
+        {
+          "title": "Kol Nidrei",
+          "artist": "Max Bruch",
+          "album": "Bruch: Kol Nidrei",
+          "year": 1881,
+          "note": "Based on the Jewish Day of Atonement prayer. The cello prays with deep reverence.",
+          "videoId": "XGzOozXt4ek"
+        },
+        {
+          "title": "Cello Suite No. 5 - Sarabande",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Cello Suites",
+          "year": 1720,
+          "note": "The darkest sarabande — in scordatura tuning, the cello's top string is lowered. Grave and beautiful.",
+          "videoId": "d6vZx24Whjo"
+        },
+        {
+          "title": "Cello Sonata No. 2 - Allegro appassionato",
+          "artist": "Johannes Brahms",
+          "album": "Brahms: Cello Sonatas",
+          "year": 1886,
+          "note": "Brahms in F major — warm, generous, autumnal. The cello soars in the high register.",
+          "videoId": "FdKOrY2Fphk"
+        },
+        {
+          "title": "Elegie",
+          "artist": "Gabriel Faure",
+          "album": "Faure: Elegie",
+          "year": 1880,
+          "note": "A short elegy that says everything about loss in five minutes. Faure's gift for melody shines.",
+          "videoId": "m84iLSh56KU"
+        },
+        {
+          "title": "Cello Suite No. 6 - Gavotte",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Cello Suites",
+          "year": 1720,
+          "note": "Written for a five-string cello — the extra high string adds a brightness that closes the suites with joy.",
+          "videoId": "gwtP6zMZmQw"
+        }
+      ]
+    },
+    {
+      "title": "Sunday Salon",
+      "description": "Chamber music for a relaxed afternoon — elegant, warm, unhurried.",
+      "flow": "Imagine a sunlit drawing room with friends playing for each other. Nothing intense, nothing demanding — just beautiful music shared.",
+      "songs": [
+        {
+          "title": "Serenade No. 13 - Romance",
+          "artist": "Wolfgang Amadeus Mozart",
+          "album": "Mozart: Eine kleine Nachtmusik",
+          "year": 1787,
+          "note": "The Romance from Eine kleine Nachtmusik. Mozart at his most gentle and approachable.",
+          "videoId": "BqxEl4pXAKo"
+        },
+        {
+          "title": "Trout Quintet - Thema con variazioni",
+          "artist": "Franz Schubert",
+          "album": "Schubert: Trout Quintet",
+          "year": 1819,
+          "note": "The famous variations — the trout swims through five transformations, each more charming than the last.",
+          "videoId": "b59IfQkNhvU"
+        },
+        {
+          "title": "Liebeslieder Waltzes - No. 6",
+          "artist": "Johannes Brahms",
+          "album": "Brahms: Liebeslieder Waltzes",
+          "year": 1869,
+          "note": "Love-song waltzes for four voices and piano four-hands. Viennese charm at its finest.",
+          "videoId": "75NZlfoaB-Q"
+        },
+        {
+          "title": "Serenade for Strings - Waltz",
+          "artist": "Peter Ilyich Tchaikovsky",
+          "album": "Tchaikovsky: Serenade for Strings",
+          "year": 1880,
+          "note": "Tchaikovsky's waltz is elegant and bittersweet. The strings dance with Russian grace.",
+          "videoId": "0qQcLcjEXss"
+        },
+        {
+          "title": "Dolly Suite - Berceuse",
+          "artist": "Gabriel Faure",
+          "album": "Faure: Dolly Suite",
+          "year": 1897,
+          "note": "A lullaby for piano four-hands. Faure's delicacy is unmatched — each note is placed with care.",
+          "videoId": "C1J8Gpx-r0Y"
+        },
+        {
+          "title": "Hungarian Dance No. 5",
+          "artist": "Johannes Brahms",
+          "album": "Brahms: Hungarian Dances",
+          "year": 1869,
+          "note": "The most famous of Brahms' Hungarian dances. That tempo change always catches a smile.",
+          "videoId": "Nzo3atXtm54"
+        },
+        {
+          "title": "Meditation from Thais",
+          "artist": "Jules Massenet",
+          "album": "Massenet: Thais",
+          "year": 1894,
+          "note": "The violin intermezzo that everyone knows. Sentimental? Yes. Beautiful? Undeniably.",
+          "videoId": "7QtGOWemQhY"
+        },
+        {
+          "title": "Salut d'Amour",
+          "artist": "Edward Elgar",
+          "album": "Elgar: Salut d'Amour",
+          "year": 1888,
+          "note": "A love greeting — Elgar's engagement present to his wife. Sweet without being cloying.",
+          "videoId": "m1Qx7yodZfU"
+        },
+        {
+          "title": "Chanson de Matin",
+          "artist": "Edward Elgar",
+          "album": "Elgar: Chanson de Matin",
+          "year": 1899,
+          "note": "Morning song — the melody rises like a lark. English pastoral elegance.",
+          "videoId": "B4Zdl4D0a1o"
+        },
+        {
+          "title": "An die Musik",
+          "artist": "Franz Schubert",
+          "album": "Schubert: Lieder",
+          "year": 1817,
+          "note": "To Music — Schubert's simple hymn of gratitude to the art that sustained him. The perfect closing thought.",
+          "videoId": "H9TlAOKCmaQ"
+        }
+      ]
+    }
+  ]
+}

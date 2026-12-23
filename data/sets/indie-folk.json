@@ -1,0 +1,875 @@
+{
+  "category": "Indie Folk",
+  "slug": "indie-folk",
+  "sets": [
+    {
+      "title": "Campfire Songs",
+      "description": "Acoustic guitars, close harmonies, and songs for quiet nights.",
+      "flow": "Starts intimate and sparse, builds to group harmonies, then settles back down. Like a gathering that slowly finds its voice.",
+      "songs": [
+        {
+          "title": "Skinny Love",
+          "artist": "Bon Iver",
+          "album": "For Emma, Forever Ago",
+          "year": 2007,
+          "note": "Recorded alone in a Wisconsin cabin. Justin Vernon's falsetto cracks with heartbreak.",
+          "videoId": "95FyXUHv8hk"
+        },
+        {
+          "title": "Ho Hey",
+          "artist": "The Lumineers",
+          "album": "The Lumineers",
+          "year": 2012,
+          "note": "Stripped to its essentials — stomp, clap, strum. The kind of song that makes strangers sing along.",
+          "videoId": "zvCBSSwgtg4"
+        },
+        {
+          "title": "The Funeral",
+          "artist": "Band of Horses",
+          "album": "Everything All the Time",
+          "year": 2006,
+          "note": "Ben Bridwell's voice soars over reverb-drenched guitars. Arena-sized emotion in an indie package.",
+          "videoId": "cMFWFhTFohk"
+        },
+        {
+          "title": "Home",
+          "artist": "Edward Sharpe and the Magnetic Zeros",
+          "album": "Up from Below",
+          "year": 2009,
+          "note": "A ramshackle duet about belonging. The spoken-word bridge is unrehearsed and perfect.",
+          "videoId": "DHEOF_rcND8"
+        },
+        {
+          "title": "Flume",
+          "artist": "Bon Iver",
+          "album": "For Emma, Forever Ago",
+          "year": 2007,
+          "note": "Finger-picked guitar and that voice. The cabin recordings sound like dispatches from solitude.",
+          "videoId": "8NstorpFnjM"
+        },
+        {
+          "title": "Stubborn Love",
+          "artist": "The Lumineers",
+          "album": "The Lumineers",
+          "year": 2012,
+          "note": "Keep your head up, keep your love. Anthemic folk at its most earnest.",
+          "videoId": "UJWk_KNbDHo"
+        },
+        {
+          "title": "I Will Wait",
+          "artist": "Mumford & Sons",
+          "album": "Babel",
+          "year": 2012,
+          "note": "The banjo drives relentlessly. Marcus Mumford's urgency is impossible to resist.",
+          "videoId": "rGKfrgqWcv0"
+        },
+        {
+          "title": "Big Black Car",
+          "artist": "Gregory Alan Isakov",
+          "album": "That Sea, the Gambler",
+          "year": 2007,
+          "note": "Whispered vocals and atmospheric production. Isakov makes folk music feel like a dream.",
+          "videoId": "noLyOY7f6YM"
+        },
+        {
+          "title": "Holocene",
+          "artist": "Bon Iver",
+          "album": "Bon Iver",
+          "year": 2011,
+          "note": "I was not magnificent. The arrangement builds from nothing to everything — geography as emotion.",
+          "videoId": "TWcyIpul8OE"
+        },
+        {
+          "title": "Rivers and Roads",
+          "artist": "The Head and the Heart",
+          "album": "The Head and the Heart",
+          "year": 2011,
+          "note": "A farewell song built on group vocals. By the end, everyone in the room is singing.",
+          "videoId": "AclhwQKlgfw"
+        }
+      ]
+    },
+    {
+      "title": "Iron & Wine Hours",
+      "description": "Sam Beam's whispering world — quiet folk at its most literary.",
+      "flow": "Sam Beam's voice barely rises above a murmur, but every word carries weight. These are songs for reading weather and watching time.",
+      "songs": [
+        {
+          "title": "Flightless Bird, American Mouth",
+          "artist": "Iron & Wine",
+          "album": "The Shepherd's Dog",
+          "year": 2007,
+          "note": "Twilight made it famous but it was beautiful first. Sam Beam's imagery is dense and strange.",
+          "videoId": "RGVmhrfQqzg"
+        },
+        {
+          "title": "Naked as We Came",
+          "artist": "Iron & Wine",
+          "album": "Our Endless Numbered Days",
+          "year": 2004,
+          "note": "One of the simplest and most devastating songs about mortality. Two verses, one truth."
+        },
+        {
+          "title": "Boy with a Coin",
+          "artist": "Iron & Wine",
+          "album": "The Shepherd's Dog",
+          "year": 2007,
+          "note": "More rhythmic and layered than early work. Beam expands his palette without losing intimacy.",
+          "videoId": "KHw7gdJ14uQ"
+        },
+        {
+          "title": "Such Great Heights",
+          "artist": "Iron & Wine",
+          "album": "In the Reins EP",
+          "year": 2005,
+          "note": "The Postal Service original reimagined as a whispered lullaby. A completely different song emerges.",
+          "videoId": "kgy09d4WNhA"
+        },
+        {
+          "title": "Love Vigilantes",
+          "artist": "Iron & Wine",
+          "album": "Around the Well",
+          "year": 2009,
+          "note": "New Order's synth-pop classic stripped to acoustic guitar. The twist ending hits harder this way.",
+          "videoId": "EL-mDlRKNKg"
+        },
+        {
+          "title": "Twilight",
+          "artist": "Elliott Smith",
+          "album": "Either/Or",
+          "year": 1997,
+          "note": "Elliott's finger-picking and double-tracked vocals create a world of quiet desperation.",
+          "videoId": "6SsnpOeSL3I"
+        },
+        {
+          "title": "Between the Bars",
+          "artist": "Elliott Smith",
+          "album": "Either/Or",
+          "year": 1997,
+          "note": "A love song from the bottle. Elliott Smith's most achingly beautiful melody.",
+          "videoId": "Yc9PiGy_338"
+        },
+        {
+          "title": "The Trapeze Swinger",
+          "artist": "Iron & Wine",
+          "album": "In the Reins EP",
+          "year": 2005,
+          "note": "Nine minutes of accumulated imagery — a whole life told in snapshots. Beam's masterpiece.",
+          "videoId": "yt7O8gDy0DA"
+        },
+        {
+          "title": "Angeles",
+          "artist": "Elliott Smith",
+          "album": "Either/Or",
+          "year": 1997,
+          "note": "Intricate finger-picking and lyrics about Los Angeles as a beautiful trap.",
+          "videoId": "rQEEvDcMurE"
+        },
+        {
+          "title": "Each Coming Night",
+          "artist": "Iron & Wine",
+          "album": "Our Endless Numbered Days",
+          "year": 2004,
+          "note": "Closes the set at a whisper. Sam Beam's voice is barely there, and that's exactly right.",
+          "videoId": "U3HYkl3Ql6s"
+        }
+      ]
+    },
+    {
+      "title": "Fleet Foxes and Friends",
+      "description": "Baroque folk harmonies — voices layered like cathedral stone.",
+      "flow": "Multi-part harmonies that evoke medieval choirs and Pacific Northwest forests. The vocal blend is the instrument here.",
+      "songs": [
+        {
+          "title": "White Winter Hymnal",
+          "artist": "Fleet Foxes",
+          "album": "Fleet Foxes",
+          "year": 2008,
+          "note": "Circular harmonies like a round you learned in school. The arrangement is deceptively complex.",
+          "videoId": "DrQRS40OKNE"
+        },
+        {
+          "title": "Mykonos",
+          "artist": "Fleet Foxes",
+          "album": "Sun Giant EP",
+          "year": 2008,
+          "note": "Builds from a hum to a full-throated shout. Robin Pecknold's voice is a force of nature.",
+          "videoId": "zS6i920KUMw"
+        },
+        {
+          "title": "Blue Ridge Mountains",
+          "artist": "Fleet Foxes",
+          "album": "Fleet Foxes",
+          "year": 2008,
+          "note": "Banjo and harmony vocals paint the Appalachians. The bridge is transcendent.",
+          "videoId": "xIU4A_TiGeo"
+        },
+        {
+          "title": "Helplessness Blues",
+          "artist": "Fleet Foxes",
+          "album": "Helplessness Blues",
+          "year": 2011,
+          "note": "Existential crisis set to folk music. 'What good is it to sing helplessness blues?'",
+          "videoId": "7HHgedNNQco"
+        },
+        {
+          "title": "Ragged Wood",
+          "artist": "Fleet Foxes",
+          "album": "Fleet Foxes",
+          "year": 2008,
+          "note": "The tempo shift is exhilarating. Fleet Foxes prove they can rock when they want to.",
+          "videoId": "VExmgC0z9U0"
+        },
+        {
+          "title": "The Night We Met",
+          "artist": "Lord Huron",
+          "album": "Strange Trails",
+          "year": 2015,
+          "note": "Haunted and yearning. The reverb-soaked production makes it feel like a memory fading.",
+          "videoId": "wGF7PswOENQ"
+        },
+        {
+          "title": "Ends of the Earth",
+          "artist": "Lord Huron",
+          "album": "Lonesome Dreams",
+          "year": 2012,
+          "note": "Adventure folk — campfire songs for people who actually go places.",
+          "videoId": "4tvKJRXNDOQ"
+        },
+        {
+          "title": "If I Had a Boat",
+          "artist": "Lyle Lovett",
+          "album": "Pontiac",
+          "year": 1988,
+          "note": "Whimsical and strange and perfect. Lovett's humor sneaks in between the gentle chords.",
+          "videoId": "hpM8FjO4Vko"
+        },
+        {
+          "title": "Tiger Mountain Peasant Song",
+          "artist": "Fleet Foxes",
+          "album": "Fleet Foxes",
+          "year": 2008,
+          "note": "Just voice and acoustic guitar. The rawness is intentional and devastating.",
+          "videoId": "z7xPjk1ldjg"
+        },
+        {
+          "title": "Shore",
+          "artist": "Fleet Foxes",
+          "album": "Shore",
+          "year": 2020,
+          "note": "Released at the autumn equinox. Pecknold finds gratitude after years of existential searching.",
+          "videoId": "6Jrh1IRv6Pw"
+        }
+      ]
+    },
+    {
+      "title": "Sufjan's America",
+      "description": "Sufjan Stevens' ornate, deeply personal storytelling.",
+      "flow": "From state-by-state travelogues to the most intimate grief imaginable. Sufjan's arrangements grow as his subjects deepen.",
+      "songs": [
+        {
+          "title": "Chicago",
+          "artist": "Sufjan Stevens",
+          "album": "Illinois",
+          "year": 2005,
+          "note": "Horns, banjo, choir, and hope. The crescendo is one of the great moments in indie music.",
+          "videoId": "c_-cUdmdWgU"
+        },
+        {
+          "title": "Casimir Pulaski Day",
+          "artist": "Sufjan Stevens",
+          "album": "Illinois",
+          "year": 2005,
+          "note": "Death, faith, and childhood friendship. Sufjan's most devastating narrative — simple guitar, enormous emotion.",
+          "videoId": "TfEkDqP34xo"
+        },
+        {
+          "title": "Fourth of July",
+          "artist": "Sufjan Stevens",
+          "album": "Carrie & Lowell",
+          "year": 2015,
+          "note": "A dying mother repeats 'we're all gonna die.' Sufjan whispers back. Unbearable and beautiful.",
+          "videoId": "JTeKpWp8Psw"
+        },
+        {
+          "title": "Death with Dignity",
+          "artist": "Sufjan Stevens",
+          "album": "Carrie & Lowell",
+          "year": 2015,
+          "note": "The first sound on the album is guitar tremolo. Then his voice, broken and searching.",
+          "videoId": "dsGODTySH0E"
+        },
+        {
+          "title": "Mystery of Love",
+          "artist": "Sufjan Stevens",
+          "album": "Call Me by Your Name OST",
+          "year": 2017,
+          "note": "Written for a film about summer love. Sufjan's most delicate melody, ornate and tender.",
+          "videoId": "6zN98dHSFgQ"
+        },
+        {
+          "title": "Should Have Known Better",
+          "artist": "Sufjan Stevens",
+          "album": "Carrie & Lowell",
+          "year": 2015,
+          "note": "The moment it opens up — 'my brother had a daughter' — is the album's emotional hinge.",
+          "videoId": "lJJT00wqlOo"
+        },
+        {
+          "title": "Jacksonville",
+          "artist": "Sufjan Stevens",
+          "album": "Illinois",
+          "year": 2005,
+          "note": "The long outro fades like a road trip ending. Banjo, strings, and Sufjan's layered vocals.",
+          "videoId": "9VoHI-ztYbk"
+        },
+        {
+          "title": "Holland",
+          "artist": "Sufjan Stevens",
+          "album": "Michigan",
+          "year": 2003,
+          "note": "The earlier album — rougher, more lo-fi, but the ambition is already enormous.",
+          "videoId": "djWzoxzE5u8"
+        },
+        {
+          "title": "The Predatory Wasp of the Palisades",
+          "artist": "Sufjan Stevens",
+          "album": "Illinois",
+          "year": 2005,
+          "note": "Memory, desire, and a wasp sting. The quiet parts are more intense than the loud parts.",
+          "videoId": "KBse9Y6zucs"
+        },
+        {
+          "title": "No Shade in the Shadow of the Cross",
+          "artist": "Sufjan Stevens",
+          "album": "Carrie & Lowell",
+          "year": 2015,
+          "note": "Addiction and faith tangled together. The beat is electronic — Sufjan reinvents himself again.",
+          "videoId": "qx1s_3CF07k"
+        }
+      ]
+    },
+    {
+      "title": "Mountain Ballads",
+      "description": "Modern folk that draws on Appalachian and old-time traditions.",
+      "flow": "Fiddle, banjo, and voices that carry the DNA of mountain music into the present. Old forms with new feelings.",
+      "songs": [
+        {
+          "title": "If I Needed You",
+          "artist": "Townes Van Zandt",
+          "album": "The Late Great Townes Van Zandt",
+          "year": 1972,
+          "note": "Townes claimed he wrote it in his sleep. Whether true or not, it sounds like a dream.",
+          "videoId": "zaP8NGML_QE"
+        },
+        {
+          "title": "In Spite of Ourselves",
+          "artist": "John Prine ft. Iris DeMent",
+          "album": "In Spite of Ourselves",
+          "year": 1999,
+          "note": "John and Iris trade hilariously earthy compliments. The warmest love song in country folk.",
+          "videoId": "P8tTwXv4glY"
+        },
+        {
+          "title": "Angel from Montgomery",
+          "artist": "John Prine",
+          "album": "John Prine",
+          "year": 1971,
+          "note": "A young man writing from inside an old woman's loneliness. Prine's empathy was his greatest gift.",
+          "videoId": "U6cagWYTGCY"
+        },
+        {
+          "title": "Emmylou",
+          "artist": "First Aid Kit",
+          "album": "The Lion's Roar",
+          "year": 2012,
+          "note": "Two Swedish sisters channeling Gram and Emmylou. The harmonies are impossibly pure.",
+          "videoId": "PC57z-oDPLs"
+        },
+        {
+          "title": "The Lion's Roar",
+          "artist": "First Aid Kit",
+          "album": "The Lion's Roar",
+          "year": 2012,
+          "note": "Fiddle-driven and urgent. Johanna and Klara's voices blend like they share a circulatory system.",
+          "videoId": "gekHV9DIjHc"
+        },
+        {
+          "title": "Barton Hollow",
+          "artist": "The Civil Wars",
+          "album": "Barton Hollow",
+          "year": 2011,
+          "note": "Joy Williams and John Paul White have chemistry that's almost unsettling. The harmonies crackle.",
+          "videoId": "ooTyuRd9zSg"
+        },
+        {
+          "title": "Poison & Wine",
+          "artist": "The Civil Wars",
+          "album": "Barton Hollow",
+          "year": 2011,
+          "note": "I don't love you, but I always will. The contradiction is the song's engine.",
+          "videoId": "fNlxKH9Jtmc"
+        },
+        {
+          "title": "The Ballad of Love and Hate",
+          "artist": "The Avett Brothers",
+          "album": "Emotionalism",
+          "year": 2007,
+          "note": "A story song in the truest sense — two characters, one relationship, heartbreak.",
+          "videoId": "5c1WCd8Qefc"
+        },
+        {
+          "title": "I and Love and You",
+          "artist": "The Avett Brothers",
+          "album": "I and Love and You",
+          "year": 2009,
+          "note": "Three of the hardest words to say. Rick Rubin's production is wide open.",
+          "videoId": "T0eSpAgqrWo"
+        },
+        {
+          "title": "Ophelia",
+          "artist": "The Lumineers",
+          "album": "Cleopatra",
+          "year": 2016,
+          "note": "The handclaps and stomp-stomp give it the energy of a revival meeting. Infectious and earnest.",
+          "videoId": "pCDPpHLOw6A"
+        }
+      ]
+    },
+    {
+      "title": "Quiet Revolution",
+      "description": "Songs that changed indie folk without raising their voice.",
+      "flow": "These tracks rewrote the rules of what folk could be — adding electronics, loops, found sounds — while keeping the human center.",
+      "songs": [
+        {
+          "title": "re: Stacks",
+          "artist": "Bon Iver",
+          "album": "For Emma, Forever Ago",
+          "year": 2007,
+          "note": "The album closer. After all the anguish, Vernon finds something like peace in a poker metaphor.",
+          "videoId": "3w68krri0bw"
+        },
+        {
+          "title": "The Wolves",
+          "artist": "Bon Iver",
+          "album": "For Emma, Forever Ago",
+          "year": 2007,
+          "note": "What might be a pack of wolves is really grief. Vernon layers his voice into a one-man choir.",
+          "videoId": "A938Em4iAeM"
+        },
+        {
+          "title": "Lua",
+          "artist": "Bright Eyes",
+          "album": "I'm Wide Awake, It's Morning",
+          "year": 2005,
+          "note": "Conor Oberst's voice trembles and that's the point. Fragility is the instrument.",
+          "videoId": "lNNMi5_XYEg"
+        },
+        {
+          "title": "First Day of My Life",
+          "artist": "Bright Eyes",
+          "album": "I'm Wide Awake, It's Morning",
+          "year": 2005,
+          "note": "A love song so direct it's disarming. Oberst strips away the cleverness and just means it.",
+          "videoId": "xUBYzpCNQ1I"
+        },
+        {
+          "title": "Fake Plastic Trees",
+          "artist": "Radiohead",
+          "album": "The Bends",
+          "year": 1995,
+          "note": "Before Kid A, Thom Yorke made folk-adjacent heartbreak. The build from whisper to wail.",
+          "videoId": "n5h0qHwNrHk"
+        },
+        {
+          "title": "New Slang",
+          "artist": "The Shins",
+          "album": "Oh, Inverted World",
+          "year": 2001,
+          "note": "The song that 'will change your life' — at least according to Natalie Portman in Garden State.",
+          "videoId": "zYwCmcB0XMw"
+        },
+        {
+          "title": "Such Great Heights",
+          "artist": "The Postal Service",
+          "album": "Give Up",
+          "year": 2003,
+          "note": "Electronics meet folk sensibility. Ben Gibbard's melody over Dntel's beats redefined indie pop.",
+          "videoId": "gQLvhLbs3X4"
+        },
+        {
+          "title": "The District Sleeps Alone Tonight",
+          "artist": "The Postal Service",
+          "album": "Give Up",
+          "year": 2003,
+          "note": "Loneliness in Washington DC. The electronic production is warm, not cold.",
+          "videoId": "xUIBnmdJJ50"
+        },
+        {
+          "title": "Skinny Love",
+          "artist": "Bon Iver",
+          "album": "For Emma, Forever Ago",
+          "year": 2007,
+          "note": "Come on skinny love, just last the year. Vernon's desperation is palpable.",
+          "videoId": "95FyXUHv8hk"
+        },
+        {
+          "title": "Blood Bank",
+          "artist": "Bon Iver",
+          "album": "Blood Bank EP",
+          "year": 2009,
+          "note": "Autotuned falsetto meets acoustic guitar. Vernon's bridge between the cabin and the cosmos.",
+          "videoId": "ltIozO0pBms"
+        }
+      ]
+    },
+    {
+      "title": "Phoebe and the New Guard",
+      "description": "The new generation of indie folk — raw, confessional, unfiltered.",
+      "flow": "These artists grew up on the internet and their folk music reflects it — open, anxious, funny, and emotionally transparent.",
+      "songs": [
+        {
+          "title": "Motion Sickness",
+          "artist": "Phoebe Bridgers",
+          "album": "Stranger in the Alps",
+          "year": 2017,
+          "note": "I hate you for what you did, and I miss you like a little kid. Phoebe's debut masterpiece.",
+          "videoId": "9sfYpolGCu8"
+        },
+        {
+          "title": "Kyoto",
+          "artist": "Phoebe Bridgers",
+          "album": "Punisher",
+          "year": 2020,
+          "note": "Trumpet blasts and running bass. The most energetic song about disappointing family trips.",
+          "videoId": "Tw0zYd0eIlk"
+        },
+        {
+          "title": "I Know the End",
+          "artist": "Phoebe Bridgers",
+          "album": "Punisher",
+          "year": 2020,
+          "note": "Builds from a whisper to a scream — literally. The apocalyptic ending is cathartic.",
+          "videoId": "WJ9-xN6dCW4"
+        },
+        {
+          "title": "Funeral",
+          "artist": "Phoebe Bridgers",
+          "album": "Stranger in the Alps",
+          "year": 2017,
+          "note": "Phoebe sings about a child's funeral with devastating understatement. The melody is gorgeous.",
+          "videoId": "jcq5NlYz1PU"
+        },
+        {
+          "title": "Would That I",
+          "artist": "Hozier",
+          "album": "Wasteland, Baby!",
+          "year": 2019,
+          "note": "Starts acoustic and erupts into a folk-rock bonfire. Hozier's voice is a natural wonder.",
+          "videoId": "fsu5ZZwzFyk"
+        },
+        {
+          "title": "Work Song",
+          "artist": "Hozier",
+          "album": "Hozier",
+          "year": 2014,
+          "note": "When my time comes around, lay me gently in the cold dark earth. Gospel-inflected love song.",
+          "videoId": "8izyx1Nx9aM"
+        },
+        {
+          "title": "Take Me to Church",
+          "artist": "Hozier",
+          "album": "Hozier",
+          "year": 2013,
+          "note": "Worship as metaphor. Hozier's voice and the building arrangement create something genuinely sacred.",
+          "videoId": "PVjiKRfKpPI"
+        },
+        {
+          "title": "Scott Street",
+          "artist": "Phoebe Bridgers",
+          "album": "Stranger in the Alps",
+          "year": 2017,
+          "note": "Running into an ex. The mundane details are what make it devastating.",
+          "videoId": "W-Khe7DInxo"
+        },
+        {
+          "title": "Savior Complex",
+          "artist": "Phoebe Bridgers",
+          "album": "Punisher",
+          "year": 2020,
+          "note": "Phoebe knows she can't fix anyone but watches herself try anyway. Tony Berg's production is perfect.",
+          "videoId": "VJlR3pvgLQA"
+        },
+        {
+          "title": "Cherry Wine",
+          "artist": "Hozier",
+          "album": "Hozier",
+          "year": 2014,
+          "note": "Beautiful on the surface, dark underneath — a love song about abuse. The irony is deliberate.",
+          "videoId": "SdSCCwtNEjA"
+        }
+      ]
+    },
+    {
+      "title": "Tallest Man on Earth",
+      "description": "Kristian Matsson's raw, Dylan-influenced folk from Sweden.",
+      "flow": "One voice, one guitar, enormous emotion. Matsson's ragged delivery turns every song into an urgent confession.",
+      "songs": [
+        {
+          "title": "The Wild Hunt",
+          "artist": "The Tallest Man on Earth",
+          "album": "The Wild Hunt",
+          "year": 2010,
+          "note": "The title track announces itself with a guitar riff that's both ancient and new.",
+          "videoId": "zvol-YQQ2KI"
+        },
+        {
+          "title": "King of Spain",
+          "artist": "The Tallest Man on Earth",
+          "album": "The Wild Hunt",
+          "year": 2010,
+          "note": "His voice sounds like it's been left out in the weather. That rawness is the whole point.",
+          "videoId": "mLW7GIfygTA"
+        },
+        {
+          "title": "Love Is All",
+          "artist": "The Tallest Man on Earth",
+          "album": "The Wild Hunt",
+          "year": 2010,
+          "note": "Matsson strips love to its essence. No production — just conviction and a guitar.",
+          "videoId": "Vc4_luvbnMk"
+        },
+        {
+          "title": "The Gardener",
+          "artist": "The Tallest Man on Earth",
+          "album": "Shallow Grave",
+          "year": 2008,
+          "note": "His debut single. The imagery is rich — gardens, bones, resurrection.",
+          "videoId": "Wa3lyo_Eowc"
+        },
+        {
+          "title": "Slow Dance",
+          "artist": "The Tallest Man on Earth",
+          "album": "Dark Bird Is Home",
+          "year": 2015,
+          "note": "A band appears for the first time. The expansion feels earned after so many solo recordings.",
+          "videoId": "2iCIMq_SVzY"
+        },
+        {
+          "title": "1904",
+          "artist": "The Tallest Man on Earth",
+          "album": "Shallow Grave",
+          "year": 2008,
+          "note": "Finger-picking at a sprint. The speed gives the folk form a nervous energy.",
+          "videoId": "nNKuj0FI7Uo"
+        },
+        {
+          "title": "I Won't Be Found",
+          "artist": "The Tallest Man on Earth",
+          "album": "The Wild Hunt",
+          "year": 2010,
+          "note": "Disappearing as a form of self-preservation. The guitar is relentless.",
+          "videoId": "Nby_AbcpZwU"
+        },
+        {
+          "title": "Revelation Blues",
+          "artist": "The Tallest Man on Earth",
+          "album": "Sometimes the Blues Is Just a Passing Bird",
+          "year": 2010,
+          "note": "The EP title is a poem in itself. The blues here is Swedish and spectral.",
+          "videoId": "mbIz0tzWaDQ"
+        },
+        {
+          "title": "Leading Me Now",
+          "artist": "The Tallest Man on Earth",
+          "album": "There's No Leaving Now",
+          "year": 2012,
+          "note": "Piano replaces guitar. Matsson proves his voice works over any instrument.",
+          "videoId": "iA0RpL8_-qs"
+        },
+        {
+          "title": "Rivers",
+          "artist": "The Tallest Man on Earth",
+          "album": "There's No Leaving Now",
+          "year": 2012,
+          "note": "Back to guitar. The river metaphor is old as folk music itself, but Matsson makes it his.",
+          "videoId": "Gh52rozMtjM"
+        }
+      ]
+    },
+    {
+      "title": "Brighter Days",
+      "description": "The uplifting side of indie folk — songs that build community and joy.",
+      "flow": "Not all folk is sad. These tracks celebrate friendship, community, and the simple pleasure of making music together.",
+      "songs": [
+        {
+          "title": "Home",
+          "artist": "Edward Sharpe and the Magnetic Zeros",
+          "album": "Up from Below",
+          "year": 2009,
+          "note": "Home is wherever I'm with you. The messiness is the charm.",
+          "videoId": "DHEOF_rcND8"
+        },
+        {
+          "title": "Hey Ya",
+          "artist": "The Lumineers",
+          "album": "III",
+          "year": 2019,
+          "note": "Not the OutKast song — a different kind of ecstatic shout from the Lumineers' later work.",
+          "videoId": "LPyZYmPb3sM"
+        },
+        {
+          "title": "Little Talks",
+          "artist": "Of Monsters and Men",
+          "album": "My Head Is an Animal",
+          "year": 2011,
+          "note": "Icelandic folk pop with horns and dual vocals. The energy is infectious and communal.",
+          "videoId": "ghb6eDopW8I"
+        },
+        {
+          "title": "Mountain Sound",
+          "artist": "Of Monsters and Men",
+          "album": "My Head Is an Animal",
+          "year": 2011,
+          "note": "Sounds like running down a mountain — joyful, breathless, and free.",
+          "videoId": "qt7ox1M_XG4"
+        },
+        {
+          "title": "Riptide",
+          "artist": "Vance Joy",
+          "album": "Dream Your Life Away",
+          "year": 2013,
+          "note": "Ukulele-driven pop-folk from Australia. The images are surreal but the feeling is pure.",
+          "videoId": "lYoWuaw5nSk"
+        },
+        {
+          "title": "Sleep on the Floor",
+          "artist": "The Lumineers",
+          "album": "Cleopatra",
+          "year": 2016,
+          "note": "A road trip song about leaving everything behind. The momentum builds like highway miles.",
+          "videoId": "v4pi1LxuDHc"
+        },
+        {
+          "title": "Alive",
+          "artist": "Empire of the Sun",
+          "album": "Walking on a Dream",
+          "year": 2008,
+          "note": "Synth-folk-pop from Australia. Exuberant and strange and life-affirming.",
+          "videoId": "IPKAwJKGSDc"
+        },
+        {
+          "title": "Dog Days Are Over",
+          "artist": "Florence + the Machine",
+          "album": "Lungs",
+          "year": 2008,
+          "note": "Florence Welch's voice is a cathedral. The song starts quiet and becomes enormous.",
+          "videoId": "iWOyfLBYtuU"
+        },
+        {
+          "title": "Shake It Off",
+          "artist": "Florence + the Machine",
+          "album": "Lungs",
+          "year": 2009,
+          "note": "Regret and forgiveness set to a galloping beat. Florence makes healing sound heroic.",
+          "videoId": "WbN0nX61rIs"
+        },
+        {
+          "title": "The Cave",
+          "artist": "Mumford & Sons",
+          "album": "Sigh No More",
+          "year": 2009,
+          "note": "I will hold on hope. The banjo-driven anthem that launched a thousand folk-rock bands.",
+          "videoId": "x6rYPHmSzcE"
+        }
+      ]
+    },
+    {
+      "title": "Folklore Hour",
+      "description": "Modern folk storytelling — narrative songs that paint whole worlds.",
+      "flow": "Every song here tells a story. Characters appear, choices are made, consequences follow. This is folk music's oldest tradition in modern dress.",
+      "songs": [
+        {
+          "title": "The Night Josh Tillman Came to Our Apartment",
+          "artist": "Father John Misty",
+          "album": "I Love You, Honeybear",
+          "year": 2015,
+          "note": "Josh Tillman writes about himself in the third person with acid wit and genuine feeling.",
+          "videoId": "iY37fixfN_A"
+        },
+        {
+          "title": "Real Love Baby",
+          "artist": "Father John Misty",
+          "album": "Single",
+          "year": 2016,
+          "note": "The simplest, sweetest song from the most complicated man in indie folk.",
+          "videoId": "XkJJPM4qGzE"
+        },
+        {
+          "title": "The Crane Wife 3",
+          "artist": "The Decemberists",
+          "album": "The Crane Wife",
+          "year": 2006,
+          "note": "Based on a Japanese folk tale. Colin Meloy's literary ambition and acoustic arrangement merge perfectly.",
+          "videoId": "jnwRewQ--QM"
+        },
+        {
+          "title": "Down by the Water",
+          "artist": "The Decemberists",
+          "album": "The King Is Dead",
+          "year": 2011,
+          "note": "R.E.M. meets Irish folk. Gillian Welch's harmony vocal makes it glow.",
+          "videoId": "D86ze36tFCo"
+        },
+        {
+          "title": "Cleopatra",
+          "artist": "The Lumineers",
+          "album": "Cleopatra",
+          "year": 2016,
+          "note": "A taxi driver's life told in four minutes. Wesley Schultz captures a whole biography.",
+          "videoId": "aN5s9N_pTUs"
+        },
+        {
+          "title": "July, July!",
+          "artist": "The Decemberists",
+          "album": "Castaways and Cutouts",
+          "year": 2002,
+          "note": "Accordion and literary references and shouting. The Decemberists at their most joyfully chaotic.",
+          "videoId": "3Fnwt9YlgLA"
+        },
+        {
+          "title": "Dust Bowl Dance",
+          "artist": "Mumford & Sons",
+          "album": "Sigh No More",
+          "year": 2009,
+          "note": "A revenge story set during the Depression. The rage builds to a folk-rock explosion.",
+          "videoId": "w4MQti0PDtI"
+        },
+        {
+          "title": "Kettering",
+          "artist": "The Antlers",
+          "album": "Hospice",
+          "year": 2009,
+          "note": "A concept album about a hospice worker falling in love with a patient. This opener sets the tone.",
+          "videoId": "ipbukl6oFoQ"
+        },
+        {
+          "title": "Holland, 1945",
+          "artist": "Neutral Milk Hotel",
+          "album": "In the Aeroplane Over the Sea",
+          "year": 1998,
+          "note": "Jeff Mangum screams about Anne Frank over fuzz bass and horns. Outsider art as indie classic.",
+          "videoId": "MsnSRFssJWU"
+        },
+        {
+          "title": "In the Aeroplane Over the Sea",
+          "artist": "Neutral Milk Hotel",
+          "album": "In the Aeroplane Over the Sea",
+          "year": 1998,
+          "note": "The title track. Acoustic strum and Mangum's voice — raw and unhinged and utterly sincere.",
+          "videoId": "r3DqBk9YNXA"
+        }
+      ]
+    }
+  ]
+}

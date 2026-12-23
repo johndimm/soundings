@@ -5,7 +5,7 @@ import {
   getYouTubeSearchesRemaining,
   getYouTubeQuotaStatus,
   probeYouTubeQuotaWhenBackoffActive,
-  searchYouTube,
+  probeYouTubeApiCheap,
 } from '@/app/lib/youtube'
 
 export async function GET() {
@@ -23,23 +23,15 @@ export async function GET() {
     })
   }
 
-  // Do a real search to confirm the API key works and quota is truly available
-  const result = await searchYouTube('test')
-  if (result.status === 'quota_exceeded') {
+  // Verify the API key works with videos.list (1 credit) instead of search.list (100 credits).
+  const probe = await probeYouTubeApiCheap()
+  if (!probe.googleAvailable) {
     return NextResponse.json({
       ok: false,
-      quotaExceeded: true,
+      quotaExceeded: probe.reason === 'quotaExceeded' || probe.reason === 'dailyLimitExceeded',
       retryAfterMs: getYouTubeQuotaWaitMs(),
       searchesRemaining: getYouTubeSearchesRemaining(),
-      message: 'YouTube quota exceeded',
-    })
-  }
-  if (result.status === 'error') {
-    return NextResponse.json({
-      ok: false,
-      quotaExceeded: false,
-      searchesRemaining: getYouTubeSearchesRemaining(),
-      message: result.message,
+      message: `YouTube API unavailable: ${probe.reason ?? 'unknown'}`,
     })
   }
 

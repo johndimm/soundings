@@ -1,0 +1,776 @@
+{
+  "category": "Reggae",
+  "slug": "reggae",
+  "sets": [
+    {
+      "title": "Roots and Culture",
+      "description": "The spiritual heart of reggae — Rastafari consciousness and rebellion.",
+      "flow": "Opens with the most iconic roots anthems and deepens into meditative, spiritual territory. The riddims get heavier as the consciousness rises.",
+      "songs": [
+        {
+          "title": "Get Up, Stand Up",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Burnin'",
+          "year": 1973,
+          "note": "The ultimate protest anthem. Marley and Tosh trade verses about spiritual and political awakening."
+        },
+        {
+          "title": "Redemption Song",
+          "artist": "Bob Marley",
+          "album": "Uprising",
+          "year": 1980,
+          "note": "Just Bob and an acoustic guitar. His most personal song, recorded as he was dying."
+        },
+        {
+          "title": "No Woman No Cry",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Live!",
+          "year": 1975,
+          "note": "The live version is definitive. The audience sings along and Trenchtown comes alive."
+        },
+        {
+          "title": "Three Little Birds",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Exodus",
+          "year": 1977,
+          "note": "Every little thing is gonna be alright. The simplest, most comforting melody in reggae."
+        },
+        {
+          "title": "Satta Massagana",
+          "artist": "The Abyssinians",
+          "album": "Satta Massagana",
+          "year": 1976,
+          "note": "Sung partly in Amharic. The harmonies are heavenly and the message is devotional."
+        },
+        {
+          "title": "Marcus Garvey",
+          "artist": "Burning Spear",
+          "album": "Marcus Garvey",
+          "year": 1975,
+          "note": "Winston Rodney channels the spirit of Marcus Garvey. The rhythm is relentless and the message is fire."
+        },
+        {
+          "title": "Rivers of Babylon",
+          "artist": "The Melodians",
+          "album": "Rivers of Babylon",
+          "year": 1970,
+          "note": "Psalm 137 set to reggae. The yearning for Zion is universal and deeply felt."
+        },
+        {
+          "title": "Chase the Devil",
+          "artist": "Max Romeo",
+          "album": "War ina Babylon",
+          "year": 1976,
+          "note": "Lee 'Scratch' Perry produced it. The Prodigy sampled it. The original is haunting."
+        },
+        {
+          "title": "Equal Rights",
+          "artist": "Peter Tosh",
+          "album": "Equal Rights",
+          "year": 1977,
+          "note": "Tosh demands justice with fury. His guitar playing and vocal are equally sharp."
+        },
+        {
+          "title": "Slave Driver",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Catch a Fire",
+          "year": 1973,
+          "note": "History as accusation. Marley's early political consciousness was already razor-edged."
+        }
+      ]
+    },
+    {
+      "title": "One Love",
+      "description": "Bob Marley's greatest — the songs that made reggae universal.",
+      "flow": "A journey through Marley's catalog — from defiant youth to worldwide ambassador for peace, love, and unity.",
+      "songs": [
+        {
+          "title": "One Love",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Exodus",
+          "year": 1977,
+          "note": "BBC song of the millennium. Marley's vision of unity in its purest musical form."
+        },
+        {
+          "title": "Jamming",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Exodus",
+          "year": 1977,
+          "note": "The groove is irresistible. The Wailers locked in and swinging — pure musical joy."
+        },
+        {
+          "title": "Could You Be Loved",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Uprising",
+          "year": 1980,
+          "note": "Disco-influenced reggae. Marley adapts without compromising — the message stays strong."
+        },
+        {
+          "title": "Stir It Up",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Catch a Fire",
+          "year": 1973,
+          "note": "A love song with a simmering groove. The rhythm section cooks at a low, steady heat."
+        },
+        {
+          "title": "Is This Love",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Kaya",
+          "year": 1978,
+          "note": "Marley's most tender love song. The I-Threes' harmonies are angelic."
+        },
+        {
+          "title": "Buffalo Soldier",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Confrontation",
+          "year": 1983,
+          "note": "Released posthumously. The military rhythm and Marley's history lesson — music as education."
+        },
+        {
+          "title": "Waiting in Vain",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Exodus",
+          "year": 1977,
+          "note": "Marley's most romantic moment. The patience in his voice is beautiful."
+        },
+        {
+          "title": "Exodus",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Exodus",
+          "year": 1977,
+          "note": "Movement of Jah people. The extended groove builds into a trance of liberation."
+        },
+        {
+          "title": "Lively Up Yourself",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Natty Dread",
+          "year": 1974,
+          "note": "Pure energy. The rhythm is infectious and Marley's vocal rides it with total freedom."
+        },
+        {
+          "title": "Natural Mystic",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Exodus",
+          "year": 1977,
+          "note": "There's a natural mystic blowing through the air. Prophetic and haunting."
+        }
+      ]
+    },
+    {
+      "title": "Dub Chamber",
+      "description": "The studio as instrument — dub reggae's echo and space.",
+      "flow": "Bass and drums in an ocean of reverb and delay. The engineers become artists, stripping songs to their skeletons and rebuilding them in echo.",
+      "songs": [
+        {
+          "title": "King Tubby Meets Rockers Uptown",
+          "artist": "Augustus Pablo",
+          "album": "King Tubby Meets Rockers Uptown",
+          "year": 1976,
+          "note": "Pablo's melodica floats over Tubby's mixing board wizardry. The birth of dub as high art."
+        },
+        {
+          "title": "Dub Fi Gwan",
+          "artist": "King Tubby",
+          "album": "Dub from the Roots",
+          "year": 1974,
+          "note": "Tubby at his four-track mixing desk, turning knobs into instruments. Each echo is intentional."
+        },
+        {
+          "title": "Super Ape",
+          "artist": "Lee Scratch Perry",
+          "album": "Super Ape",
+          "year": 1976,
+          "note": "Perry's Black Ark studio at its peak. The production is otherworldly and the bass is seismic."
+        },
+        {
+          "title": "Zion's Blood",
+          "artist": "Lee Scratch Perry",
+          "album": "Super Ape",
+          "year": 1976,
+          "note": "Perry layers sounds until they become a fog of meaning. Dub as meditation."
+        },
+        {
+          "title": "Armagideon Time",
+          "artist": "Willie Williams",
+          "album": "Single",
+          "year": 1979,
+          "note": "The Clash covered it. The original's sparseness — just bass, drums, and that voice — is devastating."
+        },
+        {
+          "title": "Police and Thieves",
+          "artist": "Junior Murvin",
+          "album": "Police and Thieves",
+          "year": 1977,
+          "note": "Perry produced this falsetto masterpiece. The Clash covered it; the original is better."
+        },
+        {
+          "title": "Dreadlocks Dread",
+          "artist": "Big Youth",
+          "album": "Dreadlocks Dread",
+          "year": 1975,
+          "note": "Big Youth's toasting — the forerunner of rap — over heavy dub rhythms."
+        },
+        {
+          "title": "Fade Away",
+          "artist": "Junior Byles",
+          "album": "Beat Down Babylon",
+          "year": 1972,
+          "note": "Perry's production wraps Junior Byles' tortured vocal in reverb and sympathy."
+        },
+        {
+          "title": "Java Java Java Java",
+          "artist": "Augustus Pablo",
+          "album": "This Is Augustus Pablo",
+          "year": 1974,
+          "note": "Far East meets Far West Kingston. Pablo's melodica creates a sound no one else has."
+        },
+        {
+          "title": "Black Heart Man",
+          "artist": "Bunny Wailer",
+          "album": "Blackheart Man",
+          "year": 1976,
+          "note": "The forgotten Wailer's masterpiece. Bunny's songwriting is as deep as Bob's."
+        }
+      ]
+    },
+    {
+      "title": "Ska and Rocksteady",
+      "description": "Before reggae — the upbeat sounds that started it all.",
+      "flow": "The tempo drops from ska's frantic pace to rocksteady's cool groove, tracing the evolution that led to reggae.",
+      "songs": [
+        {
+          "title": "My Boy Lollipop",
+          "artist": "Millie Small",
+          "album": "My Boy Lollipop",
+          "year": 1964,
+          "note": "Jamaica's first international pop hit. Millie's voice is pure sunshine."
+        },
+        {
+          "title": "A Message to You Rudy",
+          "artist": "Dandy Livingstone",
+          "album": "Single",
+          "year": 1967,
+          "note": "The Specials later covered it. The original rocksteady version is smooth and earnest."
+        },
+        {
+          "title": "54-46 That's My Number",
+          "artist": "Toots and the Maytals",
+          "album": "Single",
+          "year": 1968,
+          "note": "Toots' prison number became his anthem. The energy is uncontainable."
+        },
+        {
+          "title": "Pressure Drop",
+          "artist": "Toots and the Maytals",
+          "album": "Single",
+          "year": 1969,
+          "note": "It is you, oh yeah. Toots' vocal is raw gospel power over a perfect rocksteady rhythm."
+        },
+        {
+          "title": "The Israelites",
+          "artist": "Desmond Dekker",
+          "album": "Single",
+          "year": 1968,
+          "note": "The first reggae song to hit #1 in the UK. Dekker's voice is yearning and powerful."
+        },
+        {
+          "title": "007 (Shanty Town)",
+          "artist": "Desmond Dekker",
+          "album": "Single",
+          "year": 1967,
+          "note": "Rudeboy culture immortalized. The ska rhythm is sharp as a knife."
+        },
+        {
+          "title": "Monkey Man",
+          "artist": "Toots and the Maytals",
+          "album": "Monkey Man",
+          "year": 1970,
+          "note": "Toots screams and the band drives. The Specials' cover is good; the original is unhinged."
+        },
+        {
+          "title": "Many Rivers to Cross",
+          "artist": "Jimmy Cliff",
+          "album": "Many Rivers to Cross",
+          "year": 1969,
+          "note": "Gospel, soul, and reggae in one performance. Cliff's voice carries the weight of exile."
+        },
+        {
+          "title": "You Can Get It If You Really Want",
+          "artist": "Jimmy Cliff",
+          "album": "Single",
+          "year": 1970,
+          "note": "The ultimate motivational reggae song. Cliff's optimism is contagious."
+        },
+        {
+          "title": "The Harder They Come",
+          "artist": "Jimmy Cliff",
+          "album": "The Harder They Come OST",
+          "year": 1972,
+          "note": "The film brought reggae to the world. Cliff's title track is defiant and unforgettable."
+        }
+      ]
+    },
+    {
+      "title": "Lovers Rock",
+      "description": "Reggae's romantic side — slow dances and sweet harmonies.",
+      "flow": "The tempo slows and the lights dim. Lovers rock is reggae for holding someone close — smooth, sweet, and deeply romantic.",
+      "songs": [
+        {
+          "title": "Night Nurse",
+          "artist": "Gregory Isaacs",
+          "album": "Night Nurse",
+          "year": 1982,
+          "note": "The Cool Ruler at his smoothest. Gregory's voice is silk over that slow rhythm."
+        },
+        {
+          "title": "Silly Games",
+          "artist": "Janet Kay",
+          "album": "Single",
+          "year": 1979,
+          "note": "The lovers rock anthem. Janet Kay's voice floats impossibly high over the sweetest rhythm."
+        },
+        {
+          "title": "Is This Love",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Kaya",
+          "year": 1978,
+          "note": "Marley at his most tender. The I-Threes harmonize and everything is warm."
+        },
+        {
+          "title": "Here I Come",
+          "artist": "Dennis Brown",
+          "album": "Words of Wisdom",
+          "year": 1979,
+          "note": "The Crown Prince of Reggae. Bob Marley said Dennis Brown was his favorite singer."
+        },
+        {
+          "title": "Love and Affection",
+          "artist": "Dennis Brown",
+          "album": "Love Has Found Its Way",
+          "year": 1982,
+          "note": "Dennis Brown's voice is honeyed and earnest. Pure romantic reggae."
+        },
+        {
+          "title": "Waiting in Vain",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Exodus",
+          "year": 1977,
+          "note": "Patient love over a gentle groove. Marley's falsetto shows his tender side."
+        },
+        {
+          "title": "My Conversation",
+          "artist": "The Uniques",
+          "album": "Single",
+          "year": 1968,
+          "note": "Slim Smith's rocksteady heartbreak. His voice trembles with emotion."
+        },
+        {
+          "title": "Queen of My Heart",
+          "artist": "John Holt",
+          "album": "1000 Volts of Holt",
+          "year": 1973,
+          "note": "John Holt's voice is smooth as aged rum. Pure Jamaican romance."
+        },
+        {
+          "title": "Mr. Loverman",
+          "artist": "Shabba Ranks",
+          "album": "X-tra Naked",
+          "year": 1992,
+          "note": "Shabba brings dancehall swagger to lovers territory. The beat is heavier but the intention is the same."
+        },
+        {
+          "title": "Red Red Wine",
+          "artist": "UB40",
+          "album": "Labour of Love",
+          "year": 1983,
+          "note": "Neil Diamond's song reborn as a reggae classic. UB40 made it their own worldwide."
+        }
+      ]
+    },
+    {
+      "title": "Wailers Trilogy",
+      "description": "The three Wailers — Bob, Peter, and Bunny — before and after they went solo.",
+      "flow": "Three voices that defined roots reggae. Together they were unstoppable; apart they each made masterpieces.",
+      "songs": [
+        {
+          "title": "Simmer Down",
+          "artist": "The Wailers",
+          "album": "Single",
+          "year": 1964,
+          "note": "The Wailers' first hit. Teenage Bob, Peter, and Bunny in Kingston's Studio One."
+        },
+        {
+          "title": "Stir It Up",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Catch a Fire",
+          "year": 1973,
+          "note": "Catch a Fire was the first reggae album marketed to rock audiences. This love song led the way."
+        },
+        {
+          "title": "Get Up, Stand Up",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Burnin'",
+          "year": 1973,
+          "note": "Marley and Tosh co-wrote it. Both sing with absolute conviction."
+        },
+        {
+          "title": "I Shot the Sheriff",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Burnin'",
+          "year": 1973,
+          "note": "Clapton's cover made it famous. Marley's original is rawer and more politically charged."
+        },
+        {
+          "title": "Legalize It",
+          "artist": "Peter Tosh",
+          "album": "Legalize It",
+          "year": 1976,
+          "note": "Tosh's first solo statement. Direct, uncompromising, and decades ahead of the debate."
+        },
+        {
+          "title": "Steppin' Razor",
+          "artist": "Peter Tosh",
+          "album": "Equal Rights",
+          "year": 1977,
+          "note": "I'm dangerous. Tosh's threat is backed by the heaviest rhythm the Wailers ever laid down."
+        },
+        {
+          "title": "Johnny B. Goode",
+          "artist": "Peter Tosh",
+          "album": "Equal Rights",
+          "year": 1977,
+          "note": "Chuck Berry's rock and roll through a reggae filter. Tosh makes it completely his."
+        },
+        {
+          "title": "Blackheart Man",
+          "artist": "Bunny Wailer",
+          "album": "Blackheart Man",
+          "year": 1976,
+          "note": "Bunny's solo debut is arguably the best Wailers-related album. Meditative and visionary."
+        },
+        {
+          "title": "Dreamland",
+          "artist": "Bunny Wailer",
+          "album": "Blackheart Man",
+          "year": 1976,
+          "note": "Bunny dreams of a better world. His voice is the gentlest of the three Wailers."
+        },
+        {
+          "title": "Hallelujah Time",
+          "artist": "Bunny Wailer",
+          "album": "Blackheart Man",
+          "year": 1976,
+          "note": "Gospel meets reggae in Bunny's hands. The result is genuinely transcendent."
+        }
+      ]
+    },
+    {
+      "title": "Dancehall Days",
+      "description": "The digital revolution — dancehall transforms reggae in the 80s and 90s.",
+      "flow": "Synthesizers replace live bands, toasters replace singers, and the energy goes through the roof. Jamaica's sound system culture electrified.",
+      "songs": [
+        {
+          "title": "Under Me Sleng Teng",
+          "artist": "Wayne Smith",
+          "album": "Single",
+          "year": 1985,
+          "note": "A Casio keyboard preset started a revolution. Digital dancehall begins here."
+        },
+        {
+          "title": "Bam Bam",
+          "artist": "Sister Nancy",
+          "album": "One Two",
+          "year": 1982,
+          "note": "The most sampled reggae song in history. Sister Nancy's delivery is pure confidence."
+        },
+        {
+          "title": "Murder She Wrote",
+          "artist": "Chaka Demus & Pliers",
+          "album": "Tease Me",
+          "year": 1992,
+          "note": "Dancehall goes pop. The riddim is irresistible and the hook is unforgettable."
+        },
+        {
+          "title": "Mr. Loverman",
+          "artist": "Shabba Ranks",
+          "album": "X-tra Naked",
+          "year": 1992,
+          "note": "Shabba's charisma is nuclear. The deepest voice in dancehall over a heavyweight beat."
+        },
+        {
+          "title": "Boombastic",
+          "artist": "Shaggy",
+          "album": "Boombastic",
+          "year": 1995,
+          "note": "Mr. Boombastic. Shaggy's smooth dancehall crossover conquered global pop."
+        },
+        {
+          "title": "It Wasn't Me",
+          "artist": "Shaggy ft. RikRok",
+          "album": "Hot Shot",
+          "year": 2000,
+          "note": "The ultimate guilty-pleasure dancehall pop hit. The story is ridiculous; the hook is perfect."
+        },
+        {
+          "title": "Welcome to Jamrock",
+          "artist": "Damian Marley",
+          "album": "Welcome to Jamrock",
+          "year": 2005,
+          "note": "Bob's son brings roots consciousness to dancehall production. The beat hits like a freight train."
+        },
+        {
+          "title": "Champion",
+          "artist": "Buju Banton",
+          "album": "Inna Heights",
+          "year": 1997,
+          "note": "Buju at his most positive. The rhythm bounces and his voice commands attention."
+        },
+        {
+          "title": "World a Reggae Music",
+          "artist": "Ini Kamoze",
+          "album": "Single",
+          "year": 1986,
+          "note": "Before 'Here Comes the Hotstepper,' Ini Kamoze made pure roots dancehall."
+        },
+        {
+          "title": "Here Comes the Hotstepper",
+          "artist": "Ini Kamoze",
+          "album": "Here Comes the Hotstepper",
+          "year": 1994,
+          "note": "Na na na na na. The catchiest dancehall hook ever made — Robert De Niro's waiting."
+        }
+      ]
+    },
+    {
+      "title": "Island Vibes",
+      "description": "Reggae-influenced music from across the Caribbean and beyond.",
+      "flow": "Reggae's influence spread worldwide. These tracks show how the rhythm traveled from Jamaica to become a global language.",
+      "songs": [
+        {
+          "title": "Red Red Wine",
+          "artist": "UB40",
+          "album": "Labour of Love",
+          "year": 1983,
+          "note": "Birmingham, England meets Kingston, Jamaica. UB40 brought reggae to mainstream pop."
+        },
+        {
+          "title": "Close to You",
+          "artist": "Maxi Priest",
+          "album": "Bonafide",
+          "year": 1990,
+          "note": "Lovers reggae goes Top 40. Maxi Priest's smooth voice bridges cultures."
+        },
+        {
+          "title": "Sweat (A La La La La Long)",
+          "artist": "Inner Circle",
+          "album": "Bad Boys",
+          "year": 1992,
+          "note": "Summer anthem energy. Inner Circle made reggae feel like a beach party."
+        },
+        {
+          "title": "Informer",
+          "artist": "Snow",
+          "album": "12 Inches of Snow",
+          "year": 1992,
+          "note": "A Canadian reggae-dancehall hit. Unlikely and unstoppable."
+        },
+        {
+          "title": "Bad Boys",
+          "artist": "Inner Circle",
+          "album": "Bad Boys",
+          "year": 1987,
+          "note": "The COPS theme song. Reggae in the most unexpected place — American reality TV."
+        },
+        {
+          "title": "Electric Avenue",
+          "artist": "Eddy Grant",
+          "album": "Killer on the Rampage",
+          "year": 1983,
+          "note": "Named after a Brixton street. Grant's synth-reggae hybrid was years ahead of its time."
+        },
+        {
+          "title": "Pass the Dutchie",
+          "artist": "Musical Youth",
+          "album": "The Youth of Today",
+          "year": 1982,
+          "note": "Teenagers making reggae pop. The original 'Pass the Kouchie' was cleaned up for young voices."
+        },
+        {
+          "title": "Sunshine Reggae",
+          "artist": "Laid Back",
+          "album": "Keep Smiling",
+          "year": 1983,
+          "note": "Danish duo makes the most relaxed reggae-pop imaginable. Pure summer."
+        },
+        {
+          "title": "Iron Lion Zion",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Songs of Freedom",
+          "year": 1992,
+          "note": "Posthumously released Marley — and it still sounds vital. The rhythm is uplifting."
+        },
+        {
+          "title": "Stir It Up",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Catch a Fire",
+          "year": 1973,
+          "note": "Closes the set with warmth. Marley's love song is the perfect island sunset."
+        }
+      ]
+    },
+    {
+      "title": "Rebel Music",
+      "description": "Reggae as resistance — protest songs from Jamaica and beyond.",
+      "flow": "Every song here challenges power. Reggae was born in poverty and oppression; its resistance is authentic and urgent.",
+      "songs": [
+        {
+          "title": "Get Up, Stand Up",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Burnin'",
+          "year": 1973,
+          "note": "Stand up for your rights. The simplest and most powerful protest lyric in music."
+        },
+        {
+          "title": "War",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Rastaman Vibration",
+          "year": 1976,
+          "note": "Haile Selassie's UN speech set to music. Marley's most politically explicit statement."
+        },
+        {
+          "title": "Zimbabwe",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Survival",
+          "year": 1979,
+          "note": "Written for independence. Marley played it at the ceremony — a coronation in everything but name."
+        },
+        {
+          "title": "Equal Rights",
+          "artist": "Peter Tosh",
+          "album": "Equal Rights",
+          "year": 1977,
+          "note": "Tosh demands what should be obvious. His directness makes Marley seem diplomatic."
+        },
+        {
+          "title": "Slave Driver",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Catch a Fire",
+          "year": 1973,
+          "note": "Every time I hear the crack of a whip, my blood runs cold. Historical trauma made present."
+        },
+        {
+          "title": "Burnin' and Lootin'",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Burnin'",
+          "year": 1973,
+          "note": "Morning after the riot. Marley reports from the streets with compassion for the desperate."
+        },
+        {
+          "title": "Marcus Garvey",
+          "artist": "Burning Spear",
+          "album": "Marcus Garvey",
+          "year": 1975,
+          "note": "Pan-African consciousness through reggae. Burning Spear's repetition is hypnotic and insistent."
+        },
+        {
+          "title": "Harder They Come",
+          "artist": "Jimmy Cliff",
+          "album": "The Harder They Come OST",
+          "year": 1972,
+          "note": "The outlaw anthem. Cliff sings for everyone pushed to the edge by injustice."
+        },
+        {
+          "title": "Revolution",
+          "artist": "Bob Marley & The Wailers",
+          "album": "Natty Dread",
+          "year": 1974,
+          "note": "Revelation not revolution? No — this is Marley calling for real change."
+        },
+        {
+          "title": "Redemption Song",
+          "artist": "Bob Marley",
+          "album": "Uprising",
+          "year": 1980,
+          "note": "Emancipate yourselves from mental slavery. The last great song from the greatest reggae artist."
+        }
+      ]
+    },
+    {
+      "title": "Sound System Special",
+      "description": "Songs that powered Jamaica's legendary sound system dances.",
+      "flow": "These tracks were designed for massive speakers in outdoor dances. Feel the bass in your chest.",
+      "songs": [
+        {
+          "title": "Bam Bam",
+          "artist": "Sister Nancy",
+          "album": "One Two",
+          "year": 1982,
+          "note": "What a bam bam. The riddim and the attitude made this an eternal sound system favorite."
+        },
+        {
+          "title": "Under Me Sleng Teng",
+          "artist": "Wayne Smith",
+          "album": "Single",
+          "year": 1985,
+          "note": "The digital revolution. King Jammy's production changed what a Jamaican record could sound like."
+        },
+        {
+          "title": "Ring the Alarm",
+          "artist": "Tenor Saw",
+          "album": "Single",
+          "year": 1985,
+          "note": "Tenor Saw's voice cuts through any sound system. The Stalag riddim underlies everything."
+        },
+        {
+          "title": "Boops",
+          "artist": "Super Cat",
+          "album": "Single",
+          "year": 1986,
+          "note": "Super Cat's charisma launched ragga-dancehall. The delivery is effortlessly cool."
+        },
+        {
+          "title": "Diseases",
+          "artist": "Michigan & Smiley",
+          "album": "Single",
+          "year": 1979,
+          "note": "Early dancehall duo. Their energy and humor over heavy riddims set the template."
+        },
+        {
+          "title": "Real Rock",
+          "artist": "Sound Dimension",
+          "album": "Single",
+          "year": 1968,
+          "note": "The instrumental that launched a thousand versions. The Rock Fort Rock riddim is eternal."
+        },
+        {
+          "title": "Full Up",
+          "artist": "The Heptones",
+          "album": "Night Food",
+          "year": 1976,
+          "note": "Harmonies over heavy bass. The Heptones bridged roots and lovers with style."
+        },
+        {
+          "title": "Declaration of Rights",
+          "artist": "The Abyssinians",
+          "album": "Satta Massagana",
+          "year": 1976,
+          "note": "Three-part harmony with a message. The Abyssinians' sound is rich and spiritual."
+        },
+        {
+          "title": "Fade Away",
+          "artist": "Junior Byles",
+          "album": "Beat Down Babylon",
+          "year": 1972,
+          "note": "Lee Perry produced heartbreak. The echo on the vocal is a whole mood."
+        },
+        {
+          "title": "Mr. Brown",
+          "artist": "Bob Marley & The Wailers",
+          "album": "African Herbsman",
+          "year": 1970,
+          "note": "Early Marley with Lee Perry. The ghost story and the duppy beat — uniquely Jamaican."
+        }
+      ]
+    }
+  ]
+}

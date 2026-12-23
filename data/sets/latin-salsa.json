@@ -1,0 +1,868 @@
+{
+  "category": "Latin & Salsa",
+  "slug": "latin-salsa",
+  "sets": [
+    {
+      "title": "Salsa Legends",
+      "description": "The Fania Records era and the New York salsa explosion.",
+      "flow": "Montuno heat, brass fire",
+      "songs": [
+        {
+          "title": "Quimbara",
+          "artist": "Celia Cruz",
+          "album": "Celia & Johnny",
+          "year": 1974,
+          "note": "The Queen of Salsa with Johnny Pacheco. That voice is an unstoppable force.",
+          "videoId": "TxRWQHCSmUg"
+        },
+        {
+          "title": "El Cantante",
+          "artist": "Hector Lavoe",
+          "album": "Comedia",
+          "year": 1978,
+          "note": "Lavoe singing about the loneliness behind the stage persona. Prophetically heartbreaking.",
+          "videoId": "BNo0vkEYWRc"
+        },
+        {
+          "title": "Pedro Navaja",
+          "artist": "Ruben Blades",
+          "album": "Siembra",
+          "year": 1978,
+          "note": "A seven-minute Latin American West Side Story. Siembra is the best-selling salsa album ever.",
+          "videoId": "0hcoNykaI3k"
+        },
+        {
+          "title": "Aguanile",
+          "artist": "Hector Lavoe",
+          "album": "La Voz",
+          "year": 1975,
+          "note": "Afro-Cuban Santeria chant turned into salsa's most spiritual anthem.",
+          "videoId": "pz650EkJFKc"
+        },
+        {
+          "title": "Anacaona",
+          "artist": "Cheo Feliciano",
+          "album": "Cheo",
+          "year": 1972,
+          "note": "Named after a Taino queen. Feliciano's voice is velvet over fire.",
+          "videoId": "0wk0exMgVLM"
+        },
+        {
+          "title": "Plastico",
+          "artist": "Ruben Blades",
+          "album": "Siembra",
+          "year": 1978,
+          "note": "Social commentary over irresistible rhythm. Blades is salsa's poet laureate.",
+          "videoId": "KPWvD5vbJ8I"
+        },
+        {
+          "title": "Mi Gente",
+          "artist": "Hector Lavoe",
+          "album": "De Ti Depende",
+          "year": 1975,
+          "note": "Lavoe's celebration of his people. Every salsa dancer knows this by heart.",
+          "videoId": "ENHH9-imLe8"
+        },
+        {
+          "title": "Bemba Colora",
+          "artist": "Celia Cruz",
+          "album": "Single",
+          "year": 1966,
+          "note": "Pre-salsa Latin soul. Celia's power was evident from the very beginning.",
+          "videoId": "QXfRgOwqAYM"
+        },
+        {
+          "title": "Juanito Alimaña",
+          "artist": "Hector Lavoe",
+          "album": "Vigilante",
+          "year": 1983,
+          "note": "Street-corner storytelling over Willie Colon's arrangement. Barrio cinema.",
+          "videoId": "xaJUMcmTFpE"
+        },
+        {
+          "title": "Idilio",
+          "artist": "Willie Colon",
+          "album": "Fantasmas",
+          "year": 1981,
+          "note": "Colon's trombone leading a ballad of lost love. Sophisticated and aching.",
+          "videoId": "CIcDWHxR-ao"
+        }
+      ]
+    },
+    {
+      "title": "Cuban Roots",
+      "description": "The source — son, mambo, cha-cha-cha, and the music that started it all.",
+      "flow": "From Havana with soul",
+      "songs": [
+        {
+          "title": "Chan Chan",
+          "artist": "Buena Vista Social Club",
+          "album": "Buena Vista Social Club",
+          "year": 1997,
+          "note": "Compay Segundo wrote it at 89. Ry Cooder recorded it. The world rediscovered Cuban music.",
+          "videoId": "tGbRZ73NvlY"
+        },
+        {
+          "title": "Guantanamera",
+          "artist": "Joseito Fernandez",
+          "album": "Various",
+          "year": 1929,
+          "note": "Jose Marti's poetry set to music. Cuba's most famous song, known worldwide.",
+          "videoId": "craeb9A7MQ8"
+        },
+        {
+          "title": "Dos Gardenias",
+          "artist": "Ibrahim Ferrer",
+          "album": "Buena Vista Social Club",
+          "year": 1997,
+          "note": "Ferrer was shining shoes when Cooder found him. This performance is pure silk.",
+          "videoId": "S4ZqO5Zq9QY"
+        },
+        {
+          "title": "Lagrimas Negras",
+          "artist": "Bebo Valdes",
+          "album": "Lagrimas Negras",
+          "year": 2003,
+          "note": "Bebo Valdes and Diego El Cigala — Cuban piano meets flamenco voice. Magic.",
+          "videoId": "Bnc7Bz57CME"
+        },
+        {
+          "title": "Mambo No. 5",
+          "artist": "Perez Prado",
+          "album": "Single",
+          "year": 1949,
+          "note": "The original, not the Lou Bega version. Prado's big band mambo conquered the world.",
+          "videoId": "dKuvJ7zG9LI"
+        },
+        {
+          "title": "Oye Como Va",
+          "artist": "Tito Puente",
+          "album": "Dance Mania",
+          "year": 1963,
+          "note": "Puente wrote it. Santana made it global. The timbales groove is eternal.",
+          "videoId": "zZQh4IL7unM"
+        },
+        {
+          "title": "El Cuarto de Tula",
+          "artist": "Buena Vista Social Club",
+          "album": "Buena Vista Social Club",
+          "year": 1997,
+          "note": "Eliades Ochoa's guajira style — country Cuban music with an infectious grin.",
+          "videoId": "CYxv6N_gUhE"
+        },
+        {
+          "title": "Candela",
+          "artist": "Buena Vista Social Club",
+          "album": "Buena Vista Social Club",
+          "year": 1997,
+          "note": "Ibrahim Ferrer's voice floats over the band like smoke over a Havana rooftop.",
+          "videoId": "4_7zkXv17QE"
+        },
+        {
+          "title": "Quizas, Quizas, Quizas",
+          "artist": "Nat King Cole",
+          "album": "Cole Espanol",
+          "year": 1958,
+          "note": "Nat King Cole singing in perfect Spanish. His Latin albums were massive in Latin America.",
+          "videoId": "rDGgUGBD-90"
+        },
+        {
+          "title": "Besame Mucho",
+          "artist": "Cesaria Evora",
+          "album": "Miss Perfumado",
+          "year": 1992,
+          "note": "A Mexican bolero standard sung by Cape Verde's barefoot diva. Cross-cultural beauty.",
+          "videoId": "wUsta3ZOE1M"
+        }
+      ]
+    },
+    {
+      "title": "Tango Noir",
+      "description": "Buenos Aires at midnight — the drama, passion, and melancholy of tango.",
+      "flow": "Smoky, intense, theatrical",
+      "songs": [
+        {
+          "title": "La Cumparsita",
+          "artist": "Various",
+          "album": "Various",
+          "year": 1917,
+          "note": "The most famous tango ever written. A hundred years old and still electrifying.",
+          "videoId": "DoCZiHCG99k"
+        },
+        {
+          "title": "Libertango",
+          "artist": "Astor Piazzolla",
+          "album": "Libertango",
+          "year": 1974,
+          "note": "Piazzolla liberated tango from the dance hall and made it concert music.",
+          "videoId": "MepPfI7ebMY"
+        },
+        {
+          "title": "Oblivion",
+          "artist": "Astor Piazzolla",
+          "album": "Henry IV Soundtrack",
+          "year": 1984,
+          "note": "Piazzolla's most achingly beautiful composition. The bandoneon weeps.",
+          "videoId": "dF-IMQzd_Jo"
+        },
+        {
+          "title": "Adios Nonino",
+          "artist": "Astor Piazzolla",
+          "album": "Various",
+          "year": 1959,
+          "note": "Written for his father's death. Piazzolla poured everything into this.",
+          "videoId": "VTPec8z5vdY"
+        },
+        {
+          "title": "Por Una Cabeza",
+          "artist": "Carlos Gardel",
+          "album": "Single",
+          "year": 1935,
+          "note": "Gardel's voice defines tango. Used in Scent of a Woman — the dance scene is iconic.",
+          "videoId": "SJ1aTPM-dyE"
+        },
+        {
+          "title": "El Dia Que Me Quieras",
+          "artist": "Carlos Gardel",
+          "album": "Single",
+          "year": 1935,
+          "note": "Gardel's greatest love song. His plane crashed months after recording this.",
+          "videoId": "VDvppm3ivjU"
+        },
+        {
+          "title": "Volver",
+          "artist": "Carlos Gardel",
+          "album": "Single",
+          "year": 1935,
+          "note": "To return — tango's eternal theme. Gardel's voice carries the weight of exile.",
+          "videoId": "0TPtsf8nSpQ"
+        },
+        {
+          "title": "Milonga del Angel",
+          "artist": "Astor Piazzolla",
+          "album": "Various",
+          "year": 1965,
+          "note": "Part of the Angel trilogy. Piazzolla's angel walks through Buenos Aires at dawn.",
+          "videoId": "1kev-9fYi5Q"
+        },
+        {
+          "title": "Verano Porteno",
+          "artist": "Astor Piazzolla",
+          "album": "Las Cuatro Estaciones Portenas",
+          "year": 1965,
+          "note": "Buenos Aires summer — Piazzolla's answer to Vivaldi. Sensual and urban.",
+          "videoId": "_YEjJQ9H5bg"
+        },
+        {
+          "title": "Balada para un Loco",
+          "artist": "Astor Piazzolla",
+          "album": "Various",
+          "year": 1969,
+          "note": "A madman's love song. Amelita Baltar's vocal version caused a scandal. Perfect.",
+          "videoId": "k7VbmmAtVxo"
+        }
+      ]
+    },
+    {
+      "title": "Cumbia y Mas",
+      "description": "The dance rhythms of Colombia, Mexico, and the Americas.",
+      "flow": "Tropical, celebratory, hypnotic",
+      "songs": [
+        {
+          "title": "La Pollera Colora",
+          "artist": "Various",
+          "album": "Various",
+          "year": 1960,
+          "note": "Colombia's unofficial anthem. The cumbia rhythm is irresistible.",
+          "videoId": "FYG7tdlYluo"
+        },
+        {
+          "title": "La Bamba",
+          "artist": "Ritchie Valens",
+          "album": "Ritchie Valens",
+          "year": 1958,
+          "note": "A Veracruz folk song turned into rock and roll by a 17-year-old Chicano kid.",
+          "videoId": "BycLmWI97Nc"
+        },
+        {
+          "title": "Suavemente",
+          "artist": "Elvis Crespo",
+          "album": "Suavemente",
+          "year": 1998,
+          "note": "Merengue's biggest crossover hit. The hook is permanently lodged in your brain.",
+          "videoId": "WPiEbYSF9kE"
+        },
+        {
+          "title": "Livin' la Vida Loca",
+          "artist": "Ricky Martin",
+          "album": "Ricky Martin",
+          "year": 1999,
+          "note": "The song that launched the Latin pop explosion of 1999.",
+          "videoId": "p47fEXGabaY"
+        },
+        {
+          "title": "Bamboleo",
+          "artist": "Gipsy Kings",
+          "album": "Gipsy Kings",
+          "year": 1987,
+          "note": "Romani-flamenco-pop from southern France. Became a global wedding staple.",
+          "videoId": "GGqcpDSUJlE"
+        },
+        {
+          "title": "Clandestino",
+          "artist": "Manu Chao",
+          "album": "Clandestino",
+          "year": 1998,
+          "note": "A French-Spanish troubadour singing about immigrants and borders. Lo-fi and global.",
+          "videoId": "WUC-7uFH1gs"
+        },
+        {
+          "title": "El Rey",
+          "artist": "Vicente Fernandez",
+          "album": "Various",
+          "year": 1972,
+          "note": "Ranchera royalty. Fernandez's voice is pure Mexican machismo and tenderness.",
+          "videoId": "WzHHFa-aHSM"
+        },
+        {
+          "title": "Lamento Boliviano",
+          "artist": "Enanitos Verdes",
+          "album": "Big Bang",
+          "year": 1994,
+          "note": "Argentine rock en espanol at its most anthemic. Every Latin American knows this.",
+          "videoId": "hReAuaAuJOE"
+        },
+        {
+          "title": "De Musica Ligera",
+          "artist": "Soda Stereo",
+          "album": "Cancion Animal",
+          "year": 1990,
+          "note": "Argentina's greatest rock band. Gustavo Cerati was Latin America's Bowie.",
+          "videoId": "T_FkEw27XJ0"
+        },
+        {
+          "title": "Macarena",
+          "artist": "Los del Rio",
+          "album": "A Mi Me Gusta",
+          "year": 1993,
+          "note": "The original is actually a great flamenco-pop track. The dance just took over.",
+          "videoId": "zWaymcVmJ-A"
+        }
+      ]
+    },
+    {
+      "title": "Reggaeton to Urbano",
+      "description": "The modern Latin sound — from Daddy Yankee to Bad Bunny.",
+      "flow": "Dembow pulse, global reach",
+      "songs": [
+        {
+          "title": "Gasolina",
+          "artist": "Daddy Yankee",
+          "album": "Barrio Fino",
+          "year": 2004,
+          "note": "The song that introduced reggaeton to the world. The dembow beat changed pop forever.",
+          "videoId": "CCF1_jI8Prk"
+        },
+        {
+          "title": "Despacito",
+          "artist": "Luis Fonsi ft. Daddy Yankee",
+          "album": "Vida",
+          "year": 2017,
+          "note": "Most-viewed YouTube video at the time. Puerto Rico conquered planet Earth.",
+          "videoId": "kJQP7kiw5Fk"
+        },
+        {
+          "title": "Danza Kuduro",
+          "artist": "Don Omar",
+          "album": "Meet the Orphans",
+          "year": 2010,
+          "note": "Reggaeton meets Angolan kuduro. Fast & Furious made it inescapable.",
+          "videoId": "7zp1TbLFPp8"
+        },
+        {
+          "title": "Vivir Mi Vida",
+          "artist": "Marc Anthony",
+          "album": "3.0",
+          "year": 2013,
+          "note": "A salsa anthem about living life fully. Marc Anthony's voice soars with joy.",
+          "videoId": "YXnjy5YlDwk"
+        },
+        {
+          "title": "Bailando",
+          "artist": "Enrique Iglesias",
+          "album": "Sex and Love",
+          "year": 2014,
+          "note": "Spanish and English versions both dominated. Flamenco guitar over electronic beats.",
+          "videoId": "NUsoVlDFqZg"
+        },
+        {
+          "title": "Mi Gente",
+          "artist": "J Balvin",
+          "album": "Vibras",
+          "year": 2017,
+          "note": "Colombian reggaeton that became a worldwide anthem. Balvin owns the genre.",
+          "videoId": "wnJ6LuUFpMo"
+        },
+        {
+          "title": "Ojitos Lindos",
+          "artist": "Bad Bunny",
+          "album": "Un Verano Sin Ti",
+          "year": 2022,
+          "note": "Bad Bunny's romantic side. The album was Spotify's most-streamed of 2022.",
+          "videoId": "wAjHQXrIj9o"
+        },
+        {
+          "title": "Ella Baila Sola",
+          "artist": "Eslabon Armado & Peso Pluma",
+          "album": "Single",
+          "year": 2023,
+          "note": "Mexican corridos tumbados — the newest Latin genre to go global.",
+          "videoId": "lZiaYpD9ZrI"
+        },
+        {
+          "title": "La Tortura",
+          "artist": "Shakira",
+          "album": "Fijacion Oral Vol. 1",
+          "year": 2005,
+          "note": "Shakira and Alejandro Sanz. Colombian pop at its most sensual and smart.",
+          "videoId": "Dsp_8Lm1eSk"
+        },
+        {
+          "title": "Hips Don't Lie",
+          "artist": "Shakira",
+          "album": "Oral Fixation Vol. 2",
+          "year": 2006,
+          "note": "Shakira and Wyclef Jean. The biggest-selling single of 2006 worldwide.",
+          "videoId": "DUT5rEU6pqM"
+        }
+      ]
+    },
+    {
+      "title": "Brazilian Beyond Bossa",
+      "description": "MPB, Tropicalia, and the other side of Brazil's musical genius.",
+      "flow": "Psychedelic, political, beautiful",
+      "songs": [
+        {
+          "title": "Mas Que Nada",
+          "artist": "Sergio Mendes",
+          "album": "Herb Alpert Presents",
+          "year": 1966,
+          "note": "Jorge Ben's samba-funk made globally famous by Sergio Mendes. Instant sunshine.",
+          "videoId": "cXelMzaCmiQ"
+        },
+        {
+          "title": "Tropicalia",
+          "artist": "Caetano Veloso",
+          "album": "Caetano Veloso",
+          "year": 1968,
+          "note": "Veloso invented a movement. Brazilian pop, rock, and avant-garde fused.",
+          "videoId": "CFC9ceKUm5Y"
+        },
+        {
+          "title": "Baby",
+          "artist": "Gal Costa",
+          "album": "Tropicalia ou Panis et Circensis",
+          "year": 1968,
+          "note": "Gal Costa's voice on this Caetano Veloso song is Brazilian pop perfection.",
+          "videoId": "b7d6wnaRm2E"
+        },
+        {
+          "title": "Pais Tropical",
+          "artist": "Jorge Ben Jor",
+          "album": "Jorge Ben",
+          "year": 1969,
+          "note": "Ben Jor's celebration of Brazil — samba-soul with an irresistible groove.",
+          "videoId": "JzByVhWju88"
+        },
+        {
+          "title": "Construcao",
+          "artist": "Chico Buarque",
+          "album": "Construcao",
+          "year": 1971,
+          "note": "A worker falls from a building, told three ways. Brazil's greatest protest song.",
+          "videoId": "suia_i5dEZc"
+        },
+        {
+          "title": "Aguas de Marco",
+          "artist": "Tom Jobim",
+          "album": "Matita Pere",
+          "year": 1972,
+          "note": "A stick, a stone, a river — Jobim catalogues the world in a stream of consciousness.",
+          "videoId": "E1tOV7y94DY"
+        },
+        {
+          "title": "Aquarela do Brasil",
+          "artist": "Gal Costa",
+          "album": "Various",
+          "year": 1939,
+          "note": "Brazil's unofficial anthem. Terry Gilliam used it for his film Brazil.",
+          "videoId": "mvdKz4VPPq0"
+        },
+        {
+          "title": "Taj Mahal",
+          "artist": "Jorge Ben Jor",
+          "album": "Africa Brasil",
+          "year": 1976,
+          "note": "Ben Jor fused samba with funk and soul. Rod Stewart borrowed the melody for Da Ya Think I'm Sexy.",
+          "videoId": "rfrpOhC6858"
+        },
+        {
+          "title": "O Leaozinho",
+          "artist": "Caetano Veloso",
+          "album": "Bicho",
+          "year": 1977,
+          "note": "A tender lullaby from Tropicalia's revolutionary. Veloso at his gentlest.",
+          "videoId": "A1WDI3vmbVI"
+        },
+        {
+          "title": "Realce",
+          "artist": "Gilberto Gil",
+          "album": "Realce",
+          "year": 1979,
+          "note": "Gil brought reggae to Brazil and mixed it with funk. He later became Minister of Culture.",
+          "videoId": "qahiE-ijNTs"
+        }
+      ]
+    },
+    {
+      "title": "Flamenco Fire",
+      "description": "Spain's deepest musical tradition — raw emotion and virtuosity.",
+      "flow": "Passionate, ancient, electrifying",
+      "songs": [
+        {
+          "title": "Entre Dos Aguas",
+          "artist": "Paco de Lucia",
+          "album": "Entre Dos Aguas",
+          "year": 1973,
+          "note": "Paco de Lucia's rumba flamenca crossed over to pop. The guitar is liquid fire.",
+          "videoId": "2oyhlad64-s"
+        },
+        {
+          "title": "Buleria",
+          "artist": "Paco de Lucia",
+          "album": "Cositas Buenas",
+          "year": 2004,
+          "note": "Late Paco — mature, complex, still burning. The fastest fingers in flamenco history.",
+          "videoId": "pmps3Cc-5_0"
+        },
+        {
+          "title": "Rio Ancho",
+          "artist": "Paco de Lucia",
+          "album": "Almoraima",
+          "year": 1976,
+          "note": "Rumba flamenca that swings like nothing else. Pure joy from Algeciras.",
+          "videoId": "0F_ygcTl1OU"
+        },
+        {
+          "title": "Concierto de Aranjuez",
+          "artist": "Paco de Lucia",
+          "album": "Concierto de Aranjuez",
+          "year": 1991,
+          "note": "Rodrigo's classical piece reimagined for flamenco guitar. A summit meeting.",
+          "videoId": "Mx_NQC_UXXc"
+        },
+        {
+          "title": "Mediterranean Sundance",
+          "artist": "Al Di Meola, John McLaughlin & Paco de Lucia",
+          "album": "Friday Night in San Francisco",
+          "year": 1981,
+          "note": "Three guitar gods live. The speed and precision are superhuman.",
+          "videoId": "dshrxsQfafA"
+        },
+        {
+          "title": "Soy Gitano",
+          "artist": "Camaron de la Isla",
+          "album": "Soy Gitano",
+          "year": 1989,
+          "note": "Camaron's voice is the sound of flamenco itself. Raw, broken, transcendent.",
+          "videoId": "1LO0ac6ynGs"
+        },
+        {
+          "title": "Como el Agua",
+          "artist": "Camaron de la Isla",
+          "album": "Como el Agua",
+          "year": 1981,
+          "note": "Camaron and Paco de Lucia together — the greatest partnership in flamenco.",
+          "videoId": "3KZyy8Oc1QA"
+        },
+        {
+          "title": "Bulerias de Lucia",
+          "artist": "Paco de Lucia",
+          "album": "Siroco",
+          "year": 1987,
+          "note": "Solo guitar that tells a whole story. Paco's technique serves emotion, never ego.",
+          "videoId": "pmps3Cc-5_0"
+        },
+        {
+          "title": "Rumba Improvisada",
+          "artist": "Gipsy Kings",
+          "album": "Gipsy Kings",
+          "year": 1988,
+          "note": "Rough, joyful, utterly infectious. Flamenco for everyone.",
+          "videoId": "U5W8AdUbLCw"
+        },
+        {
+          "title": "La Leyenda del Tiempo",
+          "artist": "Camaron de la Isla",
+          "album": "La Leyenda del Tiempo",
+          "year": 1979,
+          "note": "Camaron went electric. The flamenco purists were furious. He was right.",
+          "videoId": "MrUWtOtfwDw"
+        }
+      ]
+    },
+    {
+      "title": "Latin Jazz Crossroads",
+      "description": "Where jazz meets Latin rhythms — Afro-Cuban jazz and beyond.",
+      "flow": "Polyrhythmic, sophisticated, swinging",
+      "songs": [
+        {
+          "title": "Manteca",
+          "artist": "Dizzy Gillespie",
+          "album": "Single",
+          "year": 1947,
+          "note": "Dizzy and Chano Pozo invented Afro-Cuban jazz with this single track.",
+          "videoId": "A5tRGMHfKrE"
+        },
+        {
+          "title": "A Night in Tunisia",
+          "artist": "Dizzy Gillespie",
+          "album": "Various",
+          "year": 1942,
+          "note": "Gillespie's most famous composition. The Latin groove changed bebop's rhythmic DNA.",
+          "videoId": "mkemox0461U"
+        },
+        {
+          "title": "Black Orpheus",
+          "artist": "Luiz Bonfa",
+          "album": "Black Orpheus Soundtrack",
+          "year": 1959,
+          "note": "Manha de Carnaval — the film brought bossa nova to the world.",
+          "videoId": "Qc5CTk4SYUg"
+        },
+        {
+          "title": "Poinciana",
+          "artist": "Ahmad Jamal",
+          "album": "Live at the Pershing",
+          "year": 1958,
+          "note": "Cuban rhythm meets Chicago jazz cool. Miles Davis studied Jamal's use of space.",
+          "videoId": "cytUz9KkK9M"
+        },
+        {
+          "title": "Afro Blue",
+          "artist": "Mongo Santamaria",
+          "album": "Afro Roots",
+          "year": 1959,
+          "note": "The first jazz standard built on an African 6/8 feel. Coltrane's version took it higher.",
+          "videoId": "YbE7jf_Hp5w"
+        },
+        {
+          "title": "Watermelon Man",
+          "artist": "Mongo Santamaria",
+          "album": "Watermelon Man",
+          "year": 1963,
+          "note": "A Herbie Hancock tune given a Latin makeover. It was a pop hit.",
+          "videoId": "zJuX-JJ8WF0"
+        },
+        {
+          "title": "Spain",
+          "artist": "Chick Corea",
+          "album": "Light as a Feather",
+          "year": 1972,
+          "note": "Rodrigo's Aranjuez intro leads into fusion-flamenco brilliance. A jazz standard.",
+          "videoId": "tZo2tORlskI"
+        },
+        {
+          "title": "Tin Tin Deo",
+          "artist": "Dizzy Gillespie",
+          "album": "Various",
+          "year": 1951,
+          "note": "Chano Pozo's legacy — Afro-Cuban sacred music transformed into jazz.",
+          "videoId": "jHQaUNeErVM"
+        },
+        {
+          "title": "Soul Sauce",
+          "artist": "Cal Tjader",
+          "album": "Soul Sauce",
+          "year": 1965,
+          "note": "Tjader's vibes over Latin rhythms. West Coast Latin jazz at its coolest.",
+          "videoId": "dEOjjeYEiRs"
+        },
+        {
+          "title": "St. Thomas",
+          "artist": "Sonny Rollins",
+          "album": "Saxophone Colossus",
+          "year": 1956,
+          "note": "A calypso melody Rollins remembered from his mother. Caribbean jazz perfection.",
+          "videoId": "fdakJqKPRDE"
+        }
+      ]
+    },
+    {
+      "title": "Timeless Latin Pop",
+      "description": "The songs that defined Latin pop across generations.",
+      "flow": "Big emotions, bigger melodies",
+      "songs": [
+        {
+          "title": "La Bikina",
+          "artist": "Luis Miguel",
+          "album": "!Aries!",
+          "year": 1993,
+          "note": "Luis Miguel revived the bolero for a new generation. Mexico's golden voice.",
+          "videoId": "NCvJwzDQTBM"
+        },
+        {
+          "title": "Cuando Me Enamoro",
+          "artist": "Enrique Iglesias",
+          "album": "Euphoria",
+          "year": 2010,
+          "note": "Iglesias and Juan Luis Guerra together — pop romance at its most lush.",
+          "videoId": "4DO8GsIYfhQ"
+        },
+        {
+          "title": "Burbujas de Amor",
+          "artist": "Juan Luis Guerra",
+          "album": "Bachata Rosa",
+          "year": 1990,
+          "note": "Dominican bachata made elegant. Guerra is a musical genius.",
+          "videoId": "v0ckuv1xBm0"
+        },
+        {
+          "title": "Rayando el Sol",
+          "artist": "Mana",
+          "album": "Donde Jugaran los Ninos",
+          "year": 1992,
+          "note": "Mexican rock's biggest band. Stadium-filling energy.",
+          "videoId": "9mBkBhCOUN0"
+        },
+        {
+          "title": "Se Me Olvido Otra Vez",
+          "artist": "Juan Gabriel",
+          "album": "Various",
+          "year": 1974,
+          "note": "Juan Gabriel — Mexico's most beloved songwriter. Emotion without restraint.",
+          "videoId": "4Q3M27uV2i0"
+        },
+        {
+          "title": "La Flaca",
+          "artist": "Jarabe de Palo",
+          "album": "La Flaca",
+          "year": 1996,
+          "note": "Spanish pop-rock with Cuban soul. Pau Dones' smile is in every note.",
+          "videoId": "r2g0pM3PMNQ"
+        },
+        {
+          "title": "Corazon Espinado",
+          "artist": "Santana",
+          "album": "Supernatural",
+          "year": 1999,
+          "note": "Santana with Mana. Latin rock's greatest collaboration on a 30-million selling album."
+        },
+        {
+          "title": "Cuando Calienta el Sol",
+          "artist": "Luis Miguel",
+          "album": "20 Anos",
+          "year": 1990,
+          "note": "A bolero standard given the Luis Miguel treatment — golden-era pop.",
+          "videoId": "gTkJ-nP6pXY"
+        },
+        {
+          "title": "Waka Waka",
+          "artist": "Shakira",
+          "album": "Single",
+          "year": 2010,
+          "note": "The World Cup anthem. Shakira connected Africa and Latin America in one song."
+        },
+        {
+          "title": "Maria Maria",
+          "artist": "Santana",
+          "album": "Supernatural",
+          "year": 1999,
+          "note": "Carlos Santana's guitar and Product G&B's voices. Latin-flavored hip-hop soul."
+        }
+      ]
+    },
+    {
+      "title": "Latin Essentials",
+      "description": "The songs that appear on every list — universally loved Latin music.",
+      "flow": "The canon",
+      "songs": [
+        {
+          "title": "Cielito Lindo",
+          "artist": "Various",
+          "album": "Traditional",
+          "year": 1882,
+          "note": "Ay ay ay ay — Mexico's most famous folk song. Heard at every futbol match.",
+          "videoId": "U5RC3BJ2PMo"
+        },
+        {
+          "title": "El Condor Pasa",
+          "artist": "Simon & Garfunkel",
+          "album": "Bridge over Troubled Water",
+          "year": 1970,
+          "note": "A Peruvian melody from 1913 that Paul Simon brought to the world.",
+          "videoId": "i6d3yVq1Xtw"
+        },
+        {
+          "title": "Guantanamera",
+          "artist": "Compay Segundo",
+          "album": "Buena Vista Social Club",
+          "year": 1997,
+          "note": "Cuba's anthem, forever renewed. Compay Segundo was 90 and still charismatic.",
+          "videoId": "oEJtFGdKc5M"
+        },
+        {
+          "title": "Mas Que Nada",
+          "artist": "Jorge Ben Jor",
+          "album": "Samba Esquema Novo",
+          "year": 1963,
+          "note": "The original — Ben Jor's samba-funk before Sergio Mendes smoothed it out."
+        },
+        {
+          "title": "Moliendo Cafe",
+          "artist": "Hugo Blanco",
+          "album": "Single",
+          "year": 1958,
+          "note": "Venezuelan coffee-grinding rhythm that became a worldwide hit. Pure joy."
+        },
+        {
+          "title": "Sabor a Mi",
+          "artist": "Eydie Gorme y Trio Los Panchos",
+          "album": "Amor",
+          "year": 1964,
+          "note": "The most romantic bolero ever recorded. Pure intimacy.",
+          "videoId": "Gb1FrnjlXoo"
+        },
+        {
+          "title": "El Triste",
+          "artist": "Jose Jose",
+          "album": "El Triste",
+          "year": 1970,
+          "note": "Jose Jose's voice breaks on the final note. Mexican pop's most emotional moment."
+        },
+        {
+          "title": "Contigo en la Distancia",
+          "artist": "Luis Miguel",
+          "album": "Romance",
+          "year": 1991,
+          "note": "Cesar Portillo de la Luz's Cuban bolero given an orchestral makeover. Exquisite."
+        },
+        {
+          "title": "Perfume de Gardenias",
+          "artist": "Javier Solis",
+          "album": "Various",
+          "year": 1961,
+          "note": "Mexican bolero singing at its most golden. Solis died at 34 — a tragedy.",
+          "videoId": "I_f8p0itXFw"
+        },
+        {
+          "title": "Historia de un Amor",
+          "artist": "Guadalupe Pineda",
+          "album": "Various",
+          "year": 1955,
+          "note": "Written by a Panamanian for his dead wife. One of the most covered Latin songs ever."
+        }
+      ]
+    }
+  ]
+}

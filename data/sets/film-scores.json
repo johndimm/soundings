@@ -1,0 +1,876 @@
+{
+  "category": "Film Scores",
+  "slug": "film-scores",
+  "sets": [
+    {
+      "title": "Williams and the Blockbusters",
+      "description": "John Williams — the most iconic film composer of all time.",
+      "flow": "From adventure to wonder to terror to triumph. Williams' themes are as recognizable as the films themselves.",
+      "songs": [
+        {
+          "title": "Star Wars Main Title",
+          "artist": "John Williams",
+          "album": "Star Wars: A New Hope OST",
+          "year": 1977,
+          "note": "The fanfare that launched a universe. Williams' brass theme is cinema's most recognizable melody.",
+          "videoId": "tWJeCP3v2Nc"
+        },
+        {
+          "title": "Imperial March",
+          "artist": "John Williams",
+          "album": "The Empire Strikes Back OST",
+          "year": 1980,
+          "note": "Darth Vader's theme. Menacing, militaristic, and impossibly catchy for a villain's motif.",
+          "videoId": "vsMWVW4xtwI"
+        },
+        {
+          "title": "Raiders March",
+          "artist": "John Williams",
+          "album": "Raiders of the Lost Ark OST",
+          "year": 1981,
+          "note": "Adventure in musical form. The brass melody makes you want to grab a hat and whip.",
+          "videoId": "bC77czRbjd0"
+        },
+        {
+          "title": "Hedwig's Theme",
+          "artist": "John Williams",
+          "album": "Harry Potter and the Sorcerer's Stone OST",
+          "year": 2001,
+          "note": "Celesta and magic. Williams captures childhood wonder in a single melodic phrase.",
+          "videoId": "wtHra9tFISY"
+        },
+        {
+          "title": "Jurassic Park Theme",
+          "artist": "John Williams",
+          "album": "Jurassic Park OST",
+          "year": 1993,
+          "note": "The moment you first see the dinosaurs. Williams' strings swell with the impossible made real.",
+          "videoId": "-NqaupGcCpw"
+        },
+        {
+          "title": "Schindler's List Theme",
+          "artist": "John Williams",
+          "album": "Schindler's List OST",
+          "year": 1993,
+          "note": "Itzhak Perlman's violin carries the weight of history. Williams at his most restrained and devastating.",
+          "videoId": "rluO_seAYWA"
+        },
+        {
+          "title": "Superman March",
+          "artist": "John Williams",
+          "album": "Superman OST",
+          "year": 1978,
+          "note": "You will believe a man can fly — and Williams' fanfare is half the reason.",
+          "videoId": "utik6dYSf3Y"
+        },
+        {
+          "title": "Jaws Theme",
+          "artist": "John Williams",
+          "album": "Jaws OST",
+          "year": 1975,
+          "note": "Two notes. The most economical horror theme ever written. E and F — that's all it takes.",
+          "videoId": "E-sX2Y0W8l0"
+        },
+        {
+          "title": "E.T. Flying Theme",
+          "artist": "John Williams",
+          "album": "E.T. the Extra-Terrestrial OST",
+          "year": 1982,
+          "note": "The bicycle silhouette against the moon. Williams' theme turns flight into pure emotion.",
+          "videoId": "dw8dcPZexaQ"
+        },
+        {
+          "title": "Duel of the Fates",
+          "artist": "John Williams",
+          "album": "Star Wars: The Phantom Menace OST",
+          "year": 1999,
+          "note": "Choral intensity over a driving rhythm. The best thing about the prequels, by a wide margin.",
+          "videoId": "J1gH_cjdb60"
+        }
+      ]
+    },
+    {
+      "title": "Zimmer Time",
+      "description": "Hans Zimmer's electronic-orchestral revolution.",
+      "flow": "Zimmer replaced melody with texture and rhythm. His scores are immersive soundscapes that surround you like the films themselves.",
+      "songs": [
+        {
+          "title": "Time",
+          "artist": "Hans Zimmer",
+          "album": "Inception OST",
+          "year": 2010,
+          "note": "The build from a single note to a full orchestra is Zimmer's signature move — and his best.",
+          "videoId": "c56t7upa8Bk"
+        },
+        {
+          "title": "Now We Are Free",
+          "artist": "Hans Zimmer & Lisa Gerrard",
+          "album": "Gladiator OST",
+          "year": 2000,
+          "note": "Lisa Gerrard's voice is from no known language. The emotion transcends words.",
+          "videoId": "mQQKZ5cgybU"
+        },
+        {
+          "title": "The Battle",
+          "artist": "Hans Zimmer",
+          "album": "Gladiator OST",
+          "year": 2000,
+          "note": "The Colosseum awaits. Zimmer's percussion and strings create controlled chaos.",
+          "videoId": "I-YYZiJvwpc"
+        },
+        {
+          "title": "Why So Serious?",
+          "artist": "Hans Zimmer",
+          "album": "The Dark Knight OST",
+          "year": 2008,
+          "note": "A single cello note becomes unbearable tension. Zimmer scores the Joker with razor wire.",
+          "videoId": "ofAYX2QkktM"
+        },
+        {
+          "title": "Cornfield Chase",
+          "artist": "Hans Zimmer",
+          "album": "Interstellar OST",
+          "year": 2014,
+          "note": "Organ pipes in a church — Zimmer's choice of instrument makes space feel sacred.",
+          "videoId": "JuSsvM8B4Jc"
+        },
+        {
+          "title": "No Time for Caution",
+          "artist": "Hans Zimmer",
+          "album": "Interstellar OST",
+          "year": 2014,
+          "note": "The docking scene. The organ builds to a physical assault on the senses. Overwhelming.",
+          "videoId": "m3zvVGJrTP8"
+        },
+        {
+          "title": "Chevaliers de Sangreal",
+          "artist": "Hans Zimmer",
+          "album": "The Da Vinci Code OST",
+          "year": 2006,
+          "note": "A slow build to revelation. Zimmer's most purely beautiful orchestral moment.",
+          "videoId": "CpHkMZxNLV0"
+        },
+        {
+          "title": "Mombasa",
+          "artist": "Hans Zimmer",
+          "album": "Inception OST",
+          "year": 2010,
+          "note": "Chase music for dreams within dreams. The brass hits land like physical blows.",
+          "videoId": "kn_wEjhla-4"
+        },
+        {
+          "title": "He's a Pirate",
+          "artist": "Hans Zimmer & Klaus Badelt",
+          "album": "Pirates of the Caribbean OST",
+          "year": 2003,
+          "note": "The jaunty theme that made pirates fun again. Pure adrenaline with a grin.",
+          "videoId": "4HFMEM-cPG8"
+        },
+        {
+          "title": "S.T.A.Y.",
+          "artist": "Hans Zimmer",
+          "album": "Interstellar OST",
+          "year": 2014,
+          "note": "The parent-child theme of Interstellar distilled to its emotional core. Devastating simplicity.",
+          "videoId": "wFcG2KCNCUA"
+        }
+      ]
+    },
+    {
+      "title": "Morricone's West",
+      "description": "Ennio Morricone — the man who gave the Western its sound.",
+      "flow": "From the loneliest whistle to the grandest choral sweep. Morricone invented an entire emotional landscape for cinema.",
+      "songs": [
+        {
+          "title": "The Ecstasy of Gold",
+          "artist": "Ennio Morricone",
+          "album": "The Good, the Bad and the Ugly OST",
+          "year": 1966,
+          "note": "Metallica plays this before every concert. The build from solo voice to full orchestra is transcendent.",
+          "videoId": "PYI09PMNazw"
+        },
+        {
+          "title": "The Good, the Bad and the Ugly Theme",
+          "artist": "Ennio Morricone",
+          "album": "The Good, the Bad and the Ugly OST",
+          "year": 1966,
+          "note": "Wah-wah-wah. The most recognizable theme in Western cinema — built from guitar, ocarina, and yodeling.",
+          "videoId": "XOl73VQOS9M"
+        },
+        {
+          "title": "A Fistful of Dollars Theme",
+          "artist": "Ennio Morricone",
+          "album": "A Fistful of Dollars OST",
+          "year": 1964,
+          "note": "The whistle that defined Clint Eastwood's silence. Morricone invented the spaghetti western sound here.",
+          "videoId": "bznM9VD1biM"
+        },
+        {
+          "title": "For a Few Dollars More Theme",
+          "artist": "Ennio Morricone",
+          "album": "For a Few Dollars More OST",
+          "year": 1965,
+          "note": "The music box melody and the chimes. Morricone adds layers of sophistication to the trilogy.",
+          "videoId": "OB_tVv18Zhw"
+        },
+        {
+          "title": "Once Upon a Time in the West",
+          "artist": "Ennio Morricone",
+          "album": "Once Upon a Time in the West OST",
+          "year": 1968,
+          "note": "Morricone's most beautiful theme. The harmonica motif carries the whole film's tragedy.",
+          "videoId": "2s0-wbXC3pQ"
+        },
+        {
+          "title": "Man with a Harmonica",
+          "artist": "Ennio Morricone",
+          "album": "Once Upon a Time in the West OST",
+          "year": 1968,
+          "note": "Charles Bronson's theme is sparse, haunting, and unforgettable.",
+          "videoId": "_tKDrrgMgQU"
+        },
+        {
+          "title": "Cinema Paradiso Theme",
+          "artist": "Ennio Morricone",
+          "album": "Cinema Paradiso OST",
+          "year": 1988,
+          "note": "Love of cinema itself, set to music. The melody is nostalgic for a childhood you may never have had.",
+          "videoId": "WSkyoyyvnAY"
+        },
+        {
+          "title": "Gabriel's Oboe",
+          "artist": "Ennio Morricone",
+          "album": "The Mission OST",
+          "year": 1986,
+          "note": "An oboe melody that could convert anyone. Morricone's most spiritual composition.",
+          "videoId": "s7w-IeNR9ko"
+        },
+        {
+          "title": "The Untouchables Theme",
+          "artist": "Ennio Morricone",
+          "album": "The Untouchables OST",
+          "year": 1987,
+          "note": "Morricone in America. The triumphant theme marches with law-enforcement swagger.",
+          "videoId": "Hu2FekMaTQc"
+        },
+        {
+          "title": "Chi Mai",
+          "artist": "Ennio Morricone",
+          "album": "Le Professional OST",
+          "year": 1981,
+          "note": "One of Morricone's most covered pieces. The melody builds with an aching tenderness.",
+          "videoId": "psXtaZ5cBLo"
+        }
+      ]
+    },
+    {
+      "title": "Epic Fantasy",
+      "description": "Scores from the great fantasy and adventure films.",
+      "flow": "These themes carry you to other worlds. Each one conjures a universe of myth, magic, and heroism.",
+      "songs": [
+        {
+          "title": "Concerning Hobbits",
+          "artist": "Howard Shore",
+          "album": "The Lord of the Rings: Fellowship OST",
+          "year": 2001,
+          "note": "The Shire theme — tin whistle and fiddle paint rolling green hills. Home before the journey.",
+          "videoId": "CL_3mlOPnGI"
+        },
+        {
+          "title": "The Bridge of Khazad Dum",
+          "artist": "Howard Shore",
+          "album": "The Lord of the Rings: Fellowship OST",
+          "year": 2001,
+          "note": "Gandalf falls. The choir screams. Shore's most devastating moment in a trilogy full of them.",
+          "videoId": "OFSC4pgN3Mw"
+        },
+        {
+          "title": "Rohan Theme",
+          "artist": "Howard Shore",
+          "album": "The Lord of the Rings: Two Towers OST",
+          "year": 2002,
+          "note": "The hardanger fiddle represents a people facing extinction. Noble and heartbreaking.",
+          "videoId": "ZNx5uPWbBIc"
+        },
+        {
+          "title": "Into the West",
+          "artist": "Annie Lennox",
+          "album": "The Lord of the Rings: Return of the King OST",
+          "year": 2003,
+          "note": "The final song. Annie Lennox sings the trilogy's farewell — leaving Middle-earth forever.",
+          "videoId": "-RDuQfSwKfY"
+        },
+        {
+          "title": "He's a Pirate",
+          "artist": "Hans Zimmer & Klaus Badelt",
+          "album": "Pirates of the Caribbean OST",
+          "year": 2003,
+          "note": "Adventure music at its most exhilarating. You can practically taste the salt spray.",
+          "videoId": "BuYf0taXoNw"
+        },
+        {
+          "title": "Hedwig's Theme",
+          "artist": "John Williams",
+          "album": "Harry Potter and the Sorcerer's Stone OST",
+          "year": 2001,
+          "note": "The celesta spells out wonder. Williams' theme defined Harry Potter as much as the books.",
+          "videoId": "wtHra9tFISY"
+        },
+        {
+          "title": "Test Drive",
+          "artist": "John Powell",
+          "album": "How to Train Your Dragon OST",
+          "year": 2010,
+          "note": "The first flight. Powell's Celtic-influenced score captures the exhilaration of soaring.",
+          "videoId": "IpPIK4T068s"
+        },
+        {
+          "title": "Arrival to Earth",
+          "artist": "Steve Jablonsky",
+          "album": "Transformers OST",
+          "year": 2007,
+          "note": "Say what you will about the film — this theme is genuinely awe-inspiring.",
+          "videoId": "0_FHPJIhNBw"
+        },
+        {
+          "title": "Superman March",
+          "artist": "John Williams",
+          "album": "Superman OST",
+          "year": 1978,
+          "note": "The heroic ideal in musical form. Williams' fanfare IS Superman.",
+          "videoId": "utik6dYSf3Y"
+        },
+        {
+          "title": "The Riders of Rohan",
+          "artist": "Howard Shore",
+          "album": "The Lord of the Rings: Two Towers OST",
+          "year": 2002,
+          "note": "Horses, horns, and hope riding across the plains of Middle-earth.",
+          "videoId": "ZNx5uPWbBIc"
+        }
+      ]
+    },
+    {
+      "title": "Suspense and Shadows",
+      "description": "Horror and thriller scores — the music that makes you check behind you.",
+      "flow": "These composers weaponize sound. Silence, dissonance, and sudden jolts create fear more effectively than any visual.",
+      "songs": [
+        {
+          "title": "Jaws Theme",
+          "artist": "John Williams",
+          "album": "Jaws OST",
+          "year": 1975,
+          "note": "Spielberg didn't think it would work. Two notes proved him wrong. The simplest terror in cinema.",
+          "videoId": "E-sX2Y0W8l0"
+        },
+        {
+          "title": "Psycho Prelude",
+          "artist": "Bernard Herrmann",
+          "album": "Psycho OST",
+          "year": 1960,
+          "note": "Strings only. Herrmann's shrieking violins are inseparable from Hitchcock's vision.",
+          "videoId": "w5Sqv_45A5c"
+        },
+        {
+          "title": "The Exorcist Theme (Tubular Bells)",
+          "artist": "Mike Oldfield",
+          "album": "Tubular Bells",
+          "year": 1973,
+          "note": "Not written for the film, but forever haunted by it. That piano figure is innocence corrupted.",
+          "videoId": "FN6jIvKiYOs"
+        },
+        {
+          "title": "Halloween Theme",
+          "artist": "John Carpenter",
+          "album": "Halloween OST",
+          "year": 1978,
+          "note": "Carpenter composed it himself in 5/4 time. The irregularity is what makes it so unsettling.",
+          "videoId": "pT4FY3NrhGg"
+        },
+        {
+          "title": "Rosemary's Baby Theme",
+          "artist": "Krzysztof Komeda",
+          "album": "Rosemary's Baby OST",
+          "year": 1968,
+          "note": "A lullaby for the devil's child. The gentle melody makes the horror worse, not better.",
+          "videoId": "7wRNX94fU94"
+        },
+        {
+          "title": "The Shining Main Title",
+          "artist": "Wendy Carlos & Rachel Elkind",
+          "album": "The Shining OST",
+          "year": 1980,
+          "note": "Dies Irae over a mountain road. The medieval hymn of death introduces Kubrick's hotel of horrors.",
+          "videoId": "pylfy_L6Bjs"
+        },
+        {
+          "title": "Vertigo Prelude",
+          "artist": "Bernard Herrmann",
+          "album": "Vertigo OST",
+          "year": 1958,
+          "note": "Spiraling strings mimic the dizziness of obsession. Herrmann and Hitchcock's finest collaboration.",
+          "videoId": "Fg8wtmrABig"
+        },
+        {
+          "title": "A Nightmare on Elm Street Theme",
+          "artist": "Charles Bernstein",
+          "album": "A Nightmare on Elm Street OST",
+          "year": 1984,
+          "note": "Children singing over synthesizers. The innocence twisted into nightmare.",
+          "videoId": "HZSnwJOQp0A"
+        },
+        {
+          "title": "Alien Theme",
+          "artist": "Jerry Goldsmith",
+          "album": "Alien OST",
+          "year": 1979,
+          "note": "In space, no one can hear you scream — but Goldsmith makes you feel the cold vacuum.",
+          "videoId": "yc94TrMnwaw"
+        },
+        {
+          "title": "The Omen Theme (Ave Satani)",
+          "artist": "Jerry Goldsmith",
+          "album": "The Omen OST",
+          "year": 1976,
+          "note": "A Black Mass in Latin. Goldsmith won the Oscar for literally praising Satan in choral form.",
+          "videoId": "b5vyuaDjJXc"
+        }
+      ]
+    },
+    {
+      "title": "Piano and Emotion",
+      "description": "Intimate piano-driven film scores that break hearts.",
+      "flow": "A single piano can carry more emotion than a full orchestra. These scores prove it — quiet devastation in every note.",
+      "songs": [
+        {
+          "title": "The Heart Asks Pleasure First",
+          "artist": "Michael Nyman",
+          "album": "The Piano OST",
+          "year": 1993,
+          "note": "Nyman's repetitive, hypnotic piano is the character's voice when she can't speak.",
+          "videoId": "toOShA7omUk"
+        },
+        {
+          "title": "Comptine d'un autre été",
+          "artist": "Yann Tiersen",
+          "album": "Amélie OST",
+          "year": 2001,
+          "note": "The most-played piano piece on YouTube for good reason. Paris in a melody.",
+          "videoId": "PaXKf0JEzEA"
+        },
+        {
+          "title": "River Flows in You",
+          "artist": "Yiruma",
+          "album": "First Love",
+          "year": 2001,
+          "note": "Not technically a film score, but it sounds like one. Yiruma's melody is universally moving.",
+          "videoId": "7maJOI3QMu0"
+        },
+        {
+          "title": "Nuvole Bianche",
+          "artist": "Ludovico Einaudi",
+          "album": "Una Mattina",
+          "year": 2004,
+          "note": "White clouds. Einaudi's minimalist piano is emotional without being sentimental.",
+          "videoId": "VUCI-1vIbUo"
+        },
+        {
+          "title": "Experience",
+          "artist": "Ludovico Einaudi",
+          "album": "In a Time Lapse",
+          "year": 2013,
+          "note": "Builds from a whisper to a wall of sound. Einaudi's most cinematic piece.",
+          "videoId": "eUDVUZZyA0M"
+        },
+        {
+          "title": "On the Nature of Daylight",
+          "artist": "Max Richter",
+          "album": "The Blue Notebooks",
+          "year": 2004,
+          "note": "Used in Arrival and Shutter Island. Richter's strings create an ache that doesn't resolve.",
+          "videoId": "InyT9Gyoz_o"
+        },
+        {
+          "title": "Written on the Sky",
+          "artist": "Max Richter",
+          "album": "The Blue Notebooks",
+          "year": 2004,
+          "note": "Piano and electronics merge. Richter's modern classical is deeply cinematic.",
+          "videoId": "yR2yB0NUuzc"
+        },
+        {
+          "title": "Glasgow Love Theme",
+          "artist": "Craig Armstrong",
+          "album": "Love Actually OST",
+          "year": 2003,
+          "note": "Piano over strings. Armstrong captures the ache of unrequited love.",
+          "videoId": "JugSYVc_ASc"
+        },
+        {
+          "title": "The Ludlows",
+          "artist": "James Horner",
+          "album": "Legends of the Fall OST",
+          "year": 1994,
+          "note": "Horner's sweeping romanticism. The violin and piano duet is gorgeous.",
+          "videoId": "kk87tgOJGVA"
+        },
+        {
+          "title": "Merry Go Round of Life",
+          "artist": "Joe Hisaishi",
+          "album": "Howl's Moving Castle OST",
+          "year": 2004,
+          "note": "Hisaishi's waltz for Miyazaki. The melody spins with the magic of the castle itself.",
+          "videoId": "TgMxHuHLa3I"
+        }
+      ]
+    },
+    {
+      "title": "Hisaishi and Miyazaki",
+      "description": "Joe Hisaishi's scores for Studio Ghibli — wonder, flight, and nature.",
+      "flow": "Every Miyazaki film is an emotional journey, and Hisaishi's music is the vehicle. From childhood wonder to environmental elegy.",
+      "songs": [
+        {
+          "title": "Merry Go Round of Life",
+          "artist": "Joe Hisaishi",
+          "album": "Howl's Moving Castle OST",
+          "year": 2004,
+          "note": "A waltz that spins between joy and melancholy. Hisaishi's most beloved theme.",
+          "videoId": "f7SS57LFPco"
+        },
+        {
+          "title": "One Summer's Day",
+          "artist": "Joe Hisaishi",
+          "album": "Spirited Away OST",
+          "year": 2001,
+          "note": "Piano and nostalgia. The opening of Spirited Away in musical form.",
+          "videoId": "BquXNLrgOao"
+        },
+        {
+          "title": "The Name of Life",
+          "artist": "Joe Hisaishi",
+          "album": "Spirited Away OST",
+          "year": 2001,
+          "note": "The train scene. Hisaishi's melody carries the weight of growing up.",
+          "videoId": "U9RxGijXy4g"
+        },
+        {
+          "title": "Path of the Wind",
+          "artist": "Joe Hisaishi",
+          "album": "My Neighbor Totoro OST",
+          "year": 1988,
+          "note": "Childhood in the Japanese countryside. The flute and strings paint green fields and blue skies.",
+          "videoId": "MZgBjQFMPvk"
+        },
+        {
+          "title": "My Neighbor Totoro Theme",
+          "artist": "Joe Hisaishi",
+          "album": "My Neighbor Totoro OST",
+          "year": 1988,
+          "note": "Every Japanese person knows this melody. Hisaishi and Miyazaki's most joyful collaboration.",
+          "videoId": "BF3JGIvK71I"
+        },
+        {
+          "title": "Princess Mononoke Theme",
+          "artist": "Joe Hisaishi",
+          "album": "Princess Mononoke OST",
+          "year": 1997,
+          "note": "Epic and mournful. The orchestra swells with the forest's ancient power.",
+          "videoId": "xS7CIhQqZy0"
+        },
+        {
+          "title": "Ashitaka and San",
+          "artist": "Joe Hisaishi",
+          "album": "Princess Mononoke OST",
+          "year": 1997,
+          "note": "Love between a warrior and a wolf girl. The theme is tender against the epic backdrop.",
+          "videoId": "faf98cNY8A8"
+        },
+        {
+          "title": "Castle in the Sky Theme",
+          "artist": "Joe Hisaishi",
+          "album": "Castle in the Sky OST",
+          "year": 1986,
+          "note": "Early Hisaishi — the wonder is already there. Trumpet and synths create a floating world.",
+          "videoId": "QoHj94hzDTY"
+        },
+        {
+          "title": "A Town with an Ocean View",
+          "artist": "Joe Hisaishi",
+          "album": "Kiki's Delivery Service OST",
+          "year": 1989,
+          "note": "Flying over a coastal town on a broomstick. Hisaishi makes you feel the wind.",
+          "videoId": "pR4iCWB-VVQ"
+        },
+        {
+          "title": "The Wind Forest",
+          "artist": "Joe Hisaishi",
+          "album": "My Neighbor Totoro OST",
+          "year": 1988,
+          "note": "The forest is alive with Hisaishi's music. Nature and melody become one.",
+          "videoId": "-uNNWc0wJiw"
+        }
+      ]
+    },
+    {
+      "title": "Sci-Fi Horizons",
+      "description": "The sound of the future — scores from science fiction cinema.",
+      "flow": "From the wonder of first contact to the loneliness of deep space. These scores imagine what tomorrow sounds like.",
+      "songs": [
+        {
+          "title": "Also sprach Zarathustra",
+          "artist": "Richard Strauss",
+          "album": "2001: A Space Odyssey OST",
+          "year": 1968,
+          "note": "Kubrick's choice turned Strauss into the sound of cosmic awakening. Those timpani hits are evolution.",
+          "videoId": "Szdziw4tI9o"
+        },
+        {
+          "title": "The Blue Danube",
+          "artist": "Johann Strauss II",
+          "album": "2001: A Space Odyssey OST",
+          "year": 1968,
+          "note": "A waltz in zero gravity. Kubrick paired classical elegance with technological wonder.",
+          "videoId": "_CTYymbbEL4"
+        },
+        {
+          "title": "Blade Runner Blues",
+          "artist": "Vangelis",
+          "album": "Blade Runner OST",
+          "year": 1982,
+          "note": "Rain-soaked saxophone over synthesizers. Vangelis created the sound of noir future LA.",
+          "videoId": "ECYLHiXvrBQ"
+        },
+        {
+          "title": "Tears in Rain",
+          "artist": "Vangelis",
+          "album": "Blade Runner OST",
+          "year": 1982,
+          "note": "Roy Batty's death scene. Vangelis' music gives an android's final words cosmic weight.",
+          "videoId": "t4pIE963CdM"
+        },
+        {
+          "title": "Main Theme",
+          "artist": "Vangelis",
+          "album": "Blade Runner OST",
+          "year": 1982,
+          "note": "The opening shot of LA in 2019. Vangelis' synths are fire and neon and despair.",
+          "videoId": "smpTDkLCYb0"
+        },
+        {
+          "title": "Binary Sunset",
+          "artist": "John Williams",
+          "album": "Star Wars: A New Hope OST",
+          "year": 1977,
+          "note": "Luke looks at the twin suns. Williams' Force theme is yearning for adventure incarnate.",
+          "videoId": "u2W5YPQJqUs"
+        },
+        {
+          "title": "Cornfield Chase",
+          "artist": "Hans Zimmer",
+          "album": "Interstellar OST",
+          "year": 2014,
+          "note": "Organ pipes and ticking clocks. Zimmer scores love across time and space.",
+          "videoId": "JuSsvM8B4Jc"
+        },
+        {
+          "title": "First Steps",
+          "artist": "Hans Zimmer",
+          "album": "Interstellar OST",
+          "year": 2014,
+          "note": "The organ swells with the first step onto another world. Sacred and scientific.",
+          "videoId": "HV1CMDhemt0"
+        },
+        {
+          "title": "Main Theme",
+          "artist": "Jerry Goldsmith",
+          "album": "Star Trek: The Motion Picture OST",
+          "year": 1979,
+          "note": "Later used for The Next Generation. Goldsmith's theme IS Star Trek for generations of fans.",
+          "videoId": "yc94TrMnwaw"
+        },
+        {
+          "title": "Arrival Theme",
+          "artist": "Jóhann Jóhannsson",
+          "album": "Arrival OST",
+          "year": 2016,
+          "note": "Voices processed beyond recognition. Jóhannsson makes first contact sound alien and deeply human.",
+          "videoId": "mdZjJacozBc"
+        }
+      ]
+    },
+    {
+      "title": "Golden Age Hollywood",
+      "description": "Classic Hollywood scoring — the grand orchestral tradition.",
+      "flow": "Full orchestras, sweeping melodies, and unashamed romanticism. The golden age of Hollywood scoring was larger than life.",
+      "songs": [
+        {
+          "title": "Gone with the Wind Theme (Tara's Theme)",
+          "artist": "Max Steiner",
+          "album": "Gone with the Wind OST",
+          "year": 1939,
+          "note": "Steiner wrote the template for Hollywood scoring. This theme is the Old South in orchestral form.",
+          "videoId": "rYbpEVBKbjU"
+        },
+        {
+          "title": "Casablanca Theme (As Time Goes By)",
+          "artist": "Max Steiner",
+          "album": "Casablanca OST",
+          "year": 1942,
+          "note": "Play it, Sam. The melody was already old when the film used it — and it became immortal.",
+          "videoId": "ZUbv0esmWjE"
+        },
+        {
+          "title": "Lawrence of Arabia Theme",
+          "artist": "Maurice Jarre",
+          "album": "Lawrence of Arabia OST",
+          "year": 1962,
+          "note": "The desert in music. Jarre's theme is vast, lonely, and magnificent.",
+          "videoId": "Qr5E54nCDg0"
+        },
+        {
+          "title": "The Sound of Music Overture",
+          "artist": "Richard Rodgers",
+          "album": "The Sound of Music OST",
+          "year": 1965,
+          "note": "The hills are alive. Rodgers and Hammerstein's melodies are sewn into American culture.",
+          "videoId": "W-x3KYzRRgA"
+        },
+        {
+          "title": "Moon River",
+          "artist": "Henry Mancini",
+          "album": "Breakfast at Tiffany's OST",
+          "year": 1961,
+          "note": "Audrey Hepburn sings it on a fire escape. Mancini's melody is sophistication and longing.",
+          "videoId": "CYcSiHRPYKA"
+        },
+        {
+          "title": "The Pink Panther Theme",
+          "artist": "Henry Mancini",
+          "album": "The Pink Panther OST",
+          "year": 1963,
+          "note": "Mancini's saxophone theme is sleek, funny, and immediately recognizable.",
+          "videoId": "wDoDYEFIMas"
+        },
+        {
+          "title": "Singin' in the Rain",
+          "artist": "Gene Kelly",
+          "album": "Singin' in the Rain OST",
+          "year": 1952,
+          "note": "Gene Kelly dances in the rain and the whole world smiles. Pure cinematic joy.",
+          "videoId": "swloMVFALXw"
+        },
+        {
+          "title": "Over the Rainbow",
+          "artist": "Judy Garland",
+          "album": "The Wizard of Oz OST",
+          "year": 1939,
+          "note": "They almost cut it from the film. Instead it became the greatest movie song ever written.",
+          "videoId": "oW2QZ7KuaxA"
+        },
+        {
+          "title": "Love Theme from Romeo and Juliet",
+          "artist": "Nino Rota",
+          "album": "Romeo and Juliet OST",
+          "year": 1968,
+          "note": "Rota's melody is romance distilled. The simplicity is heartbreaking.",
+          "videoId": "GtmW0BfKpA8"
+        },
+        {
+          "title": "The Godfather Waltz",
+          "artist": "Nino Rota",
+          "album": "The Godfather OST",
+          "year": 1972,
+          "note": "A gentle waltz for a family of killers. Rota's irony is devastating.",
+          "videoId": "LaI5jYU-sPw"
+        }
+      ]
+    },
+    {
+      "title": "Modern Minimalists",
+      "description": "Contemporary film composers who do more with less.",
+      "flow": "These composers strip film music to essentials — a few instruments, repeating patterns, and devastating emotional impact.",
+      "songs": [
+        {
+          "title": "On the Nature of Daylight",
+          "artist": "Max Richter",
+          "album": "The Blue Notebooks",
+          "year": 2004,
+          "note": "Used in Arrival's most emotional scenes. Richter's strings create an ache that never resolves.",
+          "videoId": "BuQ1ZPFZb78"
+        },
+        {
+          "title": "November",
+          "artist": "Max Richter",
+          "album": "Memoryhouse",
+          "year": 2002,
+          "note": "Richter's early work. Piano and strings in conversation about loss.",
+          "videoId": "jldkDrXbaOQ"
+        },
+        {
+          "title": "The Leftovers Main Theme",
+          "artist": "Max Richter",
+          "album": "The Leftovers OST",
+          "year": 2014,
+          "note": "Departure — piano and emptiness. Richter scores the unimaginable with quiet devastation.",
+          "videoId": "Ll32qRrngmg"
+        },
+        {
+          "title": "Summer 78",
+          "artist": "Yann Tiersen",
+          "album": "Amélie OST",
+          "year": 2001,
+          "note": "Tiersen's accordion and piano paint Montmartre in golden light.",
+          "videoId": "_v2GHXZozuo"
+        },
+        {
+          "title": "La Valse d'Amélie",
+          "artist": "Yann Tiersen",
+          "album": "Amélie OST",
+          "year": 2001,
+          "note": "A waltz for a shy girl who changes other people's lives. Whimsical and deeply human.",
+          "videoId": "uj9BihmugmI"
+        },
+        {
+          "title": "Arrival of the Birds",
+          "artist": "The Cinematic Orchestra",
+          "album": "The Crimson Wing OST",
+          "year": 2008,
+          "note": "Originally for a nature documentary. The strings build to something transcendent.",
+          "videoId": "ppnFXjAvdnk"
+        },
+        {
+          "title": "Time",
+          "artist": "Hans Zimmer",
+          "album": "Inception OST",
+          "year": 2010,
+          "note": "The final note. Zimmer's most copied piece — because nothing else captures that bittersweet enormity.",
+          "videoId": "c56t7upa8Bk"
+        },
+        {
+          "title": "Where Is My Mind",
+          "artist": "Maxence Cyrin",
+          "album": "Novö Piano",
+          "year": 2009,
+          "note": "The Pixies' anthem as solo piano. Cyrin's arrangement is hauntingly beautiful.",
+          "videoId": "A4ZK0vt8GQU"
+        },
+        {
+          "title": "An Ending (Ascent)",
+          "artist": "Brian Eno",
+          "album": "Apollo: Atmospheres and Soundtracks",
+          "year": 1983,
+          "note": "Eno scored the Moon landing. This piece makes silence sound like hope.",
+          "videoId": "OlaTeXX3uH8"
+        },
+        {
+          "title": "Palladio",
+          "artist": "Karl Jenkins",
+          "album": "Diamond Music",
+          "year": 1996,
+          "note": "You've heard it in a hundred commercials. Jenkins' driving strings are relentless and exhilarating.",
+          "videoId": "f6pOLBqthd4"
+        }
+      ]
+    }
+  ]
+}

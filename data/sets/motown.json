@@ -1,0 +1,776 @@
+{
+  "category": "Motown",
+  "slug": "motown",
+  "sets": [
+    {
+      "title": "Hitsville USA",
+      "description": "The assembly line of hits — Motown's greatest singles.",
+      "flow": "Opens with the most joyful sounds ever committed to tape and maintains that energy throughout. These songs define American popular music.",
+      "songs": [
+        {
+          "title": "My Girl",
+          "artist": "The Temptations",
+          "album": "The Temptations Sing Smokey",
+          "year": 1965,
+          "note": "Smokey Robinson wrote perfection. David Ruffin's warm tenor over that iconic bass line."
+        },
+        {
+          "title": "I Heard It Through the Grapevine",
+          "artist": "Marvin Gaye",
+          "album": "In the Groove",
+          "year": 1968,
+          "note": "Motown's biggest-selling single. The paranoia in Marvin's voice over that electric piano tremolo is riveting."
+        },
+        {
+          "title": "Stop! In the Name of Love",
+          "artist": "The Supremes",
+          "album": "More Hits by The Supremes",
+          "year": 1965,
+          "note": "Holland-Dozier-Holland's songwriting machine at peak output. Diana Ross commands every syllable."
+        },
+        {
+          "title": "Ain't No Mountain High Enough",
+          "artist": "Marvin Gaye & Tammi Terrell",
+          "album": "United",
+          "year": 1967,
+          "note": "Ashford & Simpson's duet is pure uplift. The call and response is exhilarating."
+        },
+        {
+          "title": "I Want You Back",
+          "artist": "The Jackson 5",
+          "album": "Diana Ross Presents The Jackson 5",
+          "year": 1969,
+          "note": "Michael at 11, already the greatest performer of his generation. That bass line is Motown's funkiest."
+        },
+        {
+          "title": "Dancing in the Street",
+          "artist": "Martha and the Vandellas",
+          "album": "Dance Party",
+          "year": 1964,
+          "note": "Martha Reeves' voice is a force of nature. This could start a party — or a revolution."
+        },
+        {
+          "title": "Reach Out I'll Be There",
+          "artist": "Four Tops",
+          "album": "Reach Out",
+          "year": 1966,
+          "note": "Levi Stubbs at maximum intensity. The arrangement builds to an almost unbearable climax."
+        },
+        {
+          "title": "You Can't Hurry Love",
+          "artist": "The Supremes",
+          "album": "The Supremes A' Go-Go",
+          "year": 1966,
+          "note": "That shuffling bass and tambourine — the Motown rhythm section at its most infectious."
+        },
+        {
+          "title": "Signed Sealed Delivered",
+          "artist": "Stevie Wonder",
+          "album": "Signed, Sealed & Delivered",
+          "year": 1970,
+          "note": "Young Stevie bursting with energy. The horn arrangement punches with joy."
+        },
+        {
+          "title": "ABC",
+          "artist": "The Jackson 5",
+          "album": "ABC",
+          "year": 1970,
+          "note": "Simple as 1-2-3. The Jackson 5's youthful energy is irresistible."
+        }
+      ]
+    },
+    {
+      "title": "Smokey's Touch",
+      "description": "Smokey Robinson — the poet laureate of Motown.",
+      "flow": "Smokey's falsetto and his gift for lyrics made him Motown's most complete artist. Each song is a miniature masterpiece of wordplay and emotion.",
+      "songs": [
+        {
+          "title": "Tracks of My Tears",
+          "artist": "Smokey Robinson & The Miracles",
+          "album": "Going to a Go-Go",
+          "year": 1965,
+          "note": "One of the most perfect pop songs ever written. The imagery is devastating — smiles that hide crying."
+        },
+        {
+          "title": "Ooo Baby Baby",
+          "artist": "Smokey Robinson & The Miracles",
+          "album": "Going to a Go-Go",
+          "year": 1965,
+          "note": "Smokey's falsetto at its most vulnerable. The melody is as simple and beautiful as a lullaby."
+        },
+        {
+          "title": "My Girl",
+          "artist": "The Temptations",
+          "album": "The Temptations Sing Smokey",
+          "year": 1965,
+          "note": "Smokey wrote it for the Temptations. The ascending bass line and strings are his architectural signature."
+        },
+        {
+          "title": "The Way You Do the Things You Do",
+          "artist": "The Temptations",
+          "album": "Meet The Temptations",
+          "year": 1964,
+          "note": "Smokey's wordplay is dazzling — an entire song built on compliment metaphors."
+        },
+        {
+          "title": "Shop Around",
+          "artist": "Smokey Robinson & The Miracles",
+          "album": "Hi... We're the Miracles",
+          "year": 1960,
+          "note": "Motown's first million-seller. Berry Gordy re-recorded it at 3 AM when the first version wasn't right."
+        },
+        {
+          "title": "You've Really Got a Hold on Me",
+          "artist": "Smokey Robinson & The Miracles",
+          "album": "The Fabulous Miracles",
+          "year": 1962,
+          "note": "The Beatles covered it. Lennon loved Smokey's writing — and this song shows why."
+        },
+        {
+          "title": "Being with You",
+          "artist": "Smokey Robinson",
+          "album": "Being with You",
+          "year": 1981,
+          "note": "Smokey's solo comeback hit. The warmth of his voice hadn't diminished one degree."
+        },
+        {
+          "title": "Cruisin'",
+          "artist": "Smokey Robinson",
+          "album": "Where There's Smoke...",
+          "year": 1979,
+          "note": "The quiet storm begins here. Smokey's falsetto over a gentle groove — pure seduction."
+        },
+        {
+          "title": "I Second That Emotion",
+          "artist": "Smokey Robinson & The Miracles",
+          "album": "Greatest Hits Vol. 2",
+          "year": 1967,
+          "note": "The title is a pun on 'second the motion.' Smokey's wordplay never stops delighting."
+        },
+        {
+          "title": "My Guy",
+          "artist": "Mary Wells",
+          "album": "Mary Wells Sings My Guy",
+          "year": 1964,
+          "note": "Smokey wrote it, Mary Wells made it immortal. The loyalty anthem of the Motown era."
+        }
+      ]
+    },
+    {
+      "title": "Temptations Rising",
+      "description": "The Temptations — from smooth harmonies to psychedelic soul.",
+      "flow": "Traces the Temps' evolution from romantic ballads through Norman Whitfield's psychedelic productions. Five voices, one incredible journey.",
+      "songs": [
+        {
+          "title": "My Girl",
+          "artist": "The Temptations",
+          "album": "The Temptations Sing Smokey",
+          "year": 1965,
+          "note": "David Ruffin's voice is pure warmth. The definitive Motown moment."
+        },
+        {
+          "title": "Ain't Too Proud to Beg",
+          "artist": "The Temptations",
+          "album": "Gettin' Ready",
+          "year": 1966,
+          "note": "Ruffin's raw pleading over a driving beat. The desperation is thrilling."
+        },
+        {
+          "title": "I Wish It Would Rain",
+          "artist": "The Temptations",
+          "album": "Wish It Would Rain",
+          "year": 1968,
+          "note": "Ruffin's last great Temptations performance. He sings about heartbreak in the rain. Devastating."
+        },
+        {
+          "title": "Just My Imagination",
+          "artist": "The Temptations",
+          "album": "Sky's the Limit",
+          "year": 1971,
+          "note": "Eddie Kendricks' falsetto floats over Norman Whitfield's dreamy production. Bittersweet perfection."
+        },
+        {
+          "title": "Cloud Nine",
+          "artist": "The Temptations",
+          "album": "Cloud Nine",
+          "year": 1969,
+          "note": "Norman Whitfield's psychedelic revolution. The Temps go from suits to dashikis."
+        },
+        {
+          "title": "I Can't Get Next to You",
+          "artist": "The Temptations",
+          "album": "Puzzle People",
+          "year": 1969,
+          "note": "Funky, energetic, with each member taking a verse. The five voices complement each other perfectly."
+        },
+        {
+          "title": "Runaway Child, Running Wild",
+          "artist": "The Temptations",
+          "album": "Cloud Nine",
+          "year": 1969,
+          "note": "Nine minutes of psychedelic soul storytelling. Whitfield's most ambitious production."
+        },
+        {
+          "title": "Ball of Confusion",
+          "artist": "The Temptations",
+          "album": "Greatest Hits II",
+          "year": 1970,
+          "note": "Social commentary over swirling production. 'That's what the world is today.' Still true."
+        },
+        {
+          "title": "Papa Was a Rollin' Stone",
+          "artist": "The Temptations",
+          "album": "All Directions",
+          "year": 1972,
+          "note": "Seven minutes of instrumental intro before the vocals. The bass line is hypnotic and ominous."
+        },
+        {
+          "title": "The Way You Do the Things You Do",
+          "artist": "The Temptations",
+          "album": "Meet The Temptations",
+          "year": 1964,
+          "note": "Returns to the beginning — when everything was simpler and the harmonies were all that mattered."
+        }
+      ]
+    },
+    {
+      "title": "Stevie's Evolution",
+      "description": "Stevie Wonder's Motown years — from child prodigy to artistic revolutionary.",
+      "flow": "Little Stevie becomes Stevie Wonder. The transformation from teen pop star to musical genius is one of the greatest stories in music.",
+      "songs": [
+        {
+          "title": "Fingertips Part 2",
+          "artist": "Little Stevie Wonder",
+          "album": "Recorded Live: The 12 Year Old Genius",
+          "year": 1963,
+          "note": "A 12-year-old harmonica prodigy bringing down the house. The energy is nuclear."
+        },
+        {
+          "title": "Uptight (Everything's Alright)",
+          "artist": "Stevie Wonder",
+          "album": "Up-Tight",
+          "year": 1966,
+          "note": "Stevie's first self-written hit. The Motown machine meets teen genius."
+        },
+        {
+          "title": "For Once in My Life",
+          "artist": "Stevie Wonder",
+          "album": "For Once in My Life",
+          "year": 1968,
+          "note": "The arrangement builds and builds. Stevie's vocal power is already extraordinary."
+        },
+        {
+          "title": "My Cherie Amour",
+          "artist": "Stevie Wonder",
+          "album": "My Cherie Amour",
+          "year": 1969,
+          "note": "Written for a high school crush. The melody is as sweet as the sentiment."
+        },
+        {
+          "title": "Signed Sealed Delivered",
+          "artist": "Stevie Wonder",
+          "album": "Signed, Sealed & Delivered",
+          "year": 1970,
+          "note": "Stevie starts producing himself. The confidence and energy are contagious."
+        },
+        {
+          "title": "Superstition",
+          "artist": "Stevie Wonder",
+          "album": "Talking Book",
+          "year": 1972,
+          "note": "The clavinet riff heard round the world. Stevie plays every instrument. Total control."
+        },
+        {
+          "title": "You Are the Sunshine of My Life",
+          "artist": "Stevie Wonder",
+          "album": "Talking Book",
+          "year": 1973,
+          "note": "Pop perfection. Fun fact: the first verse isn't even Stevie — it's backing singers."
+        },
+        {
+          "title": "Living for the City",
+          "artist": "Stevie Wonder",
+          "album": "Innervisions",
+          "year": 1973,
+          "note": "Seven minutes of storytelling genius. The street-scene interlude is cinema for the ears."
+        },
+        {
+          "title": "Sir Duke",
+          "artist": "Stevie Wonder",
+          "album": "Songs in the Key of Life",
+          "year": 1977,
+          "note": "Stevie's tribute to Duke Ellington. That horn line is impossible not to sing along with."
+        },
+        {
+          "title": "As",
+          "artist": "Stevie Wonder",
+          "album": "Songs in the Key of Life",
+          "year": 1976,
+          "note": "An eternal love song that builds for seven minutes. The choral ending approaches the divine."
+        }
+      ]
+    },
+    {
+      "title": "Supremes and Vandellas",
+      "description": "The women of Motown — glamour, power, and unstoppable pop.",
+      "flow": "Diana, Martha, Mary, Gladys — the voices that gave Motown its heart and its hits.",
+      "songs": [
+        {
+          "title": "Baby Love",
+          "artist": "The Supremes",
+          "album": "Where Did Our Love Go",
+          "year": 1964,
+          "note": "Three consecutive #1 hits started here. Diana Ross and HDH's songwriting were unstoppable."
+        },
+        {
+          "title": "Where Did Our Love Go",
+          "artist": "The Supremes",
+          "album": "Where Did Our Love Go",
+          "year": 1964,
+          "note": "The foot stomps and hand claps drive this deceptively simple arrangement."
+        },
+        {
+          "title": "Come See About Me",
+          "artist": "The Supremes",
+          "album": "Where Did Our Love Go",
+          "year": 1964,
+          "note": "The third #1 in a row. HDH had the formula — and the Supremes had the voice."
+        },
+        {
+          "title": "Dancing in the Street",
+          "artist": "Martha and the Vandellas",
+          "album": "Dance Party",
+          "year": 1964,
+          "note": "Martha Reeves deserves more recognition. This song is pure kinetic energy."
+        },
+        {
+          "title": "Heatwave",
+          "artist": "Martha and the Vandellas",
+          "album": "Heat Wave",
+          "year": 1963,
+          "note": "The first time you feel it, you know what a heatwave is. Martha's voice blazes."
+        },
+        {
+          "title": "Nowhere to Run",
+          "artist": "Martha and the Vandellas",
+          "album": "Dance Party",
+          "year": 1965,
+          "note": "Desperate and driving. Martha sounds like she's running and singing at the same time."
+        },
+        {
+          "title": "I Hear a Symphony",
+          "artist": "The Supremes",
+          "album": "I Hear a Symphony",
+          "year": 1965,
+          "note": "Lush strings and Diana's sweet vocal. Motown's pop ambitions fully realized."
+        },
+        {
+          "title": "My World Is Empty Without You",
+          "artist": "The Supremes",
+          "album": "I Hear a Symphony",
+          "year": 1966,
+          "note": "The harpsichord intro is unexpected. HDH pushing the Motown formula into new territory."
+        },
+        {
+          "title": "I Can't Help Myself",
+          "artist": "Four Tops",
+          "album": "Four Tops Second Album",
+          "year": 1965,
+          "note": "Sugar pie honey bunch. Levi Stubbs' exuberance over that driving rhythm."
+        },
+        {
+          "title": "Neither One of Us",
+          "artist": "Gladys Knight & The Pips",
+          "album": "Neither One of Us",
+          "year": 1973,
+          "note": "Gladys Knight was Motown's secret weapon. This breakup ballad is devastating in her hands."
+        }
+      ]
+    },
+    {
+      "title": "Marvin's Journey",
+      "description": "Marvin Gaye — from romantic crooner to social prophet.",
+      "flow": "No artist had a more dramatic evolution at Motown. These tracks trace Marvin from pop idol to revolutionary artist.",
+      "songs": [
+        {
+          "title": "How Sweet It Is (To Be Loved by You)",
+          "artist": "Marvin Gaye",
+          "album": "How Sweet It Is!",
+          "year": 1964,
+          "note": "Holland-Dozier-Holland at their warmest. Marvin's charm is effortless."
+        },
+        {
+          "title": "I Heard It Through the Grapevine",
+          "artist": "Marvin Gaye",
+          "album": "In the Groove",
+          "year": 1968,
+          "note": "The darkest, most dramatic Motown single. That tremolo sets the mood for Marvin's paranoia."
+        },
+        {
+          "title": "Ain't No Mountain High Enough",
+          "artist": "Marvin Gaye & Tammi Terrell",
+          "album": "United",
+          "year": 1967,
+          "note": "With Tammi — their chemistry was magic. She collapsed in his arms onstage. He never got over it."
+        },
+        {
+          "title": "Ain't Nothing Like the Real Thing",
+          "artist": "Marvin Gaye & Tammi Terrell",
+          "album": "You're All I Need",
+          "year": 1968,
+          "note": "The last great Marvin & Tammi duet before her illness. The title says it all."
+        },
+        {
+          "title": "What's Going On",
+          "artist": "Marvin Gaye",
+          "album": "What's Going On",
+          "year": 1971,
+          "note": "Berry Gordy didn't want to release it. The world disagreed. Music's most important question."
+        },
+        {
+          "title": "Mercy Mercy Me",
+          "artist": "Marvin Gaye",
+          "album": "What's Going On",
+          "year": 1971,
+          "note": "Environmental protest as beautiful music. Marvin was fifty years ahead of his time."
+        },
+        {
+          "title": "Inner City Blues",
+          "artist": "Marvin Gaye",
+          "album": "What's Going On",
+          "year": 1971,
+          "note": "Make me wanna holler. The groove is relaxed but the message is urgent."
+        },
+        {
+          "title": "Let's Get It On",
+          "artist": "Marvin Gaye",
+          "album": "Let's Get It On",
+          "year": 1973,
+          "note": "The most sensual record Motown ever released. Marvin's voice is an instrument of desire."
+        },
+        {
+          "title": "Sexual Healing",
+          "artist": "Marvin Gaye",
+          "album": "Midnight Love",
+          "year": 1982,
+          "note": "Marvin's comeback. That drum machine and his vocal created a new template for R&B."
+        },
+        {
+          "title": "I Want You",
+          "artist": "Marvin Gaye",
+          "album": "I Want You",
+          "year": 1976,
+          "note": "Leon Ware's songwriting and Marvin's voice. Sophisticated, jazzy, deeply romantic."
+        }
+      ]
+    },
+    {
+      "title": "Four Tops Forever",
+      "description": "Levi Stubbs and the Four Tops — raw emotion and unbreakable brotherhood.",
+      "flow": "The same four men for 44 years without a lineup change. That stability produced some of Motown's most emotionally intense music.",
+      "songs": [
+        {
+          "title": "Reach Out I'll Be There",
+          "artist": "Four Tops",
+          "album": "Reach Out",
+          "year": 1966,
+          "note": "Levi Stubbs sings like his life depends on it. The flute intro and building arrangement are masterful."
+        },
+        {
+          "title": "I Can't Help Myself",
+          "artist": "Four Tops",
+          "album": "Four Tops Second Album",
+          "year": 1965,
+          "note": "Sugar pie honey bunch — Levi's voice is pure joy, barely contained."
+        },
+        {
+          "title": "Bernadette",
+          "artist": "Four Tops",
+          "album": "Reach Out",
+          "year": 1967,
+          "note": "The obsession in Levi's voice is alarming and thrilling. James Jamerson's bass line is a masterpiece."
+        },
+        {
+          "title": "Standing in the Shadows of Love",
+          "artist": "Four Tops",
+          "album": "Reach Out",
+          "year": 1966,
+          "note": "Dark and dramatic — a departure from Motown's usual sunshine. The backing vocals are urgent."
+        },
+        {
+          "title": "It's the Same Old Song",
+          "artist": "Four Tops",
+          "album": "Four Tops Second Album",
+          "year": 1965,
+          "note": "HDH literally used the same chords as 'I Can't Help Myself.' Self-referential and brilliant."
+        },
+        {
+          "title": "Baby I Need Your Loving",
+          "artist": "Four Tops",
+          "album": "Four Tops",
+          "year": 1964,
+          "note": "The first hit. Levi's vulnerability cuts through the sophisticated arrangement."
+        },
+        {
+          "title": "Ask the Lonely",
+          "artist": "Four Tops",
+          "album": "Four Tops Second Album",
+          "year": 1965,
+          "note": "One of Motown's great deep cuts. The arrangement is lush and the vocal is heartfelt."
+        },
+        {
+          "title": "Shake Me, Wake Me",
+          "artist": "Four Tops",
+          "album": "Four Tops Live!",
+          "year": 1966,
+          "note": "Levi at his most desperate. He doesn't sing this — he pleads it."
+        },
+        {
+          "title": "Walk Away Renee",
+          "artist": "Four Tops",
+          "album": "Still Waters Run Deep",
+          "year": 1968,
+          "note": "Originally by The Left Banque. The Tops' version adds Motown's rhythmic power."
+        },
+        {
+          "title": "Ain't No Woman (Like the One I've Got)",
+          "artist": "Four Tops",
+          "album": "Keeper of the Castle",
+          "year": 1973,
+          "note": "Post-Motown but still essential. The smooth production wraps around Levi's devoted vocal."
+        }
+      ]
+    },
+    {
+      "title": "Funk Brothers Grooves",
+      "description": "The unsung musicians behind every Motown hit.",
+      "flow": "Listen for the rhythm section. James Jamerson's bass, Benny Benjamin's drums, Earl Van Dyke's keys — these anonymous musicians created the Sound of Young America.",
+      "songs": [
+        {
+          "title": "I Was Made to Love Her",
+          "artist": "Stevie Wonder",
+          "album": "I Was Made to Love Her",
+          "year": 1967,
+          "note": "Jamerson's bass line is a melody in itself. Listen to it independently and marvel."
+        },
+        {
+          "title": "Bernadette",
+          "artist": "Four Tops",
+          "album": "Reach Out",
+          "year": 1967,
+          "note": "Jamerson plays a completely different song underneath the vocals. His bass is a lead instrument."
+        },
+        {
+          "title": "What Becomes of the Brokenhearted",
+          "artist": "Jimmy Ruffin",
+          "album": "Top Ten",
+          "year": 1966,
+          "note": "The arrangement is a small orchestra. Listen to how many instruments weave together."
+        },
+        {
+          "title": "Papa Was a Rollin' Stone",
+          "artist": "The Temptations",
+          "album": "All Directions",
+          "year": 1972,
+          "note": "The bass line walks for a full minute before any other instrument enters. Pure groove mastery."
+        },
+        {
+          "title": "Cloud Nine",
+          "artist": "The Temptations",
+          "album": "Cloud Nine",
+          "year": 1969,
+          "note": "The Funk Brothers pushed into psychedelic territory. Wah-wah guitar and funky drums."
+        },
+        {
+          "title": "Ain't Too Proud to Beg",
+          "artist": "The Temptations",
+          "album": "Gettin' Ready",
+          "year": 1966,
+          "note": "Listen for Benny Benjamin's tambourine work. It drives the whole track."
+        },
+        {
+          "title": "My World Is Empty Without You",
+          "artist": "The Supremes",
+          "album": "I Hear a Symphony",
+          "year": 1966,
+          "note": "That harpsichord line by Earl Van Dyke — unexpected and perfect."
+        },
+        {
+          "title": "For Once in My Life",
+          "artist": "Stevie Wonder",
+          "album": "For Once in My Life",
+          "year": 1968,
+          "note": "Every Funk Brother is audible and essential. The arrangement is a Swiss watch."
+        },
+        {
+          "title": "Uptight (Everything's Alright)",
+          "artist": "Stevie Wonder",
+          "album": "Up-Tight",
+          "year": 1966,
+          "note": "The tightest rhythm section in pop music history. Nothing slips, nothing wavers."
+        },
+        {
+          "title": "Heatwave",
+          "artist": "Martha and the Vandellas",
+          "album": "Heat Wave",
+          "year": 1963,
+          "note": "The Funk Brothers at full temperature. That rolling rhythm is their collective heartbeat."
+        }
+      ]
+    },
+    {
+      "title": "Slow Dances",
+      "description": "Motown's romantic ballads — the slow jams that defined love songs.",
+      "flow": "Turn the lights down. These are the songs that played at every school dance, every wedding, every quiet evening. Pure romance.",
+      "songs": [
+        {
+          "title": "My Girl",
+          "artist": "The Temptations",
+          "album": "The Temptations Sing Smokey",
+          "year": 1965,
+          "note": "The ultimate declaration of love. That ascending bass line is a stairway to romantic heaven."
+        },
+        {
+          "title": "Ooo Baby Baby",
+          "artist": "Smokey Robinson & The Miracles",
+          "album": "Going to a Go-Go",
+          "year": 1965,
+          "note": "Smokey's falsetto at its most tender. This is the sound of heartache made beautiful."
+        },
+        {
+          "title": "Just My Imagination",
+          "artist": "The Temptations",
+          "album": "Sky's the Limit",
+          "year": 1971,
+          "note": "Eddie Kendricks daydreams in that ethereal falsetto. The fantasy is so vivid you share it."
+        },
+        {
+          "title": "Ain't Nothing Like the Real Thing",
+          "artist": "Marvin Gaye & Tammi Terrell",
+          "album": "You're All I Need",
+          "year": 1968,
+          "note": "Marvin and Tammi at their most tender. Their voices entwine like held hands."
+        },
+        {
+          "title": "You're All I Need to Get By",
+          "artist": "Marvin Gaye & Tammi Terrell",
+          "album": "You're All I Need",
+          "year": 1968,
+          "note": "Ashford & Simpson's greatest love song. The duet builds to a gospel-inspired climax."
+        },
+        {
+          "title": "Tracks of My Tears",
+          "artist": "Smokey Robinson & The Miracles",
+          "album": "Going to a Go-Go",
+          "year": 1965,
+          "note": "Smiling in public, crying in private. Smokey's lyric is a masterpiece of emotional concealment."
+        },
+        {
+          "title": "If I Were Your Woman",
+          "artist": "Gladys Knight & The Pips",
+          "album": "If I Were Your Woman",
+          "year": 1970,
+          "note": "Gladys Knight's vocal power on a ballad is overwhelming. She out-sings everyone at Motown."
+        },
+        {
+          "title": "Midnight Train to Georgia",
+          "artist": "Gladys Knight & The Pips",
+          "album": "Imagination",
+          "year": 1973,
+          "note": "The Pips' background vocals respond to Gladys like a Greek chorus. Perfect call and response."
+        },
+        {
+          "title": "I'll Be There",
+          "artist": "The Jackson 5",
+          "album": "Third Album",
+          "year": 1970,
+          "note": "Michael and Jermaine together. The warmth and promise in Michael's voice is already remarkable."
+        },
+        {
+          "title": "My Cherie Amour",
+          "artist": "Stevie Wonder",
+          "album": "My Cherie Amour",
+          "year": 1969,
+          "note": "Stevie's sweetest melody. The French title adds an exotic tenderness to a perfect pop song."
+        }
+      ]
+    },
+    {
+      "title": "Jackson Five Fever",
+      "description": "The Jackson family — from Gary, Indiana to the world.",
+      "flow": "Five brothers from the Midwest who conquered the planet. Michael's voice was already supernatural at age 11.",
+      "songs": [
+        {
+          "title": "I Want You Back",
+          "artist": "The Jackson 5",
+          "album": "Diana Ross Presents The Jackson 5",
+          "year": 1969,
+          "note": "The debut that changed everything. Michael at 11 is already a fully formed genius."
+        },
+        {
+          "title": "ABC",
+          "artist": "The Jackson 5",
+          "album": "ABC",
+          "year": 1970,
+          "note": "Knocked the Beatles off #1. The energy is irresistible — pure youthful exuberance."
+        },
+        {
+          "title": "The Love You Save",
+          "artist": "The Jackson 5",
+          "album": "ABC",
+          "year": 1970,
+          "note": "Third consecutive #1. The Motown machine and the Jackson 5's talent were a perfect match."
+        },
+        {
+          "title": "I'll Be There",
+          "artist": "The Jackson 5",
+          "album": "Third Album",
+          "year": 1970,
+          "note": "Michael's first ballad masterpiece. The maturity in that 12-year-old's voice is astonishing."
+        },
+        {
+          "title": "Never Can Say Goodbye",
+          "artist": "The Jackson 5",
+          "album": "Maybe Tomorrow",
+          "year": 1971,
+          "note": "The strings arrangement elevates this into something cinematic. Michael's vocal is heartbreaking."
+        },
+        {
+          "title": "Rockin' Robin",
+          "artist": "Michael Jackson",
+          "album": "Got to Be There",
+          "year": 1972,
+          "note": "Michael's solo debut at Motown. The childhood innocence is genuine and infectious."
+        },
+        {
+          "title": "Ben",
+          "artist": "Michael Jackson",
+          "album": "Ben",
+          "year": 1972,
+          "note": "A love song to a rat. Michael's sincerity makes it one of the sweetest ballads of the 70s."
+        },
+        {
+          "title": "Dancing Machine",
+          "artist": "The Jackson 5",
+          "album": "Get It Together",
+          "year": 1974,
+          "note": "The Jacksons go funky. Michael introduces the robot dance on Soul Train with this song."
+        },
+        {
+          "title": "Got to Be There",
+          "artist": "Michael Jackson",
+          "album": "Got to Be There",
+          "year": 1972,
+          "note": "Michael's vulnerability on this ballad is extraordinary for a 13-year-old."
+        },
+        {
+          "title": "Who's Loving You",
+          "artist": "The Jackson 5",
+          "album": "Diana Ross Presents The Jackson 5",
+          "year": 1969,
+          "note": "Smokey Robinson's song performed by an 11-year-old with more soul than most adults. The Ed Sullivan clip is legendary."
+        }
+      ]
+    }
+  ]
+}

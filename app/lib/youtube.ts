@@ -398,6 +398,52 @@ export async function probeYouTubeQuotaWhenBackoffActive(): Promise<YouTubeQuota
   return quotaProbeInFlight
 }
 
+/**
+ * Cheap API-key check: videos.list with part=id costs 1 credit (vs 100 for search.list).
+ * Always runs, regardless of backoff state. Use this for health checks instead of search.
+ */
+export async function probeYouTubeApiCheap(): Promise<YouTubeQuotaProbeResult> {
+  const apiKey = getApiKey()
+  if (!apiKey) {
+    return { probed: true, googleAvailable: false, clearedBackoff: false, reason: 'no_api_key' }
+  }
+
+  const params = new URLSearchParams({
+    part: 'id',
+    id: YOUTUBE_QUOTA_PROBE_VIDEO_ID,
+    key: apiKey,
+  })
+
+  let res: Response
+  try {
+    res = await fetch(`${YOUTUBE_API_BASE}/videos?${params}`, { signal: AbortSignal.timeout(5000) })
+  } catch {
+    return { probed: true, googleAvailable: false, clearedBackoff: false, reason: 'network_error' }
+  }
+
+  if (res.ok) {
+    if (quotaExceededUntil > 0) {
+      clearYouTubeQuotaBackoff()
+      return { probed: true, googleAvailable: true, clearedBackoff: true, httpStatus: res.status }
+    }
+    return { probed: true, googleAvailable: true, clearedBackoff: false, httpStatus: res.status }
+  }
+
+  if (res.status === 403) {
+    const body = (await res.json().catch(() => null)) as {
+      error?: { errors?: Array<{ reason?: string }> }
+    } | null
+    const reason = body?.error?.errors?.[0]?.reason
+    if (reason === 'quotaExceeded' || reason === 'dailyLimitExceeded') {
+      markQuotaExceeded()
+      return { probed: true, googleAvailable: false, clearedBackoff: false, httpStatus: 403, reason }
+    }
+    return { probed: true, googleAvailable: false, clearedBackoff: false, httpStatus: 403, reason: reason ?? 'forbidden' }
+  }
+
+  return { probed: true, googleAvailable: false, clearedBackoff: false, httpStatus: res.status, reason: `http_${res.status}` }
+}
+
 export function isYouTubeQuotaExceeded(): boolean {
   rollQuotaIfNewDay()
   if (searchesUsed >= YOUTUBE_SEARCH_QUOTA_LIMIT) return true
@@ -490,8 +536,14 @@ export async function resolveYouTubeSuggestion(
 
   if (searchHint) push(searchHint)
 
+  // Limit alternate queries based on remaining quota to conserve searches.
+  const remaining = getYouTubeSearchesRemaining()
+  const maxAlternates = remaining > 350 ? 2 : remaining > 100 ? 1 : 0
+  let altCount = 0
   for (const alt of buildYouTubeSearchAlternates(searchHint, opts)) {
+    if (altCount >= maxAlternates) break
     push(alt)
+    altCount++
   }
 
   for (const q of queries) {

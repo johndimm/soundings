@@ -1,0 +1,800 @@
+{
+  "category": "Modern R&B",
+  "slug": "modern-rnb",
+  "sets": [
+    {
+      "title": "The New Wave",
+      "description": "Frank Ocean, The Weeknd, SZA — R&B's 2010s reinvention.",
+      "flow": "Atmospheric, vulnerable, groundbreaking",
+      "songs": [
+        {
+          "title": "Thinkin Bout You",
+          "artist": "Frank Ocean",
+          "album": "Channel Orange",
+          "year": 2012,
+          "note": "Frank Ocean's falsetto over minimal production. Channel Orange redefined what R&B could be."
+        },
+        {
+          "title": "Nights",
+          "artist": "Frank Ocean",
+          "album": "Blonde",
+          "year": 2016,
+          "note": "The beat switch at 3:30 is one of the most discussed moments in modern music.",
+          "videoId": "Q3Y2DxKXUEU"
+        },
+        {
+          "title": "Self Control",
+          "artist": "Frank Ocean",
+          "album": "Blonde",
+          "year": 2016,
+          "note": "Summer turning to fall. The vocal layering at the end is devastating."
+        },
+        {
+          "title": "Blinding Lights",
+          "artist": "The Weeknd",
+          "album": "After Hours",
+          "year": 2020,
+          "note": "80s synths meet modern R&B darkness. Spent 90 weeks on the Hot 100.",
+          "videoId": "4NRXx6U8ABQ"
+        },
+        {
+          "title": "The Hills",
+          "artist": "The Weeknd",
+          "album": "Beauty Behind the Madness",
+          "year": 2015,
+          "note": "Distorted bass and Abel's falsetto. Dark R&B's commercial peak.",
+          "videoId": "OaX3Q23MQ0E"
+        },
+        {
+          "title": "Love Galore",
+          "artist": "SZA",
+          "album": "Ctrl",
+          "year": 2017,
+          "note": "SZA's vulnerability over Travis Scott production. Ctrl was the album of 2017."
+        },
+        {
+          "title": "Good Days",
+          "artist": "SZA",
+          "album": "Single",
+          "year": 2020,
+          "note": "Jacob Collier's choir harmonies meet SZA's stream-of-consciousness. Modern classic."
+        },
+        {
+          "title": "Redbone",
+          "artist": "Childish Gambino",
+          "album": "Awaken, My Love!",
+          "year": 2016,
+          "note": "Donald Glover channels Funkadelic. Get Out made the opening iconic."
+        },
+        {
+          "title": "Nonstop",
+          "artist": "Drake",
+          "album": "Scorpion",
+          "year": 2018,
+          "note": "Drake's sing-rap style defined a decade of R&B-hip-hop fusion."
+        },
+        {
+          "title": "Best Part",
+          "artist": "Daniel Caesar ft. H.E.R.",
+          "album": "Freudian",
+          "year": 2017,
+          "note": "A duet of pure warmth. Caesar and H.E.R. make love sound effortless.",
+          "videoId": "vBy7FaapGRo"
+        }
+      ]
+    },
+    {
+      "title": "90s Golden Era",
+      "description": "New Jack Swing to neo-soul — the decade that transformed R&B.",
+      "flow": "Smooth, innovative, iconic",
+      "songs": [
+        {
+          "title": "No Diggity",
+          "artist": "Blackstreet",
+          "album": "Another Level",
+          "year": 1996,
+          "note": "Teddy Riley's production is immaculate. Bill Withers sampled into the future.",
+          "videoId": "3KL9mRus19o"
+        },
+        {
+          "title": "Waterfalls",
+          "artist": "TLC",
+          "album": "CrazySexyCool",
+          "year": 1995,
+          "note": "Lisa Left Eye's rap, T-Boz's voice, social commentary. CrazySexyCool sold 23 million."
+        },
+        {
+          "title": "I'll Make Love to You",
+          "artist": "Boyz II Men",
+          "album": "II",
+          "year": 1994,
+          "note": "14 weeks at #1. Babyface produced the most romantic R&B of the decade."
+        },
+        {
+          "title": "Creep",
+          "artist": "TLC",
+          "album": "CrazySexyCool",
+          "year": 1994,
+          "note": "Dallas Austin's production over a subject no one expected from a girl group.",
+          "videoId": "FrLequ6dUdM"
+        },
+        {
+          "title": "Nice & Slow",
+          "artist": "Usher",
+          "album": "My Way",
+          "year": 1998,
+          "note": "Usher at 19 — already the smoothest voice in R&B.",
+          "videoId": "DIpQ4AZSAf8"
+        },
+        {
+          "title": "Return of the Mack",
+          "artist": "Mark Morrison",
+          "album": "Return of the Mack",
+          "year": 1996,
+          "note": "British R&B's greatest anthem. The Mack came back and never left."
+        },
+        {
+          "title": "End of the Road",
+          "artist": "Boyz II Men",
+          "album": "Cooleyhighharmony",
+          "year": 1992,
+          "note": "13 weeks at #1 broke Elvis' record. The harmonies are flawless."
+        },
+        {
+          "title": "Fantasy",
+          "artist": "Mariah Carey",
+          "album": "Daydream",
+          "year": 1995,
+          "note": "The Tom Tom Club sample and ODB's rap verse. Mariah bridged pop and hip-hop."
+        },
+        {
+          "title": "Pony",
+          "artist": "Ginuwine",
+          "album": "Ginuwine...the Bachelor",
+          "year": 1996,
+          "note": "Timbaland's stuttering production launched a whole new sound in R&B."
+        },
+        {
+          "title": "If I Ever Fall in Love",
+          "artist": "Shai",
+          "album": "If I Ever Fall in Love",
+          "year": 1992,
+          "note": "A cappella R&B perfection. The harmonies are church-trained and flawless.",
+          "videoId": "caNRc1ER8p4"
+        }
+      ]
+    },
+    {
+      "title": "Neo-Soul",
+      "description": "D'Angelo, Erykah Badu, Lauryn Hill — when R&B went organic.",
+      "flow": "Warm, analog, deeply grooved",
+      "songs": [
+        {
+          "title": "On & On",
+          "artist": "Erykah Badu",
+          "album": "Baduizm",
+          "year": 1997,
+          "note": "Badu arrived fully formed. The head wrap, the voice, the vibe — neo-soul's genesis."
+        },
+        {
+          "title": "Brown Sugar",
+          "artist": "D'Angelo",
+          "album": "Brown Sugar",
+          "year": 1995,
+          "note": "D'Angelo's debut single. Prince's heir apparent emerged from Richmond, Virginia.",
+          "videoId": "hF7j3ak7fRw"
+        },
+        {
+          "title": "Doo Wop (That Thing)",
+          "artist": "Lauryn Hill",
+          "album": "The Miseducation of Lauryn Hill",
+          "year": 1998,
+          "note": "First hip-hop song to debut at #1. Lauryn Hill was 23 and already a legend."
+        },
+        {
+          "title": "Bag Lady",
+          "artist": "Erykah Badu",
+          "album": "Mama's Gun",
+          "year": 2000,
+          "note": "Badu rapping over a J Dilla beat. The metaphor is perfect — put your bags down.",
+          "videoId": "OqN0jsSeqPo"
+        },
+        {
+          "title": "Untitled (How Does It Feel)",
+          "artist": "D'Angelo",
+          "album": "Voodoo",
+          "year": 2000,
+          "note": "Seven minutes of pure sensuality. D'Angelo's falsetto melts. Prince approved."
+        },
+        {
+          "title": "You Got Me",
+          "artist": "The Roots ft. Erykah Badu",
+          "album": "Things Fall Apart",
+          "year": 1999,
+          "note": "Grammy-winning collaboration. The Roots and Badu together — neo-soul summit.",
+          "videoId": "MJCHeEQV454"
+        },
+        {
+          "title": "Tyrone",
+          "artist": "Erykah Badu",
+          "album": "Live",
+          "year": 1997,
+          "note": "Call Tyrone. The live version is funnier and fiercer than any studio take could be.",
+          "videoId": "YY2-mrsXgMM"
+        },
+        {
+          "title": "Golden",
+          "artist": "Jill Scott",
+          "album": "Beautifully Human",
+          "year": 2004,
+          "note": "Jill Scott's voice is big, warm, and completely free. Philadelphia soul reborn.",
+          "videoId": "4QCXr79Rkcw"
+        },
+        {
+          "title": "So Far to Go",
+          "artist": "J Dilla ft. Common & D'Angelo",
+          "album": "The Shining",
+          "year": 2006,
+          "note": "J Dilla's posthumous masterpiece. His beats breathe like living things."
+        },
+        {
+          "title": "Ex-Factor",
+          "artist": "Lauryn Hill",
+          "album": "The Miseducation of Lauryn Hill",
+          "year": 1998,
+          "note": "The most raw breakup song of the 90s. Hill's voice breaks in real time.",
+          "videoId": "cE-bnWqLqxE"
+        }
+      ]
+    },
+    {
+      "title": "Alternative R&B",
+      "description": "Boundary-pushers who expanded what R&B could sound like.",
+      "flow": "Experimental, moody, genre-defying",
+      "songs": [
+        {
+          "title": "Pyramids",
+          "artist": "Frank Ocean",
+          "album": "Channel Orange",
+          "year": 2012,
+          "note": "A ten-minute epic spanning ancient Egypt to modern strip clubs. The beat switch is legendary."
+        },
+        {
+          "title": "Video Girl",
+          "artist": "FKA twigs",
+          "album": "EP1",
+          "year": 2012,
+          "note": "twigs' debut — alien R&B with classical training and production from Arca.",
+          "videoId": "2jhTiLuGezI"
+        },
+        {
+          "title": "Cellophane",
+          "artist": "FKA twigs",
+          "album": "Magdalene",
+          "year": 2019,
+          "note": "Just voice and piano. twigs strips everything away and what's left is devastating."
+        },
+        {
+          "title": "Earned It",
+          "artist": "The Weeknd",
+          "album": "Beauty Behind the Madness",
+          "year": 2015,
+          "note": "Oscar-nominated cinematic R&B. Abel Tesfaye made dark R&B mainstream."
+        },
+        {
+          "title": "Often",
+          "artist": "The Weeknd",
+          "album": "Beauty Behind the Madness",
+          "year": 2015,
+          "note": "Minimal production, maximum atmosphere. The Weeknd's sonic world is unmistakable."
+        },
+        {
+          "title": "Cranes in the Sky",
+          "artist": "Solange",
+          "album": "A Seat at the Table",
+          "year": 2016,
+          "note": "Solange spent years on this. The result is an art-R&B masterpiece about Black womanhood."
+        },
+        {
+          "title": "Drunk in Love",
+          "artist": "Beyonce",
+          "album": "Beyonce",
+          "year": 2013,
+          "note": "The surprise album dropped at midnight. This track is raw, unpolished Beyonce."
+        },
+        {
+          "title": "In My Room",
+          "artist": "Frank Ocean",
+          "album": "Blonde",
+          "year": 2016,
+          "note": "Bedroom production that sounds like thoughts dissolving. Ocean's most intimate work."
+        },
+        {
+          "title": "Two Weeks",
+          "artist": "FKA twigs",
+          "album": "LP1",
+          "year": 2014,
+          "note": "R&B from another dimension. twigs' voice is processed into something otherworldly."
+        },
+        {
+          "title": "Pretty Wings",
+          "artist": "Maxwell",
+          "album": "BLACKsummers'night",
+          "year": 2009,
+          "note": "Maxwell returned after eight years with this gorgeous falsetto ballad."
+        }
+      ]
+    },
+    {
+      "title": "Slow Jams",
+      "description": "The ballads — classic and modern R&B at its most romantic.",
+      "flow": "Late night, candles, devotion",
+      "songs": [
+        {
+          "title": "Adorn",
+          "artist": "Miguel",
+          "album": "Kaleidoscope Dream",
+          "year": 2012,
+          "note": "Miguel's falsetto and a minimal beat. The simplest, sexiest R&B song of the decade."
+        },
+        {
+          "title": "So Sick",
+          "artist": "Ne-Yo",
+          "album": "In My Own Words",
+          "year": 2006,
+          "note": "Ne-Yo wrote this for someone else first. No one else could have sung it better."
+        },
+        {
+          "title": "Climax",
+          "artist": "Usher",
+          "album": "Looking 4 Myself",
+          "year": 2012,
+          "note": "Diplo produced Usher's most adventurous single. The build never drops — that's the point."
+        },
+        {
+          "title": "Say My Name",
+          "artist": "Destiny's Child",
+          "album": "The Writing's on the Wall",
+          "year": 1999,
+          "note": "Rodney Jerkins' production is a masterclass. Beyonce's first great lead vocal."
+        },
+        {
+          "title": "Nobody",
+          "artist": "Keith Sweat",
+          "album": "Keith Sweat",
+          "year": 1996,
+          "note": "New Jack Swing's smoothest operator. Sweat invented the whisper-singing style."
+        },
+        {
+          "title": "Can We Talk",
+          "artist": "Tevin Campbell",
+          "album": "I'm Ready",
+          "year": 1993,
+          "note": "Tevin was 16 with a voice beyond his years. Babyface produced perfection."
+        },
+        {
+          "title": "The Boy Is Mine",
+          "artist": "Brandy & Monica",
+          "album": "Single",
+          "year": 1998,
+          "note": "The ultimate R&B rivalry duet. 13 weeks at #1 — pop culture moment."
+        },
+        {
+          "title": "I Have Nothing",
+          "artist": "Whitney Houston",
+          "album": "The Bodyguard Soundtrack",
+          "year": 1992,
+          "note": "Whitney's voice at its most powerful. The climactic note is superhuman."
+        },
+        {
+          "title": "We Belong Together",
+          "artist": "Mariah Carey",
+          "album": "The Emancipation of Mimi",
+          "year": 2005,
+          "note": "Mariah's comeback single. 14 weeks at #1. The whistle register returns."
+        },
+        {
+          "title": "Kill Bill",
+          "artist": "SZA",
+          "album": "SOS",
+          "year": 2022,
+          "note": "SZA's biggest hit — pop hooks with dark themes. SOS was 2022's breakout album."
+        }
+      ]
+    },
+    {
+      "title": "Rhythm Nation",
+      "description": "The dance-R&B crossover — when R&B fills the dance floor.",
+      "flow": "Uptempo, body-moving, irresistible",
+      "songs": [
+        {
+          "title": "Crazy in Love",
+          "artist": "Beyonce",
+          "album": "Dangerously in Love",
+          "year": 2003,
+          "note": "The horn sample from the Chi-Lites. Beyonce's solo debut and it was immediately iconic."
+        },
+        {
+          "title": "Single Ladies",
+          "artist": "Beyonce",
+          "album": "I Am... Sasha Fierce",
+          "year": 2008,
+          "note": "The dance, the video, the song. All of it became permanent pop culture.",
+          "videoId": "cT52Q7Frbnk"
+        },
+        {
+          "title": "SexyBack",
+          "artist": "Justin Timberlake",
+          "album": "FutureSex/LoveSounds",
+          "year": 2006,
+          "note": "Timbaland's distorted production. Timberlake went from boy band to R&B auteur."
+        },
+        {
+          "title": "Rock Your Body",
+          "artist": "Justin Timberlake",
+          "album": "Justified",
+          "year": 2003,
+          "note": "The Neptunes produced this. Pharrell and JT together is pop-R&B magic."
+        },
+        {
+          "title": "In Da Club",
+          "artist": "50 Cent",
+          "album": "Get Rich or Die Tryin'",
+          "year": 2003,
+          "note": "Dr. Dre's beat crossed hip-hop into R&B territory. The birthday anthem.",
+          "videoId": "p2B_RVgn0r0"
+        },
+        {
+          "title": "Yeah!",
+          "artist": "Usher ft. Lil Jon & Ludacris",
+          "album": "Confessions",
+          "year": 2004,
+          "note": "Crunk meets R&B. 12 weeks at #1. The defining club song of the 2000s."
+        },
+        {
+          "title": "Umbrella",
+          "artist": "Rihanna",
+          "album": "Good Girl Gone Bad",
+          "year": 2007,
+          "note": "The-Dream and Tricky Stewart. Ella ella ella. Rihanna became a superstar."
+        },
+        {
+          "title": "Don't Start Now",
+          "artist": "Dua Lipa",
+          "album": "Future Nostalgia",
+          "year": 2020,
+          "note": "Disco-R&B for the streaming era. Dua Lipa made retro sound new.",
+          "videoId": "oygrmJFKYZY"
+        },
+        {
+          "title": "Get Lucky",
+          "artist": "Daft Punk ft. Pharrell",
+          "album": "Random Access Memories",
+          "year": 2013,
+          "note": "French robots meet Pharrell and Nile Rodgers. Disco-funk-R&B perfection.",
+          "videoId": "CCHdMIEGaaM"
+        },
+        {
+          "title": "Levitating",
+          "artist": "Dua Lipa",
+          "album": "Future Nostalgia",
+          "year": 2020,
+          "note": "One of the most streamed songs ever. Pure pop-R&B joy.",
+          "videoId": "_pyatNXGrc8"
+        }
+      ]
+    },
+    {
+      "title": "Quiet Storm",
+      "description": "The original smooth R&B format — Smokey Robinson coined the name.",
+      "flow": "Velvet, midnight, timeless",
+      "songs": [
+        {
+          "title": "Let's Stay Together",
+          "artist": "Al Green",
+          "album": "Let's Stay Together",
+          "year": 1972,
+          "note": "Willie Mitchell's production and Al Green's voice. The perfect love song."
+        },
+        {
+          "title": "Sexual Healing",
+          "artist": "Marvin Gaye",
+          "album": "Midnight Love",
+          "year": 1982,
+          "note": "Gaye's comeback single. A drum machine and a voice — that's all you need."
+        },
+        {
+          "title": "Always and Forever",
+          "artist": "Heatwave",
+          "album": "Too Hot to Handle",
+          "year": 1977,
+          "note": "British-American R&B with a Rod Temperton melody. Wedding DJs still depend on this."
+        },
+        {
+          "title": "Cruisin'",
+          "artist": "Smokey Robinson",
+          "album": "Where There's Smoke...",
+          "year": 1979,
+          "note": "Smokey named the Quiet Storm format with his album. This IS the sound.",
+          "videoId": "Gx77P0VH6FA"
+        },
+        {
+          "title": "Golden",
+          "artist": "Jill Scott",
+          "album": "Beautifully Human",
+          "year": 2004,
+          "note": "Philly neo-soul at its brightest. Jill Scott's voice is an embrace.",
+          "videoId": "4QCXr79Rkcw"
+        },
+        {
+          "title": "Ribbon in the Sky",
+          "artist": "Stevie Wonder",
+          "album": "Hotter than July",
+          "year": 1982,
+          "note": "Stevie's most purely romantic composition. The synth melody soars.",
+          "videoId": "0vFyVrz0_F8"
+        },
+        {
+          "title": "Wildflower",
+          "artist": "New Birth",
+          "album": "Birth Day",
+          "year": 1973,
+          "note": "Harvey Fuqua's arrangement. A wedding standard for good reason."
+        },
+        {
+          "title": "Here and Now",
+          "artist": "Luther Vandross",
+          "album": "The Best of Luther Vandross",
+          "year": 1989,
+          "note": "Vandross's voice is the gold standard of R&B balladry. No one sang love better.",
+          "videoId": "2iozIhNDrzQ"
+        },
+        {
+          "title": "A House Is Not a Home",
+          "artist": "Luther Vandross",
+          "album": "Never Too Much",
+          "year": 1981,
+          "note": "Burt Bacharach's song made definitive by Vandross. Eight minutes of vocal mastery."
+        },
+        {
+          "title": "Feel Like Makin' Love",
+          "artist": "Roberta Flack",
+          "album": "Feel Like Makin' Love",
+          "year": 1974,
+          "note": "Flack's voice is controlled fire. The gentlest seduction in soul music."
+        }
+      ]
+    },
+    {
+      "title": "R&B Bridges",
+      "description": "Where R&B crosses into hip-hop, electronic, and pop — the genre-fluid tracks.",
+      "flow": "Boundary-crossing",
+      "songs": [
+        {
+          "title": "No Tears Left to Cry",
+          "artist": "Ariana Grande",
+          "album": "Sweetener",
+          "year": 2018,
+          "note": "Grande's Manchester comeback. The tempo shifts mirror emotional recovery."
+        },
+        {
+          "title": "Hotline Bling",
+          "artist": "Drake",
+          "album": "Views",
+          "year": 2015,
+          "note": "Timmy Thomas' Why Can't We Live Together reimagined. The meme video helped."
+        },
+        {
+          "title": "Formation",
+          "artist": "Beyonce",
+          "album": "Lemonade",
+          "year": 2016,
+          "note": "Beyonce went political. The Super Bowl performance changed pop culture."
+        },
+        {
+          "title": "HUMBLE.",
+          "artist": "Kendrick Lamar",
+          "album": "DAMN.",
+          "year": 2017,
+          "note": "Mike WiLL Made-It's piano and Kendrick's flow. Hip-hop-R&B synergy."
+        },
+        {
+          "title": "In My Feelings",
+          "artist": "Drake",
+          "album": "Scorpion",
+          "year": 2018,
+          "note": "New Orleans bounce meets Toronto melancholy. The dance challenge made it inescapable."
+        },
+        {
+          "title": "Alright",
+          "artist": "Kendrick Lamar",
+          "album": "To Pimp a Butterfly",
+          "year": 2015,
+          "note": "Jazz-funk production from Pharrell. Became a Black Lives Matter anthem."
+        },
+        {
+          "title": "Super Bass",
+          "artist": "Nicki Minaj",
+          "album": "Pink Friday",
+          "year": 2011,
+          "note": "Nicki's crossover from rap to pop-R&B. The hook is permanent earworm."
+        },
+        {
+          "title": "truth hurts",
+          "artist": "Lizzo",
+          "album": "Cuz I Love You",
+          "year": 2019,
+          "note": "Lizzo played flute on a track about self-worth. It went to #1 two years after release."
+        },
+        {
+          "title": "Congratulations",
+          "artist": "Post Malone",
+          "album": "Stoney",
+          "year": 2016,
+          "note": "Genre? Hip-hop? R&B? Pop? Country? Post Malone erased the lines."
+        },
+        {
+          "title": "Peaches",
+          "artist": "Justin Bieber",
+          "album": "Justice",
+          "year": 2021,
+          "note": "Daniel Caesar and Giveon guest. R&B-pop at its smoothest and most effortless."
+        }
+      ]
+    },
+    {
+      "title": "R&B Essentials",
+      "description": "The songs every R&B collection must have — consensus all-time greats.",
+      "flow": "The canon",
+      "songs": [
+        {
+          "title": "No Scrubs",
+          "artist": "TLC",
+          "album": "FanMail",
+          "year": 1999,
+          "note": "She-Faye Hathaway and Tameka 'Tiny' Cottle wrote this. TLC delivered it perfectly."
+        },
+        {
+          "title": "Kiss from a Rose",
+          "artist": "Seal",
+          "album": "Seal II",
+          "year": 1994,
+          "note": "Batman Forever gave it a platform. Seal's voice soars into another dimension."
+        },
+        {
+          "title": "I Will Always Love You",
+          "artist": "Whitney Houston",
+          "album": "The Bodyguard Soundtrack",
+          "year": 1992,
+          "note": "A Dolly Parton song made nuclear by Whitney. The a cappella intro is perfect silence-breaking."
+        },
+        {
+          "title": "Halo",
+          "artist": "Beyonce",
+          "album": "I Am... Sasha Fierce",
+          "year": 2008,
+          "note": "Ryan Tedder's songwriting meets Beyonce's power. Stadium-R&B."
+        },
+        {
+          "title": "If You Don't Know Me by Now",
+          "artist": "Harold Melvin & the Blue Notes",
+          "album": "Harold Melvin & the Blue Notes",
+          "year": 1972,
+          "note": "Teddy Pendergrass singing lead. Philadelphia International Records at its peak."
+        },
+        {
+          "title": "Vision of Love",
+          "artist": "Mariah Carey",
+          "album": "Mariah Carey",
+          "year": 1990,
+          "note": "Mariah's debut. The melisma technique she popularized changed pop singing forever."
+        },
+        {
+          "title": "U Got It Bad",
+          "artist": "Usher",
+          "album": "8701",
+          "year": 2001,
+          "note": "Jermaine Dupri produced Usher's most honest moment. Six weeks at #1."
+        },
+        {
+          "title": "Lose You to Love Me",
+          "artist": "Selena Gomez",
+          "album": "Rare",
+          "year": 2019,
+          "note": "Gomez's first #1. Pop-R&B vulnerability at its most relatable."
+        },
+        {
+          "title": "Dilemma",
+          "artist": "Nelly ft. Kelly Rowland",
+          "album": "Nellyville",
+          "year": 2002,
+          "note": "Patti LaBelle sampled. 10 weeks at #1. The texting-on-a-spreadsheet video is iconic."
+        },
+        {
+          "title": "Sign of the Times",
+          "artist": "Harry Styles",
+          "album": "Harry Styles",
+          "year": 2017,
+          "note": "David Bowie meets Jeff Buckley. Styles proved boy-band alumni could make art."
+        }
+      ]
+    },
+    {
+      "title": "Voices of Now",
+      "description": "The newest generation — artists defining R&B in the 2020s.",
+      "flow": "Fresh, diverse, forward-looking",
+      "songs": [
+        {
+          "title": "Snooze",
+          "artist": "SZA",
+          "album": "SOS",
+          "year": 2022,
+          "note": "SZA's range on SOS proved she's her generation's greatest. The guitar solo is transcendent."
+        },
+        {
+          "title": "Essence",
+          "artist": "Wizkid ft. Tems",
+          "album": "Made in Lagos",
+          "year": 2020,
+          "note": "Afrobeats-R&B fusion that crossed over worldwide. Tems' voice is liquid gold."
+        },
+        {
+          "title": "Free",
+          "artist": "6LACK",
+          "album": "Free 6LACK",
+          "year": 2016,
+          "note": "Atlanta's alternative R&B — minimalist, moody, and deeply personal."
+        },
+        {
+          "title": "Come Through and Chill",
+          "artist": "Miguel",
+          "album": "War & Leisure",
+          "year": 2017,
+          "note": "Miguel's falsetto and J. Cole's verse. Smooth, smart, effortlessly cool."
+        },
+        {
+          "title": "Could've Been",
+          "artist": "H.E.R.",
+          "album": "I Used to Know Her",
+          "year": 2019,
+          "note": "H.E.R. played every instrument. Grammy-winning R&B from a one-woman band."
+        },
+        {
+          "title": "Heartbreak Anniversary",
+          "artist": "Giveon",
+          "album": "Take Time",
+          "year": 2020,
+          "note": "Giveon's baritone is a rare gift in modern R&B. Warm, deep, and aching."
+        },
+        {
+          "title": "Montero",
+          "artist": "Lil Nas X",
+          "album": "Montero",
+          "year": 2021,
+          "note": "Pop, hip-hop, R&B — Lil Nas X refuses every boundary. The video broke the internet."
+        },
+        {
+          "title": "About Damn Time",
+          "artist": "Lizzo",
+          "album": "Special",
+          "year": 2022,
+          "note": "Lizzo's disco-R&B anthem. Pure joy and self-love. #1 for two weeks."
+        },
+        {
+          "title": "Last Last",
+          "artist": "Burna Boy",
+          "album": "Love, Damini",
+          "year": 2022,
+          "note": "Nigerian Afro-fusion R&B sampling Toni Braxton. Global South meets global pop."
+        },
+        {
+          "title": "Butter",
+          "artist": "BTS",
+          "album": "Single",
+          "year": 2021,
+          "note": "K-pop's biggest act making smooth R&B-pop. 10 weeks at #1."
+        }
+      ]
+    }
+  ]
+}

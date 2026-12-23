@@ -17,6 +17,7 @@ import { normalizeCategoryTree, type CategoryTree } from '@/app/lib/categoryTree
 import SessionPanel, { HistoryEntry } from './SessionPanel'
 import { writeNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
 import PlayerConstellationsEmbed from './PlayerConstellationsEmbed'
+import { SetList, type SetListHandle, type PlayableSong } from './SetList'
 import { queueNewChannelFromGraphNode } from '@/app/lib/queueNewChannelFromGraphNode'
 import { queueNewChannelFromTrack } from '@/app/lib/queueNewChannelFromTrack'
 import type { GraphNode } from '@johndimm/constellations/types'
@@ -793,6 +794,7 @@ function trySpotifyRedirect(
 const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
   channels,
   activeChannelId,
+  shuffleChannelIds,
   activeTabRef,
   editingChannelId,
   editingChannelName,
@@ -819,7 +821,8 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
   onRenameChannel: (id: string, name: string) => void
   onFinishRename: () => void
   onCancelRename: () => void
-  onSelectChannel: (id: string) => void
+  onSelectChannel: (id: string, addToShuffle?: boolean) => void
+  shuffleChannelIds: Set<string>
   onStartRename: (id: string, name: string) => void
   onDeleteChannel: (id: string) => void
   onDeleteAllCustomChannels?: () => void
@@ -875,24 +878,43 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
                 autoFocus
               />
             ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  if (isActive) onStartRename(ch.id, ch.name)
-                  else onSelectChannel(ch.id)
-                }}
-                aria-pressed={isActive}
-                aria-current={isActive ? 'true' : undefined}
-                className={`max-w-[240px] rounded-full py-1.5 pl-3.5 text-left text-sm font-semibold transition-colors lg:flex lg:max-w-none lg:w-full lg:items-center lg:rounded-xl lg:py-2 lg:pl-3 ${
-                  deletable ? 'pr-9' : 'pr-3.5'
-                } ${
-                  isActive
-                    ? 'bg-indigo-600 text-white shadow-md ring-2 ring-indigo-400/90 ring-offset-2 ring-offset-black lg:ring-offset-zinc-950'
-                    : 'border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800'
-                }`}
-              >
-                <span className="block truncate">{ch.name}</span>
-              </button>
+              <div className="flex items-center gap-1 lg:w-full">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    onSelectChannel(ch.id, true)
+                  }}
+                  aria-label={`${shuffleChannelIds.has(ch.id) ? 'Remove' : 'Add'} ${ch.name} ${shuffleChannelIds.has(ch.id) ? 'from' : 'to'} mix`}
+                  className={`flex-none flex items-center justify-center w-5 h-5 rounded border transition-colors ${
+                    shuffleChannelIds.has(ch.id) || isActive
+                      ? 'border-indigo-400 bg-indigo-600 text-white'
+                      : 'border-zinc-600 bg-zinc-800 text-transparent hover:border-zinc-400'
+                  }`}
+                >
+                  <span className="text-xs leading-none">✓</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (isActive) onStartRename(ch.id, ch.name)
+                    else onSelectChannel(ch.id, false)
+                  }}
+                  aria-pressed={isActive}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`min-w-0 flex-1 rounded-full py-1.5 pl-2.5 text-left text-sm font-semibold transition-colors lg:flex lg:items-center lg:rounded-xl lg:py-2 lg:pl-2.5 ${
+                    deletable ? 'pr-9' : 'pr-3.5'
+                  } ${
+                    isActive || shuffleChannelIds.has(ch.id)
+                      ? 'bg-indigo-600 text-white shadow-md'
+                      : 'border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800'
+                  }`}
+                >
+                  <span className="block truncate">
+                    {ch.name}
+                  </span>
+                </button>
+              </div>
             )}
             {deletable && (
               <button
@@ -1066,6 +1088,9 @@ export default function PlayerClient({
   const [playerRouteGeneration, setPlayerRouteGeneration] = useState(0)
   /** Bumps when user presses Next (etc.) so the play effect re-runs even if the next track has the same URI as before. */
   const [playGeneration, setPlayGeneration] = useState(0)
+  const [songConfirmed, setSongConfirmed] = useState(true)
+  const consecutiveFailsRef = useRef(0)
+  const [ytThrottled, setYtThrottled] = useState(false)
   /** Resume offset passed to YoutubePlayer when returning to a channel mid-track */
   const [youtubeStartAtMs, setYoutubeStartAtMs] = useState(0)
   /** LLM suggestions not yet looked up on Spotify — resolved one-at-a-time when filling Up Next or starting playback. */
@@ -1074,6 +1099,7 @@ export default function PlayerClient({
   const [channels, setChannels] = useState<Channel[]>([])
   const [mounted, setMounted] = useState(false)
   const [activeChannelId, setActiveChannelId] = useState<string>('')
+  const [shuffleChannelIds, setShuffleChannelIds] = useState<Set<string>>(new Set())
   const [editingChannelId, setEditingChannelId] = useState<string | null>(null)
   const [editingChannelName, setEditingChannelName] = useState('')
   const [channelSearchText, setChannelSearchText] = useState('')
@@ -1139,6 +1165,7 @@ export default function PlayerClient({
   }
   const playerRef = useRef<SpotifyPlayer | null>(null)
   const youtubePlayerRef = useRef<YoutubePlayerHandle | null>(null)
+  const setListRef = useRef<SetListHandle | null>(null)
   /** Album panel for `auto 100%` width vs intrinsic — skip `albumPan` when the art already fits horizontally. */
   const albumPanelRef = useRef<HTMLDivElement | null>(null)
   /** Bumps on `fullscreenchange` so in-panel career controls stay in sync with element fullscreen. */
@@ -1519,9 +1546,7 @@ export default function PlayerClient({
 
     const nextSource = youtubeOnly
       ? 'youtube'
-      : accessTokenRef.current
-        ? 'spotify'
-        : (ch.source ?? readSettingsSource())
+      : (ch.source ?? readSettingsSource())
     setSource(nextSource)
     sourceRef.current = nextSource
 
@@ -2482,6 +2507,23 @@ export default function PlayerClient({
     sourceRef.current = source
   }, [source])
 
+  // Clear mismatched tracks when the playback source changes (e.g. switching from Spotify to YouTube in settings).
+  const prevSourceRef = useRef(source)
+  useEffect(() => {
+    if (prevSourceRef.current === source) return
+    prevSourceRef.current = source
+    const cur = currentCardRef.current
+    if (cur && (cur.track.source as string) !== source) {
+      console.info(`[soundings] source changed to ${source}, clearing stale ${cur.track.source} track`)
+      setCurrentCard(null)
+      currentCardRef.current = null
+      setQueue([])
+      queueRef.current = []
+      setSuggestionBuffer([])
+      suggestionBufferRef.current = []
+    }
+  }, [source])
+
   useEffect(() => {
     if (isGuideDemo || source !== 'youtube') return
     const syncYtQuota = async () => {
@@ -2592,7 +2634,6 @@ export default function PlayerClient({
           artistText,
           popularity,
           discovery,
-          source,
         })
       )
     } catch {}
@@ -2606,18 +2647,31 @@ export default function PlayerClient({
     artistText,
     popularity,
     discovery,
-    source,
     isGuideDemo,
     settingsHydrated,
   ])
 
-  /** Persistent player stays mounted across routes — re-read LLM choice from Settings. */
+  /** Persistent player stays mounted across routes — re-read LLM choice and source from Settings, clear expired cooldowns. */
   useEffect(() => {
     if (isGuideDemo) return
     const p = readStoredProvider()
     setProvider(p)
     providerRef.current = p
-  }, [pathname, isGuideDemo])
+    if (!youtubeOnly) {
+      const s = readSettingsSource()
+      setSource(s)
+      sourceRef.current = s
+    }
+    const now = Date.now()
+    if (spotifyBackoffUntilRef.current && spotifyBackoffUntilRef.current <= now) {
+      setSpotifyBackoffUntil(null)
+      try { localStorage.removeItem('spotifyRateLimitUntil') } catch {}
+    }
+    if (youtubeBackoffUntilRef.current && youtubeBackoffUntilRef.current <= now) {
+      setYoutubeBackoffUntil(null)
+      try { localStorage.removeItem('youtubeRateLimitUntil') } catch {}
+    }
+  }, [pathname, isGuideDemo, youtubeOnly])
 
   useEffect(() => {
     if (isGuideDemo) return
@@ -2625,10 +2679,24 @@ export default function PlayerClient({
       const p = readStoredProvider()
       setProvider(p)
       providerRef.current = p
+      if (!youtubeOnly) {
+        const s = readSettingsSource()
+        setSource(s)
+        sourceRef.current = s
+      }
+      const now = Date.now()
+      if (spotifyBackoffUntilRef.current && spotifyBackoffUntilRef.current <= now) {
+        setSpotifyBackoffUntil(null)
+        try { localStorage.removeItem('spotifyRateLimitUntil') } catch {}
+      }
+      if (youtubeBackoffUntilRef.current && youtubeBackoffUntilRef.current <= now) {
+        setYoutubeBackoffUntil(null)
+        try { localStorage.removeItem('youtubeRateLimitUntil') } catch {}
+      }
     }
     window.addEventListener('focus', onFocus)
     return () => window.removeEventListener('focus', onFocus)
-  }, [isGuideDemo])
+  }, [isGuideDemo, youtubeOnly])
 
   // Load settings from localStorage after mount (safe: avoids SSR/client hydration mismatch)
   useEffect(() => {
@@ -2652,11 +2720,8 @@ export default function PlayerClient({
     providerRef.current = storedProvider
     const fresh = applyFreshLoginIfNeeded()
     let hydratedSource: PlaybackSource = youtubeOnly ? 'youtube' : readSettingsSource()
-    // Spotify session wins over stale `source: youtube` in localStorage (e.g. hub opened /player without ?spotify_login=1).
-    if (!youtubeOnly && initialAccessToken) {
-      if (fresh === 'youtube') hydratedSource = 'youtube'
-      else hydratedSource = 'spotify'
-    } else if (fresh === 'spotify' || fresh === 'youtube') {
+    // Only override the stored source on a fresh login redirect — not on every page load.
+    if (fresh === 'spotify' || fresh === 'youtube') {
       hydratedSource = fresh
     }
     setSource(hydratedSource)
@@ -2678,12 +2743,14 @@ export default function PlayerClient({
         if (spStored) {
           const until = Number(spStored)
           if (until > Date.now()) setSpotifyBackoffUntil(until)
+          else localStorage.removeItem('spotifyRateLimitUntil')
         }
       }
       const ytStored = localStorage.getItem('youtubeRateLimitUntil')
       if (ytStored) {
         const until = Number(ytStored)
         if (until > Date.now()) setYoutubeBackoffUntil(until)
+        else localStorage.removeItem('youtubeRateLimitUntil')
       }
     } catch {}
     setSettingsHydrated(true)
@@ -3111,8 +3178,8 @@ export default function PlayerClient({
   // ── Spotify SDK ───────────────────────────────────────────────────────────
   useEffect(() => {
     if (isGuideDemo) return
-    if (youtubeOnly) {
-      console.info('[spotify-sdk] skipping init — youtubeOnly=true')
+    if (youtubeOnly || source === 'youtube') {
+      console.info('[spotify-sdk] skipping init — youtube mode', { youtubeOnly, source })
       return
     }
     if (sdkReadyRef.current) return
@@ -3792,11 +3859,13 @@ export default function PlayerClient({
         })),
       ])
       const pendingSearches = suggestionBufferRef.current.map((s) => s.search).filter(Boolean)
+      const activeChannel = channelsRef.current.find(c => c.id === activeChannelIdRef.current)
       const payload: Record<string, unknown> = {
         sessionHistory: sessionHist,
         priorProfile: profile || undefined,
         provider: providerRef.current,
         notes: buildDjNotes(),
+        channelName: activeChannel?.name || undefined,
         globalNotes: readSettingsGlobalNotes() || undefined,
         heardSkip: heardRecordings.length > 0 ? heardRecordings.length : undefined,
         heardRecent:
@@ -3856,7 +3925,12 @@ export default function PlayerClient({
           performer: s.performer,
         })
       )
-      console.info('fetchSuggestions LLM batch', suggestions.length, suggestions.map(s => s.search))
+      const fromSet = suggestions.filter(s => s.youtubeVideoId)
+      if (fromSet.length > 0) {
+        console.info(`[SET] received ${fromSet.length} pre-resolved songs from set:`, fromSet.map(s => s.search))
+      } else {
+        console.info('fetchSuggestions LLM batch', suggestions.length, suggestions.map(s => s.search))
+      }
       console.info('fetchSuggestions profile field:', data.profile ? data.profile.slice(0, 80) + '…' : '(none)')
       const suggestedArtistsRaw = data.suggestedArtists
       const suggestedArtists = Array.isArray(suggestedArtistsRaw)
@@ -3879,6 +3953,8 @@ export default function PlayerClient({
     }
 
     const attempt = async (row: SongSuggestion, forceTextSearch: boolean): Promise<CardState | null> => {
+      const resolveSource = sourceRef.current ?? DEFAULT_PLAYBACK_SOURCE
+      console.info(`[soundings] resolving song via ${resolveSource}:`, row.search)
       const res = await fetch(resolveUrl, {
         method: 'POST',
         credentials: 'include',
@@ -3888,7 +3964,7 @@ export default function PlayerClient({
           sessionHistory: sessionHistoryRef.current,
           accessToken: accessTokenRef.current,
           forceTextSearch,
-          source: sourceRef.current ?? DEFAULT_PLAYBACK_SOURCE,
+          source: resolveSource,
           youtubeResolveTest: ytResolveTest,
           preferredArtists: artistsRef.current,
         }),
@@ -4187,6 +4263,10 @@ export default function PlayerClient({
       console.info('fetchToBuffer: skipping — career mode active')
       return
     }
+    if (setListRef.current?.hasSet()) {
+      console.info('fetchToBuffer: skipping — set channel uses deck-of-cards playback')
+      return
+    }
     // Mutex: never stack LLM calls (constraint/retry use force:true but must still respect in-flight).
     if (fetchingRef.current || resolvingRef.current) {
       console.info('fetchToBuffer: skipping, fetch or resolve already in flight')
@@ -4234,6 +4314,7 @@ export default function PlayerClient({
       djLlmRetryAfterMsRef.current = 0
     }
     // Constraint path resolves LLM suggestions to tracks on the active source — skip only that source's backoff.
+    // But allow through when the channel has a pre-curated set (those songs arrive with videoIds, no search needed).
     if (onCards && isBackoffActive()) {
       console.info('fetchToBuffer: skipping constraint path,', sourceRef.current, 'backoff (needs resolve)')
       return
@@ -4301,6 +4382,7 @@ export default function PlayerClient({
     })
     const sentHistory = [...getDjContextHistories().sessionHistory]
     const sentProfile = priorProfileRef.current
+    fetchingRef.current = true
     setLoadingQueue(true)
     fetchSuggestions(sentHistory, sentProfile, forceTextSearch, numSongs)
       .then(async ({ suggestions, profile: newProfile }) => {
@@ -4343,6 +4425,8 @@ export default function PlayerClient({
           setSuggestionBuffer(merged)
           if (merged.length > 0) {
             djLlmRetryAfterMsRef.current = 0
+          } else if (suggestions.length === 0) {
+            djLlmRetryAfterMsRef.current = Date.now() + 60_000
           }
           console.info('fetchToBuffer appended suggestions', fresh.length, 'buffer length', merged.length)
           if (merged.length > 0) {
@@ -4424,7 +4508,26 @@ export default function PlayerClient({
       }
       const next = suggestionBufferRef.current[0]
       try {
-        const card = await resolveOneSuggestion(next)
+        // Pre-resolved set songs: skip the resolve round-trip entirely (zero API calls)
+        const preResolved = (sourceRef.current === 'youtube' && next.youtubeVideoId)
+          ? {
+              track: {
+                id: next.youtubeVideoId,
+                videoId: next.youtubeVideoId,
+                source: 'youtube' as const,
+                name: next.search.split(' - ').slice(1).join(' - ') || next.search,
+                artist: next.search.split(' - ')[0] || '',
+                album: '',
+                albumArt: `https://img.youtube.com/vi/${next.youtubeVideoId}/hqdefault.jpg`,
+                durationMs: 0,
+              },
+              reason: next.reason,
+            } as CardState
+          : null
+        if (preResolved) {
+          console.info(DJQ, `[SET] startPlayback pre-resolved: ${next.search} (videoId: ${next.youtubeVideoId})`)
+        }
+        const card = preResolved ?? await resolveOneSuggestion(next)
         if (!card) {
           console.warn(DJQ, 'startPlaybackFromSuggestions: resolve failed; dropping row', next.search.slice(0, 48))
           const rest = suggestionBufferRef.current.slice(1)
@@ -4479,7 +4582,26 @@ export default function PlayerClient({
       }
       const next = suggestionBufferRef.current[0]
       try {
-        const card = await resolveOneSuggestion(next)
+        // Pre-resolved set songs: skip the resolve round-trip entirely (zero API calls)
+        const preResolved = (sourceRef.current === 'youtube' && next.youtubeVideoId)
+          ? {
+              track: {
+                id: next.youtubeVideoId,
+                videoId: next.youtubeVideoId,
+                source: 'youtube' as const,
+                name: next.search.split(' - ').slice(1).join(' - ') || next.search,
+                artist: next.search.split(' - ')[0] || '',
+                album: '',
+                albumArt: `https://img.youtube.com/vi/${next.youtubeVideoId}/hqdefault.jpg`,
+                durationMs: 0,
+              },
+              reason: next.reason,
+            } as CardState
+          : null
+        if (preResolved) {
+          console.info(DJQ, `[SET] using pre-resolved song: ${next.search} (videoId: ${next.youtubeVideoId}) — no YouTube API call`)
+        }
+        const card = preResolved ?? await resolveOneSuggestion(next)
         if (!card) {
           console.warn(DJQ, 'topUpQueueFromSuggestions: resolve failed; dropping row', next.search.slice(0, 48))
           const rest = suggestionBufferRef.current.slice(1)
@@ -4724,6 +4846,12 @@ export default function PlayerClient({
     const buf = suggestionBufferRef.current
     const take = buf.slice(0, maxTake)
     if (take.length === 0) return 'noop'
+
+    // All songs already have videoIds (pre-curated sets) — skip the resolve round-trip entirely.
+    if (take.every(s => s.youtubeVideoId)) {
+      console.info(DJQ, 'promoteDjPendingYouTubeBatch: skipped (all pre-resolved set songs)', take.length)
+      return 'ok'
+    }
 
     console.info(DJQ, 'promoteDjPendingYouTubeBatch: batch request', take.length, 'rows')
     const res = await fetch('/api/next-song', {
@@ -5040,7 +5168,11 @@ export default function PlayerClient({
       }
 
       // Skip only when the CURRENT source's cooldown is active — YouTube quota must not block Spotify.
-      if (isBackoffActive()) {
+      // But allow pre-resolved set songs through (they need no YouTube search).
+      const bufferAllPreResolved = sourceRef.current === 'youtube' &&
+        suggestionBufferRef.current.length > 0 &&
+        suggestionBufferRef.current.every(s => s.youtubeVideoId)
+      if (isBackoffActive() && !bufferAllPreResolved) {
         console.info(DJQ, 'consume: skipped (', sourceRef.current, 'backoff active)', label)
         if (userInitiated) {
           setError(`${sourceRef.current === 'youtube' ? 'YouTube' : 'Spotify'} is rate-limited — try again after the cooldown.`)
@@ -5077,7 +5209,10 @@ export default function PlayerClient({
             break
           }
 
-          if (!promoteDone && (useYoutubeBatch || useSpotifyBatch)) {
+          // Skip the batch-resolve step when every suggestion already has a videoId (set songs).
+          const allPreResolved = useYoutubeBatch &&
+            suggestionBufferRef.current.every(s => s.youtubeVideoId)
+          if (!promoteDone && (useYoutubeBatch || useSpotifyBatch) && !allPreResolved) {
             console.info(
               DJQ,
               useYoutubeBatch
@@ -5230,7 +5365,10 @@ export default function PlayerClient({
           })
           return
         }
-        if (isBackoffActive()) {
+        const autoFillAllPreResolved = sourceRef.current === 'youtube' &&
+          suggestionBufferRef.current.length > 0 &&
+          suggestionBufferRef.current.every(s => s.youtubeVideoId)
+        if (isBackoffActive() && !autoFillAllPreResolved) {
           const u = getBackoffUntil()
           console.info(DJQ, 'auto-fill effect: skip consume (', sourceRef.current, 'backoff); scheduling retry', {
             untilMs: u ?? 0,
@@ -5318,11 +5456,26 @@ export default function PlayerClient({
     fillFromHeardWhenRateLimited,
   ])
 
+  const cardFromSetSong = useCallback((song: PlayableSong): CardState => ({
+    track: {
+      id: song.videoId,
+      videoId: song.videoId,
+      source: 'youtube' as const,
+      name: song.title,
+      artist: song.artist,
+      album: '',
+      albumArt: `https://img.youtube.com/vi/${song.videoId}/hqdefault.jpg`,
+      durationMs: 0,
+    },
+    reason: song.note,
+  }), [])
+
   // ── Advance to next song: record stars, then move on ──
   const advance = useCallback((playedToEnd = false) => {
     const cur = currentCardRef.current
     if (!cur) return
 
+    if (cur.track.videoId) setListRef.current?.markHeardByVideoId(cur.track.videoId)
     pushNavBack(cur)
 
     const userStars = currentStarsRef.current
@@ -5365,7 +5518,20 @@ export default function PlayerClient({
     setPlayGeneration(g => g + 1)
     lastPlayedUriRef.current = null
 
-    // Advance from queue
+    // For set-based channels, pick a random unheard song instead of using the queue
+    const sl = setListRef.current
+    if (sl?.hasSet()) {
+      setSongConfirmed(false)
+      const next = sl.pickNextUnheard()
+      if (next) {
+        const card = cardFromSetSong(next)
+        currentCardRef.current = card
+        setCurrentCard(card)
+        return
+      }
+    }
+
+    // Advance from queue (non-set channels)
     const q = queueRef.current
     if (q.length > 0) {
       const [next, ...rest] = q
@@ -5397,6 +5563,57 @@ export default function PlayerClient({
     advance(playedToEnd)
   }, [advance])
   advanceRef.current = advanceWithFade
+
+  // Skip an unplayable YouTube track without recording it in history/taste profile.
+  const skipUnplayable = useCallback(() => {
+    const cur = currentCardRef.current
+    if (!cur) return
+
+    const sl = setListRef.current
+    consecutiveFailsRef.current += 1
+    console.warn('[player] skipUnplayable:', cur.track.name, '—', cur.track.artist,
+      `(${consecutiveFailsRef.current} consecutive failures)`)
+    lastPlayedUriRef.current = null
+
+    // Mark for session skip so it's not picked again
+    if (cur.track.videoId) sl?.markFailed(cur.track.videoId)
+
+    // After 2 different songs fail, YouTube is throttling all embeds
+    if (consecutiveFailsRef.current >= 2) {
+      console.warn('[player] YouTube is throttling embeds — pausing')
+      setYtThrottled(true)
+      return
+    }
+
+    // For set channels, pick another unheard song after delay
+    if (sl?.hasSet()) {
+      const next = sl.pickNextUnheard()
+      if (next) {
+        setTimeout(() => {
+          const card = cardFromSetSong(next)
+          currentCardRef.current = card
+          setCurrentCard(card)
+          setPlayGeneration(g => g + 1)
+        }, 2000)
+        return
+      }
+    }
+
+    setPlayGeneration(g => g + 1)
+
+    const q = queueRef.current
+    if (q.length > 0) {
+      const [next, ...rest] = q
+      currentCardRef.current = next
+      setCurrentCard(next)
+      setQueue(rest)
+      queueRef.current = rest
+    } else {
+      currentCardRef.current = null
+      setCurrentCard(null)
+    }
+    if (suggestionBufferRef.current.length === 0) fetchToBuffer()
+  }, [fetchToBuffer])
 
   // ── Remove history entries ────────────────────────────────────────────────
   const handleRemoveMultiple = useCallback((indices: number[]) => {
@@ -5690,7 +5907,7 @@ export default function PlayerClient({
     return (
       <div
         data-guide="track-info"
-        className={wrapperClass}
+        className={`${wrapperClass} transition-opacity duration-300 ${songConfirmed ? 'opacity-100' : 'opacity-0'}`}
         onClick={e => e.stopPropagation()}
       >
         {layout === 'overlay' && (
@@ -5923,9 +6140,20 @@ export default function PlayerClient({
                 onRenameChannel={renameChannel}
                 onFinishRename={() => setEditingChannelId(null)}
                 onCancelRename={() => setEditingChannelId(null)}
-                onSelectChannel={id => {
+                shuffleChannelIds={shuffleChannelIds}
+                onSelectChannel={(id, addToShuffle) => {
                   exitCareerMode()
-                  switchChannel(id)
+                  if (addToShuffle) {
+                    setShuffleChannelIds(prev => {
+                      const next = new Set(prev)
+                      if (next.has(id)) next.delete(id)
+                      else next.add(id)
+                      return next
+                    })
+                  } else {
+                    setShuffleChannelIds(new Set())
+                    switchChannel(id)
+                  }
                 }}
                 onStartRename={(id, name) => {
                   setEditingChannelId(id)
@@ -6018,6 +6246,25 @@ export default function PlayerClient({
         {/* Single column — player panel + stars/next + session panel */}
         <div className="flex w-full max-w-[800px] flex-col gap-3">
 
+        {/* YouTube throttle banner */}
+        {ytThrottled && (
+          <div className="rounded-xl bg-amber-900/60 border border-amber-700/50 px-4 py-3 text-sm text-amber-200">
+            <p className="font-semibold">YouTube is temporarily blocking playback</p>
+            <p className="text-amber-300/80 mt-1">Too many embed requests — wait a minute or two, then try again.</p>
+            <button
+              type="button"
+              className="mt-2 rounded-lg bg-amber-700/50 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-600/50 transition-colors"
+              onClick={() => {
+                setYtThrottled(false)
+                consecutiveFailsRef.current = 0
+                setPlayGeneration(g => g + 1)
+              }}
+            >
+              Try again
+            </button>
+          </div>
+        )}
+
         {/* Player panel — full-bleed album art or YouTube player */}
         <div
           ref={albumPanelRef}
@@ -6032,15 +6279,19 @@ export default function PlayerClient({
           {currentCard && (currentCard.track.source as string) === 'youtube' && displayMode === 'tracks' && (
             <div className="absolute inset-0 transition-opacity duration-300">
             <YoutubePlayer
-              key={`${currentCard.track.id}-${playGeneration}`}
               ref={youtubePlayerRef}
               videoId={currentCard.track.id}
+              generation={playGeneration}
               startAtMs={youtubeStartAtMs}
+              albumArt={currentCard.track.albumArt ?? undefined}
+              onPlaybackStarted={() => { setSongConfirmed(true); consecutiveFailsRef.current = 0; setYtThrottled(false) }}
               onEnded={() => {
-                if (autoNextAtEndRef.current) advanceRef.current?.(true)
+                if (autoNextAtEndRef.current || setListRef.current?.hasSet()) advanceRef.current?.(true)
               }}
               onPlayerError={code => {
-                console.warn('[player] YouTube unplayable error (not skipping):', code)
+                const c = currentCardRef.current
+                console.warn('[player] YouTube unplayable error:', code, c?.track.name, '—', c?.track.artist, `(${c?.track.id})`, '— skipping')
+                skipUnplayable()
               }}
             />
             </div>
@@ -6479,7 +6730,6 @@ export default function PlayerClient({
               setCurrentStars(null)
               currentStarsRef.current = null
             }}
-            onCreateChannelFromTrack={openNewChannelFromTrack}
           />
         </div>
 
@@ -6499,6 +6749,33 @@ export default function PlayerClient({
             Channel History
           </Link>
         </div>
+
+        {/* Set song list — browse and play on demand */}
+        <SetList
+          ref={setListRef}
+          channelNames={[
+            channels.find(c => c.id === activeChannelId)?.name,
+            ...Array.from(shuffleChannelIds)
+              .filter(id => id !== activeChannelId)
+              .map(id => channels.find(c => c.id === id)?.name),
+          ].filter((n): n is string => !!n)}
+          onPlaySong={(song) => {
+            const card = cardFromSetSong(song)
+            setCurrentCard(card)
+            currentCardRef.current = card
+            setSongConfirmed(false)
+            setPlayGeneration(g => g + 1)
+            lastPlayedUriRef.current = null
+          }}
+          onAutoPlay={(song) => {
+            const card = cardFromSetSong(song)
+            setCurrentCard(card)
+            currentCardRef.current = card
+            setSongConfirmed(false)
+            setPlayGeneration(g => g + 1)
+            lastPlayedUriRef.current = null
+          }}
+        />
 
         {/* Constellations graph — below queue/up next */}
         <PlayerConstellationsEmbed

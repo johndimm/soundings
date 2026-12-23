@@ -1,0 +1,875 @@
+{
+  "category": "Cool Jazz",
+  "slug": "cool-jazz",
+  "sets": [
+    {
+      "title": "Midnight on the Coast",
+      "description": "Late-night West Coast vibes — relaxed, smoky, intimate.",
+      "flow": "Opens with a whisper and stays low-lit throughout. The energy gently swells around tracks 4-6 with more rhythmic drive before settling back into something tender and reflective to close.",
+      "songs": [
+        {
+          "title": "Moonlight in Vermont",
+          "artist": "Johnny Smith",
+          "album": "Moonlight in Vermont",
+          "year": 1952,
+          "note": "A perfect opener — that guitar tone is like a door opening into a quiet room. No drums, just space and melody.",
+          "videoId": "69fmCGek4Hg"
+        },
+        {
+          "title": "My Funny Valentine",
+          "artist": "Chet Baker",
+          "album": "Chet Baker Sings",
+          "year": 1954,
+          "note": "Chet's vocal slides in naturally from that guitar warmth. Intimate, almost fragile — sets the emotional temperature.",
+          "videoId": "UOEIQKczRPY"
+        },
+        {
+          "title": "Blue in Green",
+          "artist": "Miles Davis",
+          "album": "Kind of Blue",
+          "year": 1959,
+          "note": "The tempo drops even further. Bill Evans' piano chords hang in the air like smoke rings.",
+          "videoId": "TLDflhhdPCg"
+        },
+        {
+          "title": "Line for Lyons",
+          "artist": "Gerry Mulligan Quartet",
+          "album": "Gerry Mulligan Quartet",
+          "year": 1953,
+          "note": "Now the energy lifts just a touch — that pianoless quartet format keeps things open and airy, but the swing is undeniable.",
+          "videoId": "pSOyV1opbM8"
+        },
+        {
+          "title": "Subconscious-Lee",
+          "artist": "Lee Konitz",
+          "album": "Subconscious-Lee",
+          "year": 1955,
+          "note": "Konitz's alto is cool as a mountain stream. The bebop changes are there but everything feels unhurried.",
+          "videoId": "JsknMTc__J8"
+        },
+        {
+          "title": "Bernie's Tune",
+          "artist": "Gerry Mulligan",
+          "album": "Gerry Mulligan Quartet",
+          "year": 1953,
+          "note": "The set's rhythmic peak — a catchy head that swings without pushing. Mulligan and Baker trading lines like old friends.",
+          "videoId": "DvC9lEarW6Y"
+        },
+        {
+          "title": "Alone Together",
+          "artist": "Chet Baker",
+          "album": "Chet Baker Sings",
+          "year": 1954,
+          "note": "Pulling back from that swing into something more searching. The minor key deepens the mood.",
+          "videoId": "zdDhinO58ss"
+        },
+        {
+          "title": "Moon Dreams",
+          "artist": "Miles Davis",
+          "album": "Birth of the Cool",
+          "year": 1950,
+          "note": "Gil Evans' arrangement is like a watercolor — the nonet blends into one shimmering texture.",
+          "videoId": "xLWTnzYjOwY"
+        },
+        {
+          "title": "Goodbye",
+          "artist": "Benny Goodman",
+          "album": "The Famous 1938 Carnegie Hall Jazz Concert",
+          "year": 1938,
+          "note": "A nod to the swing era that made cool jazz possible. Warm and nostalgic.",
+          "videoId": "yQTRlzAIobY"
+        },
+        {
+          "title": "Peace Piece",
+          "artist": "Bill Evans",
+          "album": "Everybody Digs Bill Evans",
+          "year": 1958,
+          "note": "The perfect closer. Evans alone at the piano, those two repeating chords opening into something infinite.",
+          "videoId": "Nv2GgV34qIg"
+        }
+      ]
+    },
+    {
+      "title": "West Coast Afternoons",
+      "description": "Sun-drenched California jazz — bright, melodic, optimistic.",
+      "flow": "Starts breezy and builds through increasingly confident arrangements. The middle section swings hard before cooling into a golden-hour finish.",
+      "songs": [
+        {
+          "title": "Joy Spring",
+          "artist": "Clifford Brown",
+          "album": "Clifford Brown & Max Roach",
+          "year": 1954,
+          "note": "That melody is pure sunshine. Brown's trumpet sings with a warmth that opens everything up.",
+          "videoId": "dnK6OHPQZbA"
+        },
+        {
+          "title": "Isn't It Romantic",
+          "artist": "Chet Baker",
+          "album": "It Could Happen to You",
+          "year": 1958,
+          "note": "Baker picks up the bright mood with a featherlight touch. The brushwork underneath is impeccable.",
+          "videoId": "hzpyEXPRF4I"
+        },
+        {
+          "title": "Lullaby of Birdland",
+          "artist": "George Shearing",
+          "album": "Lullaby of Birdland",
+          "year": 1952,
+          "note": "Shearing's block chords shimmer — that locked-hands piano style is instantly recognizable and deeply satisfying.",
+          "videoId": "7zJnoQiIqDU"
+        },
+        {
+          "title": "Four Brothers",
+          "artist": "Woody Herman Orchestra",
+          "album": "The Thundering Herds",
+          "year": 1947,
+          "note": "The sax section lifts off. Four tenors blending into one cool, swinging machine.",
+          "videoId": "pnQAQdw1gFg"
+        },
+        {
+          "title": "Boplicity",
+          "artist": "Miles Davis",
+          "album": "Birth of the Cool",
+          "year": 1949,
+          "note": "Gil Evans' writing for the nonet is so elegant — every note is placed with care, nothing wasted.",
+          "videoId": "4CviZgC-IfA"
+        },
+        {
+          "title": "Take Five",
+          "artist": "Dave Brubeck Quartet",
+          "album": "Time Out",
+          "year": 1959,
+          "note": "The 5/4 groove you know by heart, but Paul Desmond's solo still surprises every time.",
+          "videoId": "tT9Eh8wNMkw"
+        },
+        {
+          "title": "Opus de Funk",
+          "artist": "Horace Silver",
+          "album": "Horace Silver and the Jazz Messengers",
+          "year": 1954,
+          "note": "Silver brings the funk — a harder edge that keeps the set from floating away.",
+          "videoId": "qorFNS_Rvws"
+        },
+        {
+          "title": "Lotus Blossom",
+          "artist": "Kenny Dorham",
+          "album": "Quiet Kenny",
+          "year": 1959,
+          "note": "Back to tenderness. Dorham's tone is burnished gold against that spare piano accompaniment.",
+          "videoId": "-TwoXLZo6-c"
+        },
+        {
+          "title": "Django",
+          "artist": "Modern Jazz Quartet",
+          "album": "Django",
+          "year": 1956,
+          "note": "MJQ's chamber jazz elegance — Milt Jackson's vibes glow over that stately tempo.",
+          "videoId": "L4ksM27dVfs"
+        },
+        {
+          "title": "Waltz for Debby",
+          "artist": "Bill Evans Trio",
+          "album": "Waltz for Debby",
+          "year": 1961,
+          "note": "A lullaby to end on. Scott LaFaro's bass conversation with Evans is one of the most beautiful things in jazz.",
+          "videoId": "wCINvavqFXk"
+        }
+      ]
+    },
+    {
+      "title": "Smoke and Velvet",
+      "description": "Sultry vocal jazz and intimate instrumentals.",
+      "flow": "Opens with voices and drifts between vocal and instrumental pieces. The mood is consistently warm and close, peaking in emotional intensity around track 7 before a gentle landing.",
+      "songs": [
+        {
+          "title": "Lush Life",
+          "artist": "Johnny Hartman",
+          "album": "John Coltrane and Johnny Hartman",
+          "year": 1963,
+          "note": "Hartman's baritone is velvet against Coltrane's tenor. One of the most beautiful vocal jazz recordings ever made.",
+          "videoId": "sgbLtG8PBv4"
+        },
+        {
+          "title": "The Nearness of You",
+          "artist": "Ella Fitzgerald",
+          "album": "Ella Fitzgerald Sings the George and Ira Gershwin Songbook",
+          "year": 1959,
+          "note": "Ella's reading is so natural it feels like she's in the room with you.",
+          "videoId": "JhaCNIpAnPs"
+        },
+        {
+          "title": "Moonlight Becomes You",
+          "artist": "Paul Desmond",
+          "album": "Desmond Blue",
+          "year": 1962,
+          "note": "Desmond's alto is the instrumental equivalent of Ella's voice — effortless, light, deeply emotional.",
+          "videoId": "jfSiGBO-wtM"
+        },
+        {
+          "title": "But Beautiful",
+          "artist": "Chet Baker",
+          "album": "Chet Baker Sings",
+          "year": 1954,
+          "note": "Baker's voice barely rises above a whisper. The vulnerability is devastating.",
+          "videoId": "2M3XNCMYMKw"
+        },
+        {
+          "title": "In a Sentimental Mood",
+          "artist": "Duke Ellington & John Coltrane",
+          "album": "Duke Ellington & John Coltrane",
+          "year": 1963,
+          "note": "Two giants across generations meeting in the middle. Ellington's piano is so spare, Coltrane so restrained.",
+          "videoId": "sCQfTNOC5aE"
+        },
+        {
+          "title": "Skylark",
+          "artist": "June Christy",
+          "album": "Something Cool",
+          "year": 1954,
+          "note": "Christy's cool vocal style defined West Coast jazz singing. That slight huskiness is irresistible.",
+          "videoId": "pLM-WfqXpBg"
+        },
+        {
+          "title": "Round Midnight",
+          "artist": "Miles Davis",
+          "album": "Round About Midnight",
+          "year": 1957,
+          "note": "The emotional peak — Miles plays Monk's melody with a Harmon mute, and it sounds like 3 AM feels.",
+          "videoId": "Ys9wiGNDCvA"
+        },
+        {
+          "title": "Spring Is Here",
+          "artist": "Bill Evans Trio",
+          "album": "Portrait in Jazz",
+          "year": 1960,
+          "note": "Evans brings it back down gently. The trio breathes together on this.",
+          "videoId": "zhvA0P_qQms"
+        },
+        {
+          "title": "I Fall in Love Too Easily",
+          "artist": "Chet Baker",
+          "album": "Chet Baker Sings",
+          "year": 1954,
+          "note": "Baker again, because no one else sounds this fragile and this sure at the same time.",
+          "videoId": "3zrSoHgAAWo"
+        },
+        {
+          "title": "Everything Happens to Me",
+          "artist": "Chet Baker",
+          "album": "Chet Baker Sings",
+          "year": 1954,
+          "note": "Closes with quiet resignation. The perfect last word after all this tenderness.",
+          "videoId": "BuiQKqC96WY"
+        }
+      ]
+    },
+    {
+      "title": "The Cool School",
+      "description": "The architects of cool — foundational recordings that defined the sound.",
+      "flow": "A historical journey through cool jazz's key moments, ordered to feel like a conversation between the masters rather than a textbook. Energy rises and falls naturally.",
+      "songs": [
+        {
+          "title": "Jeru",
+          "artist": "Miles Davis",
+          "album": "Birth of the Cool",
+          "year": 1949,
+          "note": "Where it all began. Gerry Mulligan's composition for Miles' nonet — the blueprint for a movement.",
+          "videoId": "qH1x4ODEJo4"
+        },
+        {
+          "title": "Godchild",
+          "artist": "Miles Davis",
+          "album": "Birth of the Cool",
+          "year": 1949,
+          "note": "Same sessions, warmer feel. George Wallington's tune swings with a lightness bebop rarely achieved.",
+          "videoId": "rj0W39jVJg8"
+        },
+        {
+          "title": "Conception",
+          "artist": "Stan Getz",
+          "album": "Stan Getz Quartets",
+          "year": 1951,
+          "note": "Getz takes the cool template and runs — his tenor has that pillowy sound that became the West Coast signature.",
+          "videoId": "hmaK2GHS1x4"
+        },
+        {
+          "title": "All the Things You Are",
+          "artist": "Lee Konitz",
+          "album": "Motion",
+          "year": 1961,
+          "note": "Konitz reimagines the standard with his wiry, cerebral alto. Cool jazz as intellectual pursuit.",
+          "videoId": "y6OuYbNxGrw"
+        },
+        {
+          "title": "My Old Flame",
+          "artist": "Stan Getz",
+          "album": "Focus",
+          "year": 1961,
+          "note": "Getz against Eddie Sauter's string arrangements. Lush without being syrupy.",
+          "videoId": "76F4bvPBPBw"
+        },
+        {
+          "title": "Gone with the Wind",
+          "artist": "Dave Brubeck Quartet",
+          "album": "Gone with the Wind",
+          "year": 1959,
+          "note": "Brubeck's left-hand comping and Desmond's floating alto — the definitive piano-sax conversation.",
+          "videoId": "hz_bHc9xCYg"
+        },
+        {
+          "title": "Bag's Groove",
+          "artist": "Modern Jazz Quartet",
+          "album": "MJQ",
+          "year": 1957,
+          "note": "MJQ's take on the blues — formal on the surface, deeply swinging underneath. Milt Jackson never plays a wrong note.",
+          "videoId": "ktJ1TaVWDE8"
+        },
+        {
+          "title": "I Remember You",
+          "artist": "Art Pepper",
+          "album": "Art Pepper Meets the Rhythm Section",
+          "year": 1957,
+          "note": "Pepper with Miles' rhythm section — he's nervous, they're locked in, and the result is electric.",
+          "videoId": "ectKlvl-8L8"
+        },
+        {
+          "title": "My Ideal",
+          "artist": "Chet Baker",
+          "album": "Chet Baker Sings",
+          "year": 1954,
+          "note": "Baker strips everything back to melody and emotion. No fireworks needed.",
+          "videoId": "G_rX_Nm0Ubo"
+        },
+        {
+          "title": "Flamenco Sketches",
+          "artist": "Miles Davis",
+          "album": "Kind of Blue",
+          "year": 1959,
+          "note": "The natural endpoint — each soloist meditates on a few scales. The coolest recording ever made.",
+          "videoId": "nTwp1sgUJrM"
+        }
+      ]
+    },
+    {
+      "title": "Piano Portraits",
+      "description": "The cool jazz piano masters — intimate trio recordings.",
+      "flow": "An evening with the great piano trios. Opens contemplative, builds through some swinging middle ground, and closes in solitude.",
+      "songs": [
+        {
+          "title": "Nardis",
+          "artist": "Bill Evans Trio",
+          "album": "Explorations",
+          "year": 1961,
+          "note": "Miles wrote it, but Evans owns it. The minor-key melody unfolds like a question that doesn't need answering.",
+          "videoId": "XLCTmYdmCkY"
+        },
+        {
+          "title": "My Foolish Heart",
+          "artist": "Bill Evans Trio",
+          "album": "Waltz for Debby",
+          "year": 1961,
+          "note": "The Village Vanguard recording — you can hear the audience, the glasses, the room breathing with the trio.",
+          "videoId": "EpVXH3Vm2wg"
+        },
+        {
+          "title": "Love Letters",
+          "artist": "Ahmad Jamal",
+          "album": "Ahmad Jamal at the Pershing",
+          "year": 1958,
+          "note": "Jamal's use of space influenced Miles Davis. Listen to what he doesn't play.",
+          "videoId": "vxu6UyVJp4s"
+        },
+        {
+          "title": "Poinciana",
+          "artist": "Ahmad Jamal",
+          "album": "Ahmad Jamal at the Pershing",
+          "year": 1958,
+          "note": "That vamp is hypnotic. Jamal builds an entire world from one rhythmic idea.",
+          "videoId": "RAena9F9oSE"
+        },
+        {
+          "title": "Softly as in a Morning Sunrise",
+          "artist": "Modern Jazz Quartet",
+          "album": "European Concert",
+          "year": 1960,
+          "note": "Lewis and Jackson turn a show tune into a meditation. The vibes ring out like bells.",
+          "videoId": "crCxefHCLJA"
+        },
+        {
+          "title": "Peri's Scope",
+          "artist": "Bill Evans Trio",
+          "album": "Portrait in Jazz",
+          "year": 1960,
+          "note": "Evans at his most playful. LaFaro's bass runs are mind-blowing if you listen for them.",
+          "videoId": "K5ksQ5s8qSo"
+        },
+        {
+          "title": "Autumn Leaves",
+          "artist": "Ahmad Jamal",
+          "album": "Ahmad Jamal at the Pershing",
+          "year": 1958,
+          "note": "Everyone's played this tune, but nobody grooves on it like Jamal's trio.",
+          "videoId": "xnW9wNN_IVg"
+        },
+        {
+          "title": "Goodbye Pork Pie Hat",
+          "artist": "Bill Evans",
+          "album": "New Jazz Conceptions",
+          "year": 1956,
+          "note": "Mingus wrote it for Lester Young. Evans plays it like a eulogy — tender and final.",
+          "videoId": "QH9ec8rjECs"
+        },
+        {
+          "title": "Very Early",
+          "artist": "Bill Evans Trio",
+          "album": "Explorations",
+          "year": 1961,
+          "note": "One of Evans' most beautiful originals. The waltz time gives it a floating quality.",
+          "videoId": "dani-n3f_xg"
+        },
+        {
+          "title": "Peace Piece",
+          "artist": "Bill Evans",
+          "album": "Everybody Digs Bill Evans",
+          "year": 1958,
+          "note": "Solo piano, two chords, and infinite possibilities. This is where cool jazz touches the eternal.",
+          "videoId": "Nv2GgV34qIg"
+        }
+      ]
+    },
+    {
+      "title": "Brass and Breeze",
+      "description": "Trumpet and horn-led cool jazz — bright but never harsh.",
+      "flow": "Opens with the warmest brass tones and gradually explores more rhythmically adventurous territory before cooling back down with muted intimacy.",
+      "songs": [
+        {
+          "title": "My Funny Valentine",
+          "artist": "Miles Davis",
+          "album": "Cookin' with the Miles Davis Quintet",
+          "year": 1957,
+          "note": "Miles with the Harmon mute — that thin, vulnerable sound that changed how people heard the trumpet.",
+          "videoId": "OCqZE6oBSsQ"
+        },
+        {
+          "title": "Darn That Dream",
+          "artist": "Miles Davis",
+          "album": "Birth of the Cool",
+          "year": 1950,
+          "note": "Kenny Hagood's vocal with the nonet behind him. Dreamy, unhurried, perfect.",
+          "videoId": "-YGlPjMjiHM"
+        },
+        {
+          "title": "Daahoud",
+          "artist": "Clifford Brown",
+          "album": "A Study in Brown",
+          "year": 1955,
+          "note": "Brown swings harder than anyone here, but his tone stays warm and round. Pure joy.",
+          "videoId": "T5YLzdzkiTM"
+        },
+        {
+          "title": "Jordu",
+          "artist": "Clifford Brown & Max Roach",
+          "album": "Clifford Brown & Max Roach",
+          "year": 1954,
+          "note": "Duke Jordan's tune gets the definitive reading. Brown's solo is a masterclass in melodic construction.",
+          "videoId": "GslhRUBgXNI"
+        },
+        {
+          "title": "Summertime",
+          "artist": "Miles Davis",
+          "album": "Porgy and Bess",
+          "year": 1958,
+          "note": "Gil Evans' orchestration wraps around Miles like a warm fog. Gorgeous.",
+          "videoId": "WR1bOE3Fszo"
+        },
+        {
+          "title": "I Remember Clifford",
+          "artist": "Art Farmer",
+          "album": "Modern Art",
+          "year": 1958,
+          "note": "Benny Golson's tribute played by Farmer, whose flugelhorn has the gentlest sound in jazz.",
+          "videoId": "R9FqeQXRT-Y"
+        },
+        {
+          "title": "Softly As in a Morning Sunrise",
+          "artist": "Art Farmer",
+          "album": "Modern Art",
+          "year": 1958,
+          "note": "Farmer swings gently, Golson's tenor adds a darker shade. Beautiful interplay.",
+          "videoId": "pbUmIOUCcbc"
+        },
+        {
+          "title": "My Ideal",
+          "artist": "Chet Baker",
+          "album": "Chet Baker in New York",
+          "year": 1958,
+          "note": "Baker's lyrical phrasing turns every ballad into a confession.",
+          "videoId": "ccJ0fXel1oU"
+        },
+        {
+          "title": "Stella by Starlight",
+          "artist": "Miles Davis",
+          "album": "My Funny Valentine",
+          "year": 1964,
+          "note": "Live Miles at his most spare and haunting. Each note hangs in the air.",
+          "videoId": "XGx1HvLV_NQ"
+        },
+        {
+          "title": "It Never Entered My Mind",
+          "artist": "Miles Davis",
+          "album": "Workin' with the Miles Davis Quintet",
+          "year": 1956,
+          "note": "Closes with Miles at his most vulnerable. The muted trumpet whispers the melody like a secret.",
+          "videoId": "-Np8PJDGq_A"
+        }
+      ]
+    },
+    {
+      "title": "Saxophones After Dark",
+      "description": "The great cool-toned saxophonists — airy, melodic, unhurried.",
+      "flow": "Alto and tenor voices alternate, creating a conversation between different tonal personalities. Builds from whispered ballads to confident swing and back.",
+      "songs": [
+        {
+          "title": "Desmond Blue",
+          "artist": "Paul Desmond",
+          "album": "Desmond Blue",
+          "year": 1962,
+          "note": "Desmond's tone is like dry champagne — light, bubbly, impossibly elegant. The strings add just enough warmth.",
+          "videoId": "SDl9a5Vsb_0"
+        },
+        {
+          "title": "Body and Soul",
+          "artist": "Stan Getz",
+          "album": "Stan Getz Plays",
+          "year": 1952,
+          "note": "Getz caresses this melody like it might break. That breathy sound is unmistakable.",
+          "videoId": "6QaEB-fgciI"
+        },
+        {
+          "title": "You Go to My Head",
+          "artist": "Art Pepper",
+          "album": "The Art of Pepper",
+          "year": 1957,
+          "note": "Pepper's alto has more bite than Desmond's but the same lyrical gift. He sings through the horn.",
+          "videoId": "D_GKINWJi5M"
+        },
+        {
+          "title": "East of the Sun",
+          "artist": "Paul Desmond",
+          "album": "Paul Desmond Quartet Live",
+          "year": 1975,
+          "note": "Late Desmond, still impossibly cool. The tune floats by like a cloud.",
+          "videoId": "0NNkBbNNz0g"
+        },
+        {
+          "title": "Early Autumn",
+          "artist": "Stan Getz",
+          "album": "The Complete Roost Recordings",
+          "year": 1948,
+          "note": "The solo that made Getz famous — 24 bars with the Woody Herman band that defined cool tenor.",
+          "videoId": "11EZVBIo99Y"
+        },
+        {
+          "title": "Straight, No Chaser",
+          "artist": "Art Pepper",
+          "album": "Art Pepper Meets the Rhythm Section",
+          "year": 1957,
+          "note": "Pepper digs into Monk's blues with Red Garland's trio pushing him. The energy crests here.",
+          "videoId": "sXBMRYZ4Skw"
+        },
+        {
+          "title": "Tangerine",
+          "artist": "Paul Desmond",
+          "album": "Take Ten",
+          "year": 1963,
+          "note": "Back to Desmond's floating world. That bossa-inflected rhythm underneath is pure California.",
+          "videoId": "2mlss3QcdOU"
+        },
+        {
+          "title": "Moonlight in Vermont",
+          "artist": "Stan Getz",
+          "album": "Stan Getz Quartets",
+          "year": 1953,
+          "note": "No drums, just guitar, bass, and that saxophone. Intimate as a whispered conversation.",
+          "videoId": "HuCySPXQiY8"
+        },
+        {
+          "title": "Patricia",
+          "artist": "Art Pepper",
+          "album": "Art Pepper Meets the Rhythm Section",
+          "year": 1957,
+          "note": "Pepper's own tune — flowing, natural, like he's just talking to you through the alto.",
+          "videoId": "zXNpG0w_rks"
+        },
+        {
+          "title": "Here's That Rainy Day",
+          "artist": "Stan Getz",
+          "album": "Sweet Rain",
+          "year": 1967,
+          "note": "Getz at his most tender. The perfect way to let the saxophones fade into the night.",
+          "videoId": "UnNUi3ey-Xc"
+        }
+      ]
+    },
+    {
+      "title": "Birth of Something New",
+      "description": "The transitional recordings — bebop cooling into something else.",
+      "flow": "Traces the evolution from hot bebop to cool detachment. Each track is a little cooler than the last, ending in pure tranquility.",
+      "songs": [
+        {
+          "title": "Anthropology",
+          "artist": "Charlie Parker",
+          "album": "Charlie Parker with Strings",
+          "year": 1950,
+          "note": "Parker with strings — bebop's fiercest voice surrounded by lush arrangements. The bridge between worlds.",
+          "videoId": "AMuItUv9xZc"
+        },
+        {
+          "title": "Donna Lee",
+          "artist": "Miles Davis",
+          "album": "First Miles",
+          "year": 1947,
+          "note": "Young Miles playing bebop, but already you can hear him thinking about space and restraint.",
+          "videoId": "RvK9u_UYL3o"
+        },
+        {
+          "title": "Wow",
+          "artist": "Lennie Tristano",
+          "album": "Crosscurrents",
+          "year": 1949,
+          "note": "Tristano's approach was radical — intricate lines played with absolute emotional control. Cool before cool had a name.",
+          "videoId": "3GSjkYnpvYM"
+        },
+        {
+          "title": "Marshmallow",
+          "artist": "Lennie Tristano",
+          "album": "Crosscurrents",
+          "year": 1949,
+          "note": "Same session, Lee Konitz joins in. Two altos weaving counterpoint that anticipates free jazz by a decade.",
+          "videoId": "a9YkLxy9Ocg"
+        },
+        {
+          "title": "Move",
+          "artist": "Miles Davis",
+          "album": "Birth of the Cool",
+          "year": 1949,
+          "note": "The nonet sessions — arranged ensemble jazz replacing the jam session. A manifesto in three minutes.",
+          "videoId": "I9ik43_XsNU"
+        },
+        {
+          "title": "Lover Man",
+          "artist": "Sarah Vaughan",
+          "album": "Sarah Vaughan",
+          "year": 1954,
+          "note": "Vaughan's control is staggering. She cools the temperature of everything around her.",
+          "videoId": "yvrfDeylTTY"
+        },
+        {
+          "title": "Yesterdays",
+          "artist": "Lee Konitz",
+          "album": "Subconscious-Lee",
+          "year": 1950,
+          "note": "Konitz floats over the changes like he's above them. That dry alto tone is the sound of cool.",
+          "videoId": "cu9dzd-Z1lU"
+        },
+        {
+          "title": "Israel",
+          "artist": "Miles Davis",
+          "album": "Birth of the Cool",
+          "year": 1950,
+          "note": "John Carisi's composition — dark, minor-key, completely original. The nonet at its most mysterious.",
+          "videoId": "gfqQVvA9LsI"
+        },
+        {
+          "title": "All About Rosie",
+          "artist": "Bill Evans",
+          "album": "New Jazz Conceptions",
+          "year": 1956,
+          "note": "Early Evans, already so distinctive. The harmonic language is richer than anyone else's.",
+          "videoId": "EqPYqgXmn7k"
+        },
+        {
+          "title": "Blue in Green",
+          "artist": "Miles Davis",
+          "album": "Kind of Blue",
+          "year": 1959,
+          "note": "The coolest endpoint imaginable. Modal jazz as meditation — where this whole journey was heading.",
+          "videoId": "TLDflhhdPCg"
+        }
+      ]
+    },
+    {
+      "title": "Sunday Morning Swing",
+      "description": "Easy-going rhythms for an unhurried morning.",
+      "flow": "Nothing heavy, nothing fast. Just effortless swing that unfolds like a lazy Sunday. The vibe stays consistent — warm coffee and open windows.",
+      "songs": [
+        {
+          "title": "Softly As in a Morning Sunrise",
+          "artist": "Modern Jazz Quartet",
+          "album": "Django",
+          "year": 1956,
+          "note": "MJQ's refinement is exactly right for a morning listen. The vibes sparkle like sunlight.",
+          "videoId": "crCxefHCLJA"
+        },
+        {
+          "title": "The Girl from Ipanema",
+          "artist": "Stan Getz & Joao Gilberto",
+          "album": "Getz/Gilberto",
+          "year": 1964,
+          "note": "Astrud Gilberto's voice is sleepy-eyed perfection. The bossa rhythm sways gently.",
+          "videoId": "sx0TLkdWFEU"
+        },
+        {
+          "title": "Corcovado",
+          "artist": "Stan Getz & Joao Gilberto",
+          "album": "Getz/Gilberto",
+          "year": 1964,
+          "note": "Staying in that bossa world — Getz's solo is warm butter melting over Gilberto's guitar.",
+          "videoId": "W-YnyZG8fNU"
+        },
+        {
+          "title": "Undecided",
+          "artist": "Dave Brubeck Quartet",
+          "album": "Jazz at Oberlin",
+          "year": 1953,
+          "note": "Brubeck and Desmond live, swinging easy. The audience is right there with them.",
+          "videoId": "_1xqJY38u5s"
+        },
+        {
+          "title": "Satin Doll",
+          "artist": "Duke Ellington",
+          "album": "Ellington at Newport",
+          "year": 1956,
+          "note": "Ellington's sophistication meets simple elegance. Johnny Hodges' alto cameo is a masterclass.",
+          "videoId": "I2ahh4QurYk"
+        },
+        {
+          "title": "Cute",
+          "artist": "Count Basie Orchestra",
+          "album": "The Atomic Mr. Basie",
+          "year": 1958,
+          "note": "Neal Hefti's arrangement is playful and precise — Basie's band at their most charming.",
+          "videoId": "Y0JHLY5xqtU"
+        },
+        {
+          "title": "Stompin' at the Savoy",
+          "artist": "Benny Goodman",
+          "album": "Live at Carnegie Hall",
+          "year": 1938,
+          "note": "Swing era joy. Goodman's clarinet dances over the rhythm section.",
+          "videoId": "C4bKdQA-KL0"
+        },
+        {
+          "title": "So What",
+          "artist": "Miles Davis",
+          "album": "Kind of Blue",
+          "year": 1959,
+          "note": "That bass intro, those two chords — the most famous opening in jazz, still thrilling.",
+          "videoId": "zqNTltOGh5c"
+        },
+        {
+          "title": "Blue Rondo a la Turk",
+          "artist": "Dave Brubeck Quartet",
+          "album": "Time Out",
+          "year": 1959,
+          "note": "Brubeck's 9/8 groove is surprisingly relaxing once you stop counting. Desmond's solo swings in 4.",
+          "videoId": "FqPC-BkylxA"
+        },
+        {
+          "title": "Freddie Freeloader",
+          "artist": "Miles Davis",
+          "album": "Kind of Blue",
+          "year": 1959,
+          "note": "The bluesiest track on Kind of Blue. Wynton Kelly's piano solo is the happiest moment in modern jazz.",
+          "videoId": "ZZcuSBouhVA"
+        }
+      ]
+    },
+    {
+      "title": "The Quiet Hours",
+      "description": "Late-night contemplation — the most introspective cool jazz.",
+      "flow": "Barely above a whisper from start to finish. This is music for 2 AM when the city is asleep. Each track is sparser and more inward than the last.",
+      "songs": [
+        {
+          "title": "Goodbye",
+          "artist": "Bill Evans Trio",
+          "album": "Explorations",
+          "year": 1961,
+          "note": "Evans' trio plays this standard like a farewell. LaFaro and Motian breathe with him.",
+          "videoId": "LrB7qoJ9AEQ"
+        },
+        {
+          "title": "You Don't Know What Love Is",
+          "artist": "Chet Baker",
+          "album": "Chet Baker Sings",
+          "year": 1954,
+          "note": "Baker's most devastating vocal performance. Every word sounds like it costs him something.",
+          "videoId": "MDsaQhxvXS4"
+        },
+        {
+          "title": "I Loves You Porgy",
+          "artist": "Bill Evans Trio",
+          "album": "Portrait in Jazz",
+          "year": 1960,
+          "note": "The Gershwin melody becomes something intensely personal in Evans' hands."
+        },
+        {
+          "title": "When I Fall in Love",
+          "artist": "Miles Davis & Gil Evans",
+          "album": "Quiet Nights",
+          "year": 1963,
+          "note": "Miles and Gil at their most intimate. The flugelhorn floats over sparse orchestration.",
+          "videoId": "_Tx2O6137GM"
+        },
+        {
+          "title": "Alone Together",
+          "artist": "Lee Konitz",
+          "album": "Inside Hi-Fi",
+          "year": 1956,
+          "note": "Konitz's lonely alto against a quiet rhythm section. The harmonies are gorgeous.",
+          "videoId": "P5PJKT9J8GE"
+        },
+        {
+          "title": "Nuages",
+          "artist": "Django Reinhardt",
+          "album": "Djangology",
+          "year": 1940,
+          "note": "Django's guitar is a time machine. This melody drifts like the clouds it's named for.",
+          "videoId": "DY0FF4iR9Cw"
+        },
+        {
+          "title": "Detour Ahead",
+          "artist": "Bill Evans Trio",
+          "album": "Waltz for Debby",
+          "year": 1961,
+          "note": "One of the most beautiful ballad performances ever recorded. The trio is telepathic.",
+          "videoId": "EcyvFabb9oM"
+        },
+        {
+          "title": "Time Remembered",
+          "artist": "Bill Evans",
+          "album": "Moon Beams",
+          "year": 1962,
+          "note": "Evans' composition is haunting — the intervals are unexpected, the mood is deeply still.",
+          "videoId": "RzWJ2PvJOdM"
+        },
+        {
+          "title": "My Foolish Heart",
+          "artist": "Bill Evans Trio",
+          "album": "Waltz for Debby",
+          "year": 1961,
+          "note": "LaFaro's bass solo in the intro is heartbreaking, knowing he'd die weeks after this was recorded.",
+          "videoId": "EpVXH3Vm2wg"
+        },
+        {
+          "title": "Re: Person I Knew",
+          "artist": "Bill Evans",
+          "album": "Moon Beams",
+          "year": 1962,
+          "note": "An anagram of his bassist's name. Evans playing through grief, turning sorrow into something transcendent.",
+          "videoId": "yFnYHx4X9z0"
+        }
+      ]
+    }
+  ]
+}

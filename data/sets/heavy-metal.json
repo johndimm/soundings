@@ -1,0 +1,876 @@
+{
+  "category": "Heavy Metal",
+  "slug": "heavy-metal",
+  "sets": [
+    {
+      "title": "The Founding Fathers",
+      "description": "Black Sabbath, Led Zeppelin, Deep Purple — the bands that invented heavy.",
+      "flow": "The riff is born",
+      "songs": [
+        {
+          "title": "Black Sabbath",
+          "artist": "Black Sabbath",
+          "album": "Black Sabbath",
+          "year": 1970,
+          "note": "The tritone that launched a genre. Tony Iommi's missing fingertips shaped the heaviest sound ever.",
+          "videoId": "0lVdMbUx1_k"
+        },
+        {
+          "title": "Iron Man",
+          "artist": "Black Sabbath",
+          "album": "Paranoid",
+          "year": 1970,
+          "note": "The riff everyone knows. Iommi played it and the room changed forever.",
+          "videoId": "F01UTYg79KY"
+        },
+        {
+          "title": "War Pigs",
+          "artist": "Black Sabbath",
+          "album": "Paranoid",
+          "year": 1970,
+          "note": "Anti-war metal before metal had a name. Bill Ward's drumming is ferocious.",
+          "videoId": "F90ecz1Qr6Y"
+        },
+        {
+          "title": "Paranoid",
+          "artist": "Black Sabbath",
+          "album": "Paranoid",
+          "year": 1970,
+          "note": "Written in five minutes as a filler track. Became their biggest hit.",
+          "videoId": "0qanF-91aJo"
+        },
+        {
+          "title": "Whole Lotta Love",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin II",
+          "year": 1969,
+          "note": "Jimmy Page's riff and the psychedelic middle section. Blues turned nuclear.",
+          "videoId": "HQmmM_qwG4k"
+        },
+        {
+          "title": "Immigrant Song",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin III",
+          "year": 1970,
+          "note": "Robert Plant's battle cry. Written after a show in Iceland. Viking metal before its time.",
+          "videoId": "y8OtzJtp-EM"
+        },
+        {
+          "title": "Smoke on the Water",
+          "artist": "Deep Purple",
+          "album": "Machine Head",
+          "year": 1972,
+          "note": "The riff every guitarist learns first. Ritchie Blackmore wrote the most famous four notes in rock.",
+          "videoId": "Q2FzZSBD5LE"
+        },
+        {
+          "title": "Highway Star",
+          "artist": "Deep Purple",
+          "album": "Machine Head",
+          "year": 1972,
+          "note": "Blackmore's neo-classical solo was years ahead of its time. Speed metal's prototype.",
+          "videoId": "W2BO3UTOhZ8"
+        },
+        {
+          "title": "Children of the Grave",
+          "artist": "Black Sabbath",
+          "album": "Master of Reality",
+          "year": 1971,
+          "note": "Proto-thrash. The heaviest thing recorded until Sabbath's own next album.",
+          "videoId": "exPPF4yb0js"
+        },
+        {
+          "title": "Kashmir",
+          "artist": "Led Zeppelin",
+          "album": "Physical Graffiti",
+          "year": 1975,
+          "note": "John Bonham's drums and an orchestra. Page called it Zeppelin's defining song.",
+          "videoId": "QGIyFpFhFII"
+        }
+      ]
+    },
+    {
+      "title": "The New Wave of British Heavy Metal",
+      "description": "Iron Maiden, Judas Priest, Motorhead — the NWOBHM that shaped everything after.",
+      "flow": "Galloping, twin-guitar, operatic",
+      "songs": [
+        {
+          "title": "The Number of the Beast",
+          "artist": "Iron Maiden",
+          "album": "The Number of the Beast",
+          "year": 1982,
+          "note": "Bruce Dickinson's first album with Maiden. The scream that launched a thousand bands.",
+          "videoId": "WxnN05vOuSM"
+        },
+        {
+          "title": "Hallowed Be Thy Name",
+          "artist": "Iron Maiden",
+          "album": "The Number of the Beast",
+          "year": 1982,
+          "note": "Seven minutes of progressive metal storytelling. Maiden's masterpiece.",
+          "videoId": "7vP2hFFV57E"
+        },
+        {
+          "title": "Aces High",
+          "artist": "Iron Maiden",
+          "album": "Powerslave",
+          "year": 1984,
+          "note": "Battle of Britain in four minutes. The twin guitar harmonies are aviation.",
+          "videoId": "Xg9aQvjMS60"
+        },
+        {
+          "title": "Breaking the Law",
+          "artist": "Judas Priest",
+          "album": "British Steel",
+          "year": 1980,
+          "note": "Rob Halford made leather and studs the uniform. This riff is rebellion itself.",
+          "videoId": "L397TWLwrUU"
+        },
+        {
+          "title": "Painkiller",
+          "artist": "Judas Priest",
+          "album": "Painkiller",
+          "year": 1990,
+          "note": "Scott Travis' drumming pushed Priest into speed metal territory. Halford screams from orbit.",
+          "videoId": "nM__lPTWThU"
+        },
+        {
+          "title": "Ace of Spades",
+          "artist": "Motorhead",
+          "album": "Ace of Spades",
+          "year": 1980,
+          "note": "Lemmy played bass like a rhythm guitar. The fastest, dirtiest rock and roll ever.",
+          "videoId": "3mbvWn1EY6g"
+        },
+        {
+          "title": "Run to the Hills",
+          "artist": "Iron Maiden",
+          "album": "The Number of the Beast",
+          "year": 1982,
+          "note": "The galloping bass line. Steve Harris invented a rhythmic template that defined metal.",
+          "videoId": "86URGgqONvA"
+        },
+        {
+          "title": "The Trooper",
+          "artist": "Iron Maiden",
+          "album": "Piece of Mind",
+          "year": 1983,
+          "note": "Charge of the Light Brigade as metal. The dual guitar melody is iconic.",
+          "videoId": "X4bgXH3sJ2Q"
+        },
+        {
+          "title": "Living After Midnight",
+          "artist": "Judas Priest",
+          "album": "British Steel",
+          "year": 1980,
+          "note": "Priest's most radio-friendly moment. KK Downing and Glenn Tipton are inseparable.",
+          "videoId": "tIx7q_BkzFk"
+        },
+        {
+          "title": "Overkill",
+          "artist": "Motorhead",
+          "album": "Overkill",
+          "year": 1979,
+          "note": "The double bass drum intro. Phil Taylor's feet were as fast as Lemmy's bass.",
+          "videoId": "MlzTET_8SQg"
+        }
+      ]
+    },
+    {
+      "title": "Thrash Attack",
+      "description": "Metallica, Slayer, Megadeth, Anthrax — the Big Four and the Bay Area explosion.",
+      "flow": "Fast, aggressive, technical",
+      "songs": [
+        {
+          "title": "Master of Puppets",
+          "artist": "Metallica",
+          "album": "Master of Puppets",
+          "year": 1986,
+          "note": "The greatest thrash album ever made. The clean bridge is Cliff Burton's legacy.",
+          "videoId": "gSGgap6mUPo"
+        },
+        {
+          "title": "One",
+          "artist": "Metallica",
+          "album": "...And Justice for All",
+          "year": 1988,
+          "note": "From ballad to machine gun. Metallica's first music video was worth the wait.",
+          "videoId": "WM8bTdBs-cw"
+        },
+        {
+          "title": "Enter Sandman",
+          "artist": "Metallica",
+          "album": "Metallica",
+          "year": 1991,
+          "note": "The Black Album went 16x platinum. This riff crossed metal into the mainstream forever.",
+          "videoId": "CD-E-LDc384"
+        },
+        {
+          "title": "Raining Blood",
+          "artist": "Slayer",
+          "album": "Reign in Blood",
+          "year": 1986,
+          "note": "29 minutes of fury. Reign in Blood defined extreme metal's ceiling — and floor.",
+          "videoId": "9-lyTKBNB-0"
+        },
+        {
+          "title": "Angel of Death",
+          "artist": "Slayer",
+          "album": "Reign in Blood",
+          "year": 1986,
+          "note": "Tom Araya's scream opens the album. Dave Lombardo's drums are inhuman.",
+          "videoId": "TnRZhLRv6eM"
+        },
+        {
+          "title": "Holy Wars...The Punishment Due",
+          "artist": "Megadeth",
+          "album": "Rust in Peace",
+          "year": 1990,
+          "note": "Dave Mustaine's revenge on Metallica was to make something equally brilliant.",
+          "videoId": "9d4ui9q7eDM"
+        },
+        {
+          "title": "Peace Sells",
+          "artist": "Megadeth",
+          "album": "Peace Sells...but Who's Buying?",
+          "year": 1986,
+          "note": "That bass intro. David Ellefson's opening riff became MTV News' theme.",
+          "videoId": "_rCDnzi9tuU"
+        },
+        {
+          "title": "Battery",
+          "artist": "Metallica",
+          "album": "Master of Puppets",
+          "year": 1986,
+          "note": "Acoustic intro to full thrash in seconds. The transition is metal's greatest fake-out.",
+          "videoId": "a_ITtP033RI"
+        },
+        {
+          "title": "Madhouse",
+          "artist": "Anthrax",
+          "album": "Spreading the Disease",
+          "year": 1985,
+          "note": "Anthrax brought fun to thrash. Joey Belladonna's voice is an underrated weapon.",
+          "videoId": "ek8yLtDzRqU"
+        },
+        {
+          "title": "Tornado of Souls",
+          "artist": "Megadeth",
+          "album": "Rust in Peace",
+          "year": 1990,
+          "note": "Marty Friedman's solo is voted one of the greatest ever. Technical perfection.",
+          "videoId": "L8HhOMNrulE"
+        }
+      ]
+    },
+    {
+      "title": "Power and Glory",
+      "description": "Power metal, symphonic metal — the epic, melodic side of heavy.",
+      "flow": "Soaring vocals, orchestral grandeur",
+      "songs": [
+        {
+          "title": "Eagle Fly Free",
+          "artist": "Helloween",
+          "album": "Keeper of the Seven Keys Part II",
+          "year": 1988,
+          "note": "Michael Kiske's voice launched European power metal. Speed and melody in perfect balance.",
+          "videoId": "vV0E8GzpzA0"
+        },
+        {
+          "title": "Nemo",
+          "artist": "Nightwish",
+          "album": "Once",
+          "year": 2004,
+          "note": "Tarja Turunen's operatic voice over Tuomas Holopainen's orchestrations. Symphonic metal's peak.",
+          "videoId": "kIBdpFJyFkc"
+        },
+        {
+          "title": "Ghost Love Score",
+          "artist": "Nightwish",
+          "album": "Once",
+          "year": 2004,
+          "note": "Ten minutes of orchestral metal. The live version with Floor Jansen is legendary.",
+          "videoId": "aXYzFIdXeG8"
+        },
+        {
+          "title": "Wishmaster",
+          "artist": "Nightwish",
+          "album": "Wishmaster",
+          "year": 2000,
+          "note": "Fantasy metal with a soprano. Tolkien meets Verdi meets double bass drums.",
+          "videoId": "2ZV9Snsk3vU"
+        },
+        {
+          "title": "Mr. Crowley",
+          "artist": "Ozzy Osbourne",
+          "album": "Blizzard of Ozz",
+          "year": 1980,
+          "note": "Randy Rhoads' classical guitar meets Ozzy's post-Sabbath reinvention.",
+          "videoId": "u2tlWJhKSOE"
+        },
+        {
+          "title": "Crazy Train",
+          "artist": "Ozzy Osbourne",
+          "album": "Blizzard of Ozz",
+          "year": 1980,
+          "note": "Randy Rhoads' riff is one of the most recognized in rock. Ozzy found his wings.",
+          "videoId": "tMDFv5m18Pw"
+        },
+        {
+          "title": "Rainbow in the Dark",
+          "artist": "Dio",
+          "album": "Holy Diver",
+          "year": 1983,
+          "note": "Ronnie James Dio's voice was the most powerful instrument in metal.",
+          "videoId": "jQLrHCcV_5s"
+        },
+        {
+          "title": "Holy Diver",
+          "artist": "Dio",
+          "album": "Holy Diver",
+          "year": 1983,
+          "note": "Dio after Sabbath and Rainbow. The riff, the vocal, the tiger — all iconic.",
+          "videoId": "2lvs2FzF64o"
+        },
+        {
+          "title": "I Don't Want to Miss a Thing",
+          "artist": "Aerosmith",
+          "album": "Armageddon Soundtrack",
+          "year": 1998,
+          "note": "Steven Tyler proves metal vocalists can do power ballads. Diane Warren's songwriting at its peak.",
+          "videoId": "JkK8g6FMEXE"
+        },
+        {
+          "title": "Still Loving You",
+          "artist": "Scorpions",
+          "album": "Love at First Sting",
+          "year": 1984,
+          "note": "German metal's greatest ballad. Klaus Meine's voice aches with controlled power.",
+          "videoId": "7pOr3dBFAeY"
+        }
+      ]
+    },
+    {
+      "title": "Progressive and Math",
+      "description": "Where metal meets complexity — odd time signatures, virtuosity, and masked Quebecois.",
+      "flow": "Cerebral, unpredictable, dazzling",
+      "songs": [
+        {
+          "title": "Fabienk",
+          "artist": "Angine de Poitrine",
+          "album": "Vol. II",
+          "year": 2026,
+          "note": "Won the Polaris Song Prize. A Quebec math rock duo in papier-mache masks conquered the world via KEXP.",
+          "videoId": "pRgHYWOtqqc"
+        },
+        {
+          "title": "Sherpa",
+          "artist": "Angine de Poitrine",
+          "album": "Vol. 1",
+          "year": 2024,
+          "note": "The debut single that started it all. Microtonal math rock from Saguenay, Quebec.",
+          "videoId": "HM9CIyyA730"
+        },
+        {
+          "title": "Mata Zyklek",
+          "artist": "Angine de Poitrine",
+          "album": "Vol. II",
+          "year": 2025,
+          "note": "Mantra-rock Dada Pythago-Cubism — their words, and somehow accurate.",
+          "videoId": "Te1HkBx7rDw"
+        },
+        {
+          "title": "Sarniezz",
+          "artist": "Angine de Poitrine",
+          "album": "Vol. II",
+          "year": 2026,
+          "note": "Grammy-nominated for Best Rock Performance. Two people making this much noise is absurd.",
+          "videoId": "t7OIc-DBRXM"
+        },
+        {
+          "title": "Schism",
+          "artist": "Tool",
+          "album": "Lateralus",
+          "year": 2001,
+          "note": "Maynard James Keenan and odd time signatures. Tool made prog-metal a platinum genre.",
+          "videoId": "MM62wjLrgmA"
+        },
+        {
+          "title": "Lateralus",
+          "artist": "Tool",
+          "album": "Lateralus",
+          "year": 2001,
+          "note": "Based on the Fibonacci sequence. Danny Carey's polyrhythms are superhuman.",
+          "videoId": "Y7JG63IuaWs"
+        },
+        {
+          "title": "Pull Me Under",
+          "artist": "Dream Theater",
+          "album": "Images and Words",
+          "year": 1992,
+          "note": "Progressive metal's commercial breakthrough. John Petrucci's guitar is surgical.",
+          "videoId": "mipc-JxrhRk"
+        },
+        {
+          "title": "Rational Gaze",
+          "artist": "Meshuggah",
+          "album": "Nothing",
+          "year": 2002,
+          "note": "Swedish polyrhythmic extremity. Meshuggah invented djent before it had a name.",
+          "videoId": "IcdlMBvMCjs"
+        },
+        {
+          "title": "Gamma Ray",
+          "artist": "King Gizzard & the Lizard Wizard",
+          "album": "Flying Microtonal Banana",
+          "year": 2017,
+          "note": "Microtonal rock from Australia — a clear Angine de Poitrine influence.",
+          "videoId": "nC7ii3Ir-no"
+        },
+        {
+          "title": "The Glass Prison",
+          "artist": "Dream Theater",
+          "album": "Six Degrees of Inner Turbulence",
+          "year": 2002,
+          "note": "Thirteen minutes of prog-metal virtuosity. Portnoy's drumming is a clinic.",
+          "videoId": "mS7CdP0_Mqg"
+        }
+      ]
+    },
+    {
+      "title": "Grunge and Alt-Metal",
+      "description": "Seattle and beyond — when metal met punk and indie in the early 90s.",
+      "flow": "Raw, emotional, flannel-wrapped",
+      "songs": [
+        {
+          "title": "Smells Like Teen Spirit",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "Four chords that ended the 80s. Kurt Cobain didn't want to be a spokesman, but he was.",
+          "videoId": "hTWKbfoikeg"
+        },
+        {
+          "title": "Black Hole Sun",
+          "artist": "Soundgarden",
+          "album": "Superunknown",
+          "year": 1994,
+          "note": "Chris Cornell's voice was the most powerful in 90s rock. The psychedelic video matched.",
+          "videoId": "3mbBbFH9fAg"
+        },
+        {
+          "title": "Man in the Box",
+          "artist": "Alice in Chains",
+          "album": "Facelift",
+          "year": 1990,
+          "note": "Layne Staley and Jerry Cantrell's harmonies — grunge's darkest and most unique sound.",
+          "videoId": "TAqZb52sgpU"
+        },
+        {
+          "title": "Would?",
+          "artist": "Alice in Chains",
+          "album": "Dirt",
+          "year": 1992,
+          "note": "Written about Andrew Wood's death. Dirt is the heaviest grunge album.",
+          "videoId": "Nco_kh8xJDs"
+        },
+        {
+          "title": "Alive",
+          "artist": "Pearl Jam",
+          "album": "Ten",
+          "year": 1991,
+          "note": "Eddie Vedder's baritone over Mike McCready's solo. Ten sold 13 million copies.",
+          "videoId": "qM0zINtulhM"
+        },
+        {
+          "title": "Killing in the Name",
+          "artist": "Rage Against the Machine",
+          "album": "Rage Against the Machine",
+          "year": 1992,
+          "note": "Tom Morello made his guitar sound like a turntable. Metal meets hip-hop meets fury.",
+          "videoId": "bWXazVhlyxQ"
+        },
+        {
+          "title": "Bulls on Parade",
+          "artist": "Rage Against the Machine",
+          "album": "Evil Empire",
+          "year": 1996,
+          "note": "The wah-pedal riff. Rage made political metal that actually changed things.",
+          "videoId": "39IaCPJn-04"
+        },
+        {
+          "title": "Chop Suey!",
+          "artist": "System of a Down",
+          "album": "Toxicity",
+          "year": 2001,
+          "note": "Armenian-American metal that shifts tempo every ten seconds. Serj Tankian's voice defies gravity.",
+          "videoId": "CSvFpBOe8eY"
+        },
+        {
+          "title": "Rooster",
+          "artist": "Alice in Chains",
+          "album": "Dirt",
+          "year": 1992,
+          "note": "Jerry Cantrell wrote it about his father in Vietnam. The heaviest ballad in grunge.",
+          "videoId": "uAE6Il6OTcs"
+        },
+        {
+          "title": "Rusty Cage",
+          "artist": "Soundgarden",
+          "album": "Badmotorfinger",
+          "year": 1991,
+          "note": "Drop-D tuning cranked to eleven. Johnny Cash covered it — the ultimate endorsement.",
+          "videoId": "pBZs_Py-1_0"
+        }
+      ]
+    },
+    {
+      "title": "Guitar Gods",
+      "description": "The shredders and virtuosos who pushed the instrument to its limits.",
+      "flow": "Speed, precision, fire",
+      "songs": [
+        {
+          "title": "Eruption",
+          "artist": "Van Halen",
+          "album": "Van Halen",
+          "year": 1978,
+          "note": "Eddie Van Halen's two-handed tapping changed guitar forever. 1 minute 42 seconds of revolution.",
+          "videoId": "M4Czx8EWXb0"
+        },
+        {
+          "title": "Hot for Teacher",
+          "artist": "Van Halen",
+          "album": "1984",
+          "year": 1984,
+          "note": "Alex Van Halen's drum intro and Eddie's riff. Van Halen at their most fun.",
+          "videoId": "6M4_Ommfvv0"
+        },
+        {
+          "title": "Jump",
+          "artist": "Van Halen",
+          "album": "1984",
+          "year": 1984,
+          "note": "Eddie on synth. The band's only #1. David Lee Roth's charisma carried everything.",
+          "videoId": "SwYN7mTi6HM"
+        },
+        {
+          "title": "Far Beyond the Sun",
+          "artist": "Yngwie Malmsteen",
+          "album": "Rising Force",
+          "year": 1984,
+          "note": "Neo-classical shred. Malmsteen played Paganini at 200bpm and nobody had heard anything like it.",
+          "videoId": "D4OxW_0qqv8"
+        },
+        {
+          "title": "Cliffs of Dover",
+          "artist": "Eric Johnson",
+          "album": "Ah Via Musicom",
+          "year": 1990,
+          "note": "Grammy-winning instrumental. Johnson's tone is the cleanest in rock guitar.",
+          "videoId": "5Nd7EZ3k39s"
+        },
+        {
+          "title": "For the Love of God",
+          "artist": "Steve Vai",
+          "album": "Passion and Warfare",
+          "year": 1990,
+          "note": "Vai fasted for two days and played until his fingers bled. The result is transcendent.",
+          "videoId": "9IrWyZ0KZuk"
+        },
+        {
+          "title": "Surfing with the Alien",
+          "artist": "Joe Satriani",
+          "album": "Surfing with the Alien",
+          "year": 1987,
+          "note": "Satriani made instrumental guitar a platinum genre. Kirk Hammett was his student.",
+          "videoId": "U5t2kDqvoYY"
+        },
+        {
+          "title": "Glasgow Kiss",
+          "artist": "John Petrucci",
+          "album": "Suspended Animation",
+          "year": 2005,
+          "note": "Dream Theater's guitarist solo. Technical metal guitar at its most musical.",
+          "videoId": "aolor5zx3vE"
+        },
+        {
+          "title": "Thunder Kiss '65",
+          "artist": "White Zombie",
+          "album": "La Sexorcisto",
+          "year": 1992,
+          "note": "Rob Zombie's industrial metal groove. The sample-heavy production was ahead of its time.",
+          "videoId": "yPNFVj-pISU"
+        },
+        {
+          "title": "Raining Blood",
+          "artist": "Slayer",
+          "album": "Reign in Blood",
+          "year": 1986,
+          "note": "Kerry King and Jeff Hanneman's tremolo picking. The storm at the end is metal's most cinematic moment.",
+          "videoId": "hFjoOOPU6Xo"
+        }
+      ]
+    },
+    {
+      "title": "Modern Metal",
+      "description": "2000s and beyond — metalcore, djent, and the new heaviness.",
+      "flow": "Crushing, technical, modern",
+      "songs": [
+        {
+          "title": "The Pretender",
+          "artist": "Foo Fighters",
+          "album": "Echoes, Silence, Patience & Grace",
+          "year": 2007,
+          "note": "Dave Grohl's post-Nirvana career peak. The quiet-loud dynamic perfected.",
+          "videoId": "SBjQ9tuuTJQ"
+        },
+        {
+          "title": "B.Y.O.B.",
+          "artist": "System of a Down",
+          "album": "Mezmerize",
+          "year": 2005,
+          "note": "Political metal with time signature chaos. System's most ambitious single.",
+          "videoId": "zUzd9KyIDrM"
+        },
+        {
+          "title": "In Waves",
+          "artist": "Trivium",
+          "album": "In Waves",
+          "year": 2011,
+          "note": "Matt Heafy bridged thrash and metalcore. Florida's modern metal standard-bearers.",
+          "videoId": "0Xfvk028Kv0"
+        },
+        {
+          "title": "Duality",
+          "artist": "Slipknot",
+          "album": "Vol. 3",
+          "year": 2004,
+          "note": "Nine people in masks making controlled chaos. Corey Taylor's singing surprised everyone.",
+          "videoId": "6fVE8kSM43I"
+        },
+        {
+          "title": "Psychosocial",
+          "artist": "Slipknot",
+          "album": "All Hope Is Gone",
+          "year": 2008,
+          "note": "Iowa's masked collective at their most anthemic. The chorus is a stadium chant.",
+          "videoId": "5abamRO41fE"
+        },
+        {
+          "title": "Hail to the King",
+          "artist": "Avenged Sevenfold",
+          "album": "Hail to the King",
+          "year": 2013,
+          "note": "M. Shadows channeling classic metal. Synyster Gates' guitar work is surgical.",
+          "videoId": "DelhLppPSxY"
+        },
+        {
+          "title": "Stranded",
+          "artist": "Gojira",
+          "album": "Magma",
+          "year": 2016,
+          "note": "French progressive death metal that crossed over to mainstream. Joe Duplantier's pick scrapes are trademark.",
+          "videoId": "FNdC_3LR2AI"
+        },
+        {
+          "title": "Cirice",
+          "artist": "Ghost",
+          "album": "Meliora",
+          "year": 2015,
+          "note": "Grammy-winning Swedish metal — theatrical, melodic, and deeply weird. Tobias Forge is a genius.",
+          "videoId": "-0Ao4t_fe0I"
+        },
+        {
+          "title": "Square Hammer",
+          "artist": "Ghost",
+          "album": "Meliora Deluxe",
+          "year": 2016,
+          "note": "Ghost's catchiest hook. Arena metal disguised as 80s synth-pop.",
+          "videoId": "VqoyKzgkqR4"
+        },
+        {
+          "title": "Ashes of the Wake",
+          "artist": "Lamb of God",
+          "album": "Ashes of the Wake",
+          "year": 2004,
+          "note": "Richmond, Virginia groove metal. Randy Blythe's voice is a force of nature.",
+          "videoId": "2EW-GmOwxKc"
+        }
+      ]
+    },
+    {
+      "title": "Doom and Stoner",
+      "description": "Slow, heavy, low-tuned — the meditative, psychedelic side of metal.",
+      "flow": "Glacial riffs, altered states",
+      "songs": [
+        {
+          "title": "Dragonaut",
+          "artist": "Sleep",
+          "album": "Sleep's Holy Mountain",
+          "year": 1993,
+          "note": "Sleep worshipped Black Sabbath's first album and took it somewhere heavier.",
+          "videoId": "_OWwgGYhsBs"
+        },
+        {
+          "title": "Dopesmoker",
+          "artist": "Sleep",
+          "album": "Dopesmoker",
+          "year": 2003,
+          "note": "One hour, one riff, one journey. The label rejected it. It became a legend.",
+          "videoId": "hIw7oeZKpZc"
+        },
+        {
+          "title": "Funeralopolis",
+          "artist": "Electric Wizard",
+          "album": "Dopethrone",
+          "year": 2000,
+          "note": "The heaviest album ever recorded. Jus Oborn's downtuned guitar is geological.",
+          "videoId": "ZdlEIlq9nZg"
+        },
+        {
+          "title": "Green Machine",
+          "artist": "Kyuss",
+          "album": "Blues for the Red Sun",
+          "year": 1992,
+          "note": "Josh Homme before Queens of the Stone Age. Desert rock born in Palm Desert generator parties.",
+          "videoId": "R-MSfd2S7lo"
+        },
+        {
+          "title": "No Quarter",
+          "artist": "Led Zeppelin",
+          "album": "Houses of the Holy",
+          "year": 1973,
+          "note": "John Paul Jones' keyboards create a doom atmosphere decades before doom metal.",
+          "videoId": "TSM0jj-hZtw"
+        },
+        {
+          "title": "Into the Void",
+          "artist": "Black Sabbath",
+          "album": "Master of Reality",
+          "year": 1971,
+          "note": "The heaviest Sabbath riff, and that's saying something. Downtuned to C#.",
+          "videoId": "kPo008mXhmQ"
+        },
+        {
+          "title": "Mirror Reaper",
+          "artist": "Bell Witch",
+          "album": "Mirror Reaper",
+          "year": 2017,
+          "note": "One song, 83 minutes. Funeral doom taken to its logical extreme. Devastating.",
+          "videoId": "50Mei8QVig4"
+        },
+        {
+          "title": "I Am the Weirdo",
+          "artist": "Windhand",
+          "album": "Grief's Infernal Flower",
+          "year": 2015,
+          "note": "Dorthia Cottrell's voice floats over crushing riffs. Richmond's doom queens.",
+          "videoId": "P0vd7yxo34k"
+        },
+        {
+          "title": "Ancestor",
+          "artist": "Boris",
+          "album": "Heavy Rocks",
+          "year": 2002,
+          "note": "Japanese experimental doom. Boris defies every genre boundary simultaneously.",
+          "videoId": "n9mG6iK3kkQ"
+        },
+        {
+          "title": "A Song for the Dead",
+          "artist": "Queens of the Stone Age",
+          "album": "Songs for the Deaf",
+          "year": 2002,
+          "note": "Dave Grohl on drums, Homme on guitar. Desert stoner rock's platinum moment.",
+          "videoId": "eFg1AGuAGYA"
+        }
+      ]
+    },
+    {
+      "title": "Metal Anthems",
+      "description": "The songs that every metal fan knows — fist-pumping, head-banging consensus classics.",
+      "flow": "The canon, turned up to 11",
+      "songs": [
+        {
+          "title": "Back in Black",
+          "artist": "AC/DC",
+          "album": "Back in Black",
+          "year": 1980,
+          "note": "50 million copies sold. The Angus Young riff that proves simplicity is power.",
+          "videoId": "pAgnJDJN4VA"
+        },
+        {
+          "title": "Thunderstruck",
+          "artist": "AC/DC",
+          "album": "The Razors Edge",
+          "year": 1990,
+          "note": "Angus Young's tapping intro at every sports event in the world. AC/DC are eternal.",
+          "videoId": "v2AC41dglnM"
+        },
+        {
+          "title": "For Whom the Bell Tolls",
+          "artist": "Metallica",
+          "album": "Ride the Lightning",
+          "year": 1984,
+          "note": "Cliff Burton's bass intro. Hemingway as thrash metal. Metallica's most cinematic.",
+          "videoId": "B_HSa1dEL9s"
+        },
+        {
+          "title": "Nothing Else Matters",
+          "artist": "Metallica",
+          "album": "Metallica",
+          "year": 1991,
+          "note": "Hetfield's acoustic fingerpicking. Metal's most tender moment from its hardest band.",
+          "videoId": "tAGnKpE4NCI"
+        },
+        {
+          "title": "You've Got Another Thing Comin'",
+          "artist": "Judas Priest",
+          "album": "Screaming for Vengeance",
+          "year": 1982,
+          "note": "Priest's biggest US hit. The riff pumps like a piston.",
+          "videoId": "WtuoFv4dcwM"
+        },
+        {
+          "title": "Rock You Like a Hurricane",
+          "artist": "Scorpions",
+          "album": "Love at First Sting",
+          "year": 1984,
+          "note": "German precision meets hard rock swagger. Klaus Meine's vocal is pure adrenaline.",
+          "videoId": "_ZiUlGOCQtw"
+        },
+        {
+          "title": "Welcome to the Jungle",
+          "artist": "Guns N' Roses",
+          "album": "Appetite for Destruction",
+          "year": 1987,
+          "note": "Slash's intro riff and Axl's scream. LA metal's last great debut.",
+          "videoId": "o1tj2zJ2Wvg"
+        },
+        {
+          "title": "Sweet Child O' Mine",
+          "artist": "Guns N' Roses",
+          "album": "Appetite for Destruction",
+          "year": 1987,
+          "note": "Slash was noodling a circus-sounding riff. Axl added lyrics about his girlfriend. It went to #1.",
+          "videoId": "1w7OgIMMRc4"
+        },
+        {
+          "title": "Seek & Destroy",
+          "artist": "Metallica",
+          "album": "Kill 'Em All",
+          "year": 1983,
+          "note": "Every Metallica concert ends with this. The audience sings every word.",
+          "videoId": "FLTchCiC0T0"
+        },
+        {
+          "title": "Highway to Hell",
+          "artist": "AC/DC",
+          "album": "Highway to Hell",
+          "year": 1979,
+          "note": "Bon Scott's last album. The title track is pure rock and roll joy despite the subject.",
+          "videoId": "l482T0yNkeo"
+        }
+      ]
+    }
+  ]
+}

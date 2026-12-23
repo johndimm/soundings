@@ -1,0 +1,876 @@
+{
+  "category": "Golden Age Hip-Hop",
+  "slug": "hip-hop-golden",
+  "sets": [
+    {
+      "title": "36 Chambers Deep",
+      "description": "East Coast grit — the raw sound of New York in the 90s.",
+      "flow": "Boom bap from the city streets. Opens with the hardest beats, moves through storytelling, and closes with something reflective.",
+      "songs": [
+        {
+          "title": "C.R.E.A.M.",
+          "artist": "Wu-Tang Clan",
+          "album": "Enter the Wu-Tang (36 Chambers)",
+          "year": 1993,
+          "note": "Cash Rules Everything Around Me. Raekwon and Inspectah Deck over one of the greatest beats ever made.",
+          "videoId": "PBwAxmrE194"
+        },
+        {
+          "title": "Juicy",
+          "artist": "The Notorious B.I.G.",
+          "album": "Ready to Die",
+          "year": 1994,
+          "note": "The ultimate rags-to-riches story. That Mtume sample is irresistible. 'It was all a dream.'",
+          "videoId": "5iAM5jzd6VE"
+        },
+        {
+          "title": "The World Is Yours",
+          "artist": "Nas",
+          "album": "Illmatic",
+          "year": 1994,
+          "note": "Pete Rock's production is a master class. Nas rides it like he owns the world — because he does.",
+          "videoId": "e5PnuIRnJW8"
+        },
+        {
+          "title": "N.Y. State of Mind",
+          "artist": "Nas",
+          "album": "Illmatic",
+          "year": 1994,
+          "note": "DJ Premier's dark piano loop sets the stage. Nas's opening verse is the best in hip-hop history.",
+          "videoId": "hI8A14Qcv68"
+        },
+        {
+          "title": "Shook Ones Part II",
+          "artist": "Mobb Deep",
+          "album": "The Infamous",
+          "year": 1995,
+          "note": "The most menacing beat in rap. Havoc and Prodigy paint Queensbridge in shades of gray.",
+          "videoId": "yoYZf-lBF_U"
+        },
+        {
+          "title": "Protect Ya Neck",
+          "artist": "Wu-Tang Clan",
+          "album": "Enter the Wu-Tang (36 Chambers)",
+          "year": 1993,
+          "note": "Nine MCs, one beat, zero filler. The Wu-Tang debut was a hand grenade thrown at the music industry.",
+          "videoId": "KATOWFFcFTU"
+        },
+        {
+          "title": "Triumph",
+          "artist": "Wu-Tang Clan",
+          "album": "Wu-Tang Forever",
+          "year": 1997,
+          "note": "No hook needed. All nine members trade verses over an epic beat. Pure lyrical Olympics.",
+          "videoId": "cPRKsKwEdUQ"
+        },
+        {
+          "title": "Big Poppa",
+          "artist": "The Notorious B.I.G.",
+          "album": "Ready to Die",
+          "year": 1994,
+          "note": "Biggie's smooth side. The Isley Brothers sample and his effortless flow made this a party anthem.",
+          "videoId": "0L7OJ_lDaAc"
+        },
+        {
+          "title": "One Love",
+          "artist": "Nas",
+          "album": "Illmatic",
+          "year": 1994,
+          "note": "Letters to friends in prison. Q-Tip's production is warm against Nas's cold reality.",
+          "videoId": "hxce_qvhi5I"
+        },
+        {
+          "title": "Suicidal Thoughts",
+          "artist": "The Notorious B.I.G.",
+          "album": "Ready to Die",
+          "year": 1994,
+          "note": "Biggie at his darkest. The album closer is a monologue of pain that still shocks.",
+          "videoId": "v1mKGlYL9jg"
+        }
+      ]
+    },
+    {
+      "title": "Native Tongues",
+      "description": "Afrocentric, conscious, and funky — the positive side of golden age hip-hop.",
+      "flow": "Jazz samples, Afrocentric pride, and a sense of fun that never sacrifices depth. Each track celebrates Black creativity and intelligence.",
+      "songs": [
+        {
+          "title": "Scenario",
+          "artist": "A Tribe Called Quest",
+          "album": "The Low End Theory",
+          "year": 1991,
+          "note": "Busta Rhymes' guest verse stole the show. 'Rawr rawr like a dungeon dragon.' Iconic.",
+          "videoId": "Q6TLWqn82J4"
+        },
+        {
+          "title": "Can I Kick It?",
+          "artist": "A Tribe Called Quest",
+          "album": "People's Instinctive Travels and the Paths of Rhythm",
+          "year": 1990,
+          "note": "Lou Reed's 'Walk on the Wild Side' sampled into a hip-hop classic. Yes you can.",
+          "videoId": "O3pyCGnZzYA"
+        },
+        {
+          "title": "Bonita Applebum",
+          "artist": "A Tribe Called Quest",
+          "album": "People's Instinctive Travels and the Paths of Rhythm",
+          "year": 1990,
+          "note": "Q-Tip's smooth delivery over a dreamy beat. The gentlest love song in hip-hop.",
+          "videoId": "6xE6ZWwJezg"
+        },
+        {
+          "title": "Me Myself and I",
+          "artist": "De La Soul",
+          "album": "3 Feet High and Rising",
+          "year": 1989,
+          "note": "The daisy age anthem. De La rejected gangster posturing with humor and psychedelic samples.",
+          "videoId": "zR9AlcgL6_0"
+        },
+        {
+          "title": "The Magic Number",
+          "artist": "De La Soul",
+          "album": "3 Feet High and Rising",
+          "year": 1989,
+          "note": "Three is the magic number. The Schoolhouse Rock sample and De La's playfulness are pure joy.",
+          "videoId": "pxkOWjZAPLs"
+        },
+        {
+          "title": "They Reminisce Over You",
+          "artist": "Pete Rock & CL Smooth",
+          "album": "Mecca and the Soul Brother",
+          "year": 1992,
+          "note": "T.R.O.Y. — Pete Rock's greatest beat and the greatest tribute song in hip-hop. The sax sample is iconic.",
+          "videoId": "k6mdRv0ZdR8"
+        },
+        {
+          "title": "Electric Relaxation",
+          "artist": "A Tribe Called Quest",
+          "album": "Midnight Marauders",
+          "year": 1993,
+          "note": "That Ronnie Foster bass line is liquid. Q-Tip and Phife trade verses about attraction over jazz-funk perfection.",
+          "videoId": "WHRnvjCkTsw"
+        },
+        {
+          "title": "Stakes Is High",
+          "artist": "De La Soul",
+          "album": "Stakes Is High",
+          "year": 1996,
+          "note": "De La gets serious. J Dilla's production is dark and soulful — a turning point for conscious hip-hop.",
+          "videoId": "radJQyaC5kY"
+        },
+        {
+          "title": "Rebirth of Slick (Cool Like Dat)",
+          "artist": "Digable Planets",
+          "album": "Reachin'",
+          "year": 1993,
+          "note": "Jazz-rap perfection. The Art Blakey sample and laid-back flow defined 'cool' for a generation.",
+          "videoId": "cM4kqL13jGM"
+        },
+        {
+          "title": "Award Tour",
+          "artist": "A Tribe Called Quest",
+          "album": "Midnight Marauders",
+          "year": 1993,
+          "note": "We on award tour with Muhammad my man. Tribe at their most accessible and brilliant.",
+          "videoId": "P800UWoE9xs"
+        }
+      ]
+    },
+    {
+      "title": "Beats and Rhymes",
+      "description": "The greatest producers and their signature sounds.",
+      "flow": "A producer's showcase. Each track highlights a different beatmaker's genius — from Dre's bass to Premier's scratching to RZA's lo-fi grit.",
+      "songs": [
+        {
+          "title": "Still D.R.E.",
+          "artist": "Dr. Dre",
+          "album": "2001",
+          "year": 1999,
+          "note": "Scott Storch's piano and Dre's bass. The West Coast bounce at its most iconic.",
+          "videoId": "oSg-lX-MPw8"
+        },
+        {
+          "title": "Nuthin' but a 'G' Thang",
+          "artist": "Dr. Dre",
+          "album": "The Chronic",
+          "year": 1992,
+          "note": "G-funk's national anthem. That Leon Haywood sample and Dre's production changed hip-hop's sound.",
+          "videoId": "Ne_hVxwEGCg"
+        },
+        {
+          "title": "Mass Appeal",
+          "artist": "Gang Starr",
+          "album": "Hard to Earn",
+          "year": 1994,
+          "note": "DJ Premier's chopped jazz samples and Guru's monotone flow. Boom bap doesn't get better.",
+          "videoId": "y9lNbNGbo24"
+        },
+        {
+          "title": "It's a Shame",
+          "artist": "Mobb Deep",
+          "album": "The Infamous",
+          "year": 1995,
+          "note": "Havoc's production is claustrophobic and haunting. The Spinners sample is barely recognizable.",
+          "videoId": "v98beZWzgvI"
+        },
+        {
+          "title": "Renegade",
+          "artist": "Jay-Z ft. Eminem",
+          "album": "The Blueprint",
+          "year": 2001,
+          "note": "Eminem produced and stole the show on a Jay-Z album. Two titans on one beat.",
+          "videoId": "k2dKodJL6kI"
+        },
+        {
+          "title": "Mathematics",
+          "artist": "Mos Def",
+          "album": "Black on Both Sides",
+          "year": 1999,
+          "note": "DJ Premier's beat and Mos Def's socially conscious lyrics. Underground hip-hop at its finest.",
+          "videoId": "8Ir-zFC9nFE"
+        },
+        {
+          "title": "Ha",
+          "artist": "Juvenile",
+          "album": "400 Degreez",
+          "year": 1998,
+          "note": "Mannie Fresh's bounce beat changed Southern hip-hop. That 'ha' ad-lib became its own language.",
+          "videoId": "Ww9VlmXKYgs"
+        },
+        {
+          "title": "The What",
+          "artist": "The Notorious B.I.G.",
+          "album": "Ready to Die",
+          "year": 1994,
+          "note": "Method Man and Biggie trade verses over Easy Mo Bee's smoky production. East Coast royalty.",
+          "videoId": "HkwCtYVv3QQ"
+        },
+        {
+          "title": "Passin' Me By",
+          "artist": "The Pharcyde",
+          "album": "Bizarre Ride II the Pharcyde",
+          "year": 1993,
+          "note": "J-Swift's Quincy Jones sample is wistful and perfect. Four MCs reminisce about unrequited love.",
+          "videoId": "a-mAK3uB2_0"
+        },
+        {
+          "title": "I Used to Love H.E.R.",
+          "artist": "Common",
+          "album": "Resurrection",
+          "year": 1994,
+          "note": "No I.D.'s production and Common's allegory about hip-hop as a woman. Poetry over boom bap.",
+          "videoId": "eodCa4P5BsQ"
+        }
+      ]
+    },
+    {
+      "title": "West Side Story",
+      "description": "The West Coast sound — G-funk, gangsta rap, and California sunshine.",
+      "flow": "From NWA's rebellion through G-funk's smooth ride to Tupac's poetry. The sound of Los Angeles in the 90s.",
+      "songs": [
+        {
+          "title": "Straight Outta Compton",
+          "artist": "N.W.A.",
+          "album": "Straight Outta Compton",
+          "year": 1988,
+          "note": "The opening salvo of gangsta rap. Ice Cube's writing, Dre's beats, Eazy-E's voice — revolutionary.",
+          "videoId": "awVcFMna_Rw"
+        },
+        {
+          "title": "It Was a Good Day",
+          "artist": "Ice Cube",
+          "album": "The Predator",
+          "year": 1992,
+          "note": "The Isley Brothers' 'Footsteps in the Dark' sampled into a perfect day in South Central.",
+          "videoId": "h4UqMyldS7Q"
+        },
+        {
+          "title": "Regulate",
+          "artist": "Warren G ft. Nate Dogg",
+          "album": "Regulate... G Funk Era",
+          "year": 1994,
+          "note": "Nate Dogg's hook and Warren G's storytelling. The smoothest G-funk track ever made.",
+          "videoId": "1plPyJdXKIY"
+        },
+        {
+          "title": "California Love",
+          "artist": "2Pac ft. Dr. Dre",
+          "album": "All Eyez on Me",
+          "year": 1996,
+          "note": "Roger Troutman's talk box and Dre's production. The ultimate California anthem.",
+          "videoId": "zFQRASp9efM"
+        },
+        {
+          "title": "Gin and Juice",
+          "artist": "Snoop Dogg",
+          "album": "Doggystyle",
+          "year": 1994,
+          "note": "Snoop's laid-back drawl over Dre's G-funk production. Effortlessly cool.",
+          "videoId": "fWCZse1iwE0"
+        },
+        {
+          "title": "Ambitionz Az a Ridah",
+          "artist": "2Pac",
+          "album": "All Eyez on Me",
+          "year": 1996,
+          "note": "Tupac at his most intense. The beat knocks and his delivery is furious.",
+          "videoId": "77nB_9uIcN4"
+        },
+        {
+          "title": "Dear Mama",
+          "artist": "2Pac",
+          "album": "Me Against the World",
+          "year": 1995,
+          "note": "Tupac's love letter to his mother. Vulnerable, honest, and deeply human.",
+          "videoId": "Mb1ZvUDvLDY"
+        },
+        {
+          "title": "Today Was a Good Day",
+          "artist": "Ice Cube",
+          "album": "The Predator",
+          "year": 1992,
+          "note": "No barking from the dog, no smog, Lakers beat the SuperSonics. Perfect.",
+          "videoId": "h4UqMyldS7Q"
+        },
+        {
+          "title": "Let Me Ride",
+          "artist": "Dr. Dre",
+          "album": "The Chronic",
+          "year": 1992,
+          "note": "Parliament samples and Dre's bass. This is what cruising in LA sounds like.",
+          "videoId": "UAMkKUG0-x8"
+        },
+        {
+          "title": "Changes",
+          "artist": "2Pac",
+          "album": "Greatest Hits",
+          "year": 1998,
+          "note": "Bruce Hornsby sampled into Tupac's most thoughtful social commentary. Still relevant.",
+          "videoId": "gfF8jMN-2CM"
+        }
+      ]
+    },
+    {
+      "title": "Lyrical Assassins",
+      "description": "Virtuoso MCs — the wordsmiths who elevated the art form.",
+      "flow": "These are the rappers' rappers. Complex rhyme schemes, literary references, and flow patterns that redefined what was possible.",
+      "songs": [
+        {
+          "title": "Rapper's Delight",
+          "artist": "Sugarhill Gang",
+          "album": "Sugarhill Gang",
+          "year": 1979,
+          "note": "Where it all began commercially. That Chic bass line launched an entire culture.",
+          "videoId": "mcCK99wHrk0"
+        },
+        {
+          "title": "The Message",
+          "artist": "Grandmaster Flash",
+          "album": "The Message",
+          "year": 1982,
+          "note": "Don't push me 'cause I'm close to the edge. Hip-hop became social commentary here.",
+          "videoId": "gYMkEMCHtJ4"
+        },
+        {
+          "title": "Paid in Full",
+          "artist": "Eric B. & Rakim",
+          "album": "Paid in Full",
+          "year": 1987,
+          "note": "Rakim invented the internal rhyme. Before him, rappers only rhymed at the end of lines.",
+          "videoId": "E7t8eoA_1jQ"
+        },
+        {
+          "title": "My Melody",
+          "artist": "Eric B. & Rakim",
+          "album": "Paid in Full",
+          "year": 1987,
+          "note": "Rakim's flow is a quantum leap in MC technique. He made everyone before him sound primitive.",
+          "videoId": "5iVrHLC_4AM"
+        },
+        {
+          "title": "Microphone Fiend",
+          "artist": "Eric B. & Rakim",
+          "album": "Follow the Leader",
+          "year": 1988,
+          "note": "The relentless energy. Rakim's addiction to the mic is palpable in every bar.",
+          "videoId": "uPfIIn5V_LQ"
+        },
+        {
+          "title": "Bring the Noise",
+          "artist": "Public Enemy",
+          "album": "It Takes a Nation of Millions to Hold Us Back",
+          "year": 1988,
+          "note": "The Bomb Squad's wall of noise and Chuck D's voice of authority. Revolutionary in every sense.",
+          "videoId": "l_Jeyif7bB4"
+        },
+        {
+          "title": "Fight the Power",
+          "artist": "Public Enemy",
+          "album": "Fear of a Black Planet",
+          "year": 1989,
+          "note": "Spike Lee commissioned it for Do the Right Thing. The most important protest song of its era.",
+          "videoId": "mmo3HFa2vjg"
+        },
+        {
+          "title": "Mind Playing Tricks on Me",
+          "artist": "Geto Boys",
+          "album": "We Can't Be Stopped",
+          "year": 1991,
+          "note": "Scarface's verses about paranoia and mental health. Vulnerable and terrifying.",
+          "videoId": "IJtHdkyo0hc"
+        },
+        {
+          "title": "93 'til Infinity",
+          "artist": "Souls of Mischief",
+          "album": "93 'til Infinity",
+          "year": 1993,
+          "note": "Billy Cobham's jazz sample and four teenagers flowing effortlessly. Bay Area golden age perfection.",
+          "videoId": "fXJc2NYwHjw"
+        },
+        {
+          "title": "Respiration",
+          "artist": "Black Star",
+          "album": "Mos Def & Talib Kweli Are Black Star",
+          "year": 1998,
+          "note": "Hi-Tek's beat and Common's guest verse. Three of hip-hop's sharpest minds on one track.",
+          "videoId": "eeTnog5RRQo"
+        }
+      ]
+    },
+    {
+      "title": "Boom Bap Essentials",
+      "description": "The core sound — drums, samples, and raw lyricism.",
+      "flow": "No frills, no gimmicks. Kick, snare, sample, and an MC with something to say. The purest form of hip-hop.",
+      "songs": [
+        {
+          "title": "It Ain't Hard to Tell",
+          "artist": "Nas",
+          "album": "Illmatic",
+          "year": 1994,
+          "note": "Large Professor's production is lush and jazzy. Nas's debut single announced a new king.",
+          "videoId": "3hOZaTGnHU4"
+        },
+        {
+          "title": "Represent",
+          "artist": "Nas",
+          "album": "Illmatic",
+          "year": 1994,
+          "note": "DJ Premier's beat is hard as concrete. Nas represents Queensbridge with vivid storytelling.",
+          "videoId": "xiVY_yPgvMs"
+        },
+        {
+          "title": "Step in the Arena",
+          "artist": "Gang Starr",
+          "album": "Step in the Arena",
+          "year": 1991,
+          "note": "Guru and Premier's chemistry is undeniable. The jazz sample and scratch hook are timeless.",
+          "videoId": "sUMAX4Rc-uM"
+        },
+        {
+          "title": "The Choice Is Yours",
+          "artist": "Black Sheep",
+          "album": "A Wolf in Sheep's Clothing",
+          "year": 1991,
+          "note": "The engine engine number nine. Playful, funky, and impossible not to bounce to.",
+          "videoId": "K9F5xcpjDMU"
+        },
+        {
+          "title": "Jump Around",
+          "artist": "House of Pain",
+          "album": "House of Pain",
+          "year": 1992,
+          "note": "DJ Muggs' horn sample is an instant party starter. Every sports arena in the world knows this song.",
+          "videoId": "jrL_LzX5wv4"
+        },
+        {
+          "title": "Summertime",
+          "artist": "DJ Jazzy Jeff & The Fresh Prince",
+          "album": "Homebase",
+          "year": 1991,
+          "note": "Kool & The Gang sampled into the perfect summer track. Will Smith's most genuine moment on the mic.",
+          "videoId": "Kr0tTbTbmVA"
+        },
+        {
+          "title": "Crooklyn Dodgers",
+          "artist": "Crooklyn Dodgers",
+          "album": "Crooklyn OST",
+          "year": 1994,
+          "note": "Buckshot, Masta Ace, and Special Ed over a Spike Lee joint. Brooklyn pride.",
+          "videoId": "a2pzmty3LVs"
+        },
+        {
+          "title": "Ain't No Half Steppin'",
+          "artist": "Big Daddy Kane",
+          "album": "Long Live the Kane",
+          "year": 1988,
+          "note": "Kane's rapid-fire delivery set the standard. Marley Marl's production is funky and hard.",
+          "videoId": "RNVefp-SxvE"
+        },
+        {
+          "title": "Buddy",
+          "artist": "De La Soul",
+          "album": "3 Feet High and Rising",
+          "year": 1989,
+          "note": "The Native Tongues posse cut. Jungle Brothers, Q-Tip, and Phife join De La for pure fun.",
+          "videoId": "z8mfaAodcXU"
+        },
+        {
+          "title": "Check the Rhime",
+          "artist": "A Tribe Called Quest",
+          "album": "The Low End Theory",
+          "year": 1991,
+          "note": "Q-Tip and Phife's back-and-forth is legendary. 'You on point Phife? All the time Tip.' Perfect.",
+          "videoId": "1QWEPdgS3As"
+        }
+      ]
+    },
+    {
+      "title": "Underground Kings",
+      "description": "The indie hip-hop that pushed boundaries in the late 90s.",
+      "flow": "While the mainstream went shiny, these artists stayed raw. Experimental production, complex lyricism, and uncompromising vision.",
+      "songs": [
+        {
+          "title": "Shadowboxin'",
+          "artist": "GZA",
+          "album": "Liquid Swords",
+          "year": 1995,
+          "note": "RZA's production is cinematic and cold. GZA and Method Man deliver calculated bars.",
+          "videoId": "-IZE7JSLJU0"
+        },
+        {
+          "title": "4th Chamber",
+          "artist": "GZA",
+          "album": "Liquid Swords",
+          "year": 1995,
+          "note": "The Wu-Tang at their most lyrically dense. Killah Priest's verse is otherworldly.",
+          "videoId": "hrZOsYjbqVI"
+        },
+        {
+          "title": "Retrospect for Life",
+          "artist": "Common",
+          "album": "One Day It'll All Make Sense",
+          "year": 1997,
+          "note": "Common and Lauryn Hill on the topic of unplanned pregnancy. Mature, vulnerable, beautifully produced.",
+          "videoId": "OKDjeoKyJk0"
+        },
+        {
+          "title": "Doo Wop (That Thing)",
+          "artist": "Lauryn Hill",
+          "album": "The Miseducation of Lauryn Hill",
+          "year": 1998,
+          "note": "Lauryn's debut single — she raps and sings with equal mastery. A cultural earthquake.",
+          "videoId": "T6QKqFPRZSA"
+        },
+        {
+          "title": "Everything Is Everything",
+          "artist": "Lauryn Hill",
+          "album": "The Miseducation of Lauryn Hill",
+          "year": 1998,
+          "note": "John Legend plays piano on this. Lauryn's fusion of hip-hop, soul, and social commentary.",
+          "videoId": "i3_dOWYHS7I"
+        },
+        {
+          "title": "Thieves in the Night",
+          "artist": "Black Star",
+          "album": "Mos Def & Talib Kweli Are Black Star",
+          "year": 1998,
+          "note": "Toni Morrison referenced in the title. Hi-Tek's beat and dual perspectives on Black experience.",
+          "videoId": "JW4Tm5wWW34"
+        },
+        {
+          "title": "The Light",
+          "artist": "Common",
+          "album": "Like Water for Chocolate",
+          "year": 2000,
+          "note": "J Dilla's Bobby Caldwell sample and Common's love letter. Hip-hop romance at its finest.",
+          "videoId": "OjHX7jf-znA"
+        },
+        {
+          "title": "Moment of Truth",
+          "artist": "Gang Starr",
+          "album": "Moment of Truth",
+          "year": 1998,
+          "note": "Guru reflects on life's crossroads. Premier's beat is somber and powerful.",
+          "videoId": "Rr46FS7tkk4"
+        },
+        {
+          "title": "Ms. Fat Booty",
+          "artist": "Mos Def",
+          "album": "Black on Both Sides",
+          "year": 1999,
+          "note": "Aretha Franklin sampled into a street-corner love story. Mos Def's charisma is magnetic.",
+          "videoId": "aZvjiLbDQq8"
+        },
+        {
+          "title": "Definition",
+          "artist": "Black Star",
+          "album": "Mos Def & Talib Kweli Are Black Star",
+          "year": 1998,
+          "note": "Redefining hip-hop's boundaries. The two MCs challenge everything the mainstream accepted.",
+          "videoId": "EuJaStSL0xM"
+        }
+      ]
+    },
+    {
+      "title": "South Got Something to Say",
+      "description": "The rise of Southern hip-hop — from OutKast to UGK to Three 6 Mafia.",
+      "flow": "André 3000 told the Source Awards 'the South got something to say.' This set proves it — from Atlanta bounce to Houston screw.",
+      "songs": [
+        {
+          "title": "Rosa Parks",
+          "artist": "OutKast",
+          "album": "Aquemini",
+          "year": 1998,
+          "note": "Harmonica and guitars meet hip-hop. OutKast refuse to fit any box, and the result is genius.",
+          "videoId": "drsQLEU0N1Y"
+        },
+        {
+          "title": "B.O.B.",
+          "artist": "OutKast",
+          "album": "Stankonia",
+          "year": 2000,
+          "note": "Bombs Over Baghdad — drum 'n' bass tempo hip-hop. The most thrilling three minutes in rap.",
+          "videoId": "lVehcuJXe6I"
+        },
+        {
+          "title": "Ms. Jackson",
+          "artist": "OutKast",
+          "album": "Stankonia",
+          "year": 2000,
+          "note": "André's apology to his baby mama's mama. Introspective, catchy, and completely original.",
+          "videoId": "MYxAiK6VnXw"
+        },
+        {
+          "title": "Player's Ball",
+          "artist": "OutKast",
+          "album": "Southernplayalisticadillacmuzik",
+          "year": 1993,
+          "note": "OutKast's debut single. Organized Noize's production established the Atlanta sound.",
+          "videoId": "vFofKGKlWo4"
+        },
+        {
+          "title": "Int'l Players Anthem",
+          "artist": "UGK ft. OutKast",
+          "album": "Underground Kingz",
+          "year": 2007,
+          "note": "André 3000's greatest verse. 'So I typed a text to a girl I used to see...' Perfection.",
+          "videoId": "WG3qnNkmqvU"
+        },
+        {
+          "title": "One Day",
+          "artist": "UGK",
+          "album": "Ridin' Dirty",
+          "year": 1996,
+          "note": "Pimp C and Bun B at their smoothest. Houston's finest export.",
+          "videoId": "ly5LHkdbcqI"
+        },
+        {
+          "title": "Sippin' on Some Syrup",
+          "artist": "Three 6 Mafia",
+          "album": "When the Smoke Clears",
+          "year": 2000,
+          "note": "Memphis crunk. The slowed-down feel and hypnotic hook defined a subgenre.",
+          "videoId": "uM8p1_d_oYo"
+        },
+        {
+          "title": "So Fresh So Clean",
+          "artist": "OutKast",
+          "album": "Stankonia",
+          "year": 2001,
+          "note": "OutKast's smoothest moment. The beat bounces while Big Boi and André trade style tips.",
+          "videoId": "-JfEJq56IwI"
+        },
+        {
+          "title": "ATLiens",
+          "artist": "OutKast",
+          "album": "ATLiens",
+          "year": 1996,
+          "note": "Space-age funk from Atlanta. OutKast look at their city from orbit.",
+          "videoId": "ktc9hsSfUck"
+        },
+        {
+          "title": "Hey Ya!",
+          "artist": "OutKast",
+          "album": "Speakerboxxx/The Love Below",
+          "year": 2003,
+          "note": "André made the whole world shake it like a Polaroid picture. Pop genius disguised as a party song.",
+          "videoId": "2kSmtO7AaWc"
+        }
+      ]
+    },
+    {
+      "title": "Turntable Wizards",
+      "description": "DJ culture — scratching, sampling, and the art of the turntable.",
+      "flow": "The DJ is hip-hop's original instrument. These tracks celebrate the art of the cut, the scratch, and the sample flip.",
+      "songs": [
+        {
+          "title": "Rockit",
+          "artist": "Herbie Hancock",
+          "album": "Future Shock",
+          "year": 1983,
+          "note": "Grandmixer D.ST's scratching over Herbie's synths. The turntable announced itself to the mainstream.",
+          "videoId": "GHhD4PD75zY"
+        },
+        {
+          "title": "Peter Piper",
+          "artist": "Run-DMC",
+          "album": "Raising Hell",
+          "year": 1986,
+          "note": "Jam Master Jay's scratch intro is a DJ masterclass. Minimal drums, maximum impact.",
+          "videoId": "Sd5gFx001qg"
+        },
+        {
+          "title": "Planet Rock",
+          "artist": "Afrika Bambaataa",
+          "album": "Planet Rock",
+          "year": 1982,
+          "note": "Kraftwerk meets the Bronx. Bambaataa created electro-hip-hop and changed music forever.",
+          "videoId": "2gP0-TJrzUc"
+        },
+        {
+          "title": "The Adventures of Grandmaster Flash on the Wheels of Steel",
+          "artist": "Grandmaster Flash",
+          "album": "The Adventures",
+          "year": 1981,
+          "note": "The first DJ showcase record. Flash mixes Blondie, Queen, and Chic live on vinyl.",
+          "videoId": "gXNzMVLqIHg"
+        },
+        {
+          "title": "My Adidas",
+          "artist": "Run-DMC",
+          "album": "Raising Hell",
+          "year": 1986,
+          "note": "Three guys from Hollis and their sneakers. Run-DMC invented hip-hop branding.",
+          "videoId": "Qx0huz6TiLo"
+        },
+        {
+          "title": "Walk This Way",
+          "artist": "Run-DMC ft. Aerosmith",
+          "album": "Raising Hell",
+          "year": 1986,
+          "note": "The collision of rock and rap that broke down walls. MTV started playing hip-hop because of this.",
+          "videoId": "4B_UYYPb-Gk"
+        },
+        {
+          "title": "South Bronx",
+          "artist": "Boogie Down Productions",
+          "album": "Criminal Minded",
+          "year": 1987,
+          "note": "KRS-One declares the South Bronx as hip-hop's birthplace. The beat is raw and urgent.",
+          "videoId": "vsrOy32nJdI"
+        },
+        {
+          "title": "Strictly Business",
+          "artist": "EPMD",
+          "album": "Strictly Business",
+          "year": 1988,
+          "note": "The Eric B and Rakim sampling from the other Eric B. EPMD's laid-back flow is unique.",
+          "videoId": "z26QCzYZH4w"
+        },
+        {
+          "title": "Follow the Leader",
+          "artist": "Eric B. & Rakim",
+          "album": "Follow the Leader",
+          "year": 1988,
+          "note": "Rakim takes the mic to another galaxy. The production is cinematic, the flow is surgical.",
+          "videoId": "95gP3m-uBHA"
+        },
+        {
+          "title": "It Takes Two",
+          "artist": "Rob Base & DJ E-Z Rock",
+          "album": "It Takes Two",
+          "year": 1988,
+          "note": "The Lyn Collins 'Woo! Yeah!' sample. The ultimate party record — still fills dancefloors today.",
+          "videoId": "phOW-CZJWT0"
+        }
+      ]
+    },
+    {
+      "title": "Freestyles and Flows",
+      "description": "The art of the verse — the best 16-bar performances of the era.",
+      "flow": "Every track here contains at least one verse that made other rappers quit. This is the pure art of MCing.",
+      "songs": [
+        {
+          "title": "Lose Yourself",
+          "artist": "Eminem",
+          "album": "8 Mile Soundtrack",
+          "year": 2002,
+          "note": "One shot, one opportunity. Em's most focused and disciplined writing over that guitar riff.",
+          "videoId": "xFYQQPAOz7Y"
+        },
+        {
+          "title": "Forgot About Dre",
+          "artist": "Dr. Dre ft. Eminem",
+          "album": "2001",
+          "year": 1999,
+          "note": "Eminem's verse is a clinic. Dre reminds the world why he matters.",
+          "videoId": "QFcv5Ma8u8k"
+        },
+        {
+          "title": "If I Ruled the World",
+          "artist": "Nas ft. Lauryn Hill",
+          "album": "It Was Written",
+          "year": 1996,
+          "note": "Nas imagining utopia. Lauryn's hook turns it into something transcendent.",
+          "videoId": "-8dyp89uWxA"
+        },
+        {
+          "title": "Hard Knock Life",
+          "artist": "Jay-Z",
+          "album": "Vol. 2... Hard Knock Life",
+          "year": 1998,
+          "note": "Jay-Z sampled Annie. The audacity is matched by the execution — a stone-cold classic.",
+          "videoId": "lpZgKI97K1M"
+        },
+        {
+          "title": "Dead Presidents II",
+          "artist": "Jay-Z",
+          "album": "Reasonable Doubt",
+          "year": 1996,
+          "note": "Ski Beatz' Lonnie Liston Smith sample and Jay's cold-blooded flow. Mafioso rap perfection.",
+          "videoId": "jgwmy7iToIA"
+        },
+        {
+          "title": "Incarcerated Scarfaces",
+          "artist": "Raekwon",
+          "album": "Only Built 4 Cuban Linx",
+          "year": 1995,
+          "note": "RZA's cinematic beat and Raekwon's vivid street cinema. The Purple Tape's crown jewel.",
+          "videoId": "_xj5AcHcl9E"
+        },
+        {
+          "title": "Verbal Intercourse",
+          "artist": "Raekwon ft. Nas & Ghostface Killah",
+          "album": "Only Built 4 Cuban Linx",
+          "year": 1995,
+          "note": "Three of the greatest lyricists on one track. Nas's verse is a masterwork of compressed storytelling.",
+          "videoId": "cGeI10EyPAc"
+        },
+        {
+          "title": "Mobb Deep",
+          "artist": "Mobb Deep",
+          "album": "The Infamous",
+          "year": 1995,
+          "note": "Survival of the fittest. The beat is sparse and menacing. Prodigy and Havoc trade street psalms.",
+          "videoId": "yoYZf-lBF_U"
+        },
+        {
+          "title": "Mathematics",
+          "artist": "Mos Def",
+          "album": "Black on Both Sides",
+          "year": 1999,
+          "note": "Statistics and social commentary delivered with razor precision. DJ Premier's cuts punctuate every line.",
+          "videoId": "8Ir-zFC9nFE"
+        },
+        {
+          "title": "Stan",
+          "artist": "Eminem",
+          "album": "The Marshall Mathers LP",
+          "year": 2000,
+          "note": "Dido's sample and Em's storytelling created a word that entered the dictionary. Obsessive fandom as tragedy.",
+          "videoId": "gOMhN-hfMtY"
+        }
+      ]
+    }
+  ]
+}

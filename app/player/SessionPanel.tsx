@@ -97,8 +97,6 @@ interface Props {
   /** Artist name while the discography is still being fetched (before careerWorks is set). */
   careerLoadingArtist?: string | null
   onCareerGo?: (delta: number) => void
-  /** Click a queued track title to open the new-channel editor prefilled from that track. */
-  onCreateChannelFromTrack?: (track: string, artist: string, album?: string) => void
 }
 
 export default function SessionPanel({
@@ -116,7 +114,6 @@ export default function SessionPanel({
   careerLoading = false,
   careerLoadingArtist,
   onCareerGo,
-  onCreateChannelFromTrack,
 }: Props) {
   const queueCount = queue.length
   const pendingCount = pendingSuggestions.length
@@ -232,24 +229,14 @@ export default function SessionPanel({
                       )}
                     </button>
                     <div className="flex-1 min-w-0">
-                      {onCreateChannelFromTrack ? (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            onCreateChannelFromTrack(
-                              card.track.name,
-                              card.track.artist,
-                              card.track.album,
-                            )
-                          }
-                          title="Create a channel from this track"
-                          className="text-white text-sm font-medium truncate block w-full text-left hover:text-green-400 transition-colors"
-                        >
-                          {card.track.name}
-                        </button>
-                      ) : (
-                        <p className="text-white text-sm font-medium truncate">{card.track.name}</p>
-                      )}
+                      <button
+                        type="button"
+                        onClick={() => onPlayQueueItem(i)}
+                        title="Play now"
+                        className="text-white text-sm font-medium truncate block w-full text-left hover:text-green-400 transition-colors"
+                      >
+                        {card.track.name}
+                      </button>
                       <p className="text-zinc-400 text-xs truncate">{card.track.artist}</p>
                       {card.reason && (
                         <p className="text-zinc-300 text-xs leading-snug mt-0.5 line-clamp-3">{card.reason}</p>
@@ -272,11 +259,6 @@ export default function SessionPanel({
                 <span className="text-[10px] text-zinc-600 uppercase tracking-wide">
                   Up next{pendingCount > 0 ? ` (${pendingCount})` : ''}
                 </span>
-                {pendingQueueBlocked && (
-                  <p className="text-xs text-amber-500/90 leading-relaxed">
-                    Queue is full — press Next to move these into the queue.
-                  </p>
-                )}
                 {pendingSuggestions.map((s, i) => (
                   <div key={i} className="text-xs px-1">
                     <div className="text-white text-sm font-semibold leading-tight">{s.search}</div>

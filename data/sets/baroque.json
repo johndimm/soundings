@@ -1,0 +1,876 @@
+{
+  "category": "Baroque",
+  "slug": "baroque",
+  "sets": [
+    {
+      "title": "Cathedral Light",
+      "description": "Sacred baroque — organ, choir, and spiritual grandeur.",
+      "flow": "Opens with Bach's most famous organ work, moves through choral magnificence, and settles into contemplative prayer. The acoustics of stone churches live in every note.",
+      "songs": [
+        {
+          "title": "Toccata and Fugue in D Minor",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Toccata & Fugue",
+          "year": 1708,
+          "note": "The most dramatic opening in all of music. Those descending octaves announce something monumental.",
+          "videoId": "ho9rZjlsyYY"
+        },
+        {
+          "title": "Jesu, Joy of Man's Desiring",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Cantatas",
+          "year": 1723,
+          "note": "The triplet melody floats above the chorale like light through stained glass.",
+          "videoId": "S6OgZCCoXWc"
+        },
+        {
+          "title": "Air on the G String",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Orchestral Suites",
+          "year": 1731,
+          "note": "Originally from Orchestral Suite No. 3. The melody is so serene it seems to exist outside time.",
+          "videoId": "1PkD47rNkfY"
+        },
+        {
+          "title": "Hallelujah Chorus",
+          "artist": "George Frideric Handel",
+          "album": "Handel: Messiah",
+          "year": 1741,
+          "note": "King George II stood when he first heard it. You might too — the power is irresistible.",
+          "videoId": "IUZEtVbJT5c"
+        },
+        {
+          "title": "Ombra mai fu",
+          "artist": "George Frideric Handel",
+          "album": "Handel: Serse",
+          "year": 1738,
+          "note": "Handel's Largo — a love song to a tree's shade. The simplest, most beautiful melody he ever wrote.",
+          "videoId": "N7XH-58eB8c"
+        },
+        {
+          "title": "Stabat Mater",
+          "artist": "Giovanni Battista Pergolesi",
+          "album": "Pergolesi: Stabat Mater",
+          "year": 1736,
+          "note": "Written as Pergolesi was dying at 26. The grief is real and raw beneath the baroque formality.",
+          "videoId": "ufy4AGOFVAI"
+        },
+        {
+          "title": "Ave Maria",
+          "artist": "Johann Sebastian Bach / Charles Gounod",
+          "album": "Bach-Gounod: Ave Maria",
+          "year": 1853,
+          "note": "Gounod's melody over Bach's Prelude in C. Two centuries of genius in perfect harmony.",
+          "videoId": "hyUhEjtlDLA"
+        },
+        {
+          "title": "Wachet auf, ruft uns die Stimme",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Cantatas",
+          "year": 1731,
+          "note": "Sleepers Awake — the chorale melody is one of Bach's most beloved. Stately and comforting.",
+          "videoId": "DqZE54i-muE"
+        },
+        {
+          "title": "Gloria",
+          "artist": "Antonio Vivaldi",
+          "album": "Vivaldi: Gloria",
+          "year": 1715,
+          "note": "Vivaldi's choral masterpiece bursts with energy. The opening is exuberant and joyful.",
+          "videoId": "zhhYIZJj6rk"
+        },
+        {
+          "title": "Erbarme dich",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: St. Matthew Passion",
+          "year": 1727,
+          "note": "Have mercy — the alto aria from the St. Matthew Passion. The solo violin weeps over the voice.",
+          "videoId": "Zry9dpM1_n4"
+        }
+      ]
+    },
+    {
+      "title": "Vivaldi's Seasons",
+      "description": "The Red Priest's concertos — color, drama, and virtuosity.",
+      "flow": "A year in music. Opens with Spring's optimism, builds through Summer's storms and Autumn's harvest, then closes in Winter's crystalline beauty.",
+      "songs": [
+        {
+          "title": "The Four Seasons - Spring, Allegro",
+          "artist": "Antonio Vivaldi",
+          "album": "Vivaldi: The Four Seasons",
+          "year": 1725,
+          "note": "The most recognized opening in classical music. Those trilling violins are birdsong made manifest.",
+          "videoId": "t2cIUu-sS7w"
+        },
+        {
+          "title": "The Four Seasons - Spring, Largo",
+          "artist": "Antonio Vivaldi",
+          "album": "Vivaldi: The Four Seasons",
+          "year": 1725,
+          "note": "A sleeping goatherd. The solo violin dreams over murmuring strings and a barking dog in the viola.",
+          "videoId": "GDp88FoSUlk"
+        },
+        {
+          "title": "The Four Seasons - Summer, Presto",
+          "artist": "Antonio Vivaldi",
+          "album": "Vivaldi: The Four Seasons",
+          "year": 1725,
+          "note": "A thunderstorm in music. The violins slash like lightning — Vivaldi's most dramatic writing.",
+          "videoId": "Nx5c_JZIM6M"
+        },
+        {
+          "title": "The Four Seasons - Autumn, Allegro",
+          "artist": "Antonio Vivaldi",
+          "album": "Vivaldi: The Four Seasons",
+          "year": 1725,
+          "note": "A harvest dance — the peasants celebrate with wine. The rhythm stumbles delightfully.",
+          "videoId": "Vdw85KESaY8"
+        },
+        {
+          "title": "The Four Seasons - Winter, Largo",
+          "artist": "Antonio Vivaldi",
+          "album": "Vivaldi: The Four Seasons",
+          "year": 1725,
+          "note": "Sitting by the fire while rain falls outside. The pizzicato raindrops are a stroke of genius.",
+          "videoId": "JQ-R2WOTmZ4"
+        },
+        {
+          "title": "The Four Seasons - Winter, Allegro non molto",
+          "artist": "Antonio Vivaldi",
+          "album": "Vivaldi: The Four Seasons",
+          "year": 1725,
+          "note": "Walking on ice — the violins slip and slide. Vivaldi turns winter into an adventure.",
+          "videoId": "e2wBXUEz_sQ"
+        },
+        {
+          "title": "Concerto for Two Violins in A Minor",
+          "artist": "Antonio Vivaldi",
+          "album": "Vivaldi: Concertos",
+          "year": 1720,
+          "note": "Two violins chase each other through Vivaldi's energetic counterpoint.",
+          "videoId": "LpaI5CWcJd8"
+        },
+        {
+          "title": "Mandolin Concerto in C Major",
+          "artist": "Antonio Vivaldi",
+          "album": "Vivaldi: Concertos",
+          "year": 1725,
+          "note": "The mandolin sparkles like sunlight on water. Vivaldi gives it music of pure delight.",
+          "videoId": "aXBWrNN64z8"
+        },
+        {
+          "title": "Concerto for Two Trumpets in C Major",
+          "artist": "Antonio Vivaldi",
+          "album": "Vivaldi: Concertos",
+          "year": 1720,
+          "note": "Bright, festive, celebratory — Vivaldi's brass writing is thrilling.",
+          "videoId": "VSFKp0rNABQ"
+        },
+        {
+          "title": "Guitar Concerto in D Major",
+          "artist": "Antonio Vivaldi",
+          "album": "Vivaldi: Concertos",
+          "year": 1720,
+          "note": "Warm and intimate after all that drama. The guitar's gentleness closes the Vivaldi journey.",
+          "videoId": "S9Edi7MZjTI"
+        }
+      ]
+    },
+    {
+      "title": "Bach's Keyboard",
+      "description": "The Well-Tempered Clavier and beyond — Bach at the keyboard.",
+      "flow": "Opens with the most famous prelude ever written and explores Bach's inexhaustible invention at the keyboard. Each piece reveals a new facet of his genius.",
+      "songs": [
+        {
+          "title": "Prelude in C Major, BWV 846",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: The Well-Tempered Clavier",
+          "year": 1722,
+          "note": "The simplest and most perfect keyboard piece. Arpeggiated chords that contain infinity.",
+          "videoId": "gVah1cr3pU0"
+        },
+        {
+          "title": "Goldberg Variations - Aria",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Goldberg Variations",
+          "year": 1741,
+          "note": "The gentle sarabande that launches thirty variations. When it returns at the end, you're changed.",
+          "videoId": "Gv94m_S3QDo"
+        },
+        {
+          "title": "Goldberg Variations - Variation 1",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Goldberg Variations",
+          "year": 1741,
+          "note": "The first variation dances lightly over the aria's bass line. Bach's playful side.",
+          "videoId": "qfdNBBf3CO0"
+        },
+        {
+          "title": "Italian Concerto - Allegro",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Italian Concerto",
+          "year": 1735,
+          "note": "Bach writes an entire orchestra concerto for one keyboard. The energy is infectious.",
+          "videoId": "ghTitIMtTCM"
+        },
+        {
+          "title": "French Suite No. 5 - Allemande",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: French Suites",
+          "year": 1725,
+          "note": "Graceful and flowing. Bach's dance suites are the most elegant music of the 18th century.",
+          "videoId": "lJgs3xjDxcY"
+        },
+        {
+          "title": "Invention No. 1 in C Major",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Inventions and Sinfonias",
+          "year": 1723,
+          "note": "Written for his students, but the two-voice counterpoint is a marvel of economy.",
+          "videoId": "E1M_jEHJtrE"
+        },
+        {
+          "title": "Invention No. 8 in F Major",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Inventions and Sinfonias",
+          "year": 1723,
+          "note": "Bright and singing — the two voices converse like old friends.",
+          "videoId": "0ShOyEGGvkY"
+        },
+        {
+          "title": "Chromatic Fantasia and Fugue",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Keyboard Works",
+          "year": 1720,
+          "note": "Wild, improvisatory, almost romantic in its passion. Bach unleashed.",
+          "videoId": "lHTMq-5B9Co"
+        },
+        {
+          "title": "Partita No. 2 - Sinfonia",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Partitas",
+          "year": 1727,
+          "note": "A French overture that opens into florid invention. Majestic and intimate.",
+          "videoId": "BRBHSy4l6bM"
+        },
+        {
+          "title": "Goldberg Variations - Aria da Capo",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Goldberg Variations",
+          "year": 1741,
+          "note": "The aria returns unchanged, but after thirty variations, you hear it completely differently. That's Bach.",
+          "videoId": "7hkw4rw3ong"
+        }
+      ]
+    },
+    {
+      "title": "Handel's Theater",
+      "description": "Opera, oratorio, and orchestral pomp — Handel's dramatic genius.",
+      "flow": "Handel was the great showman of the baroque. This set captures his range from intimate arias to grand ceremonial music.",
+      "songs": [
+        {
+          "title": "Water Music - Alla Hornpipe",
+          "artist": "George Frideric Handel",
+          "album": "Handel: Water Music",
+          "year": 1717,
+          "note": "Written for King George I's Thames barge party. Festive, majestic, and irresistibly rhythmic.",
+          "videoId": "1h4mAceHmrI"
+        },
+        {
+          "title": "Music for the Royal Fireworks - La Rejoissance",
+          "artist": "George Frideric Handel",
+          "album": "Handel: Royal Fireworks Music",
+          "year": 1749,
+          "note": "Rejoicing — brass and winds celebrate with abandon. The original fireworks display went wrong; the music didn't.",
+          "videoId": "p5jgSVw3nms"
+        },
+        {
+          "title": "Arrival of the Queen of Sheba",
+          "artist": "George Frideric Handel",
+          "album": "Handel: Solomon",
+          "year": 1749,
+          "note": "Oboes dance over bustling strings. Pure theatrical excitement in two minutes.",
+          "videoId": "-TGKJ9MgCOQ"
+        },
+        {
+          "title": "Lascia ch'io pianga",
+          "artist": "George Frideric Handel",
+          "album": "Handel: Rinaldo",
+          "year": 1711,
+          "note": "Let me weep — the most beautiful aria Handel ever wrote. Simple, devastating, timeless.",
+          "videoId": "EKo_EmfEPWs"
+        },
+        {
+          "title": "Sarabande",
+          "artist": "George Frideric Handel",
+          "album": "Handel: Keyboard Suite in D Minor",
+          "year": 1733,
+          "note": "Kubrick used it in Barry Lyndon. The repeated melody grows more intense with each variation.",
+          "videoId": "klPZIGQcrHA"
+        },
+        {
+          "title": "Zadok the Priest",
+          "artist": "George Frideric Handel",
+          "album": "Handel: Coronation Anthems",
+          "year": 1727,
+          "note": "The string buildup is unbearable in the best way. When the choir enters, it's like a dam breaking.",
+          "videoId": "5xWhclVLQyI"
+        },
+        {
+          "title": "He Shall Feed His Flock",
+          "artist": "George Frideric Handel",
+          "album": "Handel: Messiah",
+          "year": 1741,
+          "note": "Pastoral warmth after all that ceremony. The alto melody is tender and reassuring.",
+          "videoId": "LQaef32R2mU"
+        },
+        {
+          "title": "I Know That My Redeemer Liveth",
+          "artist": "George Frideric Handel",
+          "album": "Handel: Messiah",
+          "year": 1741,
+          "note": "The soprano aria that follows the Hallelujah Chorus. Quiet faith after ecstatic proclamation.",
+          "videoId": "Kg7aXEvCeXY"
+        },
+        {
+          "title": "Water Music - Air",
+          "artist": "George Frideric Handel",
+          "album": "Handel: Water Music",
+          "year": 1717,
+          "note": "Gentler than the Hornpipe — the King floating downstream in the evening light.",
+          "videoId": "eIizKzpMnEY"
+        },
+        {
+          "title": "The Harmonious Blacksmith",
+          "artist": "George Frideric Handel",
+          "album": "Handel: Keyboard Suites",
+          "year": 1720,
+          "note": "A theme and variations for harpsichord. Each variation adds more notes, more energy, more joy.",
+          "videoId": "PDnJ0oPMTAI"
+        }
+      ]
+    },
+    {
+      "title": "Strings of Fire",
+      "description": "Virtuoso baroque string music — soloists and ensembles ablaze.",
+      "flow": "High-energy string playing from start to finish. These are the showpieces — fast, brilliant, and dazzling.",
+      "songs": [
+        {
+          "title": "Brandenburg Concerto No. 3 - Allegro",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Brandenburg Concertos",
+          "year": 1721,
+          "note": "Nine strings in three groups of three, all chasing each other. Bach's most joyful orchestral writing.",
+          "videoId": "qr0f6t2UbOo"
+        },
+        {
+          "title": "Brandenburg Concerto No. 5 - Allegro",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Brandenburg Concertos",
+          "year": 1721,
+          "note": "The harpsichord cadenza is the first solo keyboard moment in concerto history. Revolutionary.",
+          "videoId": "gIgqeA76cdU"
+        },
+        {
+          "title": "Violin Concerto in A Minor - Allegro",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Violin Concertos",
+          "year": 1730,
+          "note": "Bach's violin writing is athletic and singing simultaneously. The soloist never rests.",
+          "videoId": "jZJzrWisu_U"
+        },
+        {
+          "title": "Double Violin Concerto - Vivace",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Violin Concertos",
+          "year": 1730,
+          "note": "Two violins interweaving in breathless counterpoint. One of the most exciting pieces in the baroque.",
+          "videoId": "ILKJcsET-NM"
+        },
+        {
+          "title": "Canon in D",
+          "artist": "Johann Pachelbel",
+          "album": "Pachelbel: Canon and Gigue",
+          "year": 1680,
+          "note": "The ground bass descends while the violins build layer upon layer. Overplayed? Maybe. Perfect? Absolutely.",
+          "videoId": "NlprozGcs80"
+        },
+        {
+          "title": "Palladio - Allegretto",
+          "artist": "Karl Jenkins",
+          "album": "Diamond Music",
+          "year": 1996,
+          "note": "A modern baroque piece — driving strings with the energy of Vivaldi and the drama of a film score.",
+          "videoId": "f6pOLBqthd4"
+        },
+        {
+          "title": "Concerto Grosso Op. 6 No. 8 - Allegro",
+          "artist": "Arcangelo Corelli",
+          "album": "Corelli: Concerti Grossi",
+          "year": 1714,
+          "note": "The Christmas Concerto — Corelli invented the concerto grosso form. Warm and festive.",
+          "videoId": "e68h3Qwm2OA"
+        },
+        {
+          "title": "Chaconne in D Minor",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Sonatas and Partitas for Solo Violin",
+          "year": 1720,
+          "note": "Fifteen minutes of variations for solo violin. Brahms called it 'a whole world of the deepest thoughts.'",
+          "videoId": "ngjEVKxQCWs"
+        },
+        {
+          "title": "Adagio for Strings",
+          "artist": "Samuel Barber",
+          "album": "Barber: Adagio for Strings",
+          "year": 1938,
+          "note": "Not baroque, but its emotional architecture descends directly from this tradition. Devastating beauty.",
+          "videoId": "izQsgE0L450"
+        },
+        {
+          "title": "Cello Suite No. 1 - Prelude",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Cello Suites",
+          "year": 1720,
+          "note": "The most famous cello piece ever. Those arpeggiated chords are a universe of harmony from one instrument.",
+          "videoId": "1prweT95Mo0"
+        }
+      ]
+    },
+    {
+      "title": "Harpsichord Dreams",
+      "description": "The distinctive sound of the harpsichord — plucked strings and ornamental flourishes.",
+      "flow": "The harpsichord is the baroque's signature instrument. These pieces range from dazzling virtuosity to dreamy reverie.",
+      "songs": [
+        {
+          "title": "Goldberg Variations - Variation 5",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Goldberg Variations",
+          "year": 1741,
+          "note": "Hands crossing over each other at speed — Bach's keyboard writing at its most athletic.",
+          "videoId": "ZzkwmhT6oNY"
+        },
+        {
+          "title": "Keyboard Sonata in D Minor, K. 141",
+          "artist": "Domenico Scarlatti",
+          "album": "Scarlatti: Keyboard Sonatas",
+          "year": 1738,
+          "note": "Scarlatti's most famous sonata — rapid-fire repeated notes that anticipate flamenco guitar.",
+          "videoId": "Gh9WX7TKfkI"
+        },
+        {
+          "title": "Keyboard Sonata in E Major, K. 380",
+          "artist": "Domenico Scarlatti",
+          "album": "Scarlatti: Keyboard Sonatas",
+          "year": 1738,
+          "note": "Courtly and graceful. Scarlatti at the Spanish court, blending Italian melody with Iberian rhythm.",
+          "videoId": "6JqC-TBzxr8"
+        },
+        {
+          "title": "Le Coucou",
+          "artist": "Louis-Claude Daquin",
+          "album": "French Harpsichord Music",
+          "year": 1735,
+          "note": "The Cuckoo — a charming tone poem that imitates the bird's call with delightful accuracy.",
+          "videoId": "gj1n1v_9e6M"
+        },
+        {
+          "title": "Les Barricades Mysterieuses",
+          "artist": "Francois Couperin",
+          "album": "Couperin: Pieces de Clavecin",
+          "year": 1717,
+          "note": "The Mysterious Barricades — nobody knows what the title means. The music is hypnotic and timeless.",
+          "videoId": "NY2TNJiOG00"
+        },
+        {
+          "title": "Prelude in C Minor, BWV 847",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: The Well-Tempered Clavier",
+          "year": 1722,
+          "note": "Dramatic and stormy. Bach explores the darker side of the keyboard.",
+          "videoId": "CGVL5j6BEKs"
+        },
+        {
+          "title": "Fugue in G Minor, BWV 578",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Organ Works",
+          "year": 1708,
+          "note": "The Little Fugue — Bach's most accessible fugal writing. Each voice enters and you can follow the thread.",
+          "videoId": "JZd2q3BYPwI"
+        },
+        {
+          "title": "French Suite No. 5 - Gigue",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: French Suites",
+          "year": 1725,
+          "note": "The gigue dances with infectious energy. Bach's most foot-tapping keyboard writing.",
+          "videoId": "743JdaM1nq0"
+        },
+        {
+          "title": "Keyboard Sonata in D Major, K. 119",
+          "artist": "Domenico Scarlatti",
+          "album": "Scarlatti: Keyboard Sonatas",
+          "year": 1749,
+          "note": "Bright, rhythmic, full of surprising harmonies. Scarlatti never ran out of ideas.",
+          "videoId": "5ZOn72RviLM"
+        },
+        {
+          "title": "Goldberg Variations - Quodlibet",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Goldberg Variations",
+          "year": 1741,
+          "note": "Variation 30 combines two folk songs simultaneously. Bach's humor and genius in one glorious moment.",
+          "videoId": "z1i-oC9987Q"
+        }
+      ]
+    },
+    {
+      "title": "Telemann's Garden",
+      "description": "Georg Philipp Telemann — Bach's more famous contemporary, now rediscovered.",
+      "flow": "Telemann wrote more music than Bach and Handel combined. These selections show why he was the most popular composer of his era — accessible, colorful, and endlessly inventive.",
+      "songs": [
+        {
+          "title": "Viola Concerto in G Major - Allegro",
+          "artist": "Georg Philipp Telemann",
+          "album": "Telemann: Viola Concerto",
+          "year": 1740,
+          "note": "One of the first concertos for viola. The instrument sings with warmth and depth.",
+          "videoId": "WX4W-SD8Qdk"
+        },
+        {
+          "title": "Trumpet Concerto in D Major - Allegro",
+          "artist": "Georg Philipp Telemann",
+          "album": "Telemann: Trumpet Concerto",
+          "year": 1730,
+          "note": "Bright and festive — Telemann's trumpet writing rivals any in the baroque.",
+          "videoId": "lMsncAgvIXo"
+        },
+        {
+          "title": "Suite in A Minor for Flute - Ouverture",
+          "artist": "Georg Philipp Telemann",
+          "album": "Telemann: Flute Suite",
+          "year": 1733,
+          "note": "French grandeur meets German thoroughness. The flute soars over the orchestra.",
+          "videoId": "HQzCEygl2Tk"
+        },
+        {
+          "title": "Suite in A Minor for Flute - Les Plaisirs",
+          "artist": "Georg Philipp Telemann",
+          "album": "Telemann: Flute Suite",
+          "year": 1733,
+          "note": "The Pleasures — a dance movement that lives up to its name completely.",
+          "videoId": "IRMBB2D_ias"
+        },
+        {
+          "title": "Tafelmusik - Overture",
+          "artist": "Georg Philipp Telemann",
+          "album": "Telemann: Tafelmusik",
+          "year": 1733,
+          "note": "Table Music — written for dinner entertainment. Sophisticated background music that demands attention.",
+          "videoId": "gvgEH3oqbOk"
+        },
+        {
+          "title": "Concerto for Flute and Recorder - Allegro",
+          "artist": "Georg Philipp Telemann",
+          "album": "Telemann: Concertos",
+          "year": 1730,
+          "note": "Two wind instruments trade lines playfully. Telemann's gift for dialogue shines.",
+          "videoId": "SVM12mpsSk8"
+        },
+        {
+          "title": "Paris Quartet No. 1 - Prelude",
+          "artist": "Georg Philipp Telemann",
+          "album": "Telemann: Paris Quartets",
+          "year": 1738,
+          "note": "Written to impress the French. The prelude is grand, ornate, and irresistibly charming.",
+          "videoId": "Dh2vPuqXw84"
+        },
+        {
+          "title": "Oboe Concerto in F Minor - Allegro",
+          "artist": "Georg Philipp Telemann",
+          "album": "Telemann: Oboe Concertos",
+          "year": 1730,
+          "note": "Dark and dramatic. Telemann could write in minor keys with as much depth as Bach.",
+          "videoId": "fVQMlGa6toc"
+        },
+        {
+          "title": "Fantasie No. 1 for Solo Flute",
+          "artist": "Georg Philipp Telemann",
+          "album": "Telemann: 12 Fantasies for Solo Flute",
+          "year": 1733,
+          "note": "One instrument, no accompaniment. The flute sings, dances, and meditates alone.",
+          "videoId": "80f0-jMLcVg"
+        },
+        {
+          "title": "Water Music - Sarabande",
+          "artist": "Georg Philipp Telemann",
+          "album": "Telemann: Water Music",
+          "year": 1723,
+          "note": "Telemann's Water Music predates Handel's. This gentle movement closes with the calm of a river at dusk.",
+          "videoId": "Si_awTDrLuo"
+        }
+      ]
+    },
+    {
+      "title": "Baroque Trumpet",
+      "description": "The natural trumpet in its golden age — ceremonial and brilliant.",
+      "flow": "The baroque trumpet is heraldic, festive, and virtuosic. These pieces capture the instrument at its most magnificent.",
+      "songs": [
+        {
+          "title": "Trumpet Voluntary",
+          "artist": "Jeremiah Clarke",
+          "album": "Clarke: Trumpet Voluntary",
+          "year": 1700,
+          "note": "Often attributed to Purcell. The most regal trumpet melody — used at royal weddings worldwide.",
+          "videoId": "bRrss4kBi2M"
+        },
+        {
+          "title": "Brandenburg Concerto No. 2 - Allegro",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Brandenburg Concertos",
+          "year": 1721,
+          "note": "The trumpet part is terrifyingly high and fast. Bach pushed the instrument to its absolute limit.",
+          "videoId": "NwCh4spYRwg"
+        },
+        {
+          "title": "Trumpet Concerto in D Major - Allegro",
+          "artist": "Johann Friedrich Fasch",
+          "album": "Fasch: Trumpet Concerto",
+          "year": 1740,
+          "note": "Bright and joyful — Fasch was one of Bach's contemporaries who deserves more attention.",
+          "videoId": "mE4MShkRSX0"
+        },
+        {
+          "title": "Trumpet Concerto in E-flat Major - Allegro",
+          "artist": "Johann Nepomuk Hummel",
+          "album": "Hummel: Trumpet Concerto",
+          "year": 1803,
+          "note": "Late classical rather than baroque, but the trumpet tradition is continuous. Dazzling and lyrical.",
+          "videoId": "GkFZQQBxMyM"
+        },
+        {
+          "title": "Music for the Royal Fireworks - Overture",
+          "artist": "George Frideric Handel",
+          "album": "Handel: Royal Fireworks Music",
+          "year": 1749,
+          "note": "Handel marshals an enormous wind band. The trumpets lead the charge.",
+          "videoId": "EkttBYzD-jY"
+        },
+        {
+          "title": "Trumpet Tune",
+          "artist": "Henry Purcell",
+          "album": "Purcell: Trumpet Works",
+          "year": 1694,
+          "note": "Purcell's ceremonial style is unmistakably English — noble, restrained, magnificent.",
+          "videoId": "BmxvhBZkgFQ"
+        },
+        {
+          "title": "Christmas Oratorio - Jauchzet, frohlocket",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Christmas Oratorio",
+          "year": 1734,
+          "note": "Rejoice, exult! The opening chorus with trumpets and timpani is pure celebration.",
+          "videoId": "sYVC8uK_qVA"
+        },
+        {
+          "title": "Magnificat - Gloria Patri",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Magnificat",
+          "year": 1723,
+          "note": "The trumpet announces the final chorus with authority. Bach's orchestration is masterful.",
+          "videoId": "zWpsjLm9IIE"
+        },
+        {
+          "title": "Concerto in D Major for Trumpet - Allegro",
+          "artist": "Giuseppe Torelli",
+          "album": "Torelli: Trumpet Concertos",
+          "year": 1698,
+          "note": "Torelli helped invent the solo concerto form. This trumpet concerto is brilliant and direct.",
+          "videoId": "cIHzxgJAC-I"
+        },
+        {
+          "title": "Te Deum - Prelude",
+          "artist": "Marc-Antoine Charpentier",
+          "album": "Charpentier: Te Deum",
+          "year": 1692,
+          "note": "You know this melody — it's the Eurovision theme. French baroque pomp at its grandest.",
+          "videoId": "feRoY6nqTiQ"
+        }
+      ]
+    },
+    {
+      "title": "Purcell's England",
+      "description": "Henry Purcell — the greatest English composer before the 20th century.",
+      "flow": "Purcell died at 36 but left a staggering body of work. From theatrical laments to celebratory anthems, his emotional range is unmatched.",
+      "songs": [
+        {
+          "title": "Dido's Lament",
+          "artist": "Henry Purcell",
+          "album": "Purcell: Dido and Aeneas",
+          "year": 1689,
+          "note": "When I am laid in earth — the descending ground bass carries Dido to her death. Unbearably beautiful.",
+          "videoId": "atYaoTminLw"
+        },
+        {
+          "title": "Rondeau from Abdelazer",
+          "artist": "Henry Purcell",
+          "album": "Purcell: Abdelazer",
+          "year": 1695,
+          "note": "Britten later used this melody for his Young Person's Guide. Purcell's original is stately and haunting.",
+          "videoId": "VVivtti-n-w"
+        },
+        {
+          "title": "Music for the Funeral of Queen Mary",
+          "artist": "Henry Purcell",
+          "album": "Purcell: Funeral Music",
+          "year": 1695,
+          "note": "Muffled drums and solemn brass. Purcell wrote this for his queen; it was played again at his own funeral months later.",
+          "videoId": "8EruGzQnG2w"
+        },
+        {
+          "title": "Sound the Trumpet",
+          "artist": "Henry Purcell",
+          "album": "Purcell: Come Ye Sons of Art",
+          "year": 1694,
+          "note": "Two countertenors duet over a dancing rhythm. Festive and brilliant.",
+          "videoId": "jEQ7Q0YyQqE"
+        },
+        {
+          "title": "Fairest Isle",
+          "artist": "Henry Purcell",
+          "album": "Purcell: King Arthur",
+          "year": 1691,
+          "note": "Venus sings of Britain. The melody is so natural it sounds like a folk song.",
+          "videoId": "Po6qbbjFJwA"
+        },
+        {
+          "title": "Cold Song",
+          "artist": "Henry Purcell",
+          "album": "Purcell: King Arthur",
+          "year": 1691,
+          "note": "The Cold Genius shivers to life. The bass voice trembles with Purcell's word-painting.",
+          "videoId": "Q8K8wFk-tn8"
+        },
+        {
+          "title": "Chacony in G Minor",
+          "artist": "Henry Purcell",
+          "album": "Purcell: String Works",
+          "year": 1680,
+          "note": "A ground bass and variations for strings. Dark, intense, and deeply moving.",
+          "videoId": "aEDxghvaR2U"
+        },
+        {
+          "title": "Rejoice in the Lord Alway",
+          "artist": "Henry Purcell",
+          "album": "Purcell: Anthems",
+          "year": 1683,
+          "note": "The Bell Anthem — the instrumental introduction imitates church bells ringing.",
+          "videoId": "kkh6WMcV_ic"
+        },
+        {
+          "title": "If Music Be the Food of Love",
+          "artist": "Henry Purcell",
+          "album": "Purcell: Songs",
+          "year": 1692,
+          "note": "Shakespeare's words set to Purcell's melody. Voice and continuo — intimate and perfect.",
+          "videoId": "ZLjQjwI5O08"
+        },
+        {
+          "title": "When I Am Laid in Earth",
+          "artist": "Henry Purcell",
+          "album": "Purcell: Dido and Aeneas",
+          "year": 1689,
+          "note": "Dido's Lament again — but this time you hear it as a farewell from Purcell himself. Remember me.",
+          "videoId": "uGQq3HcOB0Y"
+        }
+      ]
+    },
+    {
+      "title": "Baroque for Quiet Mornings",
+      "description": "Gentle, contemplative baroque — music for stillness.",
+      "flow": "No drama, no virtuosity for its own sake. Just beautiful melodies and harmonies that settle the mind. The tempos are unhurried, the dynamics soft.",
+      "songs": [
+        {
+          "title": "Cello Suite No. 1 - Prelude",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Cello Suites",
+          "year": 1720,
+          "note": "The most serene opening in all of music. Each arpeggio unfolds like a morning prayer.",
+          "videoId": "-ywL_zokELE"
+        },
+        {
+          "title": "Air on the G String",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Orchestral Suites",
+          "year": 1731,
+          "note": "Time seems to stop. The melody floats above the bass like a soul above the earth.",
+          "videoId": "1PkD47rNkfY"
+        },
+        {
+          "title": "Oboe Concerto in D Minor - Adagio",
+          "artist": "Alessandro Marcello",
+          "album": "Marcello: Oboe Concerto",
+          "year": 1717,
+          "note": "Bach loved this piece enough to transcribe it. The oboe's voice is plaintive and pure.",
+          "videoId": "tjLoOmDddgk"
+        },
+        {
+          "title": "Canon in D",
+          "artist": "Johann Pachelbel",
+          "album": "Pachelbel: Canon and Gigue",
+          "year": 1680,
+          "note": "Let the familiar wash over you. Sometimes the most well-known music is well-known for a reason.",
+          "videoId": "NlprozGcs80"
+        },
+        {
+          "title": "Largo from Concerto No. 3",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Harpsichord Concertos",
+          "year": 1738,
+          "note": "Bach's transcription of a Marcello concerto. The harpsichord sings with operatic beauty.",
+          "videoId": "X94MwXBOprc"
+        },
+        {
+          "title": "Cello Suite No. 3 - Sarabande",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Cello Suites",
+          "year": 1720,
+          "note": "The sarabande is a slow dance — Bach transforms it into a meditation.",
+          "videoId": "6OKG4uCEfVQ"
+        },
+        {
+          "title": "Flute Sonata in E-flat Major - Siciliano",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Flute Sonatas",
+          "year": 1736,
+          "note": "The gentle 6/8 rhythm rocks like a lullaby. Bach's flute writing is tender and lyrical.",
+          "videoId": "7TC57rTGXOo"
+        },
+        {
+          "title": "Keyboard Concerto No. 5 - Largo",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Keyboard Concertos",
+          "year": 1738,
+          "note": "Arioso — one of Bach's most singing keyboard melodies. Pianists have loved it for centuries.",
+          "videoId": "zc5lhK00GSg"
+        },
+        {
+          "title": "Ombra mai fu",
+          "artist": "George Frideric Handel",
+          "album": "Handel: Serse",
+          "year": 1738,
+          "note": "Handel's most beloved melody returns. Its simplicity is its power.",
+          "videoId": "N7XH-58eB8c"
+        },
+        {
+          "title": "Cello Suite No. 1 - Sarabande",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Cello Suites",
+          "year": 1720,
+          "note": "Closes where we began — with Bach, a cello, and silence. The final chord dissolves into stillness.",
+          "videoId": "ijTQILeJLPU"
+        }
+      ]
+    }
+  ]
+}

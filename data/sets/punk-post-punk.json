@@ -1,0 +1,776 @@
+{
+  "category": "Punk & Post-Punk",
+  "slug": "punk-post-punk",
+  "sets": [
+    {
+      "title": "Year Zero",
+      "description": "The original explosion — 1976-1977, when everything changed overnight.",
+      "flow": "Raw energy building to anthemic fury",
+      "songs": [
+        {
+          "title": "Blitzkrieg Bop",
+          "artist": "Ramones",
+          "album": "Ramones",
+          "year": 1976,
+          "note": "Two minutes of pure adrenaline. The countdown intro invented a genre."
+        },
+        {
+          "title": "Anarchy in the U.K.",
+          "artist": "Sex Pistols",
+          "album": "Never Mind the Bollocks",
+          "year": 1977,
+          "note": "Johnny Rotten's sneer cut through the entire decade's complacency."
+        },
+        {
+          "title": "White Riot",
+          "artist": "The Clash",
+          "album": "The Clash",
+          "year": 1977,
+          "note": "Joe Strummer saw the Notting Hill riots and wrote the most urgent song of 1977."
+        },
+        {
+          "title": "New Rose",
+          "artist": "The Damned",
+          "album": "Damned Damned Damned",
+          "year": 1976,
+          "note": "Often called the first UK punk single. Dave Vanian's voice is gloriously unhinged."
+        },
+        {
+          "title": "Orgasm Addict",
+          "artist": "Buzzcocks",
+          "album": "Singles Going Steady",
+          "year": 1977,
+          "note": "Pete Shelley mixed punk speed with pop hooks — a template for decades to come."
+        },
+        {
+          "title": "Oh Bondage Up Yours!",
+          "artist": "X-Ray Spex",
+          "album": "Germfree Adolescents",
+          "year": 1977,
+          "note": "Poly Styrene's ferocious yell and that saxophone — punk was never just guitars."
+        },
+        {
+          "title": "Sheena Is a Punk Rocker",
+          "artist": "Ramones",
+          "album": "Rocket to Russia",
+          "year": 1977,
+          "note": "Beach Boys harmonies meets buzzsaw guitars. Pop-punk before the term existed."
+        },
+        {
+          "title": "Pretty Vacant",
+          "artist": "Sex Pistols",
+          "album": "Never Mind the Bollocks",
+          "year": 1977,
+          "note": "Steve Jones' wall-of-guitar production is secretly immaculate."
+        },
+        {
+          "title": "Complete Control",
+          "artist": "The Clash",
+          "album": "Single",
+          "year": 1977,
+          "note": "Lee 'Scratch' Perry produced it — reggae and punk were already intertwined."
+        },
+        {
+          "title": "Suspect Device",
+          "artist": "Stiff Little Fingers",
+          "album": "Inflammable Material",
+          "year": 1978,
+          "note": "Belfast's answer to London punk — real danger, not fashion."
+        }
+      ]
+    },
+    {
+      "title": "American Underground",
+      "description": "The US hardcore and punk scene that grew in basements and VFW halls.",
+      "flow": "Fast, raw, uncompromising",
+      "songs": [
+        {
+          "title": "Rise Above",
+          "artist": "Black Flag",
+          "album": "Damaged",
+          "year": 1981,
+          "note": "Henry Rollins' intensity set the template for American hardcore."
+        },
+        {
+          "title": "Holiday in Cambodia",
+          "artist": "Dead Kennedys",
+          "album": "Fresh Fruit for Rotting Vegetables",
+          "year": 1980,
+          "note": "Jello Biafra's satire was as sharp as East Bay Ray's guitar."
+        },
+        {
+          "title": "Los Angeles",
+          "artist": "X",
+          "album": "Los Angeles",
+          "year": 1980,
+          "note": "John Doe and Exene's harmonies over rockabilly-punk — LA's finest."
+        },
+        {
+          "title": "Kick Out the Jams",
+          "artist": "MC5",
+          "album": "Kick Out the Jams",
+          "year": 1969,
+          "note": "Proto-punk from Detroit. The live energy is still unmatched."
+        },
+        {
+          "title": "Blister in the Sun",
+          "artist": "Violent Femmes",
+          "album": "Violent Femmes",
+          "year": 1983,
+          "note": "Acoustic punk that became a generational anthem. Gordon Gano was 18."
+        },
+        {
+          "title": "I Wanna Be Sedated",
+          "artist": "Ramones",
+          "album": "Road to Ruin",
+          "year": 1978,
+          "note": "The Ramones at their most sing-along perfect."
+        },
+        {
+          "title": "Search and Destroy",
+          "artist": "Iggy and the Stooges",
+          "album": "Raw Power",
+          "year": 1973,
+          "note": "Iggy Pop invented punk years before anyone called it that."
+        },
+        {
+          "title": "Sonic Reducer",
+          "artist": "Dead Boys",
+          "album": "Young, Loud and Snotty",
+          "year": 1977,
+          "note": "Cleveland's contribution to punk — Stiv Bators was the real thing."
+        },
+        {
+          "title": "We Got the Beat",
+          "artist": "The Go-Go's",
+          "album": "Beauty and the Beat",
+          "year": 1981,
+          "note": "All-female band that came from the LA punk scene and conquered pop."
+        },
+        {
+          "title": "Pay to Cum",
+          "artist": "Bad Brains",
+          "album": "Bad Brains",
+          "year": 1982,
+          "note": "DC hardcore at light speed. The Bad Brains were the fastest band alive."
+        }
+      ]
+    },
+    {
+      "title": "Dark Horizons",
+      "description": "Post-punk's moody, atmospheric side — when punk discovered reverb and dread.",
+      "flow": "Brooding to transcendent",
+      "songs": [
+        {
+          "title": "Love Will Tear Us Apart",
+          "artist": "Joy Division",
+          "album": "Single",
+          "year": 1980,
+          "note": "Ian Curtis wrote the saddest pop song ever. The synth hook is unforgettable."
+        },
+        {
+          "title": "Bela Lugosi's Dead",
+          "artist": "Bauhaus",
+          "album": "Single",
+          "year": 1979,
+          "note": "Nine minutes of dub-influenced goth. Peter Murphy's voice echoes forever."
+        },
+        {
+          "title": "A Forest",
+          "artist": "The Cure",
+          "album": "Seventeen Seconds",
+          "year": 1980,
+          "note": "Robert Smith's bass line leads you into the dark. Pure atmosphere."
+        },
+        {
+          "title": "She's Lost Control",
+          "artist": "Joy Division",
+          "album": "Unknown Pleasures",
+          "year": 1979,
+          "note": "Stephen Morris' drums are relentless. Martin Hannett's production is ice."
+        },
+        {
+          "title": "Spellbound",
+          "artist": "Siouxsie and the Banshees",
+          "album": "Juju",
+          "year": 1981,
+          "note": "Siouxsie's voice soars over John McGeoch's guitar — one of the great post-punk albums."
+        },
+        {
+          "title": "Atmosphere",
+          "artist": "Joy Division",
+          "album": "Single",
+          "year": 1980,
+          "note": "The most beautiful thing to come from Manchester. Devastatingly spare."
+        },
+        {
+          "title": "In the Flat Field",
+          "artist": "Bauhaus",
+          "album": "In the Flat Field",
+          "year": 1980,
+          "note": "Angular, aggressive, art-school punk at its most confrontational."
+        },
+        {
+          "title": "Charlotte Sometimes",
+          "artist": "The Cure",
+          "album": "Single",
+          "year": 1981,
+          "note": "Named after a children's novel. The Cure at their most hauntingly literary."
+        },
+        {
+          "title": "She Is Beyond Good and Evil",
+          "artist": "The Pop Group",
+          "album": "Y",
+          "year": 1979,
+          "note": "Bristol post-punk that fused funk, dub, and free jazz into something terrifying."
+        },
+        {
+          "title": "The Killing Moon",
+          "artist": "Echo & the Bunnymen",
+          "album": "Ocean Rain",
+          "year": 1984,
+          "note": "Ian McCulloch called it the greatest song ever written. He might be right."
+        }
+      ]
+    },
+    {
+      "title": "Wire and Angles",
+      "description": "The art-punk and angular side — cerebral, inventive, ahead of its time.",
+      "flow": "Tense, precise, surprising",
+      "songs": [
+        {
+          "title": "12XU",
+          "artist": "Wire",
+          "album": "Pink Flag",
+          "year": 1977,
+          "note": "Wire stripped punk down to its skeleton. 21 songs in under 36 minutes."
+        },
+        {
+          "title": "Psycho Killer",
+          "artist": "Talking Heads",
+          "album": "Talking Heads: 77",
+          "year": 1977,
+          "note": "David Byrne's nervous energy over a bassline borrowed from French chanson."
+        },
+        {
+          "title": "Jocko Homo",
+          "artist": "Devo",
+          "album": "Q: Are We Not Men?",
+          "year": 1978,
+          "note": "De-evolution theory as new wave anthem. Are we not men?"
+        },
+        {
+          "title": "Outdoor Miner",
+          "artist": "Wire",
+          "album": "Chairs Missing",
+          "year": 1978,
+          "note": "Two minutes of perfect pop wrapped in post-punk abstraction."
+        },
+        {
+          "title": "Uncontrollable Urge",
+          "artist": "Devo",
+          "album": "Q: Are We Not Men?",
+          "year": 1978,
+          "note": "Devo's most punk moment — robotic rage."
+        },
+        {
+          "title": "Life in the Gladhouse",
+          "artist": "Magazine",
+          "album": "Real Life",
+          "year": 1978,
+          "note": "Howard Devoto left Buzzcocks and made something far more sophisticated."
+        },
+        {
+          "title": "Being Boiled",
+          "artist": "The Human League",
+          "album": "Single",
+          "year": 1978,
+          "note": "Before they were pop stars — this is industrial synthpunk from Sheffield."
+        },
+        {
+          "title": "Damaged Goods",
+          "artist": "Gang of Four",
+          "album": "Entertainment!",
+          "year": 1979,
+          "note": "Andy Gill's guitar is all angles and space. Post-punk funk at its sharpest."
+        },
+        {
+          "title": "Once in a Lifetime",
+          "artist": "Talking Heads",
+          "album": "Remain in Light",
+          "year": 1980,
+          "note": "African polyrhythms meet downtown New York anxiety. A genuine masterpiece."
+        },
+        {
+          "title": "Red",
+          "artist": "King Crimson",
+          "album": "Red",
+          "year": 1974,
+          "note": "Proto-post-punk heaviness. Robert Fripp's guitar is a wall of controlled fury."
+        }
+      ]
+    },
+    {
+      "title": "New Directions",
+      "description": "Post-punk's reach into dub, funk, and electronic territory.",
+      "flow": "Rhythmic, expansive, genre-dissolving",
+      "songs": [
+        {
+          "title": "Transmission",
+          "artist": "Joy Division",
+          "album": "Single",
+          "year": 1979,
+          "note": "Dance to the radio. The bridge is one of punk's most transcendent moments."
+        },
+        {
+          "title": "Public Image",
+          "artist": "Public Image Ltd",
+          "album": "First Issue",
+          "year": 1978,
+          "note": "Johnny Rotten became John Lydon and made something far more interesting than punk."
+        },
+        {
+          "title": "Temptation",
+          "artist": "New Order",
+          "album": "Single",
+          "year": 1982,
+          "note": "Joy Division's ashes became a dance band. This is where it clicked."
+        },
+        {
+          "title": "I Feel Love",
+          "artist": "Donna Summer",
+          "album": "I Remember Yesterday",
+          "year": 1977,
+          "note": "Giorgio Moroder's sequencer changed everything. Brian Eno heard it and said the future had arrived."
+        },
+        {
+          "title": "Wordy Rappinghood",
+          "artist": "Tom Tom Club",
+          "album": "Tom Tom Club",
+          "year": 1981,
+          "note": "Tina Weymouth and Chris Frantz made Talking Heads' rhythm section into a party."
+        },
+        {
+          "title": "Blue Monday",
+          "artist": "New Order",
+          "album": "Single",
+          "year": 1983,
+          "note": "The best-selling 12-inch single of all time. Factory Records lost money on every copy."
+        },
+        {
+          "title": "Pulling Punches",
+          "artist": "David Sylvian",
+          "album": "Brilliant Trees",
+          "year": 1984,
+          "note": "Japan's frontman went solo and made art-pop of breathtaking beauty."
+        },
+        {
+          "title": "Tainted Love",
+          "artist": "Soft Cell",
+          "album": "Non-Stop Erotic Cabaret",
+          "year": 1981,
+          "note": "A Northern Soul cover turned into synth-pop perfection by Marc Almond."
+        },
+        {
+          "title": "Ghost Town",
+          "artist": "The Specials",
+          "album": "Single",
+          "year": 1981,
+          "note": "Thatcher's Britain in three minutes. Ska-punk's finest hour."
+        },
+        {
+          "title": "Ever Fallen in Love",
+          "artist": "Buzzcocks",
+          "album": "Love Bites",
+          "year": 1978,
+          "note": "Pete Shelley's heartbreak at 200 bpm. Punk's greatest love song."
+        }
+      ]
+    },
+    {
+      "title": "90s Revival",
+      "description": "Punk's children — the 90s bands that carried the torch and went massive.",
+      "flow": "Cathartic energy",
+      "songs": [
+        {
+          "title": "Basket Case",
+          "artist": "Green Day",
+          "album": "Dookie",
+          "year": 1994,
+          "note": "Billie Joe Armstrong brought punk back to the mainstream. 10 million copies sold."
+        },
+        {
+          "title": "Self Esteem",
+          "artist": "The Offspring",
+          "album": "Smash",
+          "year": 1994,
+          "note": "The biggest-selling independent album of all time until it wasn't."
+        },
+        {
+          "title": "Debaser",
+          "artist": "Pixies",
+          "album": "Doolittle",
+          "year": 1989,
+          "note": "Black Francis screaming about Un Chien Andalou. Kurt Cobain's favorite band."
+        },
+        {
+          "title": "Where Is My Mind?",
+          "artist": "Pixies",
+          "album": "Surfer Rosa",
+          "year": 1988,
+          "note": "The quiet-loud template that launched a thousand bands."
+        },
+        {
+          "title": "Cannonball",
+          "artist": "The Breeders",
+          "album": "Last Splash",
+          "year": 1993,
+          "note": "Kim Deal's side project briefly eclipsed the Pixies. This riff is instant joy."
+        },
+        {
+          "title": "Connection",
+          "artist": "Elastica",
+          "album": "Elastica",
+          "year": 1995,
+          "note": "Justine Frischmann condensed Wire's art-punk into two-minute Britpop bangers."
+        },
+        {
+          "title": "Lust for Life",
+          "artist": "Iggy Pop",
+          "album": "Lust for Life",
+          "year": 1977,
+          "note": "Bowie on drums, Iggy on fire. Used in Trainspotting and never the same after."
+        },
+        {
+          "title": "Gigantic",
+          "artist": "Pixies",
+          "album": "Surfer Rosa",
+          "year": 1988,
+          "note": "Kim Deal's bass and vocals carry this — she was always the secret weapon."
+        },
+        {
+          "title": "Radio Free Europe",
+          "artist": "R.E.M.",
+          "album": "Murmur",
+          "year": 1983,
+          "note": "Athens, Georgia's gift to the world. Michael Stipe's mumble was revolutionary."
+        },
+        {
+          "title": "The Passenger",
+          "artist": "Iggy Pop",
+          "album": "Lust for Life",
+          "year": 1977,
+          "note": "Ricky Gardiner's guitar riff is pure open-road freedom. La la la la la."
+        }
+      ]
+    },
+    {
+      "title": "Riot and Resistance",
+      "description": "Punk with a message — political, feminist, confrontational.",
+      "flow": "Urgent, furious, necessary",
+      "songs": [
+        {
+          "title": "Rebel Girl",
+          "artist": "Bikini Kill",
+          "album": "Pussy Whipped",
+          "year": 1993,
+          "note": "Kathleen Hanna's riot grrrl anthem. Kurt Cobain called it the best song ever."
+        },
+        {
+          "title": "London Calling",
+          "artist": "The Clash",
+          "album": "London Calling",
+          "year": 1979,
+          "note": "Punk, reggae, rockabilly — the Clash proved punk could contain multitudes."
+        },
+        {
+          "title": "God Save the Queen",
+          "artist": "Sex Pistols",
+          "album": "Never Mind the Bollocks",
+          "year": 1977,
+          "note": "Banned by the BBC, number one everywhere else. Still dangerous."
+        },
+        {
+          "title": "California Uber Alles",
+          "artist": "Dead Kennedys",
+          "album": "Fresh Fruit for Rotting Vegetables",
+          "year": 1979,
+          "note": "Jello Biafra's satirical genius. The surf guitar makes it even more unsettling."
+        },
+        {
+          "title": "I Fought the Law",
+          "artist": "The Clash",
+          "album": "The Cost of Living EP",
+          "year": 1979,
+          "note": "A Bobby Fuller cover that became the Clash's signature. Mick Jones' guitar sings."
+        },
+        {
+          "title": "Bodies",
+          "artist": "Sex Pistols",
+          "album": "Never Mind the Bollocks",
+          "year": 1977,
+          "note": "The most controversial track on the most controversial album. Still shocking."
+        },
+        {
+          "title": "Police and Thieves",
+          "artist": "The Clash",
+          "album": "The Clash",
+          "year": 1977,
+          "note": "A Junior Murvin reggae cover. The Clash bridging worlds that no one else could."
+        },
+        {
+          "title": "Straight Edge",
+          "artist": "Minor Threat",
+          "album": "Minor Threat EP",
+          "year": 1981,
+          "note": "Ian MacKaye accidentally started a movement with 46 seconds of fury."
+        },
+        {
+          "title": "Nazi Punks Fuck Off",
+          "artist": "Dead Kennedys",
+          "album": "In God We Trust, Inc.",
+          "year": 1981,
+          "note": "The title says it all. Punk policing its own boundaries."
+        },
+        {
+          "title": "Oh Bondage Up Yours!",
+          "artist": "X-Ray Spex",
+          "album": "Single",
+          "year": 1977,
+          "note": "Poly Styrene was punk's most original voice. The sax is brilliantly wrong."
+        }
+      ]
+    },
+    {
+      "title": "The Manchester Sound",
+      "description": "From Joy Division to the Stone Roses — Manchester's post-punk legacy.",
+      "flow": "Gray skies, brilliant music",
+      "songs": [
+        {
+          "title": "How Soon Is Now?",
+          "artist": "The Smiths",
+          "album": "Hatful of Hollow",
+          "year": 1984,
+          "note": "Johnny Marr's tremolo guitar is one of the most iconic sounds in rock."
+        },
+        {
+          "title": "This Charming Man",
+          "artist": "The Smiths",
+          "album": "Single",
+          "year": 1983,
+          "note": "Morrissey's wit meets Marr's jangle. Indie guitar pop starts here."
+        },
+        {
+          "title": "She Bangs the Drums",
+          "artist": "The Stone Roses",
+          "album": "The Stone Roses",
+          "year": 1989,
+          "note": "John Squire's guitar chimes over Reni's shuffling drums. Summer of 89."
+        },
+        {
+          "title": "24 Hour Party People",
+          "artist": "Happy Mondays",
+          "album": "Squirrel and G-Man",
+          "year": 1987,
+          "note": "Shaun Ryder's drawl over funk-punk. The Hacienda in song form."
+        },
+        {
+          "title": "There Is a Light That Never Goes Out",
+          "artist": "The Smiths",
+          "album": "The Queen Is Dead",
+          "year": 1986,
+          "note": "The most romantic death wish in pop. Morrissey's masterpiece."
+        },
+        {
+          "title": "Disorder",
+          "artist": "Joy Division",
+          "album": "Unknown Pleasures",
+          "year": 1979,
+          "note": "The opening track of Unknown Pleasures. Peter Hook's bass carries everything."
+        },
+        {
+          "title": "I Wanna Be Adored",
+          "artist": "The Stone Roses",
+          "album": "The Stone Roses",
+          "year": 1989,
+          "note": "Five minutes of building anticipation. Madchester's anthem."
+        },
+        {
+          "title": "Step On",
+          "artist": "Happy Mondays",
+          "album": "Pills 'n' Thrills",
+          "year": 1990,
+          "note": "A John Kongos sample turned into a baggy-era classic. Pure joy."
+        },
+        {
+          "title": "Isolation",
+          "artist": "Joy Division",
+          "album": "Closer",
+          "year": 1980,
+          "note": "Synths and desperation. Joy Division pointing toward what New Order would become."
+        },
+        {
+          "title": "Waterfall",
+          "artist": "The Stone Roses",
+          "album": "The Stone Roses",
+          "year": 1989,
+          "note": "Backwards guitar and forward momentum. Squire's playing is dazzling."
+        }
+      ]
+    },
+    {
+      "title": "21st Century Punk",
+      "description": "The post-punk revival and beyond — angular guitars and urgent vocals return.",
+      "flow": "Sharp, restless, modern",
+      "songs": [
+        {
+          "title": "Last Nite",
+          "artist": "The Strokes",
+          "album": "Is This It",
+          "year": 2001,
+          "note": "Five guys from New York who made guitar music cool again overnight."
+        },
+        {
+          "title": "I Bet You Look Good on the Dancefloor",
+          "artist": "Arctic Monkeys",
+          "album": "Whatever People Say I Am",
+          "year": 2005,
+          "note": "Alex Turner's lyrics were more Jarvis Cocker than Joe Strummer — and it worked."
+        },
+        {
+          "title": "Seven Nation Army",
+          "artist": "The White Stripes",
+          "album": "Elephant",
+          "year": 2003,
+          "note": "That riff became the most chanted melody in sports stadiums worldwide."
+        },
+        {
+          "title": "Take Me Out",
+          "artist": "Franz Ferdinand",
+          "album": "Franz Ferdinand",
+          "year": 2004,
+          "note": "Glasgow art-school disco-punk. The tempo change is a stroke of genius."
+        },
+        {
+          "title": "Banquet",
+          "artist": "Bloc Party",
+          "album": "Silent Alarm",
+          "year": 2005,
+          "note": "Kele Okereke's voice over Matt Tong's machine-gun drums. Angular perfection."
+        },
+        {
+          "title": "House of Fun",
+          "artist": "Madness",
+          "album": "The Rise and Fall",
+          "year": 1982,
+          "note": "Ska-punk's pop pinnacle — Suggs at his storytelling best."
+        },
+        {
+          "title": "Reptilia",
+          "artist": "The Strokes",
+          "album": "Room on Fire",
+          "year": 2003,
+          "note": "The dual guitar interplay between Valensi and Hammond Jr. is thrilling."
+        },
+        {
+          "title": "Obstacle 1",
+          "artist": "Interpol",
+          "album": "Turn On the Bright Lights",
+          "year": 2002,
+          "note": "Joy Division's children, grown up in New York. Paul Banks' baritone is commanding."
+        },
+        {
+          "title": "Na Na Na",
+          "artist": "My Chemical Romance",
+          "album": "Danger Days",
+          "year": 2010,
+          "note": "Gerard Way turned punk theatrics into an art form."
+        },
+        {
+          "title": "Icky Thump",
+          "artist": "The White Stripes",
+          "album": "Icky Thump",
+          "year": 2007,
+          "note": "Jack White at his most ferocious. Blues-punk turned up to eleven."
+        }
+      ]
+    },
+    {
+      "title": "Punk Essentials",
+      "description": "The songs every list agrees on — consensus all-time greats.",
+      "flow": "The canon, remixed",
+      "songs": [
+        {
+          "title": "Teenage Kicks",
+          "artist": "The Undertones",
+          "album": "The Undertones",
+          "year": 1978,
+          "note": "John Peel's favorite song ever. He played it twice in a row on first listen."
+        },
+        {
+          "title": "Should I Stay or Should I Go",
+          "artist": "The Clash",
+          "album": "Combat Rock",
+          "year": 1982,
+          "note": "The Clash's most commercially successful single. Pure energy."
+        },
+        {
+          "title": "Roadrunner",
+          "artist": "Jonathan Richman",
+          "album": "The Modern Lovers",
+          "year": 1972,
+          "note": "Two chords and the Massachusetts Turnpike. Rock and roll reduced to its essence."
+        },
+        {
+          "title": "Rock the Casbah",
+          "artist": "The Clash",
+          "album": "Combat Rock",
+          "year": 1982,
+          "note": "The Clash go global — Middle Eastern melodies over a Topper Headon drum machine groove."
+        },
+        {
+          "title": "Blank Generation",
+          "artist": "Richard Hell",
+          "album": "Blank Generation",
+          "year": 1977,
+          "note": "Richard Hell invented the punk look and wrote its manifesto."
+        },
+        {
+          "title": "New Age",
+          "artist": "The Velvet Underground",
+          "album": "Loaded",
+          "year": 1970,
+          "note": "Lou Reed's proto-punk paved the road everyone else drove down."
+        },
+        {
+          "title": "Waiting Room",
+          "artist": "Fugazi",
+          "album": "13 Songs",
+          "year": 1988,
+          "note": "Ian MacKaye after Minor Threat — more patient, just as intense."
+        },
+        {
+          "title": "Town Called Malice",
+          "artist": "The Jam",
+          "album": "The Gift",
+          "year": 1982,
+          "note": "Paul Weller's Motown-punk hybrid. The Jam at their most soulful."
+        },
+        {
+          "title": "Going Underground",
+          "artist": "The Jam",
+          "album": "Single",
+          "year": 1980,
+          "note": "Straight to number one. Weller's songwriting was punk's most underrated."
+        },
+        {
+          "title": "Alison",
+          "artist": "Elvis Costello",
+          "album": "My Aim Is True",
+          "year": 1977,
+          "note": "Angry young man writes the tenderest ballad. Costello's gift was always contradiction."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,876 @@
+{
+  "category": "Bebop",
+  "slug": "bebop",
+  "sets": [
+    {
+      "title": "Bird on Fire",
+      "description": "Charlie Parker at his most blazing — velocity and invention.",
+      "flow": "Opens with a declaration of speed, pushes through increasingly daring improvisations, then relaxes into Parker's tender side before one last burst of brilliance.",
+      "songs": [
+        {
+          "title": "Ko-Ko",
+          "artist": "Charlie Parker",
+          "album": "The Complete Savoy & Dial Master Takes",
+          "year": 1945,
+          "note": "The big bang of bebop. Parker and Dizzy at impossible speed — this changed everything.",
+          "videoId": "okrNwE6GI70"
+        },
+        {
+          "title": "Now's the Time",
+          "artist": "Charlie Parker",
+          "album": "Now's the Time",
+          "year": 1945,
+          "note": "A blues that rocks. The head is so catchy it became an R&B hit when someone stole it.",
+          "videoId": "ryNtmkfeJk4"
+        },
+        {
+          "title": "Confirmation",
+          "artist": "Charlie Parker",
+          "album": "The Complete Savoy & Dial Master Takes",
+          "year": 1953,
+          "note": "One of Bird's greatest compositions — the changes are tricky but the melody flows like water.",
+          "videoId": "qHFSoE-3t-o"
+        },
+        {
+          "title": "Yardbird Suite",
+          "artist": "Charlie Parker",
+          "album": "The Complete Savoy & Dial Master Takes",
+          "year": 1946,
+          "note": "More melodic than most bebop heads. Parker proves he can write a tune that sings.",
+          "videoId": "HmroWIcCNUI"
+        },
+        {
+          "title": "Scrapple from the Apple",
+          "artist": "Charlie Parker",
+          "album": "The Complete Savoy & Dial Master Takes",
+          "year": 1947,
+          "note": "The A section bounces, the bridge is 'Honeysuckle Rose.' Parker's solo is pure joy.",
+          "videoId": "HSeiIvBdAis"
+        },
+        {
+          "title": "Embraceable You",
+          "artist": "Charlie Parker",
+          "album": "The Complete Savoy & Dial Master Takes",
+          "year": 1947,
+          "note": "Bird on a ballad — his alternate take is a completely different masterpiece. Genius improvising in real time.",
+          "videoId": "tqQfX4j6Mi0"
+        },
+        {
+          "title": "Parker's Mood",
+          "artist": "Charlie Parker",
+          "album": "The Complete Savoy & Dial Master Takes",
+          "year": 1948,
+          "note": "The deepest blues Parker ever played. Every note tells a story.",
+          "videoId": "6Wa7El-k3jQ"
+        },
+        {
+          "title": "Just Friends",
+          "artist": "Charlie Parker",
+          "album": "Charlie Parker with Strings",
+          "year": 1949,
+          "note": "Parker with strings was his dream project. His alto soars over the lush arrangement.",
+          "videoId": "DmRkZeGFONg"
+        },
+        {
+          "title": "Ornithology",
+          "artist": "Charlie Parker",
+          "album": "The Complete Savoy & Dial Master Takes",
+          "year": 1946,
+          "note": "Based on 'How High the Moon' — the name is a nod to Bird himself. Lightning-fast lines over familiar changes.",
+          "videoId": "fsAMAIaas94"
+        },
+        {
+          "title": "April in Paris",
+          "artist": "Charlie Parker",
+          "album": "Charlie Parker with Strings",
+          "year": 1950,
+          "note": "Closes with elegance. Parker's tone against the strings is surprisingly tender.",
+          "videoId": "LeGUCcCDGmk"
+        }
+      ]
+    },
+    {
+      "title": "Dizzy Heights",
+      "description": "Gillespie's virtuosity, humor, and Afro-Cuban fire.",
+      "flow": "Opens with Dizzy's trademark pyrotechnics, ventures into Latin territory in the middle, then settles into his warmer, more lyrical side.",
+      "songs": [
+        {
+          "title": "A Night in Tunisia",
+          "artist": "Dizzy Gillespie",
+          "album": "Groovin' High",
+          "year": 1946,
+          "note": "That intro is iconic — exotic, urgent, then the bebop explosion. Dizzy's greatest composition.",
+          "videoId": "9IGqN5BbAbM"
+        },
+        {
+          "title": "Groovin' High",
+          "artist": "Dizzy Gillespie",
+          "album": "Groovin' High",
+          "year": 1945,
+          "note": "Based on 'Whispering' — Dizzy turns a sweet pop tune into a bebop vehicle.",
+          "videoId": "K5yTYt-XqBA"
+        },
+        {
+          "title": "Salt Peanuts",
+          "artist": "Dizzy Gillespie",
+          "album": "Groovin' High",
+          "year": 1945,
+          "note": "Dizzy's humor on full display. That call-and-response vocal is bebop's funniest moment.",
+          "videoId": "y6N8eL-cuEU"
+        },
+        {
+          "title": "Manteca",
+          "artist": "Dizzy Gillespie",
+          "album": "Dizzy Gillespie at Newport",
+          "year": 1957,
+          "note": "The first real Afro-Cuban jazz record. Chano Pozo's conga rhythms meet Dizzy's harmonies.",
+          "videoId": "A5tRGMHfKrE"
+        },
+        {
+          "title": "Tin Tin Deo",
+          "artist": "Dizzy Gillespie",
+          "album": "Dizzy Gillespie at Newport",
+          "year": 1957,
+          "note": "Slower, deeper Latin jazz. The melody is hypnotic over that clave pattern.",
+          "videoId": "jHQaUNeErVM"
+        },
+        {
+          "title": "Con Alma",
+          "artist": "Dizzy Gillespie",
+          "album": "Dizzy Gillespie at Newport",
+          "year": 1957,
+          "note": "Dizzy's most beautiful ballad. The harmonies are sophisticated but the feeling is pure.",
+          "videoId": "n8eXCIYslo8"
+        },
+        {
+          "title": "Woody'n You",
+          "artist": "Dizzy Gillespie",
+          "album": "Groovin' High",
+          "year": 1946,
+          "note": "Written for Woody Herman but it's pure Dizzy — angular, witty, swinging.",
+          "videoId": "oz7YOD2ZPz4"
+        },
+        {
+          "title": "Birks' Works",
+          "artist": "Dizzy Gillespie",
+          "album": "Birks' Works",
+          "year": 1957,
+          "note": "A medium-tempo groover that shows Dizzy didn't always need to play at 300 BPM.",
+          "videoId": "nW8i_UfqYNw"
+        },
+        {
+          "title": "I Can't Get Started",
+          "artist": "Dizzy Gillespie",
+          "album": "Groovin' High",
+          "year": 1945,
+          "note": "Dizzy's tribute to Bunny Berigan. His ballad playing is vastly underrated.",
+          "videoId": "wE26XWrz-Ds"
+        },
+        {
+          "title": "Round Midnight",
+          "artist": "Dizzy Gillespie",
+          "album": "Dizzy Gillespie at Newport",
+          "year": 1957,
+          "note": "Monk's masterpiece through Dizzy's horn. Dark, contemplative — an unexpected closer from the clown prince.",
+          "videoId": "1gQuSdoN1nA"
+        }
+      ]
+    },
+    {
+      "title": "Monks and Madness",
+      "description": "Thelonious Monk's angular genius — dissonance as beauty.",
+      "flow": "Opens with Monk's most accessible melodies, ventures into increasingly dissonant territory, then returns to surprising tenderness.",
+      "songs": [
+        {
+          "title": "Round Midnight",
+          "artist": "Thelonious Monk",
+          "album": "Genius of Modern Music",
+          "year": 1947,
+          "note": "The most covered jazz composition ever. Monk's own version is sparse and perfect.",
+          "videoId": "IKayR1oqC7w"
+        },
+        {
+          "title": "Straight No Chaser",
+          "artist": "Thelonious Monk",
+          "album": "Monk's Music",
+          "year": 1957,
+          "note": "Monk's blues is sideways and swinging. That chromatic melody is deceptively simple.",
+          "videoId": "uJs2eCqhTN0"
+        },
+        {
+          "title": "Blue Monk",
+          "artist": "Thelonious Monk",
+          "album": "Thelonious Monk Trio",
+          "year": 1954,
+          "note": "The simplest melody in jazz — anyone can whistle it. But only Monk can play it like this.",
+          "videoId": "yHKl0euhZI0"
+        },
+        {
+          "title": "Well You Needn't",
+          "artist": "Thelonious Monk",
+          "album": "Genius of Modern Music",
+          "year": 1947,
+          "note": "That descending chromatic riff is instantly recognizable. The band swings hard around Monk's angular comping.",
+          "videoId": "q-d32veDFOw"
+        },
+        {
+          "title": "Epistrophy",
+          "artist": "Thelonious Monk",
+          "album": "Genius of Modern Music",
+          "year": 1948,
+          "note": "Monk's signature tune — it was his theme song at the Five Spot. The intervals are strange and addictive.",
+          "videoId": "hLopWusx-ZU"
+        },
+        {
+          "title": "Misterioso",
+          "artist": "Thelonious Monk",
+          "album": "Misterioso",
+          "year": 1958,
+          "note": "Live at the Five Spot with Johnny Griffin's tenor blazing. The blues in sixths is Monk at his most playful.",
+          "videoId": "3oHjXTZO33g"
+        },
+        {
+          "title": "Bemsha Swing",
+          "artist": "Thelonious Monk",
+          "album": "Brilliant Corners",
+          "year": 1957,
+          "note": "A calypso-inflected melody that swings from an unexpected angle. Sonny Rollins tears it up.",
+          "videoId": "NBzh-8SKB2U"
+        },
+        {
+          "title": "Brilliant Corners",
+          "artist": "Thelonious Monk",
+          "album": "Brilliant Corners",
+          "year": 1957,
+          "note": "So hard to play they had to splice two takes together. The result is stunning — controlled chaos.",
+          "videoId": "0TLEPQZIVOg"
+        },
+        {
+          "title": "Crepuscule with Nellie",
+          "artist": "Thelonious Monk",
+          "album": "Monk's Music",
+          "year": 1957,
+          "note": "Written for his wife. Pure composed melody, no improvisation — Monk's most personal statement.",
+          "videoId": "RFVTWEVhxY8"
+        },
+        {
+          "title": "Ruby My Dear",
+          "artist": "Thelonious Monk",
+          "album": "Genius of Modern Music",
+          "year": 1947,
+          "note": "A ballad of devastating beauty. Those whole-tone runs are Monk's fingerprints.",
+          "videoId": "6liAgg4SN88"
+        }
+      ]
+    },
+    {
+      "title": "Hard Bop Heat",
+      "description": "Bebop meets blues and gospel — the hard-swinging evolution.",
+      "flow": "Soul-drenched from the start. The energy builds through funky blues and churchy grooves, peaking in the middle before cooling to a smolder.",
+      "songs": [
+        {
+          "title": "Moanin'",
+          "artist": "Art Blakey & The Jazz Messengers",
+          "album": "Moanin'",
+          "year": 1958,
+          "note": "Bobby Timmons' gospel piano intro is one of jazz's most recognizable openings. The whole band shouts.",
+          "videoId": "Cv9NSR-2DwM"
+        },
+        {
+          "title": "The Sidewinder",
+          "artist": "Lee Morgan",
+          "album": "The Sidewinder",
+          "year": 1964,
+          "note": "That boogaloo beat crossed over to the pop charts. Morgan's trumpet snarls with attitude.",
+          "videoId": "qJi03NqXfk8"
+        },
+        {
+          "title": "Song for My Father",
+          "artist": "Horace Silver",
+          "album": "Song for My Father",
+          "year": 1965,
+          "note": "Cape Verdean rhythms meet hard bop. Silver's left hand sets up a groove that never quits.",
+          "videoId": "CWeXOm49kE0"
+        },
+        {
+          "title": "Watermelon Man",
+          "artist": "Herbie Hancock",
+          "album": "Takin' Off",
+          "year": 1963,
+          "note": "Hancock's debut hit — funky, bluesy, and so catchy it became a pop standard.",
+          "videoId": "ppJQKfqhFfE"
+        },
+        {
+          "title": "Blue Train",
+          "artist": "John Coltrane",
+          "album": "Blue Train",
+          "year": 1958,
+          "note": "Trane's first masterpiece as a leader. The three-horn front line is massive and muscular.",
+          "videoId": "HT_Zs5FKDZE"
+        },
+        {
+          "title": "Work Song",
+          "artist": "Nat Adderley",
+          "album": "Work Song",
+          "year": 1960,
+          "note": "Cannonball's brother wrote this churchy classic. The cornet testifies.",
+          "videoId": "4rmXbiD3Jog"
+        },
+        {
+          "title": "Dat Dere",
+          "artist": "Art Blakey & The Jazz Messengers",
+          "album": "The Big Beat",
+          "year": 1960,
+          "note": "Bobby Timmons again — playful melody inspired by his daughter's questions. Blakey's drums are thunderous.",
+          "videoId": "_3vpiTgG59A"
+        },
+        {
+          "title": "Nica's Dream",
+          "artist": "Horace Silver",
+          "album": "Horace Silver and the Jazz Messengers",
+          "year": 1956,
+          "note": "Written for the Baroness who sheltered bebop musicians. Dark, romantic, exotic.",
+          "videoId": "r7OG-Oqb5qE"
+        },
+        {
+          "title": "Moment's Notice",
+          "artist": "John Coltrane",
+          "album": "Blue Train",
+          "year": 1958,
+          "note": "Coltrane's rapidly shifting harmony — the band barely keeps up but the tension is exhilarating.",
+          "videoId": "gocGlRuW1bw"
+        },
+        {
+          "title": "Blues March",
+          "artist": "Art Blakey & The Jazz Messengers",
+          "album": "Moanin'",
+          "year": 1958,
+          "note": "Benny Golson's march tempo makes the whole room move. Blakey's press rolls are like thunder.",
+          "videoId": "sOES7AZ-d60"
+        }
+      ]
+    },
+    {
+      "title": "Bud and the Pianists",
+      "description": "The bebop piano giants — speed, harmony, invention.",
+      "flow": "Opens with Bud Powell's fire, moves through the different piano voices of the era, and settles into more reflective territory.",
+      "songs": [
+        {
+          "title": "Tempus Fugit",
+          "artist": "Bud Powell",
+          "album": "The Amazing Bud Powell",
+          "year": 1949,
+          "note": "Powell at top speed. His right hand runs like Parker's alto — bebop translated to the keyboard.",
+          "videoId": "yrO45Tzvhxg"
+        },
+        {
+          "title": "Un Poco Loco",
+          "artist": "Bud Powell",
+          "album": "The Amazing Bud Powell",
+          "year": 1951,
+          "note": "Max Roach's Latin-tinged drums drive Powell into ecstatic territory. Wild and brilliant.",
+          "videoId": "4QL2umE4_TI"
+        },
+        {
+          "title": "Parisian Thoroughfare",
+          "artist": "Bud Powell",
+          "album": "The Amazing Bud Powell Vol. 2",
+          "year": 1951,
+          "note": "Powell's most famous original — a bustling portrait of Paris that swings from classical to bebop.",
+          "videoId": "4V9wEB-sjyo"
+        },
+        {
+          "title": "Jordu",
+          "artist": "Duke Jordan",
+          "album": "Flight to Jordan",
+          "year": 1960,
+          "note": "Jordan wrote one of bebop's catchiest tunes. His piano style is leaner than Powell's but equally swinging.",
+          "videoId": "gaWSqExgQH4"
+        },
+        {
+          "title": "Isfahan",
+          "artist": "Duke Ellington",
+          "album": "Far East Suite",
+          "year": 1967,
+          "note": "A bridge to something deeper — Johnny Hodges' alto over Ellington's shimmering chords. Sophisticated beauty.",
+          "videoId": "wXm-6sPDCm0"
+        },
+        {
+          "title": "Pannonica",
+          "artist": "Thelonious Monk",
+          "album": "Brilliant Corners",
+          "year": 1957,
+          "note": "Monk's angular melody named for his patron. Nobody else's piano sounds like this.",
+          "videoId": "MC-QF3bqO9s"
+        },
+        {
+          "title": "Night in Tunisia",
+          "artist": "Bud Powell",
+          "album": "The Amazing Bud Powell",
+          "year": 1951,
+          "note": "Powell's take on Dizzy's tune is a solo piano tour de force.",
+          "videoId": "MypynwS6NzM"
+        },
+        {
+          "title": "Bouncing with Bud",
+          "artist": "Bud Powell",
+          "album": "The Amazing Bud Powell",
+          "year": 1949,
+          "note": "Pure rhythmic joy. Powell's left hand comps while his right hand blazes.",
+          "videoId": "43-FN8Vtbnc"
+        },
+        {
+          "title": "Hallucinations",
+          "artist": "Bud Powell",
+          "album": "The Amazing Bud Powell",
+          "year": 1951,
+          "note": "Also known as 'Budo' — Miles recorded it too. Powell's version is definitive.",
+          "videoId": "yATDqcTPWI0"
+        },
+        {
+          "title": "Polka Dots and Moonbeams",
+          "artist": "Bud Powell",
+          "album": "The Amazing Bud Powell",
+          "year": 1951,
+          "note": "Powell's ballad playing is heartbreaking — vulnerable, searching, deeply felt.",
+          "videoId": "_9P71Ggco94"
+        }
+      ]
+    },
+    {
+      "title": "Cannonball Express",
+      "description": "Cannonball Adderley's joyful, blues-soaked alto.",
+      "flow": "High energy and soulful throughout. Cannonball's personality is so warm that even the fastest tunes feel like a celebration.",
+      "songs": [
+        {
+          "title": "Autumn Leaves",
+          "artist": "Cannonball Adderley",
+          "album": "Somethin' Else",
+          "year": 1958,
+          "note": "With Miles, Hank Jones, Sam Jones, Art Blakey. The definitive version — Cannonball's alto is burnished gold.",
+          "videoId": "CpB7-8SGlJ0"
+        },
+        {
+          "title": "Mercy Mercy Mercy",
+          "artist": "Cannonball Adderley",
+          "album": "Mercy Mercy Mercy",
+          "year": 1966,
+          "note": "Joe Zawinul's electric piano and that funky groove crossed over to the pop charts.",
+          "videoId": "y7FFLYXEOqA"
+        },
+        {
+          "title": "This Here",
+          "artist": "Cannonball Adderley",
+          "album": "In San Francisco",
+          "year": 1959,
+          "note": "Bobby Timmons' gospel-jazz anthem. The audience claps along — you will too.",
+          "videoId": "RYDGzJDJeDI"
+        },
+        {
+          "title": "Somethin' Else",
+          "artist": "Cannonball Adderley",
+          "album": "Somethin' Else",
+          "year": 1958,
+          "note": "Miles is the sideman but Cannonball holds his own. The blues feeling is deep.",
+          "videoId": "mLPW93VIVgs"
+        },
+        {
+          "title": "Sack o' Woe",
+          "artist": "Cannonball Adderley",
+          "album": "In San Francisco",
+          "year": 1959,
+          "note": "A stomping blues that gets the room moving. Cannonball's tone is huge and joyful.",
+          "videoId": "N45hYXNu12o"
+        },
+        {
+          "title": "Work Song",
+          "artist": "Cannonball Adderley",
+          "album": "In San Francisco",
+          "year": 1959,
+          "note": "Nat Adderley's churchy melody. The brothers trade lines like they're preaching.",
+          "videoId": "VlepuNi40M8"
+        },
+        {
+          "title": "Jeannine",
+          "artist": "Cannonball Adderley",
+          "album": "In San Francisco",
+          "year": 1959,
+          "note": "Duke Pearson's beautiful waltz. Cannonball's solo builds with irresistible momentum.",
+          "videoId": "FAzHD5nSa1M"
+        },
+        {
+          "title": "Del Sasser",
+          "artist": "Cannonball Adderley",
+          "album": "In San Francisco",
+          "year": 1959,
+          "note": "Sam Jones' walking bass line sets up a swinging platform. The whole band cooks.",
+          "videoId": "DXYt4JT4QDI"
+        },
+        {
+          "title": "Stars Fell on Alabama",
+          "artist": "Cannonball Adderley",
+          "album": "Somethin' Else",
+          "year": 1958,
+          "note": "Tender and romantic. Hank Jones' piano is exquisite underneath Cannonball's balladry.",
+          "videoId": "ddcWxY-K9vk"
+        },
+        {
+          "title": "One for Daddy-O",
+          "artist": "Cannonball Adderley",
+          "album": "Somethin' Else",
+          "year": 1958,
+          "note": "Nat Adderley's tune closes things with a relaxed mid-tempo groove. Soul to spare.",
+          "videoId": "hYbLEjyrLZc"
+        }
+      ]
+    },
+    {
+      "title": "Trane Changes",
+      "description": "John Coltrane's journey from hard bop to spiritual exploration.",
+      "flow": "Traces Coltrane's evolution — from swinging hard bop through sheets of sound to spiritual transcendence. The intensity builds then opens into something vast.",
+      "songs": [
+        {
+          "title": "Blue Train",
+          "artist": "John Coltrane",
+          "album": "Blue Train",
+          "year": 1958,
+          "note": "Coltrane's breakout as a leader. Three horns, minor blues, massive sound.",
+          "videoId": "HT_Zs5FKDZE"
+        },
+        {
+          "title": "Giant Steps",
+          "artist": "John Coltrane",
+          "album": "Giant Steps",
+          "year": 1960,
+          "note": "The changes that terrified a generation of musicians. Tommy Flanagan's piano solo is heroic under impossible pressure.",
+          "videoId": "KwIC6B_dvW4"
+        },
+        {
+          "title": "Mr. P.C.",
+          "artist": "John Coltrane",
+          "album": "Giant Steps",
+          "year": 1960,
+          "note": "Named for bassist Paul Chambers. A minor blues at a blistering tempo.",
+          "videoId": "Jv5j_Lx2R4g"
+        },
+        {
+          "title": "Naima",
+          "artist": "John Coltrane",
+          "album": "Giant Steps",
+          "year": 1960,
+          "note": "Named for his first wife. One of the most beautiful ballads in all of jazz — the pedal tones are magical.",
+          "videoId": "bPAC6zt_1ZM"
+        },
+        {
+          "title": "My Favorite Things",
+          "artist": "John Coltrane",
+          "album": "My Favorite Things",
+          "year": 1961,
+          "note": "Coltrane on soprano sax, turning a show tune into a hypnotic Eastern meditation.",
+          "videoId": "JQvc-Gkwhow"
+        },
+        {
+          "title": "Impressions",
+          "artist": "John Coltrane",
+          "album": "Impressions",
+          "year": 1963,
+          "note": "Live at the Village Vanguard. The band reaches liftoff — McCoy Tyner's piano chords are like pillars.",
+          "videoId": "-jOH5UJUb8s"
+        },
+        {
+          "title": "Equinox",
+          "artist": "John Coltrane",
+          "album": "Coltrane's Sound",
+          "year": 1964,
+          "note": "A minor blues that smolders. Elvin Jones' polyrhythmic drums are a force of nature.",
+          "videoId": "9Zyr0IDaRXQ"
+        },
+        {
+          "title": "Central Park West",
+          "artist": "John Coltrane",
+          "album": "Coltrane's Sound",
+          "year": 1964,
+          "note": "Written for his friend's apartment view. Gorgeous chord changes, tender playing.",
+          "videoId": "euE0wyRmyZs"
+        },
+        {
+          "title": "Afro Blue",
+          "artist": "John Coltrane",
+          "album": "Live at Birdland",
+          "year": 1963,
+          "note": "Mongo Santamaria's tune reborn. The 6/8 groove is relentless and exhilarating.",
+          "videoId": "HIH3fNUsbnA"
+        },
+        {
+          "title": "A Love Supreme Part I - Acknowledgement",
+          "artist": "John Coltrane",
+          "album": "A Love Supreme",
+          "year": 1965,
+          "note": "The opening prayer. When Coltrane chants the title, it's one of the most transcendent moments in music.",
+          "videoId": "Dmx2WuUPVcs"
+        }
+      ]
+    },
+    {
+      "title": "Riverside Sessions",
+      "description": "Classic recordings from the golden age of bebop labels.",
+      "flow": "A mixtape feel — different artists, different moods, all connected by the highest level of musicianship. Swings between energy and introspection.",
+      "songs": [
+        {
+          "title": "Bags' Groove",
+          "artist": "Miles Davis",
+          "album": "Bags' Groove",
+          "year": 1954,
+          "note": "Miles and Monk on the same session — reportedly they didn't get along, but the music is brilliant.",
+          "videoId": "oUHUjqJ9-RQ"
+        },
+        {
+          "title": "Oleo",
+          "artist": "Sonny Rollins",
+          "album": "Bags' Groove",
+          "year": 1954,
+          "note": "Rollins' rhythm changes masterpiece. His solo builds with architectural logic.",
+          "videoId": "h2lHOV6eFHU"
+        },
+        {
+          "title": "Airegin",
+          "artist": "Sonny Rollins",
+          "album": "Bags' Groove",
+          "year": 1954,
+          "note": "'Nigeria' spelled backward. Rollins' composition is melodic and harmonically adventurous.",
+          "videoId": "v7PU7e6ZJe4"
+        },
+        {
+          "title": "St. Thomas",
+          "artist": "Sonny Rollins",
+          "album": "Saxophone Colossus",
+          "year": 1956,
+          "note": "Calypso meets bebop — Rollins' Caribbean heritage swings with infectious joy.",
+          "videoId": "fdakJqKPRDE"
+        },
+        {
+          "title": "Blue Seven",
+          "artist": "Sonny Rollins",
+          "album": "Saxophone Colossus",
+          "year": 1956,
+          "note": "Gunther Schuller wrote a famous essay about this solo. Thematic improvisation at its finest.",
+          "videoId": "59aXJ8GvMYE"
+        },
+        {
+          "title": "Strode Rode",
+          "artist": "Sonny Rollins",
+          "album": "Saxophone Colossus",
+          "year": 1956,
+          "note": "Hard-swinging and relentless. Max Roach drives Rollins to greater and greater heights.",
+          "videoId": "L7G4DciALDs"
+        },
+        {
+          "title": "Doxy",
+          "artist": "Sonny Rollins",
+          "album": "Bags' Groove",
+          "year": 1954,
+          "note": "One of bebop's catchiest heads. Everyone can hum it after one listen.",
+          "videoId": "VWreJOSbIQQ"
+        },
+        {
+          "title": "Tenor Madness",
+          "artist": "Sonny Rollins",
+          "album": "Tenor Madness",
+          "year": 1956,
+          "note": "Rollins and Coltrane together — the only time these two titans recorded side by side.",
+          "videoId": "3MkUvZUTFUc"
+        },
+        {
+          "title": "Moritat",
+          "artist": "Sonny Rollins",
+          "album": "Saxophone Colossus",
+          "year": 1956,
+          "note": "Mack the Knife reimagined. Rollins finds endless invention in a simple melody.",
+          "videoId": "EcOnhR5zkXs"
+        },
+        {
+          "title": "God Bless the Child",
+          "artist": "Sonny Rollins",
+          "album": "Saxophone Colossus",
+          "year": 1956,
+          "note": "Billie Holiday's song played with deep reverence. Rollins' ballad side is vastly underrated.",
+          "videoId": "2qKLBmj1Emc"
+        }
+      ]
+    },
+    {
+      "title": "After Hours Jam",
+      "description": "The spirit of the late-night jam session — competitive, spontaneous, alive.",
+      "flow": "Starts cooking and never stops. Each track ups the ante, like musicians cutting each other on the bandstand. The last two tracks catch their breath.",
+      "songs": [
+        {
+          "title": "A Night in Tunisia",
+          "artist": "Charlie Parker",
+          "album": "The Complete Savoy & Dial Master Takes",
+          "year": 1946,
+          "note": "Bird's version of Dizzy's tune — the break before the solo is one of the most exciting moments in jazz.",
+          "videoId": "lxH83kmjpyw"
+        },
+        {
+          "title": "Hot House",
+          "artist": "Dizzy Gillespie & Charlie Parker",
+          "album": "Bird and Diz",
+          "year": 1950,
+          "note": "Tadd Dameron's tune played by the two bebop architects. They push each other to the limit.",
+          "videoId": "0PDjh9zgULM"
+        },
+        {
+          "title": "Billie's Bounce",
+          "artist": "Charlie Parker",
+          "album": "The Complete Savoy & Dial Master Takes",
+          "year": 1945,
+          "note": "A blues head so perfectly crafted it sounds like it always existed.",
+          "videoId": "S4mRaEzwTYo"
+        },
+        {
+          "title": "Cherokee",
+          "artist": "Charlie Parker",
+          "album": "The Complete Savoy & Dial Master Takes",
+          "year": 1945,
+          "note": "The tune Bird was practicing when he discovered bebop. The tempo is superhuman.",
+          "videoId": "Z3vACbUETa0"
+        },
+        {
+          "title": "Dizzy Atmosphere",
+          "artist": "Dizzy Gillespie",
+          "album": "Groovin' High",
+          "year": 1945,
+          "note": "Pure adrenaline. Dizzy's high notes and Parker's runs are jaw-dropping.",
+          "videoId": "z0QEM2Z44bE"
+        },
+        {
+          "title": "Shaw Nuff",
+          "artist": "Dizzy Gillespie & Charlie Parker",
+          "album": "Groovin' High",
+          "year": 1945,
+          "note": "Named for Billy Shaw, their manager. The unison head is impossibly tight.",
+          "videoId": "DGrZpTWSkh4"
+        },
+        {
+          "title": "Anthropology",
+          "artist": "Charlie Parker",
+          "album": "The Complete Savoy & Dial Master Takes",
+          "year": 1946,
+          "note": "Rhythm changes at warp speed. The bebop equivalent of showing off at the gym.",
+          "videoId": "AMuItUv9xZc"
+        },
+        {
+          "title": "Wee",
+          "artist": "Dodo Marmarosa",
+          "album": "The Complete Savoy & Dial Master Takes",
+          "year": 1947,
+          "note": "The forgotten bebop pianist — his speed rivals Powell's. This cut from a Bird session is stunning.",
+          "videoId": "mdrqsLWSIq4"
+        },
+        {
+          "title": "Lover Man",
+          "artist": "Charlie Parker",
+          "album": "The Complete Savoy & Dial Master Takes",
+          "year": 1946,
+          "note": "Recorded when Bird was barely standing. Raw, imperfect, devastatingly beautiful.",
+          "videoId": "wKtaHLV92vM"
+        },
+        {
+          "title": "All the Things You Are",
+          "artist": "Dizzy Gillespie & Charlie Parker",
+          "album": "Bird and Diz",
+          "year": 1950,
+          "note": "The session winds down with this gorgeous standard. Even at the end, they can't help but be brilliant.",
+          "videoId": "kADmgRtwXaU"
+        }
+      ]
+    },
+    {
+      "title": "Voices of Bop",
+      "description": "The singers who brought bebop's language to vocals.",
+      "flow": "Opens with the most accessible vocal bop, moves through scat and vocalese, and closes with emotional depth. The human voice as bebop instrument.",
+      "songs": [
+        {
+          "title": "Lullaby of Birdland",
+          "artist": "Sarah Vaughan",
+          "album": "Sarah Vaughan",
+          "year": 1954,
+          "note": "Sassy's voice has the range and agility of a horn. She makes this standard her own.",
+          "videoId": "x8cFdZyWOOs"
+        },
+        {
+          "title": "Twisted",
+          "artist": "Lambert, Hendricks & Ross",
+          "album": "The Hottest New Group in Jazz",
+          "year": 1959,
+          "note": "Annie Ross sets words to Wardell Gray's solo. Funny, hip, and technically mind-blowing.",
+          "videoId": "HFiAZYnNRyQ"
+        },
+        {
+          "title": "Moody's Mood for Love",
+          "artist": "King Pleasure",
+          "album": "King Pleasure Sings",
+          "year": 1952,
+          "note": "Lyrics set to James Moody's saxophone solo. The original vocalese classic.",
+          "videoId": "QuP8eM8PpEQ"
+        },
+        {
+          "title": "Somebody Loves Me",
+          "artist": "Ella Fitzgerald",
+          "album": "Ella in Berlin: Mack the Knife",
+          "year": 1960,
+          "note": "Ella's scat singing rivals any horn player. She invents melodies in real time.",
+          "videoId": "hUyaNclWvI0"
+        },
+        {
+          "title": "How High the Moon",
+          "artist": "Ella Fitzgerald",
+          "album": "Ella in Berlin: Mack the Knife",
+          "year": 1960,
+          "note": "She quotes a dozen songs mid-scat and the audience goes wild. Pure genius improvisation.",
+          "videoId": "JyARr0cefMM"
+        },
+        {
+          "title": "Cloudburst",
+          "artist": "Lambert, Hendricks & Ross",
+          "album": "Sing a Song of Basie",
+          "year": 1958,
+          "note": "Three voices recreating the entire Count Basie Orchestra. Hendricks' lyrics are poetry.",
+          "videoId": "1Ivx_dUlqnM"
+        },
+        {
+          "title": "Body and Soul",
+          "artist": "Sarah Vaughan",
+          "album": "Sarah Vaughan with Clifford Brown",
+          "year": 1954,
+          "note": "Vaughan's harmonic ear is extraordinary. She hears things in this song nobody else does.",
+          "videoId": "Tuo1aju4JnY"
+        },
+        {
+          "title": "Shulie a Bop",
+          "artist": "Sarah Vaughan",
+          "album": "Sarah Vaughan",
+          "year": 1954,
+          "note": "Pure bebop vocals — Sassy scats and bops with a band that can barely keep up.",
+          "videoId": "mhVcJDidDZM"
+        },
+        {
+          "title": "Misty",
+          "artist": "Sarah Vaughan",
+          "album": "Sarah Vaughan Sings George Gershwin",
+          "year": 1957,
+          "note": "Erroll Garner's melody given the ultimate vocal treatment. Lush and deeply romantic.",
+          "videoId": "_AqqtHOUzE4"
+        },
+        {
+          "title": "Lover Man",
+          "artist": "Billie Holiday",
+          "album": "Lady Sings the Blues",
+          "year": 1952,
+          "note": "Holiday's voice at its most weathered and wise. She lived every word of this song.",
+          "videoId": "soJwavwA-Os"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,876 @@
+{
+  "category": "Ambient & Electronic",
+  "slug": "ambient",
+  "sets": [
+    {
+      "title": "Eno's Airport",
+      "description": "Brian Eno's ambient invention — music as atmosphere.",
+      "flow": "Eno coined the term 'ambient music.' These tracks are designed to be as ignorable as they are interesting — tinting the air like light through colored glass.",
+      "songs": [
+        {
+          "title": "Music for Airports 1/1",
+          "artist": "Brian Eno",
+          "album": "Ambient 1: Music for Airports",
+          "year": 1978,
+          "note": "Tape loops of piano and voice, out of phase. Eno invented a genre in a departure lounge.",
+          "videoId": "ZWUlLHv7-64"
+        },
+        {
+          "title": "An Ending (Ascent)",
+          "artist": "Brian Eno",
+          "album": "Apollo: Atmospheres and Soundtracks",
+          "year": 1983,
+          "note": "Written for a Moon landing documentary. The warmth makes space feel like coming home.",
+          "videoId": "OlaTeXX3uH8"
+        },
+        {
+          "title": "Deep Blue Day",
+          "artist": "Brian Eno",
+          "album": "Apollo: Atmospheres and Soundtracks",
+          "year": 1983,
+          "note": "Bass guitar underwater. Used in Trainspotting's most serene moment.",
+          "videoId": "lJ71NUL9Cp4"
+        },
+        {
+          "title": "Thursday Afternoon",
+          "artist": "Brian Eno",
+          "album": "Thursday Afternoon",
+          "year": 1985,
+          "note": "One hour of slowly shifting tones. Eno's purest ambient statement.",
+          "videoId": "pZ6V8pH4HPY"
+        },
+        {
+          "title": "The Big Ship",
+          "artist": "Brian Eno",
+          "album": "Another Green World",
+          "year": 1975,
+          "note": "Before 'ambient' was named. This track sails on a chord progression of impossible warmth.",
+          "videoId": "2Tqy6be0Juc"
+        },
+        {
+          "title": "By This River",
+          "artist": "Brian Eno",
+          "album": "Before and After Science",
+          "year": 1977,
+          "note": "Here we are, stuck by this river. Eno sings rarely, and when he does, it matters.",
+          "videoId": "SrZYP8SzlN8"
+        },
+        {
+          "title": "Always Returning",
+          "artist": "Brian Eno",
+          "album": "Music for Films III",
+          "year": 1988,
+          "note": "A melody that circles back to itself. Eno's gift for making repetition feel like discovery.",
+          "videoId": "c3qN_66H99U"
+        },
+        {
+          "title": "1/1",
+          "artist": "Brian Eno",
+          "album": "Ambient 1: Music for Airports",
+          "year": 1978,
+          "note": "Piano notes suspended in space. The silences are as important as the sounds.",
+          "videoId": "LKZ3fGR2SDY"
+        },
+        {
+          "title": "Discreet Music",
+          "artist": "Brian Eno",
+          "album": "Discreet Music",
+          "year": 1975,
+          "note": "Eno's first ambient work. Synthesizer melodies phase against each other, drifting.",
+          "videoId": "v3q1HrYJrKU"
+        },
+        {
+          "title": "Weightless",
+          "artist": "Marconi Union",
+          "album": "Weightless",
+          "year": 2011,
+          "note": "Designed with sound therapists to slow your heartbeat. Scientifically the most relaxing song ever made.",
+          "videoId": "UfcAVejslrU"
+        }
+      ]
+    },
+    {
+      "title": "Aphex Ambient",
+      "description": "Richard D. James' gentle side — ambient works from electronic music's trickster.",
+      "flow": "The same mind that made drill 'n' bass also made some of the most beautiful ambient music. These are the quiet moments between the chaos.",
+      "songs": [
+        {
+          "title": "Xtal",
+          "artist": "Aphex Twin",
+          "album": "Selected Ambient Works 85-92",
+          "year": 1992,
+          "note": "Breakbeats and beauty. Aphex Twin's debut opens with a track of pure warmth.",
+          "videoId": "2tOutF8B3f8"
+        },
+        {
+          "title": "#3 (Rhubarb)",
+          "artist": "Aphex Twin",
+          "album": "Selected Ambient Works Volume II",
+          "year": 1994,
+          "note": "The most beautiful Aphex Twin track. Warm pads drift like clouds. Pure peace.",
+          "videoId": "75O11W5EZAU"
+        },
+        {
+          "title": "Ageispolis",
+          "artist": "Aphex Twin",
+          "album": "Selected Ambient Works 85-92",
+          "year": 1992,
+          "note": "Synth pads and gentle beats. James at his most accessible and lovely.",
+          "videoId": "hfzgYbjvoNk"
+        },
+        {
+          "title": "Avril 14th",
+          "artist": "Aphex Twin",
+          "album": "Drukqs",
+          "year": 2001,
+          "note": "Solo piano from the king of electronic weirdness. Kanye sampled it. It's genuinely touching.",
+          "videoId": "uxTdTaNIUxo"
+        },
+        {
+          "title": "Flim",
+          "artist": "Aphex Twin",
+          "album": "Come to Daddy EP",
+          "year": 1997,
+          "note": "Melodic electronica at its most charming. The beats skip and the melody glows.",
+          "videoId": "mwRzVcs7_XI"
+        },
+        {
+          "title": "Alberto Balsalm",
+          "artist": "Aphex Twin",
+          "album": "I Care Because You Do",
+          "year": 1995,
+          "note": "The arpeggios are playful and the rhythm bounces. Aphex at his most casually brilliant.",
+          "videoId": "ulj5UJ5GHvE"
+        },
+        {
+          "title": "Heliosphan",
+          "artist": "Aphex Twin",
+          "album": "Selected Ambient Works 85-92",
+          "year": 1992,
+          "note": "Early morning energy. The pads and beats create a gentle euphoria.",
+          "videoId": "laOhIC2neqM"
+        },
+        {
+          "title": "Stone in Focus",
+          "artist": "Aphex Twin",
+          "album": "Selected Ambient Works Volume II",
+          "year": 1994,
+          "note": "Only on the original vinyl release. Glacial pads and infinite patience.",
+          "videoId": "nS9QtzGwBcc"
+        },
+        {
+          "title": "Nanou2",
+          "artist": "Aphex Twin",
+          "album": "Drukqs",
+          "year": 2001,
+          "note": "Prepared piano — Satie through a digital lens. Intimate and strange.",
+          "videoId": "3uhTwxqE4Co"
+        },
+        {
+          "title": "Lichen",
+          "artist": "Aphex Twin",
+          "album": "Selected Ambient Works 85-92",
+          "year": 1992,
+          "note": "The album closer. Drifting synthesizers and a sense of arrival.",
+          "videoId": "nWnUuosQwZY"
+        }
+      ]
+    },
+    {
+      "title": "Boards of Canada",
+      "description": "Scottish brothers making music that sounds like degraded childhood memories.",
+      "flow": "VHS warble, detuned synths, and hip-hop beats at half speed. BoC's music is nostalgia for something that may never have existed.",
+      "songs": [
+        {
+          "title": "Roygbiv",
+          "artist": "Boards of Canada",
+          "album": "Music Has the Right to Children",
+          "year": 1998,
+          "note": "The warmest beat BoC ever made. The melody feels like a half-remembered TV theme.",
+          "videoId": "SM4tQcUt_mQ"
+        },
+        {
+          "title": "Dayvan Cowboy",
+          "artist": "Boards of Canada",
+          "album": "The Campfire Headphase",
+          "year": 2005,
+          "note": "Guitars over electronics. The video shows a man in freefall, and the music matches.",
+          "videoId": "A2zKARkpDW4"
+        },
+        {
+          "title": "Turquoise Hexagon Sun",
+          "artist": "Boards of Canada",
+          "album": "Music Has the Right to Children",
+          "year": 1998,
+          "note": "Voices processed into ghosts. The campfire crackles. BoC at their most evocative.",
+          "videoId": "mAkgUeJDgQ8"
+        },
+        {
+          "title": "Everything You Do Is a Balloon",
+          "artist": "Boards of Canada",
+          "album": "Geogaddi",
+          "year": 2002,
+          "note": "Darker territory. The detuned synths create unease beneath surface beauty.",
+          "videoId": "dQEmaj9C6ko"
+        },
+        {
+          "title": "Chromakey Dreamcoat",
+          "artist": "Boards of Canada",
+          "album": "The Campfire Headphase",
+          "year": 2005,
+          "note": "Acoustic guitar and electronic haze. BoC's most accessible work.",
+          "videoId": "bkdNogg3jw0"
+        },
+        {
+          "title": "An Eagle in Your Mind",
+          "artist": "Boards of Canada",
+          "album": "Music Has the Right to Children",
+          "year": 1998,
+          "note": "Nine minutes of slowly evolving textures. The beat appears and disappears like a heartbeat.",
+          "videoId": "vzBA3DcF8ag"
+        },
+        {
+          "title": "Reach for the Dead",
+          "artist": "Boards of Canada",
+          "album": "Tomorrow's Harvest",
+          "year": 2013,
+          "note": "Their comeback single. Cinematic and foreboding — the future BoC imagines is not bright.",
+          "videoId": "2jTg-q6Drt0"
+        },
+        {
+          "title": "Happy Cycling",
+          "artist": "Boards of Canada",
+          "album": "Music Has the Right to Children",
+          "year": 1998,
+          "note": "The album closer builds and builds. Children's voices and distorted beats.",
+          "videoId": "MEFSU7WeZt0"
+        },
+        {
+          "title": "In a Beautiful Place Out in the Country",
+          "artist": "Boards of Canada",
+          "album": "In a Beautiful Place Out in the Country EP",
+          "year": 2000,
+          "note": "The title is from a Waco documentary. Beauty and menace coexist in BoC's world.",
+          "videoId": "BkFzSaAx4tI"
+        },
+        {
+          "title": "Music Is Math",
+          "artist": "Boards of Canada",
+          "album": "Geogaddi",
+          "year": 2002,
+          "note": "The opening statement of their most mysterious album. Numbers and emotion merge.",
+          "videoId": "YSi78g2CXCM"
+        }
+      ]
+    },
+    {
+      "title": "Deep Focus",
+      "description": "Electronic music for concentration — minimal, hypnotic, productive.",
+      "flow": "These tracks create a bubble of attention. The repetition is the point — your mind settles into the pattern and finds focus.",
+      "songs": [
+        {
+          "title": "Opus 36",
+          "artist": "Dustin O'Halloran",
+          "album": "Piano Solos",
+          "year": 2004,
+          "note": "Minimalist piano that creates a cocoon of concentration. Each note is precisely placed.",
+          "videoId": "Ms9QsRcKArw"
+        },
+        {
+          "title": "Nuvole Bianche",
+          "artist": "Ludovico Einaudi",
+          "album": "Una Mattina",
+          "year": 2004,
+          "note": "White clouds — Einaudi's most famous piece. The arpeggios create a gentle momentum.",
+          "videoId": "VUCI-1vIbUo"
+        },
+        {
+          "title": "Divenire",
+          "artist": "Ludovico Einaudi",
+          "album": "Divenire",
+          "year": 2006,
+          "note": "Piano and orchestra. Einaudi builds from simplicity to something orchestral and moving.",
+          "videoId": "KIprTEhr9lE"
+        },
+        {
+          "title": "Svefn-g-englar",
+          "artist": "Sigur Rós",
+          "album": "Ágætis byrjun",
+          "year": 1999,
+          "note": "Jónsi sings in Hopelandic — a language he invented. Understanding isn't the point; feeling is.",
+          "videoId": "8L64BcCRDAE"
+        },
+        {
+          "title": "Hoppípolla",
+          "artist": "Sigur Rós",
+          "album": "Takk...",
+          "year": 2005,
+          "note": "Icelandic for 'jumping into puddles.' The crescendo is one of the most joyful in modern music.",
+          "videoId": "HPf76nIOfww"
+        },
+        {
+          "title": "Intro",
+          "artist": "The xx",
+          "album": "xx",
+          "year": 2009,
+          "note": "Minimalism as a philosophy. Guitar, bass, and space. Nothing wasted.",
+          "videoId": "xMV6l2y67rk"
+        },
+        {
+          "title": "Open",
+          "artist": "Rhye",
+          "album": "Woman",
+          "year": 2013,
+          "note": "Milosh's falsetto over gentle electronic production. Intimate and focused.",
+          "videoId": "sng_CdAAw8M"
+        },
+        {
+          "title": "Playground Love",
+          "artist": "Air",
+          "album": "The Virgin Suicides OST",
+          "year": 2000,
+          "note": "Dreamy French electronic pop. Air's production is immaculate and seductive.",
+          "videoId": "hFuu5wPFv1M"
+        },
+        {
+          "title": "La femme d'argent",
+          "artist": "Air",
+          "album": "Moon Safari",
+          "year": 1998,
+          "note": "Seven minutes of languid French electronica. The bass line floats and the mood is weightless.",
+          "videoId": "YUX8fUrKRNU"
+        },
+        {
+          "title": "Teardrop",
+          "artist": "Massive Attack",
+          "album": "Mezzanine",
+          "year": 1998,
+          "note": "Elizabeth Fraser's voice over that harpsichord sample. Trip-hop's most delicate moment.",
+          "videoId": "u7K72X4eo_s"
+        }
+      ]
+    },
+    {
+      "title": "Tangerine Dreams",
+      "description": "The German electronic pioneers — from Berlin to the cosmos.",
+      "flow": "Tangerine Dream, Kraftwerk, and their descendants built electronic music from first principles. Sequencers, synthesizers, and infinite imagination.",
+      "songs": [
+        {
+          "title": "Autobahn",
+          "artist": "Kraftwerk",
+          "album": "Autobahn",
+          "year": 1974,
+          "note": "The open road as electronic music. Kraftwerk drove into the future and never looked back.",
+          "videoId": "iukUMRlaBBE"
+        },
+        {
+          "title": "The Model",
+          "artist": "Kraftwerk",
+          "album": "The Man-Machine",
+          "year": 1978,
+          "note": "Pop music from robots. Kraftwerk's melody is catchy despite — or because of — its mechanical precision.",
+          "videoId": "GEnx9xS79Lc"
+        },
+        {
+          "title": "Computer Love",
+          "artist": "Kraftwerk",
+          "album": "Computer World",
+          "year": 1981,
+          "note": "Coldplay sampled it. The lonely keyboard melody predicted internet-age isolation.",
+          "videoId": "33p698xbtc8"
+        },
+        {
+          "title": "Trans-Europe Express",
+          "artist": "Kraftwerk",
+          "album": "Trans-Europe Express",
+          "year": 1977,
+          "note": "Afrika Bambaataa sampled it. The train rhythm influenced hip-hop, techno, and everything electronic.",
+          "videoId": "kv8_EZrNhpY"
+        },
+        {
+          "title": "Phaedra",
+          "artist": "Tangerine Dream",
+          "album": "Phaedra",
+          "year": 1974,
+          "note": "Sequencers pulse in the darkness. Tangerine Dream created a template for ambient electronic music.",
+          "videoId": "HIQ0dd7B_FU"
+        },
+        {
+          "title": "Stratosfear",
+          "artist": "Tangerine Dream",
+          "album": "Stratosfear",
+          "year": 1976,
+          "note": "More melodic than their earlier work. The guitar adds a human element to the electronic landscape.",
+          "videoId": "GUl47O4MNzE"
+        },
+        {
+          "title": "Love on a Real Train",
+          "artist": "Tangerine Dream",
+          "album": "Risky Business OST",
+          "year": 1983,
+          "note": "The Risky Business scene. Tangerine Dream's most famous moment is surprisingly warm and romantic.",
+          "videoId": "ZRSNy8DcIDk"
+        },
+        {
+          "title": "Oxygène Part IV",
+          "artist": "Jean-Michel Jarre",
+          "album": "Oxygène",
+          "year": 1976,
+          "note": "French electronic music's anthem. Jarre's arpeggios and melodies made synthesizers feel alive.",
+          "videoId": "kSIMVnPA994"
+        },
+        {
+          "title": "Equinoxe Part 5",
+          "artist": "Jean-Michel Jarre",
+          "album": "Équinoxe",
+          "year": 1978,
+          "note": "The funky one. Jarre proves electronic music can groove.",
+          "videoId": "z6m_3bV8GoQ"
+        },
+        {
+          "title": "Halcyon and On and On",
+          "artist": "Orbital",
+          "album": "Orbital 2",
+          "year": 1993,
+          "note": "The vocal sample loops forever. Orbital's anthem is both rave music and ambient meditation.",
+          "videoId": "bV-hSgL1R74"
+        }
+      ]
+    },
+    {
+      "title": "Late Night Electronics",
+      "description": "Electronic music for the small hours — downtempo and atmospheric.",
+      "flow": "The city at 3 AM. These tracks fill the space between midnight and dawn with texture, rhythm, and deep feeling.",
+      "songs": [
+        {
+          "title": "Teardrop",
+          "artist": "Massive Attack",
+          "album": "Mezzanine",
+          "year": 1998,
+          "note": "The House theme. Elizabeth Fraser's voice over Massive Attack's dark production is unforgettable.",
+          "videoId": "u7K72X4eo_s"
+        },
+        {
+          "title": "Unfinished Sympathy",
+          "artist": "Massive Attack",
+          "album": "Blue Lines",
+          "year": 1991,
+          "note": "The strings, Shara Nelson's voice, the beat — trip-hop's greatest moment.",
+          "videoId": "ZWmrfgj0MZI"
+        },
+        {
+          "title": "Angel",
+          "artist": "Massive Attack",
+          "album": "Mezzanine",
+          "year": 1998,
+          "note": "Horace Andy's falsetto over sub-bass darkness. The tension never resolves.",
+          "videoId": "66A_3uwuZ_I"
+        },
+        {
+          "title": "Glory Box",
+          "artist": "Portishead",
+          "album": "Dummy",
+          "year": 1994,
+          "note": "Beth Gibbons' voice is broken glass and velvet. Portishead invented a sound and perfected it immediately.",
+          "videoId": "4qQyUi4zfDs"
+        },
+        {
+          "title": "Wandering Star",
+          "artist": "Portishead",
+          "album": "Dummy",
+          "year": 1994,
+          "note": "The darkest trip-hop track. Gibbons sounds lost in space.",
+          "videoId": "8T0cRt8efsQ"
+        },
+        {
+          "title": "Roads",
+          "artist": "Portishead",
+          "album": "Dummy",
+          "year": 1994,
+          "note": "The build from whisper to orchestral climax is devastating. Gibbons' vocal is pure anguish.",
+          "videoId": "7nxWP9BhI7w"
+        },
+        {
+          "title": "Numb",
+          "artist": "Portishead",
+          "album": "Portishead",
+          "year": 1997,
+          "note": "Scratchier, more paranoid than Dummy. Portishead's second album is a descent.",
+          "videoId": "Kv1rYcepTEQ"
+        },
+        {
+          "title": "Half Day Closing",
+          "artist": "Portishead",
+          "album": "Portishead",
+          "year": 1997,
+          "note": "Theremin and despair. Portishead take noir to its darkest corner.",
+          "videoId": "X77qC-9YrpQ"
+        },
+        {
+          "title": "Protection",
+          "artist": "Massive Attack",
+          "album": "Protection",
+          "year": 1994,
+          "note": "Tracey Thorn's vocal is warm against the cold production. The contrast is the whole point.",
+          "videoId": "Epgo8ixX6Wo"
+        },
+        {
+          "title": "Dissolved Girl",
+          "artist": "Massive Attack",
+          "album": "Mezzanine",
+          "year": 1998,
+          "note": "Sara Jay's vocal floats over a beat that hits like a slow heartbeat. Matrix soundtrack material.",
+          "videoId": "ABQjT6gDKu0"
+        }
+      ]
+    },
+    {
+      "title": "Tycho Sunrise",
+      "description": "Modern ambient-electronic for sunrises and long walks.",
+      "flow": "These tracks merge organic and electronic sounds into something warm and propulsive. Music for open spaces and open minds.",
+      "songs": [
+        {
+          "title": "Awake",
+          "artist": "Tycho",
+          "album": "Awake",
+          "year": 2014,
+          "note": "Guitars and synths and California light. Tycho's sound is a perfect sunrise.",
+          "videoId": "6XJBDX3Z0BY"
+        },
+        {
+          "title": "Dive",
+          "artist": "Tycho",
+          "album": "Dive",
+          "year": 2011,
+          "note": "The title track plunges into warm water. The bass and drums create momentum.",
+          "videoId": "ySTN1h2XjZU"
+        },
+        {
+          "title": "A Walk",
+          "artist": "Tycho",
+          "album": "Dive",
+          "year": 2011,
+          "note": "Exactly what it sounds like — music for walking through the world with open eyes.",
+          "videoId": "SDNA934EEVk"
+        },
+        {
+          "title": "Hours",
+          "artist": "Tycho",
+          "album": "Awake",
+          "year": 2014,
+          "note": "The hours pass and the music shimmers. Tycho at his most meditative.",
+          "videoId": "Tiv_L3egVYs"
+        },
+        {
+          "title": "Daydream",
+          "artist": "Tycho",
+          "album": "Dive",
+          "year": 2011,
+          "note": "Guitar arpeggios and electronic textures. Daydreaming has never sounded so productive.",
+          "videoId": "xombuoSt9L0"
+        },
+        {
+          "title": "Terminus",
+          "artist": "Ólafur Arnalds",
+          "album": "Island Songs",
+          "year": 2016,
+          "note": "Icelandic neo-classical. Piano and strings create a Nordic landscape in sound.",
+          "videoId": "dAE0cvgYW7c"
+        },
+        {
+          "title": "Near Light",
+          "artist": "Ólafur Arnalds",
+          "album": "Living Room Songs",
+          "year": 2011,
+          "note": "Recorded in his living room. The intimacy is tangible. Piano, strings, and electronic haze.",
+          "videoId": "0kYc55bXJFI"
+        },
+        {
+          "title": "Re:member",
+          "artist": "Ólafur Arnalds",
+          "album": "re:member",
+          "year": 2018,
+          "note": "Self-playing pianos respond to Arnalds in real time. Human and machine compose together.",
+          "videoId": "yEKQ7Yfypk8"
+        },
+        {
+          "title": "Arrival",
+          "artist": "RÜFÜS DU SOL",
+          "album": "Solace",
+          "year": 2018,
+          "note": "Australian electronic trio with emotional depth. The build is patient and the payoff is enormous.",
+          "videoId": "YXipY-42KQc"
+        },
+        {
+          "title": "Innerbloom",
+          "artist": "RÜFÜS DU SOL",
+          "album": "Bloom",
+          "year": 2015,
+          "note": "Ten minutes of slow-building electronic bliss. The final section is transcendent.",
+          "videoId": "Tx9zMFodNtA"
+        }
+      ]
+    },
+    {
+      "title": "Four Tet and Friends",
+      "description": "Modern electronic producers who blur genre boundaries.",
+      "flow": "These artists sample from everywhere — jazz, folk, classical, field recordings — and weave them into electronic tapestries of startling beauty.",
+      "songs": [
+        {
+          "title": "Love Cry",
+          "artist": "Four Tet",
+          "album": "There Is Love in You",
+          "year": 2010,
+          "note": "Vocal samples chopped into rhythm. Four Tet makes digital tools feel organic.",
+          "videoId": "4KgyMNoN1a8"
+        },
+        {
+          "title": "Parallel Jalebi",
+          "artist": "Four Tet",
+          "album": "Morning/Evening",
+          "year": 2015,
+          "note": "Indian vocals over electronic beats. Twenty minutes of meditative bliss.",
+          "videoId": "R9a2xZaINN0"
+        },
+        {
+          "title": "Baby",
+          "artist": "Four Tet",
+          "album": "New Energy",
+          "year": 2017,
+          "note": "A lullaby from the future. Gentle bells and warm bass create a cocoon.",
+          "videoId": "i1gVxKhdGPs"
+        },
+        {
+          "title": "Archangel",
+          "artist": "Burial",
+          "album": "Untrue",
+          "year": 2007,
+          "note": "South London rain and heartbreak. Burial's chopped vocals and crackle are unmistakable.",
+          "videoId": "8k_f2QK77ew"
+        },
+        {
+          "title": "Untrue",
+          "artist": "Burial",
+          "album": "Untrue",
+          "year": 2007,
+          "note": "The title track. Garage beats slowed to a crawl, voices disembodied. Lonely and beautiful.",
+          "videoId": "GrChfkWDq9o"
+        },
+        {
+          "title": "Strangest Thing",
+          "artist": "The War on Drugs",
+          "album": "Lost in the Dream",
+          "year": 2014,
+          "note": "Ambient rock — Springsteen through a haze of reverb and delay.",
+          "videoId": "bvmEYgFsgyg"
+        },
+        {
+          "title": "Under the Pressure",
+          "artist": "The War on Drugs",
+          "album": "Lost in the Dream",
+          "year": 2014,
+          "note": "Nine minutes of building tension. Granduciel's guitar and voice merge into the mix.",
+          "videoId": "vkLOg252KRE"
+        },
+        {
+          "title": "Midnight in a Perfect World",
+          "artist": "DJ Shadow",
+          "album": "Endtroducing.....",
+          "year": 1996,
+          "note": "Built entirely from vinyl samples. DJ Shadow proved the sampler was an instrument.",
+          "videoId": "InFbBlpDTfQ"
+        },
+        {
+          "title": "Building Steam with a Grain of Salt",
+          "artist": "DJ Shadow",
+          "album": "Endtroducing.....",
+          "year": 1996,
+          "note": "Layers of samples create something entirely new. The original sample-based masterpiece.",
+          "videoId": "HORLJvUMs08"
+        },
+        {
+          "title": "Windowlicker",
+          "artist": "Aphex Twin",
+          "album": "Windowlicker EP",
+          "year": 1999,
+          "note": "Behind the disturbing video is a genuinely beautiful piece of electronic music. James at his most tuneful.",
+          "videoId": "UBS4Gi1y_nc"
+        }
+      ]
+    },
+    {
+      "title": "Space Music",
+      "description": "Electronic music that evokes the cosmos — vast, dark, and beautiful.",
+      "flow": "Close your eyes and float. These tracks capture the experience of drifting through infinite space.",
+      "songs": [
+        {
+          "title": "Weightless",
+          "artist": "Marconi Union",
+          "album": "Weightless",
+          "year": 2011,
+          "note": "Designed with therapists to reduce anxiety by 65%. The science backs up what your ears already know.",
+          "videoId": "UfcAVejslrU"
+        },
+        {
+          "title": "An Ending (Ascent)",
+          "artist": "Brian Eno",
+          "album": "Apollo: Atmospheres and Soundtracks",
+          "year": 1983,
+          "note": "Written for footage of the Moon. Eno makes space feel warm and welcoming.",
+          "videoId": "OlaTeXX3uH8"
+        },
+        {
+          "title": "Earthrise",
+          "artist": "Brian Eno",
+          "album": "Apollo: Atmospheres and Soundtracks",
+          "year": 1983,
+          "note": "The famous photograph set to music. Eno captures the awe of seeing Earth from space.",
+          "videoId": "OlaTeXX3uH8"
+        },
+        {
+          "title": "Space Song",
+          "artist": "Beach House",
+          "album": "Depression Cherry",
+          "year": 2015,
+          "note": "Dream pop that dissolves gravity. Victoria Legrand's voice floats in reverb.",
+          "videoId": "RBtlPT23PTM"
+        },
+        {
+          "title": "Stars of the Lid",
+          "artist": "Stars of the Lid",
+          "album": "And Their Refinement of the Decline",
+          "year": 2007,
+          "note": "Drone ambient at its most beautiful. The harmonics shimmer like distant stars.",
+          "videoId": "4WaUx5zLh2E"
+        },
+        {
+          "title": "Structures from Silence",
+          "artist": "Steve Roach",
+          "album": "Structures from Silence",
+          "year": 1984,
+          "note": "One of the foundational ambient albums. Roach creates vast, floating architecture from synthesizers.",
+          "videoId": "rt97c92WjRw"
+        },
+        {
+          "title": "Sleep",
+          "artist": "Max Richter",
+          "album": "Sleep",
+          "year": 2015,
+          "note": "Part of an 8-hour composition designed for sleeping. Richter's most ambitious work.",
+          "videoId": "_jtW9CAJ6_k"
+        },
+        {
+          "title": "Dream 3",
+          "artist": "Max Richter",
+          "album": "Sleep",
+          "year": 2015,
+          "note": "Piano and electronics dissolve into the unconscious. Richter scores the border of sleep.",
+          "videoId": "AwpWZVG5SsQ"
+        },
+        {
+          "title": "Continuum",
+          "artist": "Tangerine Dream",
+          "album": "Alpha Centauri",
+          "year": 1971,
+          "note": "Early cosmic music from Berlin. The synthesizers pulse like distant transmissions.",
+          "videoId": "V4FmQ2an8ww"
+        },
+        {
+          "title": "Oxygène Part I",
+          "artist": "Jean-Michel Jarre",
+          "album": "Oxygène",
+          "year": 1976,
+          "note": "The opening breath. Jarre's first album is a journey through an oxygen-rich atmosphere.",
+          "videoId": "71DOHvfFDBY"
+        }
+      ]
+    },
+    {
+      "title": "Chillout Lounge",
+      "description": "The best of lounge and chillout electronic — sunset cocktails in audio form.",
+      "flow": "These tracks defined the late-90s chillout scene and still sound fresh. Perfect for watching the sun go down.",
+      "songs": [
+        {
+          "title": "Porcelain",
+          "artist": "Moby",
+          "album": "Play",
+          "year": 1999,
+          "note": "Moby's quietest moment on Play. The piano melody is as fragile as the title.",
+          "videoId": "IJWlBfo5Oj0"
+        },
+        {
+          "title": "God Moving Over the Face of the Waters",
+          "artist": "Moby",
+          "album": "Everything Is Wrong",
+          "year": 1995,
+          "note": "Used in Heat's finale. Moby's most cinematic piece — strings, piano, and ascension.",
+          "videoId": "3tI1pu5rfZw"
+        },
+        {
+          "title": "Sunset Coming On",
+          "artist": "Thievery Corporation",
+          "album": "The Mirror Conspiracy",
+          "year": 2000,
+          "note": "Bossa nova meets dub meets electronica. Thievery Corporation's global lounge sound.",
+          "videoId": "abhMCPe5FkY"
+        },
+        {
+          "title": "Lebanese Blonde",
+          "artist": "Thievery Corporation",
+          "album": "The Mirror Conspiracy",
+          "year": 2000,
+          "note": "World music sampling at its most tasteful. The vibe is sophisticated and relaxed.",
+          "videoId": "1t7W6NtTKAw"
+        },
+        {
+          "title": "Little Fluffy Clouds",
+          "artist": "The Orb",
+          "album": "The Orb's Adventures Beyond the Ultraworld",
+          "year": 1990,
+          "note": "Rickie Lee Jones' childhood memories sampled over ambient dub. The original chillout anthem.",
+          "videoId": "2Ng9Pf_p7Fw"
+        },
+        {
+          "title": "Saltwater",
+          "artist": "Chicane",
+          "album": "Behind the Sun",
+          "year": 1999,
+          "note": "Máire Brennan's vocal over trance beats. Ibiza chillout at its most gorgeous.",
+          "videoId": "uTJtfytoYy4"
+        },
+        {
+          "title": "Café del Mar",
+          "artist": "Energy 52",
+          "album": "Café del Mar",
+          "year": 1993,
+          "note": "Named after the famous Ibiza bar. The sunset anthem for an entire generation.",
+          "videoId": "yyvp_nCM15Q"
+        },
+        {
+          "title": "Born Slippy (Nuxx)",
+          "artist": "Underworld",
+          "album": "Trainspotting OST",
+          "year": 1996,
+          "note": "Choose life. Underworld's anthem is both euphoric and desperate.",
+          "videoId": "XiMrrleH_hI"
+        },
+        {
+          "title": "Insomnia",
+          "artist": "Faithless",
+          "album": "Reverence",
+          "year": 1996,
+          "note": "I can't get no sleep. Maxi Jazz's spoken word over building electronic tension.",
+          "videoId": "P8JEm4d6Wu4"
+        },
+        {
+          "title": "Children",
+          "artist": "Robert Miles",
+          "album": "Dreamland",
+          "year": 1996,
+          "note": "The piano riff that defined 90s chillout. Created to calm ravers driving home at dawn.",
+          "videoId": "DvyCbevQbtI"
+        }
+      ]
+    }
+  ]
+}

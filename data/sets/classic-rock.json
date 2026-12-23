@@ -1,0 +1,876 @@
+{
+  "category": "Classic Rock",
+  "slug": "classic-rock",
+  "sets": [
+    {
+      "title": "Arena Anthems",
+      "description": "The songs that filled stadiums — big riffs, bigger choruses.",
+      "flow": "Opens at full power, sustains energy through the greatest crowd-pleasers ever recorded, then closes with a lighter-in-the-air ballad.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "year": 1975,
+          "note": "Six minutes of opera, ballad, and hard rock. Freddie Mercury's ambition knew no bounds.",
+          "videoId": "fJ9rUzIMcZQ"
+        },
+        {
+          "title": "Stairway to Heaven",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin IV",
+          "year": 1971,
+          "note": "Builds from acoustic folk to thundering rock. Jimmy Page's solo is the benchmark.",
+          "videoId": "QkF3oxziUI4"
+        },
+        {
+          "title": "Hotel California",
+          "artist": "Eagles",
+          "album": "Hotel California",
+          "year": 1977,
+          "note": "That twelve-string intro and the dual guitar outro. Dark California dreaming.",
+          "videoId": "09839DpTctU"
+        },
+        {
+          "title": "Comfortably Numb",
+          "artist": "Pink Floyd",
+          "album": "The Wall",
+          "year": 1979,
+          "note": "David Gilmour's two solos are among the most emotional guitar performances ever recorded.",
+          "videoId": "_FrOQC-zEog"
+        },
+        {
+          "title": "Free Bird",
+          "artist": "Lynyrd Skynyrd",
+          "album": "Pronounced Leh-Nerd Skin-Nerd",
+          "year": 1973,
+          "note": "The ballad-to-jam transition is Southern rock's defining moment. That extended outro is pure adrenaline.",
+          "videoId": "SaO-JO_65_8"
+        },
+        {
+          "title": "Won't Get Fooled Again",
+          "artist": "The Who",
+          "album": "Who's Next",
+          "year": 1971,
+          "note": "Townshend's synthesizer meets Moon's drums in controlled chaos. Daltrey's scream is iconic.",
+          "videoId": "Jtb10ZwbReY"
+        },
+        {
+          "title": "Born to Run",
+          "artist": "Bruce Springsteen",
+          "album": "Born to Run",
+          "year": 1975,
+          "note": "Springsteen's Wall of Sound — sax, glockenspiel, and desperate American romanticism.",
+          "videoId": "IxuThNgl3YA"
+        },
+        {
+          "title": "Layla",
+          "artist": "Derek and the Dominos",
+          "album": "Layla and Other Assorted Love Songs",
+          "year": 1970,
+          "note": "Clapton's tortured love song with Duane Allman's slide guitar. That piano coda is heartbreaking.",
+          "videoId": "TngViNw2pOo"
+        },
+        {
+          "title": "Dream On",
+          "artist": "Aerosmith",
+          "album": "Aerosmith",
+          "year": 1973,
+          "note": "Steven Tyler's falsetto screams over building orchestration. Boston's finest moment.",
+          "videoId": "iJDtukGW79Y"
+        },
+        {
+          "title": "November Rain",
+          "artist": "Guns N' Roses",
+          "album": "Use Your Illusion I",
+          "year": 1991,
+          "note": "Axl's piano ballad becomes an orchestral epic. The outdoor guitar solo is cinematic perfection.",
+          "videoId": "8SbUC-UaAxE"
+        }
+      ]
+    },
+    {
+      "title": "British Invasion",
+      "description": "The bands that crossed the Atlantic and changed everything.",
+      "flow": "From the Beatles' pop perfection through the Stones' swagger to the Kinks' wit. The evolution of rock from 1964 to 1969 in ten tracks.",
+      "songs": [
+        {
+          "title": "A Day in the Life",
+          "artist": "The Beatles",
+          "album": "Sgt. Pepper's Lonely Hearts Club Band",
+          "year": 1967,
+          "note": "Lennon and McCartney's masterpiece. The orchestra crescendo is the sound of the 60s cracking open.",
+          "videoId": "usNsCeOV4GM"
+        },
+        {
+          "title": "Come Together",
+          "artist": "The Beatles",
+          "album": "Abbey Road",
+          "year": 1969,
+          "note": "That bass line oozes cool. Lennon's nonsense lyrics somehow make perfect sense.",
+          "videoId": "oolpPmuK2I8"
+        },
+        {
+          "title": "Sympathy for the Devil",
+          "artist": "The Rolling Stones",
+          "album": "Beggars Banquet",
+          "year": 1968,
+          "note": "Samba rhythm, Jagger's Lucifer, and a groove that gets more dangerous with every verse.",
+          "videoId": "GgnClrx8N2k"
+        },
+        {
+          "title": "Gimme Shelter",
+          "artist": "The Rolling Stones",
+          "album": "Let It Bleed",
+          "year": 1969,
+          "note": "Merry Clayton's backing vocal is one of the most raw, powerful moments in rock. Her voice cracks — perfectly.",
+          "videoId": "YZHBiEjBouM"
+        },
+        {
+          "title": "Paint It Black",
+          "artist": "The Rolling Stones",
+          "album": "Aftermath",
+          "year": 1966,
+          "note": "Brian Jones' sitar drives the darkest pop hit of the 60s.",
+          "videoId": "O4irXQhgMqg"
+        },
+        {
+          "title": "My Generation",
+          "artist": "The Who",
+          "album": "My Generation",
+          "year": 1965,
+          "note": "Daltrey's stutter, Entwistle's bass solo, Moon's chaos — punk rock a decade early.",
+          "videoId": "MgJ9K7cPRKk"
+        },
+        {
+          "title": "You Really Got Me",
+          "artist": "The Kinks",
+          "album": "Kinks",
+          "year": 1964,
+          "note": "Dave Davies slashed his amp speaker to get that distorted guitar tone. The power chord was born.",
+          "videoId": "fTTsY-oz6Go"
+        },
+        {
+          "title": "White Rabbit",
+          "artist": "Jefferson Airplane",
+          "album": "Surrealistic Pillow",
+          "year": 1967,
+          "note": "Grace Slick's voice builds from a whisper to a command. Psychedelia meets Ravel's Bolero.",
+          "videoId": "pnJM_jC7j_4"
+        },
+        {
+          "title": "While My Guitar Gently Weeps",
+          "artist": "The Beatles",
+          "album": "The White Album",
+          "year": 1968,
+          "note": "Harrison's finest song, with Clapton's uncredited guitar solo adding raw emotion.",
+          "videoId": "YFDg-pgE0Hk"
+        },
+        {
+          "title": "Hey Jude",
+          "artist": "The Beatles",
+          "album": "Hey Jude",
+          "year": 1968,
+          "note": "Four minutes of perfect pop song, then three minutes of the greatest sing-along ever recorded.",
+          "videoId": "A_MjCqQoLLA"
+        }
+      ]
+    },
+    {
+      "title": "Guitar Gods",
+      "description": "The electric guitar pushed to its limits — pure virtuosity and tone.",
+      "flow": "Opens with Hendrix's revolution, moves through blues-rock's greatest soloists, and closes with the guitar as an expressive voice rather than a show of force.",
+      "songs": [
+        {
+          "title": "Voodoo Child (Slight Return)",
+          "artist": "Jimi Hendrix",
+          "album": "Electric Ladyland",
+          "year": 1968,
+          "note": "Hendrix's wah pedal and Marshall stack created a new language for the guitar.",
+          "videoId": "L7UMubmfbH0"
+        },
+        {
+          "title": "All Along the Watchtower",
+          "artist": "Jimi Hendrix",
+          "album": "Electric Ladyland",
+          "year": 1968,
+          "note": "Dylan wrote it; Hendrix owned it. Even Dylan plays Hendrix's version live now.",
+          "videoId": "TLV4_xaYynY"
+        },
+        {
+          "title": "Crossroads",
+          "artist": "Cream",
+          "album": "Wheels of Fire",
+          "year": 1968,
+          "note": "Clapton's live solo on Robert Johnson's blues is furious and flawless.",
+          "videoId": "PE9HvSdcaL4"
+        },
+        {
+          "title": "Black Dog",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin IV",
+          "year": 1971,
+          "note": "That riff is in a different time signature than the vocals. Page makes the impossible sound natural.",
+          "videoId": "2KPEHohJMuw"
+        },
+        {
+          "title": "Whole Lotta Love",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin II",
+          "year": 1969,
+          "note": "The riff that defined hard rock. The psychedelic middle section is a sonic earthquake.",
+          "videoId": "TeZ8G8c9cQY"
+        },
+        {
+          "title": "Purple Haze",
+          "artist": "Jimi Hendrix",
+          "album": "Are You Experienced",
+          "year": 1967,
+          "note": "That opening tritone interval was like nothing anyone had heard. Rock guitar's Year Zero.",
+          "videoId": "WGoDaYjdfSg"
+        },
+        {
+          "title": "Eruption",
+          "artist": "Van Halen",
+          "album": "Van Halen",
+          "year": 1978,
+          "note": "Eddie Van Halen's one-minute tapping solo changed guitar technique forever. Then straight into...",
+          "videoId": "M4Czx8EWXb0"
+        },
+        {
+          "title": "You Really Got Me",
+          "artist": "Van Halen",
+          "album": "Van Halen",
+          "year": 1978,
+          "note": "Van Halen's version turns the Kinks' riff into a party anthem. Eddie's energy is nuclear.",
+          "videoId": "9X6e7uctAww"
+        },
+        {
+          "title": "Sultans of Swing",
+          "artist": "Dire Straits",
+          "album": "Dire Straits",
+          "year": 1978,
+          "note": "Mark Knopfler's fingerpicking tells a story. No pick needed — just pure tone and taste.",
+          "videoId": "h0ffIJ7ZO4U"
+        },
+        {
+          "title": "Little Wing",
+          "artist": "Jimi Hendrix",
+          "album": "Axis: Bold as Love",
+          "year": 1967,
+          "note": "Two minutes of the most beautiful guitar playing ever recorded. Every note is perfect.",
+          "videoId": "35luFxHO5E0"
+        }
+      ]
+    },
+    {
+      "title": "Deep Album Cuts",
+      "description": "Beyond the hits — the album tracks that reward deep listening.",
+      "flow": "For fans who've worn out the greatest hits. These tracks reveal themselves slowly, rewarding patience with depth.",
+      "songs": [
+        {
+          "title": "The Rain Song",
+          "artist": "Led Zeppelin",
+          "album": "Houses of the Holy",
+          "year": 1973,
+          "note": "Page's most beautiful guitar part. The song builds from whisper to storm and back.",
+          "videoId": "g8VduT7aR2c"
+        },
+        {
+          "title": "Echoes",
+          "artist": "Pink Floyd",
+          "album": "Meddle",
+          "year": 1971,
+          "note": "Twenty-three minutes of sonic exploration. The whale sounds in the middle section are otherworldly.",
+          "videoId": "OcDiOUQBFd4"
+        },
+        {
+          "title": "Baba O'Riley",
+          "artist": "The Who",
+          "album": "Who's Next",
+          "year": 1971,
+          "note": "Townshend's synthesizer arpeggios over acoustic power chords. Keith Moon's drums are a force of nature.",
+          "videoId": "x2KRpRMSu4g"
+        },
+        {
+          "title": "Kashmir",
+          "artist": "Led Zeppelin",
+          "album": "Physical Graffiti",
+          "year": 1975,
+          "note": "The riff marches in a different time than the drums. Bonham and Page create something monumental.",
+          "videoId": "QGIyFpFhFII"
+        },
+        {
+          "title": "Shine On You Crazy Diamond",
+          "artist": "Pink Floyd",
+          "album": "Wish You Were Here",
+          "year": 1975,
+          "note": "Gilmour's four-note guitar motif is a tribute to Syd Barrett. Twenty-five minutes of farewell.",
+          "videoId": "cWGE9Gi0bB0"
+        },
+        {
+          "title": "Achilles Last Stand",
+          "artist": "Led Zeppelin",
+          "album": "Presence",
+          "year": 1976,
+          "note": "Bonham's double-tracked drums and Page's layered guitars create a wall of epic sound.",
+          "videoId": "1t4KLOm7pO0"
+        },
+        {
+          "title": "The Court of the Crimson King",
+          "artist": "King Crimson",
+          "album": "In the Court of the Crimson King",
+          "year": 1969,
+          "note": "Prog rock's dark masterpiece. The mellotron creates an atmosphere of dread and beauty.",
+          "videoId": "ukgraQ-xkp4"
+        },
+        {
+          "title": "Dogs",
+          "artist": "Pink Floyd",
+          "album": "Animals",
+          "year": 1977,
+          "note": "Seventeen minutes of Roger Waters' darkest writing. Gilmour's guitar solos cut through like light.",
+          "videoId": "tq3bYPLBcA4"
+        },
+        {
+          "title": "Going to California",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin IV",
+          "year": 1971,
+          "note": "Acoustic and vulnerable — Zeppelin's gentle side. Plant's voice is yearning and pure.",
+          "videoId": "nhVfuacsLDw"
+        },
+        {
+          "title": "Wish You Were Here",
+          "artist": "Pink Floyd",
+          "album": "Wish You Were Here",
+          "year": 1975,
+          "note": "Starts on a tinny radio, opens into one of rock's most recognizable acoustic riffs.",
+          "videoId": "K6qj09OHvjw"
+        }
+      ]
+    },
+    {
+      "title": "Riff Factory",
+      "description": "The greatest guitar riffs — the hooks that defined generations.",
+      "flow": "One iconic riff after another. The energy is high throughout — these are the songs that made you pick up a guitar.",
+      "songs": [
+        {
+          "title": "Smoke on the Water",
+          "artist": "Deep Purple",
+          "album": "Machine Head",
+          "year": 1972,
+          "note": "Four notes that every guitarist learns first. Ritchie Blackmore's riff is primal and perfect.",
+          "videoId": "Q2FzZSBD5LE"
+        },
+        {
+          "title": "Back in Black",
+          "artist": "AC/DC",
+          "album": "Back in Black",
+          "year": 1980,
+          "note": "The Angus Young riff that launched a thousand air guitarists. Pure distilled rock energy.",
+          "videoId": "qRrElw4TSB4"
+        },
+        {
+          "title": "Satisfaction",
+          "artist": "The Rolling Stones",
+          "album": "Out of Our Heads",
+          "year": 1965,
+          "note": "Keith Richards dreamed this riff and woke up to record it. Five notes that changed rock.",
+          "videoId": "nrIPxlFzDi0"
+        },
+        {
+          "title": "Sunshine of Your Love",
+          "artist": "Cream",
+          "album": "Disraeli Gears",
+          "year": 1967,
+          "note": "Clapton's riff is blues-rock distilled to its essence. That descending line is unforgettable.",
+          "videoId": "zt51rITH3EA"
+        },
+        {
+          "title": "Iron Man",
+          "artist": "Black Sabbath",
+          "album": "Paranoid",
+          "year": 1970,
+          "note": "Tony Iommi's detuned guitar created heavy metal with this riff. Massive and ominous.",
+          "videoId": "F01UTYg79KY"
+        },
+        {
+          "title": "Paranoid",
+          "artist": "Black Sabbath",
+          "album": "Paranoid",
+          "year": 1970,
+          "note": "Written in five minutes as an afterthought. Became their biggest hit. Sometimes simple wins.",
+          "videoId": "0qanF-91aJo"
+        },
+        {
+          "title": "Day Tripper",
+          "artist": "The Beatles",
+          "album": "Past Masters",
+          "year": 1965,
+          "note": "Lennon and McCartney's guitar riff is tighter than any heavy metal band. Pop perfection.",
+          "videoId": "AYZlME0mQB8"
+        },
+        {
+          "title": "Walk This Way",
+          "artist": "Aerosmith",
+          "album": "Toys in the Attic",
+          "year": 1975,
+          "note": "Joe Perry's riff is funky and hard at once. Run-DMC knew gold when they heard it.",
+          "videoId": "4c8O2n1Gfto"
+        },
+        {
+          "title": "Heartbreaker",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin II",
+          "year": 1969,
+          "note": "Page's riff is sloppy and perfect. The unaccompanied guitar solo in the middle is wild.",
+          "videoId": "e5O4073zCKA"
+        },
+        {
+          "title": "Jumpin' Jack Flash",
+          "artist": "The Rolling Stones",
+          "album": "Through the Past Darkly",
+          "year": 1968,
+          "note": "Richards' open-tuning riff cuts through everything. The Stones at their most primal.",
+          "videoId": "G3dFpQzu54w"
+        }
+      ]
+    },
+    {
+      "title": "Psychedelic Journeys",
+      "description": "Mind-expanding rock — acid-soaked guitars and expanded consciousness.",
+      "flow": "Opens the doors of perception and keeps going deeper. Each track alters the sonic landscape in a different way, from gentle swirls to full cosmic overload.",
+      "songs": [
+        {
+          "title": "Lucy in the Sky with Diamonds",
+          "artist": "The Beatles",
+          "album": "Sgt. Pepper's Lonely Hearts Club Band",
+          "year": 1967,
+          "note": "Lennon's surreal imagery floats over dreamy verses before the chorus explodes into color.",
+          "videoId": "aGPTfxdw_lw"
+        },
+        {
+          "title": "Tomorrow Never Knows",
+          "artist": "The Beatles",
+          "album": "Revolver",
+          "year": 1966,
+          "note": "Tape loops, backward guitars, and Lennon's voice through a Leslie speaker. Studio as instrument.",
+          "videoId": "m4BuziKGMy4"
+        },
+        {
+          "title": "Are You Experienced",
+          "artist": "Jimi Hendrix",
+          "album": "Are You Experienced",
+          "year": 1967,
+          "note": "Backward guitar and drums create an inverted universe. Hendrix asks the essential question.",
+          "videoId": "jGMaTnZL-eM"
+        },
+        {
+          "title": "Time",
+          "artist": "Pink Floyd",
+          "album": "The Dark Side of the Moon",
+          "year": 1973,
+          "note": "The alarm clocks explode, then that tick-tock groove. Gilmour's solo is desperate and soaring.",
+          "videoId": "Qr0-7Ds79zo"
+        },
+        {
+          "title": "The Great Gig in the Sky",
+          "artist": "Pink Floyd",
+          "album": "The Dark Side of the Moon",
+          "year": 1973,
+          "note": "Clare Torry's wordless vocal improvisation is terrifying and beautiful. She sang it in one take.",
+          "videoId": "2PMnJ_Luk_o"
+        },
+        {
+          "title": "Space Oddity",
+          "artist": "David Bowie",
+          "album": "Space Oddity",
+          "year": 1969,
+          "note": "Major Tom floating away from Earth. Bowie's voice is cold and empathetic simultaneously.",
+          "videoId": "iYYRH4apXDo"
+        },
+        {
+          "title": "Astronomy Domine",
+          "artist": "Pink Floyd",
+          "album": "The Piper at the Gates of Dawn",
+          "year": 1967,
+          "note": "Syd Barrett's Pink Floyd — chaotic, brilliant, and genuinely unhinged.",
+          "videoId": "8UbNbor3OqQ"
+        },
+        {
+          "title": "In-A-Gadda-Da-Vida",
+          "artist": "Iron Butterfly",
+          "album": "In-A-Gadda-Da-Vida",
+          "year": 1968,
+          "note": "The 17-minute version. When the organ solo kicks in, time loses meaning.",
+          "videoId": "Tfpn3wHoNGA"
+        },
+        {
+          "title": "White Room",
+          "artist": "Cream",
+          "album": "Wheels of Fire",
+          "year": 1968,
+          "note": "Clapton's wah-wah riff and Jack Bruce's surreal lyrics. Psychedelic blues at its peak.",
+          "videoId": "W3rJSqZ6fbQ"
+        },
+        {
+          "title": "Breathe",
+          "artist": "Pink Floyd",
+          "album": "The Dark Side of the Moon",
+          "year": 1973,
+          "note": "Gilmour's slide guitar floats over Wright's keyboards. The most relaxing moment on a heavy album.",
+          "videoId": "jcz0YxYl6Ac"
+        }
+      ]
+    },
+    {
+      "title": "Southern Comfort",
+      "description": "Southern rock — Allman Brothers, Skynyrd, and the boogie.",
+      "flow": "Swampy, bluesy, guitar-heavy. Starts with slide guitar magic, builds through dual-guitar harmonies, and closes with acoustic warmth.",
+      "songs": [
+        {
+          "title": "Whipping Post",
+          "artist": "The Allman Brothers Band",
+          "album": "At Fillmore East",
+          "year": 1971,
+          "note": "Twenty-three minutes of the most intense blues-rock ever performed. Duane Allman's guitar weeps.",
+          "videoId": "nfrSIUE3iAE"
+        },
+        {
+          "title": "Blue Sky",
+          "artist": "The Allman Brothers Band",
+          "album": "Eat a Peach",
+          "year": 1972,
+          "note": "Dickey Betts' love song — the dual guitar harmonies are liquid sunshine.",
+          "videoId": "JSMubgZoL58"
+        },
+        {
+          "title": "Jessica",
+          "artist": "The Allman Brothers Band",
+          "album": "Brothers and Sisters",
+          "year": 1973,
+          "note": "Written for Betts' daughter. The twin-guitar melody is Southern rock's most joyful moment.",
+          "videoId": "1ToMMcQ3O3Q"
+        },
+        {
+          "title": "Ramblin' Man",
+          "artist": "The Allman Brothers Band",
+          "album": "Brothers and Sisters",
+          "year": 1973,
+          "note": "Country-rock crossover perfection. Les Dudek's guest guitar adds another voice to the conversation.",
+          "videoId": "Wa4DCp6cl2U"
+        },
+        {
+          "title": "Tuesday's Gone",
+          "artist": "Lynyrd Skynyrd",
+          "album": "Pronounced Leh-Nerd Skin-Nerd",
+          "year": 1973,
+          "note": "Ronnie Van Zant's voice over a gentle groove. Southern rock's tenderest song.",
+          "videoId": "LJrFxnvcWhc"
+        },
+        {
+          "title": "Simple Man",
+          "artist": "Lynyrd Skynyrd",
+          "album": "Pronounced Leh-Nerd Skin-Nerd",
+          "year": 1973,
+          "note": "A mother's advice set to acoustic guitar. Van Zant sings with absolute sincerity.",
+          "videoId": "8eNoms9wsGc"
+        },
+        {
+          "title": "Sweet Home Alabama",
+          "artist": "Lynyrd Skynyrd",
+          "album": "Second Helping",
+          "year": 1974,
+          "note": "The three-guitar army responds to Neil Young. That piano and guitar intro is pure Americana.",
+          "videoId": "hTx3HQe7BrE"
+        },
+        {
+          "title": "Can't You See",
+          "artist": "Marshall Tucker Band",
+          "album": "The Marshall Tucker Band",
+          "year": 1973,
+          "note": "Toy Caldwell's guitar and flute together. Country-rock at its most emotional.",
+          "videoId": "5KaAOrjKVJI"
+        },
+        {
+          "title": "Melissa",
+          "artist": "The Allman Brothers Band",
+          "album": "Eat a Peach",
+          "year": 1972,
+          "note": "Gregg Allman's voice is whiskey and heartbreak. This acoustic ballad is haunting.",
+          "videoId": "71xvwVQABvw"
+        },
+        {
+          "title": "Midnight Rider",
+          "artist": "The Allman Brothers Band",
+          "album": "Idlewild South",
+          "year": 1970,
+          "note": "Gregg's most iconic vocal. That conga rhythm and acoustic guitar carry a timeless outlaw feeling.",
+          "videoId": "Z8zk7XKyoE8"
+        }
+      ]
+    },
+    {
+      "title": "Power Ballads",
+      "description": "When rock gets emotional — the slow-burn epics.",
+      "flow": "Lighters up. Each song builds from quiet vulnerability to cathartic release, then settles back for the next wave of emotion.",
+      "songs": [
+        {
+          "title": "Stairway to Heaven",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin IV",
+          "year": 1971,
+          "note": "The ultimate build — recorders to acoustic to electric to that solo. Eight minutes of perfection.",
+          "videoId": "QkF3oxziUI4"
+        },
+        {
+          "title": "Wish You Were Here",
+          "artist": "Pink Floyd",
+          "album": "Wish You Were Here",
+          "year": 1975,
+          "note": "Two acoustic guitars join together. The simplest, saddest song about absence ever written.",
+          "videoId": "K6qj09OHvjw"
+        },
+        {
+          "title": "Comfortably Numb",
+          "artist": "Pink Floyd",
+          "album": "The Wall",
+          "year": 1979,
+          "note": "Roger's cold verses, David's soaring choruses. The final guitar solo is transcendence itself.",
+          "videoId": "_FrOQC-zEog"
+        },
+        {
+          "title": "Wonderful Tonight",
+          "artist": "Eric Clapton",
+          "album": "Slowhand",
+          "year": 1977,
+          "note": "Three chords, one guitar riff, and Clapton's voice at its gentlest. Simple doesn't mean easy.",
+          "videoId": "UprwkbzUX6g"
+        },
+        {
+          "title": "Angie",
+          "artist": "The Rolling Stones",
+          "album": "Goats Head Soup",
+          "year": 1973,
+          "note": "The Stones go acoustic and vulnerable. Jagger sounds genuinely tender.",
+          "videoId": "qLoSCC8ZLxc"
+        },
+        {
+          "title": "Dust in the Wind",
+          "artist": "Kansas",
+          "album": "Point of Know Return",
+          "year": 1977,
+          "note": "Fingerpicked guitar and a devastating lyric about mortality. Kerry Livgren's masterpiece.",
+          "videoId": "tH2w6Oxx0kQ"
+        },
+        {
+          "title": "Tuesday's Gone",
+          "artist": "Lynyrd Skynyrd",
+          "album": "Pronounced Leh-Nerd Skin-Nerd",
+          "year": 1973,
+          "note": "Van Zant's weary vocal over sliding steel guitar. The road goes on forever.",
+          "videoId": "LJrFxnvcWhc"
+        },
+        {
+          "title": "Behind Blue Eyes",
+          "artist": "The Who",
+          "album": "Who's Next",
+          "year": 1971,
+          "note": "Daltrey's vulnerable acoustic section explodes into a heavy middle section. Brilliant contrast.",
+          "videoId": "s11lfT9Ruw8"
+        },
+        {
+          "title": "Nights in White Satin",
+          "artist": "The Moody Blues",
+          "album": "Days of Future Passed",
+          "year": 1967,
+          "note": "The mellotron orchestra and Justin Hayward's voice create something genuinely orchestral.",
+          "videoId": "p6xMOTjLIaY"
+        },
+        {
+          "title": "Let It Be",
+          "artist": "The Beatles",
+          "album": "Let It Be",
+          "year": 1970,
+          "note": "McCartney's hymn. 'Mother Mary' could be the Virgin or his actual mother. Either way, it heals.",
+          "videoId": "CGj85pVzRJs"
+        }
+      ]
+    },
+    {
+      "title": "Raw Energy",
+      "description": "Pre-punk intensity — the records that hit hardest.",
+      "flow": "No subtlety needed. This is rock at maximum volume — fast, loud, and visceral from first note to last.",
+      "songs": [
+        {
+          "title": "Communication Breakdown",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin",
+          "year": 1969,
+          "note": "Two minutes of proto-punk fury. Page's riff is a machine gun.",
+          "videoId": "IVkbPErAmXU"
+        },
+        {
+          "title": "Helter Skelter",
+          "artist": "The Beatles",
+          "album": "The White Album",
+          "year": 1968,
+          "note": "McCartney wanted to make the loudest, dirtiest record ever. He succeeded. Ringo's blisters are real.",
+          "videoId": "vWW2SzoAXMo"
+        },
+        {
+          "title": "I Wanna Be Your Dog",
+          "artist": "The Stooges",
+          "album": "The Stooges",
+          "year": 1969,
+          "note": "Iggy Pop and three chords. Punk was invented in Ann Arbor in 1969.",
+          "videoId": "3gsWt7ey6bo"
+        },
+        {
+          "title": "Search and Destroy",
+          "artist": "The Stooges",
+          "album": "Raw Power",
+          "year": 1973,
+          "note": "Iggy is a street-walking cheetah with a heart full of napalm. Pure aggression.",
+          "videoId": "LC9km8qnbOY"
+        },
+        {
+          "title": "Highway Star",
+          "artist": "Deep Purple",
+          "album": "Machine Head",
+          "year": 1972,
+          "note": "Ritchie Blackmore's neoclassical shredding and Jon Lord's organ duel. Virtuosity at speed.",
+          "videoId": "W2BO3UTOhZ8"
+        },
+        {
+          "title": "Ace of Spades",
+          "artist": "Motorhead",
+          "album": "Ace of Spades",
+          "year": 1980,
+          "note": "Lemmy's bass-guitar and gravel voice. The fastest three minutes in rock.",
+          "videoId": "3mbvWn1EY6g"
+        },
+        {
+          "title": "Immigrant Song",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin III",
+          "year": 1970,
+          "note": "Plant's Viking war cry over Bonham's relentless drums. Primal and unstoppable.",
+          "videoId": "y8OtzJtp-EM"
+        },
+        {
+          "title": "Rock and Roll",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin IV",
+          "year": 1971,
+          "note": "Bonham's drum intro is legendary. The band locks in and never lets go.",
+          "videoId": "D2lSwosw9xY"
+        },
+        {
+          "title": "Blitzkrieg Bop",
+          "artist": "Ramones",
+          "album": "Ramones",
+          "year": 1976,
+          "note": "Hey ho, let's go. The Ramones reduced rock to its purest elements. Two minutes, no filler.",
+          "videoId": "skdE0KAFCEA"
+        },
+        {
+          "title": "Born to Be Wild",
+          "artist": "Steppenwolf",
+          "album": "Steppenwolf",
+          "year": 1968,
+          "note": "The song that coined 'heavy metal thunder.' Open road, open throttle, pure freedom.",
+          "videoId": "igvP806798U"
+        }
+      ]
+    },
+    {
+      "title": "Acoustic Gold",
+      "description": "Classic rock unplugged — acoustic guitars and raw vocals.",
+      "flow": "Strips away the amps and reveals the songwriting. Intimate, honest, and beautiful.",
+      "songs": [
+        {
+          "title": "Blackbird",
+          "artist": "The Beatles",
+          "album": "The White Album",
+          "year": 1968,
+          "note": "McCartney alone with his guitar. That Bach-inspired fingerpicking carries a civil rights metaphor.",
+          "videoId": "Man4Xw8Xypo"
+        },
+        {
+          "title": "Yesterday",
+          "artist": "The Beatles",
+          "album": "Help!",
+          "year": 1965,
+          "note": "The most covered song in history. McCartney dreamed the melody and thought he'd stolen it.",
+          "videoId": "NrgmdOz227I"
+        },
+        {
+          "title": "The Boxer",
+          "artist": "Simon & Garfunkel",
+          "album": "Bridge over Troubled Water",
+          "year": 1970,
+          "note": "Paul Simon's story of a lonely fighter. That 'lie la lie' chorus is surprisingly powerful.",
+          "videoId": "l3LFML_pxlY"
+        },
+        {
+          "title": "Bridge over Troubled Water",
+          "artist": "Simon & Garfunkel",
+          "album": "Bridge over Troubled Water",
+          "year": 1970,
+          "note": "Art Garfunkel's voice over Larry Knechtel's piano. Builds to a gospel-choir climax.",
+          "videoId": "4G-YQA_bsOU"
+        },
+        {
+          "title": "Landslide",
+          "artist": "Fleetwood Mac",
+          "album": "Fleetwood Mac",
+          "year": 1975,
+          "note": "Stevie Nicks at 27, questioning everything. Lindsey Buckingham's guitar trembles beneath her.",
+          "videoId": "WBKcBR8-dPg"
+        },
+        {
+          "title": "Tangled Up in Blue",
+          "artist": "Bob Dylan",
+          "album": "Blood on the Tracks",
+          "year": 1975,
+          "note": "Dylan's fractured love story shifts perspectives like a cubist painting.",
+          "videoId": "QKcNyMBw818"
+        },
+        {
+          "title": "Fire and Rain",
+          "artist": "James Taylor",
+          "album": "Sweet Baby James",
+          "year": 1970,
+          "note": "Taylor's most personal song — loss, addiction, loneliness, and survival.",
+          "videoId": "_1nKGVDhQ60"
+        },
+        {
+          "title": "Heart of Gold",
+          "artist": "Neil Young",
+          "album": "Harvest",
+          "year": 1972,
+          "note": "Young's harmonica and acoustic guitar over that Nashville rhythm section.",
+          "videoId": "c7eB7Wns1-M"
+        },
+        {
+          "title": "Norwegian Wood",
+          "artist": "The Beatles",
+          "album": "Rubber Soul",
+          "year": 1965,
+          "note": "Harrison's sitar enters pop music for the first time. Lennon's lyric is a sly short story.",
+          "videoId": "Pohq62Kzg8k"
+        },
+        {
+          "title": "Over the Hills and Far Away",
+          "artist": "Led Zeppelin",
+          "album": "Houses of the Holy",
+          "year": 1973,
+          "note": "The acoustic intro is tender and beautiful. Then the band kicks in and it becomes something else entirely.",
+          "videoId": "Am9gu4wkY9E"
+        }
+      ]
+    }
+  ]
+}

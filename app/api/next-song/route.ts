@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server'
 import { cookies } from 'next/headers'
+import { getSetSongs, hasSetForChannel } from '@/app/lib/sets'
 import {
   getLLMModelApiId,
   getNextSongQuery,
@@ -85,6 +86,7 @@ export async function POST(req: NextRequest) {
       tasteTest?: boolean
       /** Client echoes test mode (dev fallback if server env is missing in the route bundle). */
       youtubeResolveTest?: boolean
+      channelName?: string
     }>,
   ])
 
@@ -259,6 +261,66 @@ export async function POST(req: NextRequest) {
     return Response.json({
       songs: [getYoutubeResolveTestFixtureSuggestion()],
       profile: undefined,
+      suggestedArtists: [],
+    })
+  }
+
+  // ── Pre-curated sets path: serve pre-resolved YouTube tracks from data/sets/ ──
+  if (rawSource === 'youtube' && body.channelName) {
+    const batchSize = Math.max(1, Math.floor(Number(body.numSongs) || 3))
+    const setSongs = getSetSongs(body.channelName, [], batchSize)
+    if (setSongs && setSongs.length > 0) {
+      console.info(`[next-song] serving ${setSongs.length} pre-curated songs for "${body.channelName}"`)
+      if (profileOnly) {
+        const songs = setSongs.map(s => ({
+          search: `${s.artist} - ${s.title}`,
+          reason: s.note,
+          youtubeVideoId: s.videoId,
+        }))
+        return Response.json({
+          songs,
+          profile: priorProfile,
+          suggestedArtists: [],
+        })
+      }
+      const songs = setSongs.map(s => ({
+        track: {
+          id: s.videoId,
+          videoId: s.videoId,
+          source: 'youtube' as const,
+          name: s.title,
+          artist: s.artist,
+          album: s.album,
+          albumArt: `https://img.youtube.com/vi/${s.videoId}/hqdefault.jpg`,
+          durationMs: 0,
+        },
+        reason: s.note,
+      }))
+      return Response.json({
+        songs,
+        resolvedIndices: songs.map((_: unknown, i: number) => i),
+        profile: priorProfile,
+        suggestedArtists: [],
+        ytSearchesRemaining: getYouTubeSearchesRemaining(),
+      })
+    }
+    // Set exists but is exhausted — return empty rather than falling through to LLM/YouTube search.
+    if (hasSetForChannel(body.channelName)) {
+      console.info(`[next-song] set exhausted for "${body.channelName}"`)
+      return Response.json({
+        songs: [],
+        profile: priorProfile,
+        suggestedArtists: [],
+      })
+    }
+  }
+
+  // YouTube source with quota exceeded — don't call LLM since results need YouTube search to resolve.
+  if (rawSource === 'youtube' && isYouTubeQuotaExceeded()) {
+    console.info('[next-song] YouTube quota exceeded, skipping LLM (results would need YouTube search)')
+    return Response.json({
+      songs: [],
+      profile: priorProfile,
       suggestedArtists: [],
     })
   }
