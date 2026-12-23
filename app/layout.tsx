@@ -45,10 +45,10 @@ export default async function RootLayout({
 }>) {
   const cookieStore = await cookies();
   const accessToken = cookieStore.get("spotify_access_token")?.value ?? "";
-  // Only force YouTube-only mode when the user has no Spotify session; a cookie alone
-  // shouldn't override a real Spotify login (Settings can flip the source at runtime).
+  // YouTube is the default mode. Only use Spotify when the user has a Spotify session
+  // AND has not explicitly chosen YouTube mode.
   const youtubeModeFromCookie =
-    !accessToken && cookieStore.get(YOUTUBE_MODE_COOKIE)?.value === "1";
+    !accessToken || cookieStore.get(YOUTUBE_MODE_COOKIE)?.value === "1";
   const youtubeResolveTestFromServer = isYoutubeResolveTestServerEnabled();
 
   return (
