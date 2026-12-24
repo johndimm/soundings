@@ -256,10 +256,11 @@ export default function BrowsePage() {
                     <img
                       src={`https://img.youtube.com/vi/${song.videoId}/default.jpg`}
                       alt=""
-                      className={`hidden sm:block w-12 h-9 rounded object-cover shrink-0 ${isPlaying ? 'ring-2 ring-indigo-500' : ''}`}
+                      loading="lazy"
+                      className={`w-12 h-9 rounded object-cover shrink-0 ${isPlaying ? 'ring-2 ring-indigo-500' : ''}`}
                     />
                   ) : (
-                    <div className="hidden sm:block w-12 h-9 rounded bg-zinc-200 shrink-0" />
+                    <div className="w-12 h-9 rounded bg-zinc-200 shrink-0" />
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline gap-1.5 min-w-0">

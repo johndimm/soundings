@@ -93,6 +93,17 @@ const GlobalStyles = () => {
   text-overflow: ellipsis;
 }
 
+/* Phone held upright: choices in two columns, so the right half isn't empty. */
+@media (max-width: 639px) {
+  .fp_options {
+    columns: 2;
+    column-gap: 12px;
+  }
+  .fp_options .fp_feature_row {
+    break-inside: avoid;
+  }
+}
+
 .fp_feature_count {
   font-size: 9pt;
   color: gray;

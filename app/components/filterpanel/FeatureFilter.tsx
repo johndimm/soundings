@@ -181,7 +181,7 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
     return (
       <div className="fp_feature_filter">
         <h3>{title}</h3>
-        {UI}
+        <div className="fp_options">{UI}</div>
         {moreLink}
       </div>
     )
