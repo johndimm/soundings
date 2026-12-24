@@ -67,6 +67,9 @@ export default function GuidePage() {
       <div className="border-b border-zinc-200 bg-zinc-50">
         <div className="max-w-[800px] mx-auto px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
           <span className="text-zinc-500">More:</span>
+          <Link href="/playback-log" className="text-zinc-700 hover:text-black underline underline-offset-2">
+            Failed tracks
+          </Link>
           <Link href="/journal" className="text-zinc-700 hover:text-black underline underline-offset-2">
             Journal
           </Link>
@@ -465,6 +468,7 @@ const GUIDE_CONTENT = `
 <ul>
   <li><strong>Spotify rate limiting</strong> — a yellow banner appears with an estimated wait time. Click <strong>Try now</strong> to check if the ban has lifted; click <strong>Stats</strong> for API call counts.</li>
   <li><strong>YouTube quota</strong> — roughly 100 lookups per day. When exhausted, new suggestions pause until midnight Pacific.</li>
+  <li><strong>"Video unavailable"</strong> — see the <a href="/playback-log">failed tracks report</a> for when each track failed and whether it had worked before.</li>
   <li><strong>"Asking the DJ…" spinner</strong> — the AI is generating suggestions. Normal; takes a few seconds.</li>
   <li><strong>"LLM may be unavailable. Will retry."</strong> — the AI returned an error; the app retries after 30 seconds.</li>
 </ul>

@@ -36,43 +36,61 @@ export default function PlaybackLogPage() {
       .catch(() => {})
   }, [])
 
+  // Entries are newest first, so each track's attempts are too.
   const byVideo = new Map<string, PlaybackLogEntry[]>()
   for (const e of entries ?? []) byVideo.set(e.videoId, [...(byVideo.get(e.videoId) ?? []), e])
-  const videos = [...byVideo.entries()]
-  const mixed = videos.filter(([, es]) => es.some(e => e.ok) && es.some(e => !e.ok))
-  const alwaysBad = videos.filter(([, es]) => es.length > 1 && es.every(e => !e.ok))
-
-  const history = (es: PlaybackLogEntry[]) =>
-    [...es].reverse().map(e => (
-      <span key={`${e.t}-${e.device}`} className={`mr-3 inline-block ${e.ok ? 'text-emerald-700' : 'text-red-700'}`}>
-        {e.ok ? 'played' : `error ${e.code ?? '?'}`} {when(e.t)}
-      </span>
-    ))
-
-  const list = (rows: [string, PlaybackLogEntry[]][], empty: string) =>
-    rows.length === 0 ? (
-      <p className="text-zinc-500">{empty}</p>
-    ) : (
-      <ul className="divide-y divide-zinc-200">
-        {rows.map(([id, es]) => (
-          <li key={id} className="py-2">
-            <a className="font-medium underline" href={`https://www.youtube.com/watch?v=${id}`}>{names.get(id) ?? id}</a>
-            <div className="text-xs">{history(es)}</div>
-          </li>
-        ))}
-      </ul>
-    )
+  const failedTracks = [...byVideo.entries()]
+    .filter(([, attempts]) => attempts.some(e => !e.ok))
+    .map(([videoId, attempts]) => {
+      const failures = attempts.filter(e => !e.ok)
+      const latest = failures[0]
+      return {
+        videoId,
+        failures,
+        workedBefore: attempts.find(e => e.ok && e.t < latest.t),
+        workedSince: attempts.find(e => e.ok && e.t > latest.t),
+      }
+    })
+    .sort((a, b) => b.failures[0].t - a.failures[0].t)
+  const workedBeforeCount = failedTracks.filter(f => f.workedBefore).length
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-sm text-zinc-900">
       <AppHeader />
       <main className="mx-auto w-full max-w-[800px] space-y-6 p-4">
-        <h1 className="text-xl font-semibold">Playback log</h1>
+        <h1 className="text-xl font-semibold">Failed tracks and playback log</h1>
         {error && <p className="text-red-700">The log could not be loaded.</p>}
         {!entries && !error && <p className="text-zinc-500">Loading…</p>}
         {entries && (
           <>
-            <p>{failRate(entries)}. Newest 5,000 attempts are kept.</p>
+            <p>{failRate(entries)}. Recording began December 24, 2026; the newest 5,000 attempts are kept.</p>
+            <section>
+              <h2 className="font-semibold">Failed tracks ({failedTracks.length})</h2>
+              {failedTracks.length === 0 ? (
+                <p className="text-zinc-500">No failures recorded.</p>
+              ) : (
+                <>
+                  <p className="mb-2 text-zinc-500">{workedBeforeCount} of {failedTracks.length} had played before they failed.</p>
+                  <ul className="divide-y divide-zinc-200">
+                    {failedTracks.map(({ videoId, failures, workedBefore, workedSince }) => (
+                      <li key={videoId} className="py-2">
+                        <a className="font-medium underline" href={`https://www.youtube.com/watch?v=${videoId}`}>
+                          {names.get(videoId) ?? videoId}
+                        </a>
+                        <div className="text-red-700">
+                          Failed {failures.slice(0, 5).map(e => when(e.t)).join('; ')}
+                          {failures.length > 5 && ` and ${failures.length - 5} more times`}
+                        </div>
+                        <div className={workedBefore ? 'text-emerald-700' : 'text-zinc-500'}>
+                          {workedBefore ? `Worked before: last played ${when(workedBefore.t)}` : 'No earlier play recorded'}
+                        </div>
+                        {workedSince && <div className="text-emerald-700">Working again: played {when(workedSince.t)}</div>}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </section>
             <section>
               <h2 className="mb-2 font-semibold">Failures by how many videos were loaded in the previous 10 minutes</h2>
               <table className="w-full text-left">
@@ -85,14 +103,6 @@ export default function PlaybackLogPage() {
                   ))}
                 </tbody>
               </table>
-            </section>
-            <section>
-              <h2 className="mb-2 font-semibold">Sometimes played, sometimes failed ({mixed.length})</h2>
-              {list(mixed, 'None yet.')}
-            </section>
-            <section>
-              <h2 className="mb-2 font-semibold">Failed every time, tried more than once ({alwaysBad.length})</h2>
-              {list(alwaysBad, 'None yet.')}
             </section>
             <section>
               <h2 className="mb-2 font-semibold">Latest attempts</h2>
