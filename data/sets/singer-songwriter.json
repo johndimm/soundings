@@ -7,16 +7,86 @@
       "description": "The golden age of California confessionals — intimate, honest, timeless.",
       "flow": "Warm evenings, open windows, acoustic guitars",
       "songs": [
-        {"title": "A Case of You", "artist": "Joni Mitchell", "album": "Blue", "year": 1971, "note": "Joni Mitchell on dulcimer, singing about love with surgical precision. Pitchfork's #3 album ever."},
-        {"title": "River", "artist": "Joni Mitchell", "album": "Blue", "year": 1971, "note": "A Christmas song about heartbreak. The piano intro quotes Jingle Bells, then shatters."},
-        {"title": "Fire and Rain", "artist": "James Taylor", "album": "Sweet Baby James", "year": 1970, "note": "Three verses, three different losses. Taylor's voice is a balm."},
-        {"title": "Heart of Gold", "artist": "Neil Young", "album": "Harvest", "year": 1972, "note": "Neil Young's only #1 single. The harmonica is pure prairie longing."},
-        {"title": "Our House", "artist": "Crosby, Stills, Nash & Young", "album": "Deja Vu", "year": 1970, "note": "Graham Nash wrote it about domestic bliss with Joni Mitchell. Pure warmth."},
-        {"title": "Both Sides Now", "artist": "Joni Mitchell", "album": "Clouds", "year": 1969, "note": "Written at 23 about things she couldn't yet know. The 2000 orchestral version is devastating."},
-        {"title": "Doctor My Eyes", "artist": "Jackson Browne", "album": "Jackson Browne", "year": 1972, "note": "Browne's debut single — California sunshine with a shadow of disillusion."},
-        {"title": "Needle and the Damage Done", "artist": "Neil Young", "album": "Harvest", "year": 1972, "note": "A live recording about watching friends die. Two minutes of quiet devastation."},
-        {"title": "Free Man in Paris", "artist": "Joni Mitchell", "album": "Court and Spark", "year": 1974, "note": "About David Geffen escaping the music business. Joni's pop peak."},
-        {"title": "Circle Game", "artist": "Joni Mitchell", "album": "Ladies of the Canyon", "year": 1970, "note": "Written in response to Neil Young's Sugar Mountain. Time's carousel."}
+        {
+          "title": "A Case of You",
+          "artist": "Joni Mitchell",
+          "album": "Blue",
+          "year": 1971,
+          "note": "Joni Mitchell on dulcimer, singing about love with surgical precision. Pitchfork's #3 album ever.",
+          "videoId": "pOKESEtmhis"
+        },
+        {
+          "title": "River",
+          "artist": "Joni Mitchell",
+          "album": "Blue",
+          "year": 1971,
+          "note": "A Christmas song about heartbreak. The piano intro quotes Jingle Bells, then shatters.",
+          "videoId": "OLHxxBTl71I"
+        },
+        {
+          "title": "Fire and Rain",
+          "artist": "James Taylor",
+          "album": "Sweet Baby James",
+          "year": 1970,
+          "note": "Three verses, three different losses. Taylor's voice is a balm.",
+          "videoId": "_1nKGVDhQ60"
+        },
+        {
+          "title": "Heart of Gold",
+          "artist": "Neil Young",
+          "album": "Harvest",
+          "year": 1972,
+          "note": "Neil Young's only #1 single. The harmonica is pure prairie longing.",
+          "videoId": "c7eB7Wns1-M"
+        },
+        {
+          "title": "Our House",
+          "artist": "Crosby, Stills, Nash & Young",
+          "album": "Deja Vu",
+          "year": 1970,
+          "note": "Graham Nash wrote it about domestic bliss with Joni Mitchell. Pure warmth.",
+          "videoId": "aunVlekXjkE"
+        },
+        {
+          "title": "Both Sides Now",
+          "artist": "Joni Mitchell",
+          "album": "Clouds",
+          "year": 1969,
+          "note": "Written at 23 about things she couldn't yet know. The 2000 orchestral version is devastating.",
+          "videoId": "DPce9xtKpkw"
+        },
+        {
+          "title": "Doctor My Eyes",
+          "artist": "Jackson Browne",
+          "album": "Jackson Browne",
+          "year": 1972,
+          "note": "Browne's debut single — California sunshine with a shadow of disillusion.",
+          "videoId": "gtlqZOT2fOo"
+        },
+        {
+          "title": "Needle and the Damage Done",
+          "artist": "Neil Young",
+          "album": "Harvest",
+          "year": 1972,
+          "note": "A live recording about watching friends die. Two minutes of quiet devastation.",
+          "videoId": "k0t0EW6z8a0"
+        },
+        {
+          "title": "Free Man in Paris",
+          "artist": "Joni Mitchell",
+          "album": "Court and Spark",
+          "year": 1974,
+          "note": "About David Geffen escaping the music business. Joni's pop peak.",
+          "videoId": "Krn56Ye5_pw"
+        },
+        {
+          "title": "Circle Game",
+          "artist": "Joni Mitchell",
+          "album": "Ladies of the Canyon",
+          "year": 1970,
+          "note": "Written in response to Neil Young's Sugar Mountain. Time's carousel.",
+          "videoId": "V9VoLCO-d6U"
+        }
       ]
     },
     {
@@ -24,16 +94,86 @@
       "description": "The literary wing — Bob Dylan to Leonard Cohen to Patti Smith.",
       "flow": "Words that cut deep",
       "songs": [
-        {"title": "Hallelujah", "artist": "Leonard Cohen", "album": "Various Positions", "year": 1984, "note": "80+ verses written over five years. Cohen's sacred-secular masterpiece."},
-        {"title": "Suzanne", "artist": "Leonard Cohen", "album": "Songs of Leonard Cohen", "year": 1967, "note": "Cohen's first song. The imagery is so precise you can see the river."},
-        {"title": "Because the Night", "artist": "Patti Smith", "album": "Easter", "year": 1978, "note": "Co-written with Springsteen. Patti Smith's raw passion meets pop perfection."},
-        {"title": "Famous Blue Raincoat", "artist": "Leonard Cohen", "album": "Songs of Love and Hate", "year": 1971, "note": "A letter to a friend who stole his lover. Cohen's most novelistic song."},
-        {"title": "Tangled Up in Blue", "artist": "Bob Dylan", "album": "Blood on the Tracks", "year": 1975, "note": "Dylan kept rewriting the verses for years. Every version tells a different story."},
-        {"title": "It's Alright, Ma (I'm Only Bleeding)", "artist": "Bob Dylan", "album": "Bringing It All Back Home", "year": 1965, "note": "Stream of consciousness that predicted the next fifty years of American culture."},
-        {"title": "Bird on the Wire", "artist": "Leonard Cohen", "album": "Songs from a Room", "year": 1969, "note": "Cohen wanted it on his tombstone. A drunk's prayer for redemption."},
-        {"title": "Gloria", "artist": "Patti Smith", "album": "Horses", "year": 1975, "note": "Jesus died for somebody's sins but not mine. Poetry meets punk in one opening line."},
-        {"title": "Chelsea Hotel No. 2", "artist": "Leonard Cohen", "album": "New Skin for the Old Ceremony", "year": 1974, "note": "About Janis Joplin, though Cohen always regretted naming her."},
-        {"title": "Mr. Tambourine Man", "artist": "Bob Dylan", "album": "Bringing It All Back Home", "year": 1965, "note": "Dylan's most psychedelic folk song. The imagery floats like smoke."}
+        {
+          "title": "Hallelujah",
+          "artist": "Leonard Cohen",
+          "album": "Various Positions",
+          "year": 1984,
+          "note": "80+ verses written over five years. Cohen's sacred-secular masterpiece.",
+          "videoId": "YrLk4vdY28Q"
+        },
+        {
+          "title": "Suzanne",
+          "artist": "Leonard Cohen",
+          "album": "Songs of Leonard Cohen",
+          "year": 1967,
+          "note": "Cohen's first song. The imagery is so precise you can see the river.",
+          "videoId": "svitEEpI07E"
+        },
+        {
+          "title": "Because the Night",
+          "artist": "Patti Smith",
+          "album": "Easter",
+          "year": 1978,
+          "note": "Co-written with Springsteen. Patti Smith's raw passion meets pop perfection.",
+          "videoId": "c_BcivBprM0"
+        },
+        {
+          "title": "Famous Blue Raincoat",
+          "artist": "Leonard Cohen",
+          "album": "Songs of Love and Hate",
+          "year": 1971,
+          "note": "A letter to a friend who stole his lover. Cohen's most novelistic song.",
+          "videoId": "ohk3DP5fMCg"
+        },
+        {
+          "title": "Tangled Up in Blue",
+          "artist": "Bob Dylan",
+          "album": "Blood on the Tracks",
+          "year": 1975,
+          "note": "Dylan kept rewriting the verses for years. Every version tells a different story.",
+          "videoId": "QKcNyMBw818"
+        },
+        {
+          "title": "It's Alright, Ma (I'm Only Bleeding)",
+          "artist": "Bob Dylan",
+          "album": "Bringing It All Back Home",
+          "year": 1965,
+          "note": "Stream of consciousness that predicted the next fifty years of American culture.",
+          "videoId": "_CJHbfkROow"
+        },
+        {
+          "title": "Bird on the Wire",
+          "artist": "Leonard Cohen",
+          "album": "Songs from a Room",
+          "year": 1969,
+          "note": "Cohen wanted it on his tombstone. A drunk's prayer for redemption.",
+          "videoId": "BGvwvxA83Cs"
+        },
+        {
+          "title": "Gloria",
+          "artist": "Patti Smith",
+          "album": "Horses",
+          "year": 1975,
+          "note": "Jesus died for somebody's sins but not mine. Poetry meets punk in one opening line.",
+          "videoId": "bPO0bTaWcFQ"
+        },
+        {
+          "title": "Chelsea Hotel No. 2",
+          "artist": "Leonard Cohen",
+          "album": "New Skin for the Old Ceremony",
+          "year": 1974,
+          "note": "About Janis Joplin, though Cohen always regretted naming her.",
+          "videoId": "Xk7DOe5EGgM"
+        },
+        {
+          "title": "Mr. Tambourine Man",
+          "artist": "Bob Dylan",
+          "album": "Bringing It All Back Home",
+          "year": 1965,
+          "note": "Dylan's most psychedelic folk song. The imagery floats like smoke.",
+          "videoId": "OeP4FFr88SQ"
+        }
       ]
     },
     {
@@ -41,16 +181,86 @@
       "description": "The women who redefined what a singer-songwriter could be.",
       "flow": "Fierce, tender, uncompromising",
       "songs": [
-        {"title": "Fast Car", "artist": "Tracy Chapman", "album": "Tracy Chapman", "year": 1988, "note": "An acoustic guitar and a story about escape. Went to #6 — then topped charts again in 2023."},
-        {"title": "Running Up That Hill", "artist": "Kate Bush", "album": "Hounds of Love", "year": 1985, "note": "Kate Bush's Fairlight CMI masterpiece. Stranger Things introduced her to a new generation."},
-        {"title": "Wuthering Heights", "artist": "Kate Bush", "album": "The Kick Inside", "year": 1978, "note": "She was 19. The song is from Catherine Earnshaw's ghost's perspective. Unprecedented."},
-        {"title": "Criminal", "artist": "Fiona Apple", "album": "Tidal", "year": 1996, "note": "Fiona Apple at 18 — the piano, the voice, the unsparing self-examination."},
-        {"title": "Thank U", "artist": "Alanis Morissette", "album": "Supposed Former Infatuation Junkie", "year": 1998, "note": "Post-Jagged Little Pill gratitude. Stripped down and genuinely moving."},
-        {"title": "Constant Craving", "artist": "k.d. lang", "album": "Ingenue", "year": 1992, "note": "k.d. lang's voice is an instrument of rare power. This won the Grammy."},
-        {"title": "Nothing Compares 2 U", "artist": "Sinead O'Connor", "album": "I Do Not Want What I Haven't Got", "year": 1990, "note": "A Prince song made immortal by Sinead's single tear in the video."},
-        {"title": "Dreams", "artist": "Fleetwood Mac", "album": "Rumours", "year": 1977, "note": "Stevie Nicks wrote it in ten minutes on a Fender Rhodes in the studio."},
-        {"title": "At Seventeen", "artist": "Janis Ian", "album": "Between the Lines", "year": 1975, "note": "A song about not being pretty enough. Every teenager who ever felt invisible heard themselves."},
-        {"title": "Babooshka", "artist": "Kate Bush", "album": "Never for Ever", "year": 1980, "note": "Kate Bush as storyteller — a wife tests her husband's fidelity. The twist is devastating."}
+        {
+          "title": "Fast Car",
+          "artist": "Tracy Chapman",
+          "album": "Tracy Chapman",
+          "year": 1988,
+          "note": "An acoustic guitar and a story about escape. Went to #6 — then topped charts again in 2023.",
+          "videoId": "AIOAlaACuv4"
+        },
+        {
+          "title": "Running Up That Hill",
+          "artist": "Kate Bush",
+          "album": "Hounds of Love",
+          "year": 1985,
+          "note": "Kate Bush's Fairlight CMI masterpiece. Stranger Things introduced her to a new generation.",
+          "videoId": "wp43OdtAAkM"
+        },
+        {
+          "title": "Wuthering Heights",
+          "artist": "Kate Bush",
+          "album": "The Kick Inside",
+          "year": 1978,
+          "note": "She was 19. The song is from Catherine Earnshaw's ghost's perspective. Unprecedented.",
+          "videoId": "pVCqShFKLYs"
+        },
+        {
+          "title": "Criminal",
+          "artist": "Fiona Apple",
+          "album": "Tidal",
+          "year": 1996,
+          "note": "Fiona Apple at 18 — the piano, the voice, the unsparing self-examination.",
+          "videoId": "FFOzayDpWoI"
+        },
+        {
+          "title": "Thank U",
+          "artist": "Alanis Morissette",
+          "album": "Supposed Former Infatuation Junkie",
+          "year": 1998,
+          "note": "Post-Jagged Little Pill gratitude. Stripped down and genuinely moving.",
+          "videoId": "OOgpT5rEKIU"
+        },
+        {
+          "title": "Constant Craving",
+          "artist": "k.d. lang",
+          "album": "Ingenue",
+          "year": 1992,
+          "note": "k.d. lang's voice is an instrument of rare power. This won the Grammy.",
+          "videoId": "oXqPjx94YMg"
+        },
+        {
+          "title": "Nothing Compares 2 U",
+          "artist": "Sinead O'Connor",
+          "album": "I Do Not Want What I Haven't Got",
+          "year": 1990,
+          "note": "A Prince song made immortal by Sinead's single tear in the video.",
+          "videoId": "0-EF60neguk"
+        },
+        {
+          "title": "Dreams",
+          "artist": "Fleetwood Mac",
+          "album": "Rumours",
+          "year": 1977,
+          "note": "Stevie Nicks wrote it in ten minutes on a Fender Rhodes in the studio.",
+          "videoId": "Y3ywicffOj4"
+        },
+        {
+          "title": "At Seventeen",
+          "artist": "Janis Ian",
+          "album": "Between the Lines",
+          "year": 1975,
+          "note": "A song about not being pretty enough. Every teenager who ever felt invisible heard themselves.",
+          "videoId": "ESS0eKJpEZQ"
+        },
+        {
+          "title": "Babooshka",
+          "artist": "Kate Bush",
+          "album": "Never for Ever",
+          "year": 1980,
+          "note": "Kate Bush as storyteller — a wife tests her husband's fidelity. The twist is devastating.",
+          "videoId": "YE76ZuexVTk"
+        }
       ]
     },
     {
@@ -58,16 +268,86 @@
       "description": "The hushed, intimate side — whispered confessions and late-night truths.",
       "flow": "Candle-lit, confessional",
       "songs": [
-        {"title": "The First Time Ever I Saw Your Face", "artist": "Roberta Flack", "album": "First Take", "year": 1969, "note": "Originally five and a half minutes of pure stillness. Clint Eastwood put it in a film and it went to #1."},
-        {"title": "Skinny Love", "artist": "Bon Iver", "album": "For Emma, Forever Ago", "year": 2007, "note": "Recorded alone in a Wisconsin hunting cabin. Justin Vernon's falsetto is heartbreaking."},
-        {"title": "Pink Moon", "artist": "Nick Drake", "album": "Pink Moon", "year": 1972, "note": "Nick Drake, one guitar, one piano note. He delivered the master tape and left without a word."},
-        {"title": "Fade Into You", "artist": "Mazzy Star", "album": "So Tonight That I Might See", "year": 1993, "note": "Hope Sandoval's voice barely there over slide guitar. The slowest burn."},
-        {"title": "Needle of Death", "artist": "Bert Jansch", "album": "Bert Jansch", "year": 1965, "note": "Jansch's fingerpicking influenced everyone from Jimmy Page to Neil Young."},
-        {"title": "Between the Bars", "artist": "Elliott Smith", "album": "Either/Or", "year": 1997, "note": "Double-tracked whisper. Smith's songwriting is so delicate it feels like it might break."},
-        {"title": "Lua", "artist": "Bright Eyes", "album": "I'm Wide Awake, It's Morning", "year": 2005, "note": "Conor Oberst's trembling voice and a morning-after confession."},
-        {"title": "Suzanne", "artist": "Nina Simone", "album": "To Love Somebody", "year": 1969, "note": "Nina Simone takes Cohen's song and makes it entirely her own."},
-        {"title": "Angeles", "artist": "Elliott Smith", "album": "Either/Or", "year": 1997, "note": "Fingerpicked beauty about LA's dark side. Good Will Hunting brought Smith to the Oscars."},
-        {"title": "Which Will", "artist": "Nick Drake", "album": "Pink Moon", "year": 1972, "note": "One minute of whispered philosophy. Drake died at 26 and was barely known in his lifetime."}
+        {
+          "title": "The First Time Ever I Saw Your Face",
+          "artist": "Roberta Flack",
+          "album": "First Take",
+          "year": 1969,
+          "note": "Originally five and a half minutes of pure stillness. Clint Eastwood put it in a film and it went to #1.",
+          "videoId": "VqW-eO3jTVU"
+        },
+        {
+          "title": "Skinny Love",
+          "artist": "Bon Iver",
+          "album": "For Emma, Forever Ago",
+          "year": 2007,
+          "note": "Recorded alone in a Wisconsin hunting cabin. Justin Vernon's falsetto is heartbreaking.",
+          "videoId": "95FyXUHv8hk"
+        },
+        {
+          "title": "Pink Moon",
+          "artist": "Nick Drake",
+          "album": "Pink Moon",
+          "year": 1972,
+          "note": "Nick Drake, one guitar, one piano note. He delivered the master tape and left without a word.",
+          "videoId": "xqe6TF2y8i4"
+        },
+        {
+          "title": "Fade Into You",
+          "artist": "Mazzy Star",
+          "album": "So Tonight That I Might See",
+          "year": 1993,
+          "note": "Hope Sandoval's voice barely there over slide guitar. The slowest burn.",
+          "videoId": "ImKY6TZEyrI"
+        },
+        {
+          "title": "Needle of Death",
+          "artist": "Bert Jansch",
+          "album": "Bert Jansch",
+          "year": 1965,
+          "note": "Jansch's fingerpicking influenced everyone from Jimmy Page to Neil Young.",
+          "videoId": "SvFiJYvua9s"
+        },
+        {
+          "title": "Between the Bars",
+          "artist": "Elliott Smith",
+          "album": "Either/Or",
+          "year": 1997,
+          "note": "Double-tracked whisper. Smith's songwriting is so delicate it feels like it might break.",
+          "videoId": "Yc9PiGy_338"
+        },
+        {
+          "title": "Lua",
+          "artist": "Bright Eyes",
+          "album": "I'm Wide Awake, It's Morning",
+          "year": 2005,
+          "note": "Conor Oberst's trembling voice and a morning-after confession.",
+          "videoId": "lNNMi5_XYEg"
+        },
+        {
+          "title": "Suzanne",
+          "artist": "Nina Simone",
+          "album": "To Love Somebody",
+          "year": 1969,
+          "note": "Nina Simone takes Cohen's song and makes it entirely her own.",
+          "videoId": "jgaIxOJzAZs"
+        },
+        {
+          "title": "Angeles",
+          "artist": "Elliott Smith",
+          "album": "Either/Or",
+          "year": 1997,
+          "note": "Fingerpicked beauty about LA's dark side. Good Will Hunting brought Smith to the Oscars.",
+          "videoId": "rQEEvDcMurE"
+        },
+        {
+          "title": "Which Will",
+          "artist": "Nick Drake",
+          "album": "Pink Moon",
+          "year": 1972,
+          "note": "One minute of whispered philosophy. Drake died at 26 and was barely known in his lifetime.",
+          "videoId": "1gYtqGgSTuo"
+        }
       ]
     },
     {
@@ -75,16 +355,86 @@
       "description": "Modern singer-songwriters carrying the tradition forward.",
       "flow": "Intimate but expansive",
       "songs": [
-        {"title": "Video Games", "artist": "Lana Del Rey", "album": "Born to Die", "year": 2011, "note": "A homemade video and a voice dripping with cinematic nostalgia launched a career."},
-        {"title": "Someone Like You", "artist": "Adele", "album": "21", "year": 2011, "note": "Just piano and that voice. The most streamed heartbreak song in history."},
-        {"title": "Hozier", "artist": "Hozier", "album": "Hozier", "year": 2013, "note": "Take Me to Church — gospel, blues, and Irish intensity fused into a protest anthem."},
-        {"title": "re: Stacks", "artist": "Bon Iver", "album": "For Emma, Forever Ago", "year": 2007, "note": "The album closer. The cabin sessions distilled to their purest form."},
-        {"title": "Motion Sickness", "artist": "Phoebe Bridgers", "album": "Stranger in the Alps", "year": 2017, "note": "Phoebe Bridgers writes about terrible relationships with wry humor and devastating detail."},
-        {"title": "Liability", "artist": "Lorde", "album": "Melodrama", "year": 2017, "note": "Lorde at the piano, alone, wondering if she's too much. She was 20."},
-        {"title": "Pink + White", "artist": "Frank Ocean", "album": "Blonde", "year": 2016, "note": "Beyonce sings backup. Frank Ocean's songwriting makes the mundane feel sacred."},
-        {"title": "Ivy", "artist": "Frank Ocean", "album": "Blonde", "year": 2016, "note": "The guitar distortion at the end mirrors memory degrading. Blonde is a modern Blue."},
-        {"title": "To Be Alone With You", "artist": "Sufjan Stevens", "album": "Seven Swans", "year": 2004, "note": "Is it about God or a lover? Stevens lets you decide. The banjo is intimate."},
-        {"title": "Mystery of Love", "artist": "Sufjan Stevens", "album": "Call Me by Your Name Soundtrack", "year": 2017, "note": "Oscar-nominated tenderness. Stevens' voice barely rises above a whisper."}
+        {
+          "title": "Video Games",
+          "artist": "Lana Del Rey",
+          "album": "Born to Die",
+          "year": 2011,
+          "note": "A homemade video and a voice dripping with cinematic nostalgia launched a career.",
+          "videoId": "cE6wxDqdOV0"
+        },
+        {
+          "title": "Someone Like You",
+          "artist": "Adele",
+          "album": "21",
+          "year": 2011,
+          "note": "Just piano and that voice. The most streamed heartbreak song in history.",
+          "videoId": "hLQl3WQQoQ0"
+        },
+        {
+          "title": "Hozier",
+          "artist": "Hozier",
+          "album": "Hozier",
+          "year": 2013,
+          "note": "Take Me to Church — gospel, blues, and Irish intensity fused into a protest anthem.",
+          "videoId": "aezstCBHOPQ"
+        },
+        {
+          "title": "re: Stacks",
+          "artist": "Bon Iver",
+          "album": "For Emma, Forever Ago",
+          "year": 2007,
+          "note": "The album closer. The cabin sessions distilled to their purest form.",
+          "videoId": "dfpf8WCmx7U"
+        },
+        {
+          "title": "Motion Sickness",
+          "artist": "Phoebe Bridgers",
+          "album": "Stranger in the Alps",
+          "year": 2017,
+          "note": "Phoebe Bridgers writes about terrible relationships with wry humor and devastating detail.",
+          "videoId": "9sfYpolGCu8"
+        },
+        {
+          "title": "Liability",
+          "artist": "Lorde",
+          "album": "Melodrama",
+          "year": 2017,
+          "note": "Lorde at the piano, alone, wondering if she's too much. She was 20.",
+          "videoId": "BtvJaNeELic"
+        },
+        {
+          "title": "Pink + White",
+          "artist": "Frank Ocean",
+          "album": "Blonde",
+          "year": 2016,
+          "note": "Beyonce sings backup. Frank Ocean's songwriting makes the mundane feel sacred.",
+          "videoId": "uzS3WG6__G4"
+        },
+        {
+          "title": "Ivy",
+          "artist": "Frank Ocean",
+          "album": "Blonde",
+          "year": 2016,
+          "note": "The guitar distortion at the end mirrors memory degrading. Blonde is a modern Blue.",
+          "videoId": "AE005nZeF-A"
+        },
+        {
+          "title": "To Be Alone With You",
+          "artist": "Sufjan Stevens",
+          "album": "Seven Swans",
+          "year": 2004,
+          "note": "Is it about God or a lover? Stevens lets you decide. The banjo is intimate.",
+          "videoId": "N3zu9NucyBg"
+        },
+        {
+          "title": "Mystery of Love",
+          "artist": "Sufjan Stevens",
+          "album": "Call Me by Your Name Soundtrack",
+          "year": 2017,
+          "note": "Oscar-nominated tenderness. Stevens' voice barely rises above a whisper.",
+          "videoId": "6zN98dHSFgQ"
+        }
       ]
     },
     {
@@ -92,16 +442,86 @@
       "description": "Virtuoso players who happen to write unforgettable songs.",
       "flow": "Acoustic mastery",
       "songs": [
-        {"title": "Blackbird", "artist": "Paul McCartney", "album": "The Beatles (White Album)", "year": 1968, "note": "Inspired by Bach and the civil rights movement. Fingerpicking perfection."},
-        {"title": "Stairway to Heaven", "artist": "Led Zeppelin", "album": "Led Zeppelin IV", "year": 1971, "note": "The acoustic intro alone is one of the most recognized pieces of music ever recorded."},
-        {"title": "Angie", "artist": "Rolling Stones", "album": "Goats Head Soup", "year": 1973, "note": "Keith Richards on acoustic, writing about the end of an affair. Tender Stones."},
-        {"title": "Tears in Heaven", "artist": "Eric Clapton", "album": "Unplugged", "year": 1992, "note": "Written about the death of his four-year-old son. Almost unbearably personal."},
-        {"title": "Dust in the Wind", "artist": "Kansas", "album": "Point of Know Return", "year": 1977, "note": "A fingerpicking exercise that became a philosophical statement."},
-        {"title": "The Boxer", "artist": "Simon & Garfunkel", "album": "Bridge over Troubled Water", "year": 1969, "note": "Paul Simon's story of a lonely man in New York. The lie-la-lie chorus haunts."},
-        {"title": "Landslide", "artist": "Fleetwood Mac", "album": "Fleetwood Mac", "year": 1975, "note": "Stevie Nicks at 27, questioning everything. Lindsey Buckingham's guitar is grace itself."},
-        {"title": "Stop This Train", "artist": "John Mayer", "album": "Continuum", "year": 2006, "note": "Mayer's best — a folk song about time passing, with jaw-dropping fingerpicking."},
-        {"title": "Romeo and Juliet", "artist": "Dire Straits", "album": "Making Movies", "year": 1980, "note": "Mark Knopfler's fingerstyle tells the whole story before the lyrics even start."},
-        {"title": "More Than Words", "artist": "Extreme", "album": "Pornograffitti", "year": 1990, "note": "A hair metal band's acoustic ballad became one of the decade's biggest hits."}
+        {
+          "title": "Blackbird",
+          "artist": "Paul McCartney",
+          "album": "The Beatles (White Album)",
+          "year": 1968,
+          "note": "Inspired by Bach and the civil rights movement. Fingerpicking perfection.",
+          "videoId": "JiL5JpUtjqY"
+        },
+        {
+          "title": "Stairway to Heaven",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin IV",
+          "year": 1971,
+          "note": "The acoustic intro alone is one of the most recognized pieces of music ever recorded.",
+          "videoId": "QkF3oxziUI4"
+        },
+        {
+          "title": "Angie",
+          "artist": "Rolling Stones",
+          "album": "Goats Head Soup",
+          "year": 1973,
+          "note": "Keith Richards on acoustic, writing about the end of an affair. Tender Stones.",
+          "videoId": "aVLBF-UKevY"
+        },
+        {
+          "title": "Tears in Heaven",
+          "artist": "Eric Clapton",
+          "album": "Unplugged",
+          "year": 1992,
+          "note": "Written about the death of his four-year-old son. Almost unbearably personal.",
+          "videoId": "JxPj3GAYYZ0"
+        },
+        {
+          "title": "Dust in the Wind",
+          "artist": "Kansas",
+          "album": "Point of Know Return",
+          "year": 1977,
+          "note": "A fingerpicking exercise that became a philosophical statement.",
+          "videoId": "tH2w6Oxx0kQ"
+        },
+        {
+          "title": "The Boxer",
+          "artist": "Simon & Garfunkel",
+          "album": "Bridge over Troubled Water",
+          "year": 1969,
+          "note": "Paul Simon's story of a lonely man in New York. The lie-la-lie chorus haunts.",
+          "videoId": "l3LFML_pxlY"
+        },
+        {
+          "title": "Landslide",
+          "artist": "Fleetwood Mac",
+          "album": "Fleetwood Mac",
+          "year": 1975,
+          "note": "Stevie Nicks at 27, questioning everything. Lindsey Buckingham's guitar is grace itself.",
+          "videoId": "WM7-PYtXtJM"
+        },
+        {
+          "title": "Stop This Train",
+          "artist": "John Mayer",
+          "album": "Continuum",
+          "year": 2006,
+          "note": "Mayer's best — a folk song about time passing, with jaw-dropping fingerpicking.",
+          "videoId": "2UiX4dUUjWc"
+        },
+        {
+          "title": "Romeo and Juliet",
+          "artist": "Dire Straits",
+          "album": "Making Movies",
+          "year": 1980,
+          "note": "Mark Knopfler's fingerstyle tells the whole story before the lyrics even start.",
+          "videoId": "rC95MEenIxA"
+        },
+        {
+          "title": "More Than Words",
+          "artist": "Extreme",
+          "album": "Pornograffitti",
+          "year": 1990,
+          "note": "A hair metal band's acoustic ballad became one of the decade's biggest hits.",
+          "videoId": "UrIiLvg58SY"
+        }
       ]
     },
     {
@@ -109,16 +529,86 @@
       "description": "The storytellers — narrative songwriting at its finest.",
       "flow": "Stories that unfold like short films",
       "songs": [
-        {"title": "The River", "artist": "Bruce Springsteen", "album": "The River", "year": 1980, "note": "Springsteen's most devastating character study. The harmonica is weeping."},
-        {"title": "Pancho and Lefty", "artist": "Townes Van Zandt", "album": "The Late Great Townes Van Zandt", "year": 1972, "note": "Willie Nelson called him the best songwriter alive. This is why."},
-        {"title": "Wichita Lineman", "artist": "Glen Campbell", "album": "Wichita Lineman", "year": 1968, "note": "Jimmy Webb wrote the most lonesome pop song ever. The string arrangement is perfect."},
-        {"title": "Thunder Road", "artist": "Bruce Springsteen", "album": "Born to Run", "year": 1975, "note": "The screen door slams. Mary's dress waves. The greatest opening in rock."},
-        {"title": "Streets of Philadelphia", "artist": "Bruce Springsteen", "album": "Single", "year": 1993, "note": "Oscar-winning drum machine minimalism from rock's maximalist. Brave and tender."},
-        {"title": "Tecumseh Valley", "artist": "Townes Van Zandt", "album": "Our Mother the Mountain", "year": 1969, "note": "A coal miner's daughter's downfall in four verses. Van Zandt's storytelling is merciless."},
-        {"title": "If It Be Your Will", "artist": "Leonard Cohen", "album": "Various Positions", "year": 1984, "note": "A prayer from an agnostic. Cohen's voice is barely there, and that's the point."},
-        {"title": "Galveston", "artist": "Glen Campbell", "album": "Galveston", "year": 1969, "note": "Another Jimmy Webb masterpiece — a soldier thinking of home. The strings soar."},
-        {"title": "Atlantic City", "artist": "Bruce Springsteen", "album": "Nebraska", "year": 1982, "note": "Recorded on a four-track in his bedroom. The lo-fi sound is the sound of desperation."},
-        {"title": "Sam Stone", "artist": "John Prine", "album": "John Prine", "year": 1971, "note": "A Vietnam vet's heroin addiction told with compassion and devastating clarity."}
+        {
+          "title": "The River",
+          "artist": "Bruce Springsteen",
+          "album": "The River",
+          "year": 1980,
+          "note": "Springsteen's most devastating character study. The harmonica is weeping.",
+          "videoId": "y7BUXRsTbvI"
+        },
+        {
+          "title": "Pancho and Lefty",
+          "artist": "Townes Van Zandt",
+          "album": "The Late Great Townes Van Zandt",
+          "year": 1972,
+          "note": "Willie Nelson called him the best songwriter alive. This is why.",
+          "videoId": "zprRZ2wFQD4"
+        },
+        {
+          "title": "Wichita Lineman",
+          "artist": "Glen Campbell",
+          "album": "Wichita Lineman",
+          "year": 1968,
+          "note": "Jimmy Webb wrote the most lonesome pop song ever. The string arrangement is perfect.",
+          "videoId": "Q8P_xTBpAcY"
+        },
+        {
+          "title": "Thunder Road",
+          "artist": "Bruce Springsteen",
+          "album": "Born to Run",
+          "year": 1975,
+          "note": "The screen door slams. Mary's dress waves. The greatest opening in rock.",
+          "videoId": "W2X0Gf9jfz8"
+        },
+        {
+          "title": "Streets of Philadelphia",
+          "artist": "Bruce Springsteen",
+          "album": "Single",
+          "year": 1993,
+          "note": "Oscar-winning drum machine minimalism from rock's maximalist. Brave and tender.",
+          "videoId": "4z2DtNW79sQ"
+        },
+        {
+          "title": "Tecumseh Valley",
+          "artist": "Townes Van Zandt",
+          "album": "Our Mother the Mountain",
+          "year": 1969,
+          "note": "A coal miner's daughter's downfall in four verses. Van Zandt's storytelling is merciless.",
+          "videoId": "Kc6AsDmuD2U"
+        },
+        {
+          "title": "If It Be Your Will",
+          "artist": "Leonard Cohen",
+          "album": "Various Positions",
+          "year": 1984,
+          "note": "A prayer from an agnostic. Cohen's voice is barely there, and that's the point.",
+          "videoId": "fICsHinJNbc"
+        },
+        {
+          "title": "Galveston",
+          "artist": "Glen Campbell",
+          "album": "Galveston",
+          "year": 1969,
+          "note": "Another Jimmy Webb masterpiece — a soldier thinking of home. The strings soar.",
+          "videoId": "HhKZLhxFFUY"
+        },
+        {
+          "title": "Atlantic City",
+          "artist": "Bruce Springsteen",
+          "album": "Nebraska",
+          "year": 1982,
+          "note": "Recorded on a four-track in his bedroom. The lo-fi sound is the sound of desperation.",
+          "videoId": "M3eu1gW-bQ8"
+        },
+        {
+          "title": "Sam Stone",
+          "artist": "John Prine",
+          "album": "John Prine",
+          "year": 1971,
+          "note": "A Vietnam vet's heroin addiction told with compassion and devastating clarity.",
+          "videoId": "rtrALjg0-xQ"
+        }
       ]
     },
     {
@@ -126,16 +616,86 @@
       "description": "The Greenwich Village scene and the folk boom that changed everything.",
       "flow": "Protest, beauty, tradition",
       "songs": [
-        {"title": "Blowin' in the Wind", "artist": "Bob Dylan", "album": "The Freewheelin' Bob Dylan", "year": 1963, "note": "Dylan wrote it in ten minutes. Peter, Paul and Mary made it a hit. The world listened."},
-        {"title": "The Sound of Silence", "artist": "Simon & Garfunkel", "album": "Wednesday Morning, 3 A.M.", "year": 1964, "note": "Originally flopped. A producer added electric guitar without telling them. It went to #1."},
-        {"title": "Big Yellow Taxi", "artist": "Joni Mitchell", "album": "Ladies of the Canyon", "year": 1970, "note": "Environmental protest disguised as a catchy pop song. They paved paradise."},
-        {"title": "Suzanne", "artist": "Leonard Cohen", "album": "Songs of Leonard Cohen", "year": 1967, "note": "Montreal's poet laureate. The song that made Cohen's reputation."},
-        {"title": "If I Had a Hammer", "artist": "Peter, Paul and Mary", "album": "Peter, Paul and Mary", "year": 1962, "note": "A Pete Seeger song that became a civil rights anthem."},
-        {"title": "The Times They Are a-Changin'", "artist": "Bob Dylan", "album": "The Times They Are a-Changin'", "year": 1964, "note": "Dylan's most direct protest song. Senators and congressmen, please heed the call."},
-        {"title": "Where Did You Sleep Last Night", "artist": "Lead Belly", "album": "Various", "year": 1944, "note": "A murder ballad from the deep South. Cobain's Unplugged version brought it back."},
-        {"title": "Scarborough Fair", "artist": "Simon & Garfunkel", "album": "Parsley, Sage, Rosemary and Thyme", "year": 1966, "note": "A medieval English ballad transformed into a 1960s anti-war statement."},
-        {"title": "Turn! Turn! Turn!", "artist": "The Byrds", "album": "Turn! Turn! Turn!", "year": 1965, "note": "Pete Seeger set Ecclesiastes to music. The Byrds made it ring with 12-string Rickenbacker."},
-        {"title": "Angel from Montgomery", "artist": "John Prine", "album": "John Prine", "year": 1971, "note": "An old woman's quiet desperation. Prine was 24 and already understood everything."}
+        {
+          "title": "Blowin' in the Wind",
+          "artist": "Bob Dylan",
+          "album": "The Freewheelin' Bob Dylan",
+          "year": 1963,
+          "note": "Dylan wrote it in ten minutes. Peter, Paul and Mary made it a hit. The world listened.",
+          "videoId": "MMFj8uDubsE"
+        },
+        {
+          "title": "The Sound of Silence",
+          "artist": "Simon & Garfunkel",
+          "album": "Wednesday Morning, 3 A.M.",
+          "year": 1964,
+          "note": "Originally flopped. A producer added electric guitar without telling them. It went to #1.",
+          "videoId": "4fWyzwo1xg0"
+        },
+        {
+          "title": "Big Yellow Taxi",
+          "artist": "Joni Mitchell",
+          "album": "Ladies of the Canyon",
+          "year": 1970,
+          "note": "Environmental protest disguised as a catchy pop song. They paved paradise.",
+          "videoId": "ratQlft_G5c"
+        },
+        {
+          "title": "Suzanne",
+          "artist": "Leonard Cohen",
+          "album": "Songs of Leonard Cohen",
+          "year": 1967,
+          "note": "Montreal's poet laureate. The song that made Cohen's reputation.",
+          "videoId": "svitEEpI07E"
+        },
+        {
+          "title": "If I Had a Hammer",
+          "artist": "Peter, Paul and Mary",
+          "album": "Peter, Paul and Mary",
+          "year": 1962,
+          "note": "A Pete Seeger song that became a civil rights anthem.",
+          "videoId": "lGMOB2K78iM"
+        },
+        {
+          "title": "The Times They Are a-Changin'",
+          "artist": "Bob Dylan",
+          "album": "The Times They Are a-Changin'",
+          "year": 1964,
+          "note": "Dylan's most direct protest song. Senators and congressmen, please heed the call.",
+          "videoId": "90WD_ats6eE"
+        },
+        {
+          "title": "Where Did You Sleep Last Night",
+          "artist": "Lead Belly",
+          "album": "Various",
+          "year": 1944,
+          "note": "A murder ballad from the deep South. Cobain's Unplugged version brought it back.",
+          "videoId": "PsfcUZBMSSg"
+        },
+        {
+          "title": "Scarborough Fair",
+          "artist": "Simon & Garfunkel",
+          "album": "Parsley, Sage, Rosemary and Thyme",
+          "year": 1966,
+          "note": "A medieval English ballad transformed into a 1960s anti-war statement.",
+          "videoId": "qnFKLhwqtJo"
+        },
+        {
+          "title": "Turn! Turn! Turn!",
+          "artist": "The Byrds",
+          "album": "Turn! Turn! Turn!",
+          "year": 1965,
+          "note": "Pete Seeger set Ecclesiastes to music. The Byrds made it ring with 12-string Rickenbacker.",
+          "videoId": "xVOJla2vYx8"
+        },
+        {
+          "title": "Angel from Montgomery",
+          "artist": "John Prine",
+          "album": "John Prine",
+          "year": 1971,
+          "note": "An old woman's quiet desperation. Prine was 24 and already understood everything.",
+          "videoId": "U6cagWYTGCY"
+        }
       ]
     },
     {
@@ -143,16 +703,86 @@
       "description": "British and Irish singer-songwriters — a different tradition of intimacy.",
       "flow": "Rain-soaked beauty",
       "songs": [
-        {"title": "Space Oddity", "artist": "David Bowie", "album": "David Bowie", "year": 1969, "note": "Ground Control to Major Tom. Bowie launched himself into the cosmos with an acoustic guitar."},
-        {"title": "Your Song", "artist": "Elton John", "album": "Elton John", "year": 1970, "note": "Bernie Taupin wrote the lyrics at breakfast. Elton set them to music in minutes. Timeless."},
-        {"title": "Waterloo Sunset", "artist": "The Kinks", "album": "Something Else", "year": 1967, "note": "Ray Davies watching lovers on a bridge. London's most beautiful song."},
-        {"title": "Here Comes the Sun", "artist": "George Harrison", "album": "Abbey Road", "year": 1969, "note": "Written in Eric Clapton's garden after a long winter. The guitar is pure warmth."},
-        {"title": "While My Guitar Gently Weeps", "artist": "George Harrison", "album": "The Beatles (White Album)", "year": 1968, "note": "Harrison's masterpiece. Clapton plays the lead guitar — George asked him to make the others take it seriously."},
-        {"title": "Wild World", "artist": "Cat Stevens", "album": "Tea for the Tillerman", "year": 1970, "note": "Written about Patti D'Arbanville. A goodbye that's both protective and resigned."},
-        {"title": "Father and Son", "artist": "Cat Stevens", "album": "Tea for the Tillerman", "year": 1970, "note": "Stevens sings both parts — the low father, the high son. A universal conversation."},
-        {"title": "Danny Boy", "artist": "Traditional", "album": "Various", "year": 1913, "note": "An English lawyer set an Irish melody to words. It became Ireland's most famous song."},
-        {"title": "Songbird", "artist": "Fleetwood Mac", "album": "Rumours", "year": 1977, "note": "Christine McVie recorded it alone at 3am in an empty studio. Pure and unadorned."},
-        {"title": "Tiny Dancer", "artist": "Elton John", "album": "Madman Across the Water", "year": 1971, "note": "About Maxine Feibelman, Bernie Taupin's first wife. The bus scene in Almost Famous made it eternal."}
+        {
+          "title": "Space Oddity",
+          "artist": "David Bowie",
+          "album": "David Bowie",
+          "year": 1969,
+          "note": "Ground Control to Major Tom. Bowie launched himself into the cosmos with an acoustic guitar.",
+          "videoId": "iYYRH4apXDo"
+        },
+        {
+          "title": "Your Song",
+          "artist": "Elton John",
+          "album": "Elton John",
+          "year": 1970,
+          "note": "Bernie Taupin wrote the lyrics at breakfast. Elton set them to music in minutes. Timeless.",
+          "videoId": "EfKm4k3COxw"
+        },
+        {
+          "title": "Waterloo Sunset",
+          "artist": "The Kinks",
+          "album": "Something Else",
+          "year": 1967,
+          "note": "Ray Davies watching lovers on a bridge. London's most beautiful song.",
+          "videoId": "N_MqfF0WBsU"
+        },
+        {
+          "title": "Here Comes the Sun",
+          "artist": "George Harrison",
+          "album": "Abbey Road",
+          "year": 1969,
+          "note": "Written in Eric Clapton's garden after a long winter. The guitar is pure warmth.",
+          "videoId": "KQetemT1sWc"
+        },
+        {
+          "title": "While My Guitar Gently Weeps",
+          "artist": "George Harrison",
+          "album": "The Beatles (White Album)",
+          "year": 1968,
+          "note": "Harrison's masterpiece. Clapton plays the lead guitar — George asked him to make the others take it seriously.",
+          "videoId": "XzSrShbqlz8"
+        },
+        {
+          "title": "Wild World",
+          "artist": "Cat Stevens",
+          "album": "Tea for the Tillerman",
+          "year": 1970,
+          "note": "Written about Patti D'Arbanville. A goodbye that's both protective and resigned.",
+          "videoId": "RtX5xDzaMro"
+        },
+        {
+          "title": "Father and Son",
+          "artist": "Cat Stevens",
+          "album": "Tea for the Tillerman",
+          "year": 1970,
+          "note": "Stevens sings both parts — the low father, the high son. A universal conversation.",
+          "videoId": "P6zaCV4niKk"
+        },
+        {
+          "title": "Danny Boy",
+          "artist": "Traditional",
+          "album": "Various",
+          "year": 1913,
+          "note": "An English lawyer set an Irish melody to words. It became Ireland's most famous song.",
+          "videoId": "6ppdB6JX99Q"
+        },
+        {
+          "title": "Songbird",
+          "artist": "Fleetwood Mac",
+          "album": "Rumours",
+          "year": 1977,
+          "note": "Christine McVie recorded it alone at 3am in an empty studio. Pure and unadorned.",
+          "videoId": "y9Hqn8x6a8s"
+        },
+        {
+          "title": "Tiny Dancer",
+          "artist": "Elton John",
+          "album": "Madman Across the Water",
+          "year": 1971,
+          "note": "About Maxine Feibelman, Bernie Taupin's first wife. The bus scene in Almost Famous made it eternal.",
+          "videoId": "yYcyacLRPNs"
+        }
       ]
     },
     {
@@ -160,16 +790,86 @@
       "description": "The singer-songwriter songs that transcended genre — everyone's heard them, everyone feels them.",
       "flow": "Universal, timeless",
       "songs": [
-        {"title": "Imagine", "artist": "John Lennon", "album": "Imagine", "year": 1971, "note": "Three chords and a utopian vision. The simplest song Lennon ever wrote, and the most powerful."},
-        {"title": "Bridge over Troubled Water", "artist": "Simon & Garfunkel", "album": "Bridge over Troubled Water", "year": 1970, "note": "Art Garfunkel's voice and Paul Simon's writing at their peak. Gospel-pop perfection."},
-        {"title": "Lean on Me", "artist": "Bill Withers", "album": "Still Bill", "year": 1972, "note": "A West Virginia coal miner's son wrote the most comforting song ever recorded."},
-        {"title": "Ain't No Sunshine", "artist": "Bill Withers", "album": "Just as I Am", "year": 1971, "note": "I know, I know, I know — 26 times. Withers apologized. The producer kept it."},
-        {"title": "Wonderful Tonight", "artist": "Eric Clapton", "album": "Slowhand", "year": 1977, "note": "Written while waiting for Pattie Boyd to get ready. Three chords, infinite patience."},
-        {"title": "Let It Be", "artist": "The Beatles", "album": "Let It Be", "year": 1970, "note": "McCartney's mother Mary came to him in a dream. The gospel piano is a hymn."},
-        {"title": "Yesterday", "artist": "The Beatles", "album": "Help!", "year": 1965, "note": "The most covered song in history. McCartney dreamed the melody and thought he'd stolen it."},
-        {"title": "Wonderful World", "artist": "Sam Cooke", "album": "Single", "year": 1960, "note": "Don't know much about history — but Cooke's voice makes you believe everything will be alright."},
-        {"title": "Stand by Me", "artist": "Ben E. King", "album": "Don't Play That Song!", "year": 1961, "note": "Based on a gospel song. The bass line is one of the most recognizable in music."},
-        {"title": "You've Got a Friend", "artist": "Carole King", "album": "Tapestry", "year": 1971, "note": "Tapestry sold 25 million copies. This is the song that holds it together."}
+        {
+          "title": "Imagine",
+          "artist": "John Lennon",
+          "album": "Imagine",
+          "year": 1971,
+          "note": "Three chords and a utopian vision. The simplest song Lennon ever wrote, and the most powerful.",
+          "videoId": "rAn-AWXtHv0"
+        },
+        {
+          "title": "Bridge over Troubled Water",
+          "artist": "Simon & Garfunkel",
+          "album": "Bridge over Troubled Water",
+          "year": 1970,
+          "note": "Art Garfunkel's voice and Paul Simon's writing at their peak. Gospel-pop perfection.",
+          "videoId": "4G-YQA_bsOU"
+        },
+        {
+          "title": "Lean on Me",
+          "artist": "Bill Withers",
+          "album": "Still Bill",
+          "year": 1972,
+          "note": "A West Virginia coal miner's son wrote the most comforting song ever recorded.",
+          "videoId": "fOZ-MySzAac"
+        },
+        {
+          "title": "Ain't No Sunshine",
+          "artist": "Bill Withers",
+          "album": "Just as I Am",
+          "year": 1971,
+          "note": "I know, I know, I know — 26 times. Withers apologized. The producer kept it.",
+          "videoId": "Nuanwn3v-2I"
+        },
+        {
+          "title": "Wonderful Tonight",
+          "artist": "Eric Clapton",
+          "album": "Slowhand",
+          "year": 1977,
+          "note": "Written while waiting for Pattie Boyd to get ready. Three chords, infinite patience.",
+          "videoId": "UprwkbzUX6g"
+        },
+        {
+          "title": "Let It Be",
+          "artist": "The Beatles",
+          "album": "Let It Be",
+          "year": 1970,
+          "note": "McCartney's mother Mary came to him in a dream. The gospel piano is a hymn.",
+          "videoId": "CGj85pVzRJs"
+        },
+        {
+          "title": "Yesterday",
+          "artist": "The Beatles",
+          "album": "Help!",
+          "year": 1965,
+          "note": "The most covered song in history. McCartney dreamed the melody and thought he'd stolen it.",
+          "videoId": "NrgmdOz227I"
+        },
+        {
+          "title": "Wonderful World",
+          "artist": "Sam Cooke",
+          "album": "Single",
+          "year": 1960,
+          "note": "Don't know much about history — but Cooke's voice makes you believe everything will be alright.",
+          "videoId": "R4GLAKEjU4w"
+        },
+        {
+          "title": "Stand by Me",
+          "artist": "Ben E. King",
+          "album": "Don't Play That Song!",
+          "year": 1961,
+          "note": "Based on a gospel song. The bass line is one of the most recognizable in music.",
+          "videoId": "hwZNL7QVJjE"
+        },
+        {
+          "title": "You've Got a Friend",
+          "artist": "Carole King",
+          "album": "Tapestry",
+          "year": 1971,
+          "note": "Tapestry sold 25 million copies. This is the song that holds it together.",
+          "videoId": "eAR_Ff5A8Rk"
+        }
       ]
     }
   ]

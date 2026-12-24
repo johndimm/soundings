@@ -7,16 +7,86 @@
       "description": "The Motown machine at peak power — unstoppable hooks and grooves.",
       "flow": "Opens with uptempo joy, cruises through the greatest pop-soul ever made, dips into romance, then builds back to a finale that leaves you dancing.",
       "songs": [
-        { "title": "My Girl", "artist": "The Temptations", "album": "The Temptations Sing Smokey", "year": 1965, "note": "That bass line and guitar intro — Smokey Robinson wrote the perfect love song. David Ruffin's voice is pure warmth." },
-        { "title": "Ain't No Mountain High Enough", "artist": "Marvin Gaye & Tammi Terrell", "album": "United", "year": 1967, "note": "Ashford & Simpson's songwriting genius. The call and response between Marvin and Tammi is electric." },
-        { "title": "I Heard It Through the Grapevine", "artist": "Marvin Gaye", "album": "In the Groove", "year": 1968, "note": "That electric piano tremolo sets up the most dramatic Motown record ever made." },
-        { "title": "Dancing in the Street", "artist": "Martha and the Vandellas", "album": "Dance Party", "year": 1964, "note": "Martha Reeves' voice is a force of nature. This song could start a party anywhere." },
-        { "title": "Stop! In the Name of Love", "artist": "The Supremes", "album": "More Hits by The Supremes", "year": 1965, "note": "Diana Ross at her most commanding. Holland-Dozier-Holland's production is a masterclass." },
-        { "title": "You Can't Hurry Love", "artist": "The Supremes", "album": "The Supremes A' Go-Go", "year": 1966, "note": "That shuffling beat and bass line are irresistible. Phil Collins knew it too." },
-        { "title": "Reach Out I'll Be There", "artist": "Four Tops", "album": "Reach Out", "year": 1966, "note": "Levi Stubbs sings like his life depends on it. The arrangement builds to an incredible climax." },
-        { "title": "Tracks of My Tears", "artist": "Smokey Robinson & The Miracles", "album": "Going to a Go-Go", "year": 1965, "note": "Smokey's falsetto carries one of pop music's most perfect lyrics. Heartbreak never sounded so beautiful." },
-        { "title": "I Want You Back", "artist": "The Jackson 5", "album": "Diana Ross Presents The Jackson 5", "year": 1969, "note": "Michael Jackson at 11 years old, already commanding. The bass line is Motown's funkiest." },
-        { "title": "What's Going On", "artist": "Marvin Gaye", "album": "What's Going On", "year": 1971, "note": "Motown grows up. Marvin's layered vocals over that conga groove changed what soul music could say." }
+        {
+          "title": "My Girl",
+          "artist": "The Temptations",
+          "album": "The Temptations Sing Smokey",
+          "year": 1965,
+          "note": "That bass line and guitar intro — Smokey Robinson wrote the perfect love song. David Ruffin's voice is pure warmth.",
+          "videoId": "eepLY8J4E6c"
+        },
+        {
+          "title": "Ain't No Mountain High Enough",
+          "artist": "Marvin Gaye & Tammi Terrell",
+          "album": "United",
+          "year": 1967,
+          "note": "Ashford & Simpson's songwriting genius. The call and response between Marvin and Tammi is electric.",
+          "videoId": "IC5PL0XImjw"
+        },
+        {
+          "title": "I Heard It Through the Grapevine",
+          "artist": "Marvin Gaye",
+          "album": "In the Groove",
+          "year": 1968,
+          "note": "That electric piano tremolo sets up the most dramatic Motown record ever made.",
+          "videoId": "cXWHpbpNdHE"
+        },
+        {
+          "title": "Dancing in the Street",
+          "artist": "Martha and the Vandellas",
+          "album": "Dance Party",
+          "year": 1964,
+          "note": "Martha Reeves' voice is a force of nature. This song could start a party anywhere.",
+          "videoId": "9KhbM2mqhCQ"
+        },
+        {
+          "title": "Stop! In the Name of Love",
+          "artist": "The Supremes",
+          "album": "More Hits by The Supremes",
+          "year": 1965,
+          "note": "Diana Ross at her most commanding. Holland-Dozier-Holland's production is a masterclass.",
+          "videoId": "une981B7Q4Y"
+        },
+        {
+          "title": "You Can't Hurry Love",
+          "artist": "The Supremes",
+          "album": "The Supremes A' Go-Go",
+          "year": 1966,
+          "note": "That shuffling beat and bass line are irresistible. Phil Collins knew it too.",
+          "videoId": "ovoBi3pXD_A"
+        },
+        {
+          "title": "Reach Out I'll Be There",
+          "artist": "Four Tops",
+          "album": "Reach Out",
+          "year": 1966,
+          "note": "Levi Stubbs sings like his life depends on it. The arrangement builds to an incredible climax.",
+          "videoId": "AUZ3INx3-KA"
+        },
+        {
+          "title": "Tracks of My Tears",
+          "artist": "Smokey Robinson & The Miracles",
+          "album": "Going to a Go-Go",
+          "year": 1965,
+          "note": "Smokey's falsetto carries one of pop music's most perfect lyrics. Heartbreak never sounded so beautiful.",
+          "videoId": "BCwkZrj2VT4"
+        },
+        {
+          "title": "I Want You Back",
+          "artist": "The Jackson 5",
+          "album": "Diana Ross Presents The Jackson 5",
+          "year": 1969,
+          "note": "Michael Jackson at 11 years old, already commanding. The bass line is Motown's funkiest.",
+          "videoId": "y2bVIBwpCTA"
+        },
+        {
+          "title": "What's Going On",
+          "artist": "Marvin Gaye",
+          "album": "What's Going On",
+          "year": 1971,
+          "note": "Motown grows up. Marvin's layered vocals over that conga groove changed what soul music could say.",
+          "videoId": "H-kA3UtBj4M"
+        }
       ]
     },
     {
@@ -24,16 +94,86 @@
       "description": "Stax Records — raw, gritty, horn-driven Southern soul.",
       "flow": "The Stax sound is earthier than Motown. Opens with mid-tempo grooves, builds through gospel-fired intensity, cools with Sam Cooke's silk, then closes with Otis at his rawest.",
       "songs": [
-        { "title": "Green Onions", "artist": "Booker T. & the M.G.'s", "album": "Green Onions", "year": 1962, "note": "The instrumental that defined Memphis soul. That Hammond organ riff is eternal." },
-        { "title": "Soul Man", "artist": "Sam & Dave", "album": "Soul Men", "year": 1967, "note": "Isaac Hayes and David Porter wrote this. Sam and Dave's energy is volcanic." },
-        { "title": "Hold On, I'm Comin'", "artist": "Sam & Dave", "album": "Hold On, I'm Comin'", "year": 1966, "note": "The Memphis Horns blast through. Sam Moore's shout is one of the great sounds in music." },
-        { "title": "In the Midnight Hour", "artist": "Wilson Pickett", "album": "In the Midnight Hour", "year": 1965, "note": "Pickett and Steve Cropper wrote this in a hotel room. That delayed backbeat changed everything." },
-        { "title": "When a Man Loves a Woman", "artist": "Percy Sledge", "album": "When a Man Loves a Woman", "year": 1966, "note": "Raw and unpolished — Sledge's voice cracks with real emotion. The first Southern soul #1." },
-        { "title": "Mustang Sally", "artist": "Wilson Pickett", "album": "The Exciting Wilson Pickett", "year": 1966, "note": "Pickett's growl over that slow groove. The Muscle Shoals rhythm section is locked in tight." },
-        { "title": "A Change Is Gonna Come", "artist": "Sam Cooke", "album": "Ain't That Good News", "year": 1964, "note": "Sam Cooke's most profound moment. Gospel, pop, and civil rights converge in one devastating song." },
-        { "title": "Try a Little Tenderness", "artist": "Otis Redding", "album": "Complete & Unbelievable", "year": 1966, "note": "Starts as a whisper, ends as a scream. Otis transforms a pop standard into a soul earthquake." },
-        { "title": "(Sittin' On) The Dock of the Bay", "artist": "Otis Redding", "album": "The Dock of the Bay", "year": 1968, "note": "Recorded three days before his death. The whistled ending was a placeholder he never got to replace." },
-        { "title": "These Arms of Mine", "artist": "Otis Redding", "album": "Pain in My Heart", "year": 1962, "note": "Otis's first single — his voice already carried everything. Tender and aching." }
+        {
+          "title": "Green Onions",
+          "artist": "Booker T. & the M.G.'s",
+          "album": "Green Onions",
+          "year": 1962,
+          "note": "The instrumental that defined Memphis soul. That Hammond organ riff is eternal.",
+          "videoId": "VD6izVzuIkU"
+        },
+        {
+          "title": "Soul Man",
+          "artist": "Sam & Dave",
+          "album": "Soul Men",
+          "year": 1967,
+          "note": "Isaac Hayes and David Porter wrote this. Sam and Dave's energy is volcanic.",
+          "videoId": "S_OX2HwWy-o"
+        },
+        {
+          "title": "Hold On, I'm Comin'",
+          "artist": "Sam & Dave",
+          "album": "Hold On, I'm Comin'",
+          "year": 1966,
+          "note": "The Memphis Horns blast through. Sam Moore's shout is one of the great sounds in music.",
+          "videoId": "6JElrEbAcwY"
+        },
+        {
+          "title": "In the Midnight Hour",
+          "artist": "Wilson Pickett",
+          "album": "In the Midnight Hour",
+          "year": 1965,
+          "note": "Pickett and Steve Cropper wrote this in a hotel room. That delayed backbeat changed everything.",
+          "videoId": "FGVGFfj7POA"
+        },
+        {
+          "title": "When a Man Loves a Woman",
+          "artist": "Percy Sledge",
+          "album": "When a Man Loves a Woman",
+          "year": 1966,
+          "note": "Raw and unpolished — Sledge's voice cracks with real emotion. The first Southern soul #1.",
+          "videoId": "EYb84BDMbi0"
+        },
+        {
+          "title": "Mustang Sally",
+          "artist": "Wilson Pickett",
+          "album": "The Exciting Wilson Pickett",
+          "year": 1966,
+          "note": "Pickett's growl over that slow groove. The Muscle Shoals rhythm section is locked in tight.",
+          "videoId": "16u6w0cjjrU"
+        },
+        {
+          "title": "A Change Is Gonna Come",
+          "artist": "Sam Cooke",
+          "album": "Ain't That Good News",
+          "year": 1964,
+          "note": "Sam Cooke's most profound moment. Gospel, pop, and civil rights converge in one devastating song.",
+          "videoId": "wEBlaMOmKV4"
+        },
+        {
+          "title": "Try a Little Tenderness",
+          "artist": "Otis Redding",
+          "album": "Complete & Unbelievable",
+          "year": 1966,
+          "note": "Starts as a whisper, ends as a scream. Otis transforms a pop standard into a soul earthquake.",
+          "videoId": "bY1w-MSfx3w"
+        },
+        {
+          "title": "(Sittin' On) The Dock of the Bay",
+          "artist": "Otis Redding",
+          "album": "The Dock of the Bay",
+          "year": 1968,
+          "note": "Recorded three days before his death. The whistled ending was a placeholder he never got to replace.",
+          "videoId": "UCmUhYSr-e4"
+        },
+        {
+          "title": "These Arms of Mine",
+          "artist": "Otis Redding",
+          "album": "Pain in My Heart",
+          "year": 1962,
+          "note": "Otis's first single — his voice already carried everything. Tender and aching.",
+          "videoId": "VA3SbP6IlA8"
+        }
       ]
     },
     {
@@ -41,16 +181,86 @@
       "description": "Philadelphia International — lush strings, sophisticated arrangements.",
       "flow": "The Sound of Philadelphia: orchestral, romantic, dance-floor ready. Opens with uptempo classics, moves through lush ballads, closes with disco-era sophistication.",
       "songs": [
-        { "title": "Love Train", "artist": "The O'Jays", "album": "Back Stabbers", "year": 1973, "note": "Gamble and Huff's utopian anthem. That train rhythm chugs through the most optimistic soul song ever." },
-        { "title": "Back Stabbers", "artist": "The O'Jays", "album": "Back Stabbers", "year": 1972, "note": "Dark, paranoid funk. The strings swirl while Eddie Levert warns you about your friends." },
-        { "title": "If You Don't Know Me by Now", "artist": "Harold Melvin & the Blue Notes", "album": "Harold Melvin & the Blue Notes", "year": 1972, "note": "Teddy Pendergrass before he went solo. His baritone over those strings is devastating." },
-        { "title": "Me and Mrs. Jones", "artist": "Billy Paul", "album": "360 Degrees of Billy Paul", "year": 1972, "note": "An affair song with zero guilt. Billy Paul's vocal is smooth and unapologetic." },
-        { "title": "Ain't No Stoppin' Us Now", "artist": "McFadden & Whitehead", "album": "McFadden & Whitehead", "year": 1979, "note": "Pure empowerment. The groove is so strong it became an anthem for movements worldwide." },
-        { "title": "Could It Be I'm Falling in Love", "artist": "The Spinners", "album": "Spinners", "year": 1973, "note": "Thom Bell's production is immaculate — those strings, that guitar, Philippe Wynne's falsetto." },
-        { "title": "I'll Be Around", "artist": "The Spinners", "album": "Spinners", "year": 1972, "note": "Originally the B-side. That bass line and the Spinners' harmonies made it a classic." },
-        { "title": "Wake Up Everybody", "artist": "Harold Melvin & the Blue Notes", "album": "Wake Up Everybody", "year": 1975, "note": "Social consciousness wrapped in gorgeous orchestration. Teddy Pendergrass preaches." },
-        { "title": "Close the Door", "artist": "Teddy Pendergrass", "album": "Life Is a Song Worth Singing", "year": 1978, "note": "Teddy on his own — that deep voice in a bedroom setting. Smooth, intimate, powerful." },
-        { "title": "Don't Leave Me This Way", "artist": "Harold Melvin & the Blue Notes", "album": "Wake Up Everybody", "year": 1975, "note": "Before Thelma Houston's disco version. This original has raw gospel power." }
+        {
+          "title": "Love Train",
+          "artist": "The O'Jays",
+          "album": "Back Stabbers",
+          "year": 1973,
+          "note": "Gamble and Huff's utopian anthem. That train rhythm chugs through the most optimistic soul song ever.",
+          "videoId": "SsYOAIR4L_w"
+        },
+        {
+          "title": "Back Stabbers",
+          "artist": "The O'Jays",
+          "album": "Back Stabbers",
+          "year": 1972,
+          "note": "Dark, paranoid funk. The strings swirl while Eddie Levert warns you about your friends.",
+          "videoId": "RmXRQ3vfzcA"
+        },
+        {
+          "title": "If You Don't Know Me by Now",
+          "artist": "Harold Melvin & the Blue Notes",
+          "album": "Harold Melvin & the Blue Notes",
+          "year": 1972,
+          "note": "Teddy Pendergrass before he went solo. His baritone over those strings is devastating.",
+          "videoId": "C1Qgh0_JF5o"
+        },
+        {
+          "title": "Me and Mrs. Jones",
+          "artist": "Billy Paul",
+          "album": "360 Degrees of Billy Paul",
+          "year": 1972,
+          "note": "An affair song with zero guilt. Billy Paul's vocal is smooth and unapologetic.",
+          "videoId": "NYOQDnWFXYI"
+        },
+        {
+          "title": "Ain't No Stoppin' Us Now",
+          "artist": "McFadden & Whitehead",
+          "album": "McFadden & Whitehead",
+          "year": 1979,
+          "note": "Pure empowerment. The groove is so strong it became an anthem for movements worldwide.",
+          "videoId": "ZEWkZb11pss"
+        },
+        {
+          "title": "Could It Be I'm Falling in Love",
+          "artist": "The Spinners",
+          "album": "Spinners",
+          "year": 1973,
+          "note": "Thom Bell's production is immaculate — those strings, that guitar, Philippe Wynne's falsetto.",
+          "videoId": "wtqdAX07dc4"
+        },
+        {
+          "title": "I'll Be Around",
+          "artist": "The Spinners",
+          "album": "Spinners",
+          "year": 1972,
+          "note": "Originally the B-side. That bass line and the Spinners' harmonies made it a classic.",
+          "videoId": "ojCikI9npJQ"
+        },
+        {
+          "title": "Wake Up Everybody",
+          "artist": "Harold Melvin & the Blue Notes",
+          "album": "Wake Up Everybody",
+          "year": 1975,
+          "note": "Social consciousness wrapped in gorgeous orchestration. Teddy Pendergrass preaches.",
+          "videoId": "OOxoeGL3tTo"
+        },
+        {
+          "title": "Close the Door",
+          "artist": "Teddy Pendergrass",
+          "album": "Life Is a Song Worth Singing",
+          "year": 1978,
+          "note": "Teddy on his own — that deep voice in a bedroom setting. Smooth, intimate, powerful.",
+          "videoId": "0DJk7h6uLZw"
+        },
+        {
+          "title": "Don't Leave Me This Way",
+          "artist": "Harold Melvin & the Blue Notes",
+          "album": "Wake Up Everybody",
+          "year": 1975,
+          "note": "Before Thelma Houston's disco version. This original has raw gospel power.",
+          "videoId": "MnIkcB8GObo"
+        }
       ]
     },
     {
@@ -58,16 +268,86 @@
       "description": "Stevie Wonder's classic period — a universe of sound.",
       "flow": "A journey through Stevie's genius. Opens joyful, deepens through social commentary, explores romantic territory, and closes with transcendence.",
       "songs": [
-        { "title": "Superstition", "artist": "Stevie Wonder", "album": "Talking Book", "year": 1972, "note": "That clavinet riff is one of the most iconic sounds in music. Stevie plays almost everything." },
-        { "title": "Higher Ground", "artist": "Stevie Wonder", "album": "Innervisions", "year": 1973, "note": "Funky, spiritual, and urgent. The Moog bass synth drives relentlessly." },
-        { "title": "Living for the City", "artist": "Stevie Wonder", "album": "Innervisions", "year": 1973, "note": "Seven minutes of storytelling genius. The street scene interlude is cinema in sound." },
-        { "title": "I Wish", "artist": "Stevie Wonder", "album": "Songs in the Key of Life", "year": 1976, "note": "Nostalgia for childhood over the funkiest bass line Stevie ever wrote." },
-        { "title": "Sir Duke", "artist": "Stevie Wonder", "album": "Songs in the Key of Life", "year": 1977, "note": "A tribute to Duke Ellington that swings as hard as anything the Duke himself recorded." },
-        { "title": "You Are the Sunshine of My Life", "artist": "Stevie Wonder", "album": "Talking Book", "year": 1973, "note": "Pure pop perfection. The opening vocal isn't even Stevie — he comes in on the second verse." },
-        { "title": "Signed Sealed Delivered", "artist": "Stevie Wonder", "album": "Signed, Sealed & Delivered", "year": 1970, "note": "Young Stevie bursting with energy. The horn arrangement is unbeatable." },
-        { "title": "Isn't She Lovely", "artist": "Stevie Wonder", "album": "Songs in the Key of Life", "year": 1976, "note": "Written for his daughter Aisha. Her baby sounds are on the recording. Pure joy." },
-        { "title": "Golden Lady", "artist": "Stevie Wonder", "album": "Innervisions", "year": 1973, "note": "Lush, romantic, with that signature Stevie harmonica break. Underrated deep cut." },
-        { "title": "As", "artist": "Stevie Wonder", "album": "Songs in the Key of Life", "year": 1976, "note": "An eternal love song that builds for seven minutes. The choral ending is transcendent." }
+        {
+          "title": "Superstition",
+          "artist": "Stevie Wonder",
+          "album": "Talking Book",
+          "year": 1972,
+          "note": "That clavinet riff is one of the most iconic sounds in music. Stevie plays almost everything.",
+          "videoId": "0CFuCYNx-1g"
+        },
+        {
+          "title": "Higher Ground",
+          "artist": "Stevie Wonder",
+          "album": "Innervisions",
+          "year": 1973,
+          "note": "Funky, spiritual, and urgent. The Moog bass synth drives relentlessly.",
+          "videoId": "1esf0efHbjM"
+        },
+        {
+          "title": "Living for the City",
+          "artist": "Stevie Wonder",
+          "album": "Innervisions",
+          "year": 1973,
+          "note": "Seven minutes of storytelling genius. The street scene interlude is cinema in sound.",
+          "videoId": "ghLWjyOOLno"
+        },
+        {
+          "title": "I Wish",
+          "artist": "Stevie Wonder",
+          "album": "Songs in the Key of Life",
+          "year": 1976,
+          "note": "Nostalgia for childhood over the funkiest bass line Stevie ever wrote.",
+          "videoId": "B6cqrjlqjuM"
+        },
+        {
+          "title": "Sir Duke",
+          "artist": "Stevie Wonder",
+          "album": "Songs in the Key of Life",
+          "year": 1977,
+          "note": "A tribute to Duke Ellington that swings as hard as anything the Duke himself recorded.",
+          "videoId": "ArgHvssVfF8"
+        },
+        {
+          "title": "You Are the Sunshine of My Life",
+          "artist": "Stevie Wonder",
+          "album": "Talking Book",
+          "year": 1973,
+          "note": "Pure pop perfection. The opening vocal isn't even Stevie — he comes in on the second verse.",
+          "videoId": "sp6hzycBsTI"
+        },
+        {
+          "title": "Signed Sealed Delivered",
+          "artist": "Stevie Wonder",
+          "album": "Signed, Sealed & Delivered",
+          "year": 1970,
+          "note": "Young Stevie bursting with energy. The horn arrangement is unbeatable.",
+          "videoId": "6To0fvX_wFA"
+        },
+        {
+          "title": "Isn't She Lovely",
+          "artist": "Stevie Wonder",
+          "album": "Songs in the Key of Life",
+          "year": 1976,
+          "note": "Written for his daughter Aisha. Her baby sounds are on the recording. Pure joy.",
+          "videoId": "oE56g61mW44"
+        },
+        {
+          "title": "Golden Lady",
+          "artist": "Stevie Wonder",
+          "album": "Innervisions",
+          "year": 1973,
+          "note": "Lush, romantic, with that signature Stevie harmonica break. Underrated deep cut.",
+          "videoId": "CXCTjAMR3eA"
+        },
+        {
+          "title": "As",
+          "artist": "Stevie Wonder",
+          "album": "Songs in the Key of Life",
+          "year": 1976,
+          "note": "An eternal love song that builds for seven minutes. The choral ending is transcendent.",
+          "videoId": "GYQfWJNWe3I"
+        }
       ]
     },
     {
@@ -75,16 +355,86 @@
       "description": "Smooth, romantic R&B for late nights.",
       "flow": "Named after the radio format Smokey Robinson invented. Each track is more intimate than the last, building emotional intensity while keeping the volume down.",
       "songs": [
-        { "title": "Cruisin'", "artist": "Smokey Robinson", "album": "Where There's Smoke...", "year": 1979, "note": "Smokey's falsetto over a gentle groove. The quiet storm starts right here." },
-        { "title": "Always and Forever", "artist": "Heatwave", "album": "Too Hot to Handle", "year": 1977, "note": "Rod Temperton's writing is impeccable. This became a wedding standard for good reason." },
-        { "title": "A House Is Not a Home", "artist": "Luther Vandross", "album": "Never Too Much", "year": 1981, "note": "Luther takes Bacharach's song to church. The vocal runs are breathtaking." },
-        { "title": "Sexual Healing", "artist": "Marvin Gaye", "album": "Midnight Love", "year": 1982, "note": "Marvin's comeback — that drum machine rhythm and his vocal are timeless." },
-        { "title": "Let's Stay Together", "artist": "Al Green", "album": "Let's Stay Together", "year": 1972, "note": "Al Green and Willie Mitchell created something perfect. That Hi Records sound is unmistakable." },
-        { "title": "Tired of Being Alone", "artist": "Al Green", "album": "Al Green Gets Next to You", "year": 1971, "note": "Green's falsetto aches beautifully. The Memphis strings add just enough sweetness." },
-        { "title": "Just My Imagination", "artist": "The Temptations", "album": "Sky's the Limit", "year": 1971, "note": "Eddie Kendricks' ethereal tenor floats over Norman Whitfield's dreamy production." },
-        { "title": "Ribbon in the Sky", "artist": "Stevie Wonder", "album": "Hotter than July", "year": 1982, "note": "Stevie at his most romantic. That synthesizer melody is heartbreakingly beautiful." },
-        { "title": "Here and Now", "artist": "Luther Vandross", "album": "The Best of Luther Vandross", "year": 1989, "note": "Luther's voice is the definition of velvet. This became a wedding anthem." },
-        { "title": "Love and Happiness", "artist": "Al Green", "album": "I'm Still in Love with You", "year": 1972, "note": "That guitar riff is funky and soulful at once. Al Green closes with the ultimate groove." }
+        {
+          "title": "Cruisin'",
+          "artist": "Smokey Robinson",
+          "album": "Where There's Smoke...",
+          "year": 1979,
+          "note": "Smokey's falsetto over a gentle groove. The quiet storm starts right here.",
+          "videoId": "38nDdLZpCYA"
+        },
+        {
+          "title": "Always and Forever",
+          "artist": "Heatwave",
+          "album": "Too Hot to Handle",
+          "year": 1977,
+          "note": "Rod Temperton's writing is impeccable. This became a wedding standard for good reason.",
+          "videoId": "9tXVK7fh-kI"
+        },
+        {
+          "title": "A House Is Not a Home",
+          "artist": "Luther Vandross",
+          "album": "Never Too Much",
+          "year": 1981,
+          "note": "Luther takes Bacharach's song to church. The vocal runs are breathtaking.",
+          "videoId": "_z7D-h5rcaM"
+        },
+        {
+          "title": "Sexual Healing",
+          "artist": "Marvin Gaye",
+          "album": "Midnight Love",
+          "year": 1982,
+          "note": "Marvin's comeback — that drum machine rhythm and his vocal are timeless.",
+          "videoId": "rjlSiASsUIs"
+        },
+        {
+          "title": "Let's Stay Together",
+          "artist": "Al Green",
+          "album": "Let's Stay Together",
+          "year": 1972,
+          "note": "Al Green and Willie Mitchell created something perfect. That Hi Records sound is unmistakable.",
+          "videoId": "XXx6RDzR6eM"
+        },
+        {
+          "title": "Tired of Being Alone",
+          "artist": "Al Green",
+          "album": "Al Green Gets Next to You",
+          "year": 1971,
+          "note": "Green's falsetto aches beautifully. The Memphis strings add just enough sweetness.",
+          "videoId": "7ll7ocQbH_k"
+        },
+        {
+          "title": "Just My Imagination",
+          "artist": "The Temptations",
+          "album": "Sky's the Limit",
+          "year": 1971,
+          "note": "Eddie Kendricks' ethereal tenor floats over Norman Whitfield's dreamy production.",
+          "videoId": "WZ4Ym9Xiw3w"
+        },
+        {
+          "title": "Ribbon in the Sky",
+          "artist": "Stevie Wonder",
+          "album": "Hotter than July",
+          "year": 1982,
+          "note": "Stevie at his most romantic. That synthesizer melody is heartbreakingly beautiful.",
+          "videoId": "m3J4TbADygU"
+        },
+        {
+          "title": "Here and Now",
+          "artist": "Luther Vandross",
+          "album": "The Best of Luther Vandross",
+          "year": 1989,
+          "note": "Luther's voice is the definition of velvet. This became a wedding anthem.",
+          "videoId": "gkBjkHNgb5o"
+        },
+        {
+          "title": "Love and Happiness",
+          "artist": "Al Green",
+          "album": "I'm Still in Love with You",
+          "year": 1972,
+          "note": "That guitar riff is funky and soulful at once. Al Green closes with the ultimate groove.",
+          "videoId": "cPkXeWww0U8"
+        }
       ]
     },
     {
@@ -92,16 +442,86 @@
       "description": "The queens of soul — power, grace, and unmatched vocal prowess.",
       "flow": "From Aretha's church to Chaka's funk to Whitney's power. Each voice is a universe, and the transitions honor their differences.",
       "songs": [
-        { "title": "Respect", "artist": "Aretha Franklin", "album": "I Never Loved a Man the Way I Love You", "year": 1967, "note": "Aretha took Otis Redding's song and made it a feminist anthem. The 'sock it to me' backup vocals are iconic." },
-        { "title": "(You Make Me Feel Like) A Natural Woman", "artist": "Aretha Franklin", "album": "Lady Soul", "year": 1968, "note": "Carole King and Gerry Goffin wrote it, but Aretha inhabits it completely." },
-        { "title": "Chain of Fools", "artist": "Aretha Franklin", "album": "Lady Soul", "year": 1968, "note": "That guitar riff drives through the whole song. Aretha's anger and power are palpable." },
-        { "title": "Tell Me Something Good", "artist": "Rufus & Chaka Khan", "album": "Rags to Rufus", "year": 1974, "note": "Stevie Wonder wrote this for Chaka. Her voice is a wild, funky instrument." },
-        { "title": "Ain't Nobody", "artist": "Rufus & Chaka Khan", "album": "Stompin' at the Savoy", "year": 1983, "note": "Synth-funk perfection. Chaka's vocal is simultaneously controlled and free." },
-        { "title": "I Will Always Love You", "artist": "Whitney Houston", "album": "The Bodyguard Soundtrack", "year": 1992, "note": "Dolly Parton's song taken to an operatic level. That key change is seismic." },
-        { "title": "Greatest Love of All", "artist": "Whitney Houston", "album": "Whitney Houston", "year": 1986, "note": "Whitney's voice in its prime — effortless power, impeccable control." },
-        { "title": "I Say a Little Prayer", "artist": "Aretha Franklin", "album": "Aretha Now", "year": 1968, "note": "Bacharach and David's tricky rhythms are no match for Aretha. She makes it sound easy." },
-        { "title": "Through the Fire", "artist": "Chaka Khan", "album": "I Feel for You", "year": 1984, "note": "David Foster's production and Chaka's vocal. Power ballad perfection." },
-        { "title": "Dr. Feelgood", "artist": "Aretha Franklin", "album": "I Never Loved a Man the Way I Love You", "year": 1967, "note": "Aretha closes with raw blues. This is church, confession, and Saturday night all at once." }
+        {
+          "title": "Respect",
+          "artist": "Aretha Franklin",
+          "album": "I Never Loved a Man the Way I Love You",
+          "year": 1967,
+          "note": "Aretha took Otis Redding's song and made it a feminist anthem. The 'sock it to me' backup vocals are iconic.",
+          "videoId": "A134hShx_gw"
+        },
+        {
+          "title": "(You Make Me Feel Like) A Natural Woman",
+          "artist": "Aretha Franklin",
+          "album": "Lady Soul",
+          "year": 1968,
+          "note": "Carole King and Gerry Goffin wrote it, but Aretha inhabits it completely.",
+          "videoId": "8jCFzreP1ng"
+        },
+        {
+          "title": "Chain of Fools",
+          "artist": "Aretha Franklin",
+          "album": "Lady Soul",
+          "year": 1968,
+          "note": "That guitar riff drives through the whole song. Aretha's anger and power are palpable.",
+          "videoId": "5C4FnlftQt4"
+        },
+        {
+          "title": "Tell Me Something Good",
+          "artist": "Rufus & Chaka Khan",
+          "album": "Rags to Rufus",
+          "year": 1974,
+          "note": "Stevie Wonder wrote this for Chaka. Her voice is a wild, funky instrument.",
+          "videoId": "p_vWMqirjhI"
+        },
+        {
+          "title": "Ain't Nobody",
+          "artist": "Rufus & Chaka Khan",
+          "album": "Stompin' at the Savoy",
+          "year": 1983,
+          "note": "Synth-funk perfection. Chaka's vocal is simultaneously controlled and free.",
+          "videoId": "BNirQXe8HOA"
+        },
+        {
+          "title": "I Will Always Love You",
+          "artist": "Whitney Houston",
+          "album": "The Bodyguard Soundtrack",
+          "year": 1992,
+          "note": "Dolly Parton's song taken to an operatic level. That key change is seismic.",
+          "videoId": "3JWTaaS7LdU"
+        },
+        {
+          "title": "Greatest Love of All",
+          "artist": "Whitney Houston",
+          "album": "Whitney Houston",
+          "year": 1986,
+          "note": "Whitney's voice in its prime — effortless power, impeccable control.",
+          "videoId": "IYzlVDlE72w"
+        },
+        {
+          "title": "I Say a Little Prayer",
+          "artist": "Aretha Franklin",
+          "album": "Aretha Now",
+          "year": 1968,
+          "note": "Bacharach and David's tricky rhythms are no match for Aretha. She makes it sound easy.",
+          "videoId": "TDyiREoBw0o"
+        },
+        {
+          "title": "Through the Fire",
+          "artist": "Chaka Khan",
+          "album": "I Feel for You",
+          "year": 1984,
+          "note": "David Foster's production and Chaka's vocal. Power ballad perfection.",
+          "videoId": "9pcCdBVDKak"
+        },
+        {
+          "title": "Dr. Feelgood",
+          "artist": "Aretha Franklin",
+          "album": "I Never Loved a Man the Way I Love You",
+          "year": 1967,
+          "note": "Aretha closes with raw blues. This is church, confession, and Saturday night all at once.",
+          "videoId": "S44sovsp7RE"
+        }
       ]
     },
     {
@@ -109,16 +529,86 @@
       "description": "Socially conscious soul — music with a message.",
       "flow": "From Curtis Mayfield's sweet warnings through Gil Scott-Heron's spoken word to Marvin's prayers. The music is gorgeous; the messages cut deep.",
       "songs": [
-        { "title": "Move On Up", "artist": "Curtis Mayfield", "album": "Curtis", "year": 1970, "note": "Nine minutes of relentless positivity. The congas, the horns, Curtis's falsetto — pure uplift." },
-        { "title": "People Get Ready", "artist": "The Impressions", "album": "People Get Ready", "year": 1965, "note": "Gospel and civil rights wrapped in one of the most beautiful melodies ever written." },
-        { "title": "Superfly", "artist": "Curtis Mayfield", "album": "Superfly", "year": 1972, "note": "The wah-wah guitar and Curtis's voice paint a vivid picture. Blaxploitation's finest moment." },
-        { "title": "Pusherman", "artist": "Curtis Mayfield", "album": "Superfly", "year": 1972, "note": "Dark, funky, unflinching. Curtis doesn't judge — he observes with compassion." },
-        { "title": "Inner City Blues", "artist": "Marvin Gaye", "album": "What's Going On", "year": 1971, "note": "Marvin's protest wrapped in the smoothest groove. 'Make me wanna holler.'" },
-        { "title": "Mercy Mercy Me", "artist": "Marvin Gaye", "album": "What's Going On", "year": 1971, "note": "Environmental protest as beautiful music. Marvin was decades ahead." },
-        { "title": "The Revolution Will Not Be Televised", "artist": "Gil Scott-Heron", "album": "Pieces of a Man", "year": 1971, "note": "Spoken word over jazz-funk. Gil Scott-Heron invented a genre with this track." },
-        { "title": "Freddie's Dead", "artist": "Curtis Mayfield", "album": "Superfly", "year": 1972, "note": "A hit single about drug death. Only Curtis could make tragedy this catchy." },
-        { "title": "War", "artist": "Edwin Starr", "album": "War & Peace", "year": 1970, "note": "Motown's most aggressive record. 'What is it good for? Absolutely nothing!'" },
-        { "title": "What's Going On", "artist": "Marvin Gaye", "album": "What's Going On", "year": 1971, "note": "The title track and thesis statement. Those layered vocals are like a prayer circle." }
+        {
+          "title": "Move On Up",
+          "artist": "Curtis Mayfield",
+          "album": "Curtis",
+          "year": 1970,
+          "note": "Nine minutes of relentless positivity. The congas, the horns, Curtis's falsetto — pure uplift.",
+          "videoId": "6Z66wVo7uNw"
+        },
+        {
+          "title": "People Get Ready",
+          "artist": "The Impressions",
+          "album": "People Get Ready",
+          "year": 1965,
+          "note": "Gospel and civil rights wrapped in one of the most beautiful melodies ever written.",
+          "videoId": "UG-KNy1MRTc"
+        },
+        {
+          "title": "Superfly",
+          "artist": "Curtis Mayfield",
+          "album": "Superfly",
+          "year": 1972,
+          "note": "The wah-wah guitar and Curtis's voice paint a vivid picture. Blaxploitation's finest moment.",
+          "videoId": "vTWZ2e0sLaQ"
+        },
+        {
+          "title": "Pusherman",
+          "artist": "Curtis Mayfield",
+          "album": "Superfly",
+          "year": 1972,
+          "note": "Dark, funky, unflinching. Curtis doesn't judge — he observes with compassion.",
+          "videoId": "xatZALKiI8A"
+        },
+        {
+          "title": "Inner City Blues",
+          "artist": "Marvin Gaye",
+          "album": "What's Going On",
+          "year": 1971,
+          "note": "Marvin's protest wrapped in the smoothest groove. 'Make me wanna holler.'",
+          "videoId": "57Ykv1D0qEE"
+        },
+        {
+          "title": "Mercy Mercy Me",
+          "artist": "Marvin Gaye",
+          "album": "What's Going On",
+          "year": 1971,
+          "note": "Environmental protest as beautiful music. Marvin was decades ahead.",
+          "videoId": "efiDnHS3fzk"
+        },
+        {
+          "title": "The Revolution Will Not Be Televised",
+          "artist": "Gil Scott-Heron",
+          "album": "Pieces of a Man",
+          "year": 1971,
+          "note": "Spoken word over jazz-funk. Gil Scott-Heron invented a genre with this track.",
+          "videoId": "vwSRqaZGsPw"
+        },
+        {
+          "title": "Freddie's Dead",
+          "artist": "Curtis Mayfield",
+          "album": "Superfly",
+          "year": 1972,
+          "note": "A hit single about drug death. Only Curtis could make tragedy this catchy.",
+          "videoId": "esIQyaGEUFU"
+        },
+        {
+          "title": "War",
+          "artist": "Edwin Starr",
+          "album": "War & Peace",
+          "year": 1970,
+          "note": "Motown's most aggressive record. 'What is it good for? Absolutely nothing!'",
+          "videoId": "hZJRJpbGkG4"
+        },
+        {
+          "title": "What's Going On",
+          "artist": "Marvin Gaye",
+          "album": "What's Going On",
+          "year": 1971,
+          "note": "The title track and thesis statement. Those layered vocals are like a prayer circle.",
+          "videoId": "H-kA3UtBj4M"
+        }
       ]
     },
     {
@@ -126,16 +616,86 @@
       "description": "Album tracks and B-sides that deserve the spotlight.",
       "flow": "For the soul music fan who's heard the hits. These deeper selections reward close listening, moving from groove to introspection to joy.",
       "songs": [
-        { "title": "I Believe (When I Fall in Love)", "artist": "Stevie Wonder", "album": "Songs in the Key of Life", "year": 1976, "note": "Buried on the second disc of a double album, this is one of Stevie's most gorgeous ballads." },
-        { "title": "If This World Were Mine", "artist": "Marvin Gaye & Tammi Terrell", "album": "United", "year": 1967, "note": "A duet so intimate it feels like eavesdropping. Luther Vandross later made it his own." },
-        { "title": "Tell Mama", "artist": "Etta James", "album": "Tell Mama", "year": 1968, "note": "Etta at Muscle Shoals — raw power meets Southern groove. She commands every note." },
-        { "title": "I'd Rather Go Blind", "artist": "Etta James", "album": "Tell Mama", "year": 1968, "note": "Devastating blues ballad. Etta's voice breaks in all the right places." },
-        { "title": "Didn't I (Blow Your Mind This Time)", "artist": "The Delfonics", "album": "The Delfonics", "year": 1970, "note": "Thom Bell's lush production and William Hart's ethereal tenor. Philly soul before Philly soul." },
-        { "title": "La La Means I Love You", "artist": "The Delfonics", "album": "La La Means I Love You", "year": 1968, "note": "One of the sweetest melodies in soul. The strings swell perfectly." },
-        { "title": "Use Me", "artist": "Bill Withers", "album": "Still Bill", "year": 1972, "note": "Withers' groove is irresistible. That clavinet and his earthy voice are a perfect match." },
-        { "title": "Ain't No Sunshine", "artist": "Bill Withers", "album": "Just as I Am", "year": 1971, "note": "Twenty-six 'I know's in a row. Withers broke every rule and made a masterpiece." },
-        { "title": "Who Is He and What Is He to You", "artist": "Bill Withers", "album": "Still Bill", "year": 1972, "note": "Quiet menace — the gentlest confrontation song ever. The arrangement is sparse and devastating." },
-        { "title": "Lean on Me", "artist": "Bill Withers", "album": "Still Bill", "year": 1972, "note": "Gospel simplicity. Withers' voice and piano, then the community joins in. Universal and timeless." }
+        {
+          "title": "I Believe (When I Fall in Love)",
+          "artist": "Stevie Wonder",
+          "album": "Songs in the Key of Life",
+          "year": 1976,
+          "note": "Buried on the second disc of a double album, this is one of Stevie's most gorgeous ballads.",
+          "videoId": "VfDZNwJ3jVU"
+        },
+        {
+          "title": "If This World Were Mine",
+          "artist": "Marvin Gaye & Tammi Terrell",
+          "album": "United",
+          "year": 1967,
+          "note": "A duet so intimate it feels like eavesdropping. Luther Vandross later made it his own.",
+          "videoId": "RkFIkubuYns"
+        },
+        {
+          "title": "Tell Mama",
+          "artist": "Etta James",
+          "album": "Tell Mama",
+          "year": 1968,
+          "note": "Etta at Muscle Shoals — raw power meets Southern groove. She commands every note.",
+          "videoId": "k-ASWZkerPc"
+        },
+        {
+          "title": "I'd Rather Go Blind",
+          "artist": "Etta James",
+          "album": "Tell Mama",
+          "year": 1968,
+          "note": "Devastating blues ballad. Etta's voice breaks in all the right places.",
+          "videoId": "Bcus42ihkTI"
+        },
+        {
+          "title": "Didn't I (Blow Your Mind This Time)",
+          "artist": "The Delfonics",
+          "album": "The Delfonics",
+          "year": 1970,
+          "note": "Thom Bell's lush production and William Hart's ethereal tenor. Philly soul before Philly soul.",
+          "videoId": "gM6kZabHf4w"
+        },
+        {
+          "title": "La La Means I Love You",
+          "artist": "The Delfonics",
+          "album": "La La Means I Love You",
+          "year": 1968,
+          "note": "One of the sweetest melodies in soul. The strings swell perfectly.",
+          "videoId": "OIqAcijqWOg"
+        },
+        {
+          "title": "Use Me",
+          "artist": "Bill Withers",
+          "album": "Still Bill",
+          "year": 1972,
+          "note": "Withers' groove is irresistible. That clavinet and his earthy voice are a perfect match.",
+          "videoId": "LuzlbR5V_hc"
+        },
+        {
+          "title": "Ain't No Sunshine",
+          "artist": "Bill Withers",
+          "album": "Just as I Am",
+          "year": 1971,
+          "note": "Twenty-six 'I know's in a row. Withers broke every rule and made a masterpiece.",
+          "videoId": "Nuanwn3v-2I"
+        },
+        {
+          "title": "Who Is He and What Is He to You",
+          "artist": "Bill Withers",
+          "album": "Still Bill",
+          "year": 1972,
+          "note": "Quiet menace — the gentlest confrontation song ever. The arrangement is sparse and devastating.",
+          "videoId": "T4JtCCWB6Y4"
+        },
+        {
+          "title": "Lean on Me",
+          "artist": "Bill Withers",
+          "album": "Still Bill",
+          "year": 1972,
+          "note": "Gospel simplicity. Withers' voice and piano, then the community joins in. Universal and timeless.",
+          "videoId": "fOZ-MySzAac"
+        }
       ]
     },
     {
@@ -143,16 +703,86 @@
       "description": "Celebrating the unsung Motown house band.",
       "flow": "Every great Motown record was built on the Funk Brothers' foundation. This set highlights the musicianship behind the voices — listen for James Jamerson's bass.",
       "songs": [
-        { "title": "Bernadette", "artist": "Four Tops", "album": "Reach Out", "year": 1967, "note": "Jamerson's bass line is a melody unto itself. Levi Stubbs is desperate and magnificent above it." },
-        { "title": "I Was Made to Love Her", "artist": "Stevie Wonder", "album": "I Was Made to Love Her", "year": 1967, "note": "Young Stevie over a ferocious Funk Brothers groove. Jamerson and Benny Benjamin are on fire." },
-        { "title": "For Once in My Life", "artist": "Stevie Wonder", "album": "For Once in My Life", "year": 1968, "note": "The band cooks behind Stevie's optimism. Every instrument has its moment." },
-        { "title": "Papa Was a Rollin' Stone", "artist": "The Temptations", "album": "All Directions", "year": 1972, "note": "Seven minutes of psychedelic soul. The bass line and wah-wah guitar create a whole mood." },
-        { "title": "Cloud Nine", "artist": "The Temptations", "album": "Cloud Nine", "year": 1969, "note": "Norman Whitfield's psychedelic production pushes the Funk Brothers into new territory." },
-        { "title": "Ball of Confusion", "artist": "The Temptations", "album": "Greatest Hits II", "year": 1970, "note": "Social commentary over controlled chaos. The arrangement is dense and brilliant." },
-        { "title": "Heatwave", "artist": "Martha and the Vandellas", "album": "Heat Wave", "year": 1963, "note": "Holland-Dozier-Holland's songwriting over that driving beat. Pure kinetic energy." },
-        { "title": "Baby Love", "artist": "The Supremes", "album": "Where Did Our Love Go", "year": 1964, "note": "The simplicity is deceptive — listen to how many instruments weave together underneath." },
-        { "title": "Uptight (Everything's Alright)", "artist": "Stevie Wonder", "album": "Up-Tight", "year": 1966, "note": "The Funk Brothers at their tightest. That groove is a machine that never slips." },
-        { "title": "What Becomes of the Brokenhearted", "artist": "Jimmy Ruffin", "album": "Top Ten", "year": 1966, "note": "David Ruffin's brother with a song that matches anything his sibling recorded. Gorgeous arrangement." }
+        {
+          "title": "Bernadette",
+          "artist": "Four Tops",
+          "album": "Reach Out",
+          "year": 1967,
+          "note": "Jamerson's bass line is a melody unto itself. Levi Stubbs is desperate and magnificent above it.",
+          "videoId": "vQ4eRsEjIFY"
+        },
+        {
+          "title": "I Was Made to Love Her",
+          "artist": "Stevie Wonder",
+          "album": "I Was Made to Love Her",
+          "year": 1967,
+          "note": "Young Stevie over a ferocious Funk Brothers groove. Jamerson and Benny Benjamin are on fire.",
+          "videoId": "9pYux5-d1Es"
+        },
+        {
+          "title": "For Once in My Life",
+          "artist": "Stevie Wonder",
+          "album": "For Once in My Life",
+          "year": 1968,
+          "note": "The band cooks behind Stevie's optimism. Every instrument has its moment.",
+          "videoId": "l3qi3E40aWE"
+        },
+        {
+          "title": "Papa Was a Rollin' Stone",
+          "artist": "The Temptations",
+          "album": "All Directions",
+          "year": 1972,
+          "note": "Seven minutes of psychedelic soul. The bass line and wah-wah guitar create a whole mood.",
+          "videoId": "S5xAtsXb8Vs"
+        },
+        {
+          "title": "Cloud Nine",
+          "artist": "The Temptations",
+          "album": "Cloud Nine",
+          "year": 1969,
+          "note": "Norman Whitfield's psychedelic production pushes the Funk Brothers into new territory.",
+          "videoId": "koWQgwKjdRY"
+        },
+        {
+          "title": "Ball of Confusion",
+          "artist": "The Temptations",
+          "album": "Greatest Hits II",
+          "year": 1970,
+          "note": "Social commentary over controlled chaos. The arrangement is dense and brilliant.",
+          "videoId": "-9poCAuYT-s"
+        },
+        {
+          "title": "Heatwave",
+          "artist": "Martha and the Vandellas",
+          "album": "Heat Wave",
+          "year": 1963,
+          "note": "Holland-Dozier-Holland's songwriting over that driving beat. Pure kinetic energy.",
+          "videoId": "XE2fnYpwrng"
+        },
+        {
+          "title": "Baby Love",
+          "artist": "The Supremes",
+          "album": "Where Did Our Love Go",
+          "year": 1964,
+          "note": "The simplicity is deceptive — listen to how many instruments weave together underneath.",
+          "videoId": "9_y6nFjoVp4"
+        },
+        {
+          "title": "Uptight (Everything's Alright)",
+          "artist": "Stevie Wonder",
+          "album": "Up-Tight",
+          "year": 1966,
+          "note": "The Funk Brothers at their tightest. That groove is a machine that never slips.",
+          "videoId": null
+        },
+        {
+          "title": "What Becomes of the Brokenhearted",
+          "artist": "Jimmy Ruffin",
+          "album": "Top Ten",
+          "year": 1966,
+          "note": "David Ruffin's brother with a song that matches anything his sibling recorded. Gorgeous arrangement.",
+          "videoId": "cQywZYoGB1g"
+        }
       ]
     },
     {
@@ -160,16 +790,86 @@
       "description": "The Reverend Al Green — where soul meets the sacred.",
       "flow": "Green's voice and Willie Mitchell's production at Hi Records created a singular sound. This set lets that world envelop you, from desire to devotion.",
       "songs": [
-        { "title": "Let's Stay Together", "artist": "Al Green", "album": "Let's Stay Together", "year": 1972, "note": "The Hi Records house band is so tight it breathes as one. Al's voice sits on top like silk." },
-        { "title": "I'm Still in Love with You", "artist": "Al Green", "album": "I'm Still in Love with You", "year": 1972, "note": "Understated perfection. The guitar barely moves, Al barely raises his voice, and it's devastating." },
-        { "title": "Here I Am", "artist": "Al Green", "album": "I'm Still in Love with You", "year": 1972, "note": "Al surrenders completely. Willie Mitchell's strings are the only embrace he needs." },
-        { "title": "Call Me", "artist": "Al Green", "album": "Call Me", "year": 1973, "note": "The title track of his most underrated album. Vulnerable, yearning, gorgeous." },
-        { "title": "Take Me to the River", "artist": "Al Green", "album": "Al Green Explores Your Mind", "year": 1974, "note": "Baptism as metaphor for desire. Talking Heads covered it; Al's version is the gospel truth." },
-        { "title": "Sha-La-La (Make Me Happy)", "artist": "Al Green", "album": "Al Green Explores Your Mind", "year": 1974, "note": "Joyful and light. Al's falsetto dances over a gentle groove." },
-        { "title": "How Can You Mend a Broken Heart", "artist": "Al Green", "album": "Let's Stay Together", "year": 1972, "note": "The Bee Gees wrote it; Al transformed it into a soul masterpiece. The pain is real." },
-        { "title": "Simply Beautiful", "artist": "Al Green", "album": "I'm Still in Love with You", "year": 1972, "note": "A love letter set to the simplest possible arrangement. Al's voice does all the work." },
-        { "title": "Love and Happiness", "artist": "Al Green", "album": "I'm Still in Love with You", "year": 1972, "note": "That guitar riff is insistent and funky. The band builds and builds under Al's preaching." },
-        { "title": "Belle", "artist": "Al Green", "album": "Belle", "year": 1977, "note": "Al caught between sacred and secular love. The tension in his voice says everything." }
+        {
+          "title": "Let's Stay Together",
+          "artist": "Al Green",
+          "album": "Let's Stay Together",
+          "year": 1972,
+          "note": "The Hi Records house band is so tight it breathes as one. Al's voice sits on top like silk.",
+          "videoId": "XXx6RDzR6eM"
+        },
+        {
+          "title": "I'm Still in Love with You",
+          "artist": "Al Green",
+          "album": "I'm Still in Love with You",
+          "year": 1972,
+          "note": "Understated perfection. The guitar barely moves, Al barely raises his voice, and it's devastating.",
+          "videoId": "Tg_Guhd6fEY"
+        },
+        {
+          "title": "Here I Am",
+          "artist": "Al Green",
+          "album": "I'm Still in Love with You",
+          "year": 1972,
+          "note": "Al surrenders completely. Willie Mitchell's strings are the only embrace he needs.",
+          "videoId": "BYuuWAGSdac"
+        },
+        {
+          "title": "Call Me",
+          "artist": "Al Green",
+          "album": "Call Me",
+          "year": 1973,
+          "note": "The title track of his most underrated album. Vulnerable, yearning, gorgeous.",
+          "videoId": "7vPYMqEjWOo"
+        },
+        {
+          "title": "Take Me to the River",
+          "artist": "Al Green",
+          "album": "Al Green Explores Your Mind",
+          "year": 1974,
+          "note": "Baptism as metaphor for desire. Talking Heads covered it; Al's version is the gospel truth.",
+          "videoId": null
+        },
+        {
+          "title": "Sha-La-La (Make Me Happy)",
+          "artist": "Al Green",
+          "album": "Al Green Explores Your Mind",
+          "year": 1974,
+          "note": "Joyful and light. Al's falsetto dances over a gentle groove.",
+          "videoId": null
+        },
+        {
+          "title": "How Can You Mend a Broken Heart",
+          "artist": "Al Green",
+          "album": "Let's Stay Together",
+          "year": 1972,
+          "note": "The Bee Gees wrote it; Al transformed it into a soul masterpiece. The pain is real.",
+          "videoId": null
+        },
+        {
+          "title": "Simply Beautiful",
+          "artist": "Al Green",
+          "album": "I'm Still in Love with You",
+          "year": 1972,
+          "note": "A love letter set to the simplest possible arrangement. Al's voice does all the work.",
+          "videoId": "tw3e00E016k"
+        },
+        {
+          "title": "Love and Happiness",
+          "artist": "Al Green",
+          "album": "I'm Still in Love with You",
+          "year": 1972,
+          "note": "That guitar riff is insistent and funky. The band builds and builds under Al's preaching.",
+          "videoId": "cPkXeWww0U8"
+        },
+        {
+          "title": "Belle",
+          "artist": "Al Green",
+          "album": "Belle",
+          "year": 1977,
+          "note": "Al caught between sacred and secular love. The tension in his voice says everything.",
+          "videoId": "lVNxVk3wzCo"
+        }
       ]
     }
   ]

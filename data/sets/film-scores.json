@@ -882,84 +882,96 @@
           "artist": "Monty Norman",
           "album": "Dr. No OST",
           "year": 1962,
-          "note": "The riff that started it all. John Barry's arrangement of Monty Norman's theme defined cool for generations."
+          "note": "The riff that started it all. John Barry's arrangement of Monty Norman's theme defined cool for generations.",
+          "videoId": "2G94imXdANc"
         },
         {
           "title": "Goldfinger",
           "artist": "Shirley Bassey",
           "album": "Goldfinger OST",
           "year": 1964,
-          "note": "Bassey's powerhouse vocal set the template for every Bond theme that followed."
+          "note": "Bassey's powerhouse vocal set the template for every Bond theme that followed.",
+          "videoId": "EnseiOJ2jGQ"
         },
         {
           "title": "Thunderball",
           "artist": "Tom Jones",
           "album": "Thunderball OST",
           "year": 1965,
-          "note": "Tom Jones reportedly fainted hitting the final note. Worth it."
+          "note": "Tom Jones reportedly fainted hitting the final note. Worth it.",
+          "videoId": "F7SWNnGECjU"
         },
         {
           "title": "You Only Live Twice",
           "artist": "Nancy Sinatra",
           "album": "You Only Live Twice OST",
           "year": 1967,
-          "note": "Dreamy, lush, and haunting. John Barry's arrangement is peak 60s exotica."
+          "note": "Dreamy, lush, and haunting. John Barry's arrangement is peak 60s exotica.",
+          "videoId": "Z6D6ObD9cMY"
         },
         {
           "title": "Nobody Does It Better",
           "artist": "Carly Simon",
           "album": "The Spy Who Loved Me OST",
           "year": 1977,
-          "note": "Marvin Hamlisch wrote it, Carly Simon made it timeless. The best Bond ballad."
+          "note": "Marvin Hamlisch wrote it, Carly Simon made it timeless. The best Bond ballad.",
+          "videoId": "SaV-6qerkqI"
         },
         {
           "title": "Live and Let Die",
           "artist": "Paul McCartney & Wings",
           "album": "Live and Let Die OST",
           "year": 1973,
-          "note": "McCartney brought rock to Bond. The explosive middle section is pure adrenaline."
+          "note": "McCartney brought rock to Bond. The explosive middle section is pure adrenaline.",
+          "videoId": "PRv6GvDRx9k"
         },
         {
           "title": "A View to a Kill",
           "artist": "Duran Duran",
           "album": "A View to a Kill OST",
           "year": 1985,
-          "note": "The only Bond theme to hit #1 on the Billboard Hot 100."
+          "note": "The only Bond theme to hit #1 on the Billboard Hot 100.",
+          "videoId": "Fp4CR2HcHLQ"
         },
         {
           "title": "The Living Daylights",
           "artist": "a-ha",
           "album": "The Living Daylights OST",
           "year": 1987,
-          "note": "Norwegian synth-pop meets Bond. Morten Harket's voice soars over John Barry's last Bond score."
+          "note": "Norwegian synth-pop meets Bond. Morten Harket's voice soars over John Barry's last Bond score.",
+          "videoId": "hR2OwmariWk"
         },
         {
           "title": "GoldenEye",
           "artist": "Tina Turner",
           "album": "GoldenEye OST",
           "year": 1995,
-          "note": "Turner channels Bassey's power for the Brosnan era. Written by Bono and The Edge."
+          "note": "Turner channels Bassey's power for the Brosnan era. Written by Bono and The Edge.",
+          "videoId": "4hGQ97tCTOs"
         },
         {
           "title": "Skyfall",
           "artist": "Adele",
           "album": "Skyfall OST",
           "year": 2012,
-          "note": "Oscar-winning. Adele and Paul Epworth channeled classic Bond grandeur for a modern era."
+          "note": "Oscar-winning. Adele and Paul Epworth channeled classic Bond grandeur for a modern era.",
+          "videoId": "DeumyOzKqgI"
         },
         {
           "title": "Writing's on the Wall",
           "artist": "Sam Smith",
           "album": "Spectre OST",
           "year": 2015,
-          "note": "Another Oscar. Smith's falsetto divides opinion, but the orchestration is gorgeous."
+          "note": "Another Oscar. Smith's falsetto divides opinion, but the orchestration is gorgeous.",
+          "videoId": "8jzDnsjYv9A"
         },
         {
           "title": "No Time to Die",
           "artist": "Billie Eilish",
           "album": "No Time to Die OST",
           "year": 2020,
-          "note": "Eilish and Finneas wrote it in a hotel room. The youngest Bond theme artist, and one of the best."
+          "note": "Eilish and Finneas wrote it in a hotel room. The youngest Bond theme artist, and one of the best.",
+          "videoId": "BboMpayJomw"
         }
       ]
     }

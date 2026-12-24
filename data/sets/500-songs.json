@@ -28,7 +28,8 @@
           "artist": "Bob Wills and his Texas Playboys",
           "note": "From \"A History of Rock Music in 500 Songs\" by Andrew Hickey — https://500songs.com/podcast/ida-red-by-bob-wills-and-his-texas-playboys/",
           "album": "",
-          "year": 0
+          "year": 0,
+          "videoId": null
         },
         {
           "title": "Choo Choo ChBoogie",
@@ -178,7 +179,8 @@
           "artist": "Johnny Ace",
           "album": "",
           "year": 0,
-          "note": "From \"A History of Rock Music in 500 Songs\" by Andrew Hickey — https://500songs.com/podcast/episode-23-pledging-my-love-by-johnny-ace/"
+          "note": "From \"A History of Rock Music in 500 Songs\" by Andrew Hickey — https://500songs.com/podcast/episode-23-pledging-my-love-by-johnny-ace/",
+          "videoId": null
         },
         {
           "title": "Ko Ko Mo",
@@ -1348,7 +1350,8 @@
           "artist": "the Small Faces",
           "album": "",
           "year": 0,
-          "note": "From \"A History of Rock Music in 500 Songs\" by Andrew Hickey — https://500songs.com/podcast/episode-159-itchycoo-park-by-the-small-faces/"
+          "note": "From \"A History of Rock Music in 500 Songs\" by Andrew Hickey — https://500songs.com/podcast/episode-159-itchycoo-park-by-the-small-faces/",
+          "videoId": null
         },
         {
           "title": "Flowers in the Rain",

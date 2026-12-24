@@ -84,7 +84,8 @@
           "artist": "Muddy Waters",
           "album": "Single",
           "year": 1954,
-          "note": "Willie Dixon's songwriting meets Muddy's swagger. The stop-time riff became a blues standard."
+          "note": "Willie Dixon's songwriting meets Muddy's swagger. The stop-time riff became a blues standard.",
+          "videoId": null
         }
       ]
     },
@@ -146,7 +147,8 @@
           "artist": "Muddy Waters",
           "album": "Single",
           "year": 1954,
-          "note": "Willie Dixon wrote the template for blues bravado. Muddy delivers it with absolute authority."
+          "note": "Willie Dixon wrote the template for blues bravado. Muddy delivers it with absolute authority.",
+          "videoId": null
         },
         {
           "title": "Messin' with the Kid",
@@ -849,7 +851,8 @@
           "artist": "Muddy Waters",
           "album": "Hard Again",
           "year": 1977,
-          "note": "James Cotton plays harp. The whole Hard Again album is a late-career masterpiece."
+          "note": "James Cotton plays harp. The whole Hard Again album is a late-career masterpiece.",
+          "videoId": null
         },
         {
           "title": "Red Rooster",
@@ -864,7 +867,8 @@
           "artist": "John Lee Hooker",
           "album": "Burnin'",
           "year": 1962,
-          "note": "Hooker's one-man-band approach — stomping foot, droning guitar, and that voice from the deep."
+          "note": "Hooker's one-man-band approach — stomping foot, droning guitar, and that voice from the deep.",
+          "videoId": null
         }
       ]
     }

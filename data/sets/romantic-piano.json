@@ -7,16 +7,86 @@
       "description": "Frédéric Chopin's night music — intimate, melancholy, and impossibly beautiful.",
       "flow": "The nocturnes are Chopin at his most confessional. Each one is a private conversation between the pianist and the silence around them.",
       "songs": [
-        { "title": "Nocturne in E-flat Major, Op. 9 No. 2", "artist": "Chopin (Arthur Rubinstein)", "album": "Chopin: Nocturnes", "year": 1965, "note": "The most famous nocturne. Rubinstein's phrasing breathes naturally — no rubato excess, just singing tone." },
-        { "title": "Nocturne in C-sharp Minor, Op. posth.", "artist": "Chopin (Maurizio Pollini)", "album": "Chopin: Nocturnes", "year": 2005, "note": "Posthumously published, featured in The Pianist. Pollini keeps it spare — the melody does all the work." },
-        { "title": "Ballade No. 1 in G Minor, Op. 23", "artist": "Chopin (Krystian Zimerman)", "album": "Chopin: Ballades", "year": 1988, "note": "Chopin's most dramatic storytelling. Zimerman's performance builds from whisper to storm." },
-        { "title": "Waltz in C-sharp Minor, Op. 64 No. 2", "artist": "Chopin (Dinu Lipatti)", "album": "The Last Recital", "year": 1950, "note": "Lipatti's final concert, already dying. The waltz is bittersweet — he knew and played accordingly." },
-        { "title": "Prelude in E Minor, Op. 28 No. 4", "artist": "Chopin (Martha Argerich)", "album": "Chopin: Preludes", "year": 1977, "note": "Twenty-five chords, one melody. The simplicity is devastating. Argerich lets it breathe." },
-        { "title": "Nocturne in D-flat Major, Op. 27 No. 2", "artist": "Chopin (Claudio Arrau)", "album": "Chopin: Nocturnes", "year": 1978, "note": "Arrau's expansive rubato turns this into a meditation on time itself." },
-        { "title": "Étude in E Major, Op. 10 No. 3 (Tristesse)", "artist": "Chopin (Vladimir Horowitz)", "album": "Horowitz Plays Chopin", "year": 1972, "note": "The 'Tristesse' étude. Horowitz's singing tone makes the piano sound like a human voice." },
-        { "title": "Polonaise in A-flat Major, Op. 53 (Heroic)", "artist": "Chopin (Maurizio Pollini)", "album": "Chopin: Polonaises", "year": 1976, "note": "Chopin's most triumphant moment. Pollini's power is controlled and overwhelming." },
-        { "title": "Nocturne in F Minor, Op. 55 No. 1", "artist": "Chopin (Nelson Freire)", "album": "Chopin: Nocturnes", "year": 2002, "note": "Freire's warmth suits the late nocturnes perfectly. The middle section builds to real anguish." },
-        { "title": "Fantaisie-Impromptu in C-sharp Minor, Op. 66", "artist": "Chopin (Lang Lang)", "album": "Chopin Album", "year": 2010, "note": "The piece every pianist learns. Lang Lang's technique is dazzling — the right hand flies." }
+        {
+          "title": "Nocturne in E-flat Major, Op. 9 No. 2",
+          "artist": "Chopin (Arthur Rubinstein)",
+          "album": "Chopin: Nocturnes",
+          "year": 1965,
+          "note": "The most famous nocturne. Rubinstein's phrasing breathes naturally — no rubato excess, just singing tone.",
+          "videoId": "Nu48Z45ibxQ"
+        },
+        {
+          "title": "Nocturne in C-sharp Minor, Op. posth.",
+          "artist": "Chopin (Maurizio Pollini)",
+          "album": "Chopin: Nocturnes",
+          "year": 2005,
+          "note": "Posthumously published, featured in The Pianist. Pollini keeps it spare — the melody does all the work.",
+          "videoId": "c5sIkzMNU64"
+        },
+        {
+          "title": "Ballade No. 1 in G Minor, Op. 23",
+          "artist": "Chopin (Krystian Zimerman)",
+          "album": "Chopin: Ballades",
+          "year": 1988,
+          "note": "Chopin's most dramatic storytelling. Zimerman's performance builds from whisper to storm.",
+          "videoId": "BSFNl4roGlI"
+        },
+        {
+          "title": "Waltz in C-sharp Minor, Op. 64 No. 2",
+          "artist": "Chopin (Dinu Lipatti)",
+          "album": "The Last Recital",
+          "year": 1950,
+          "note": "Lipatti's final concert, already dying. The waltz is bittersweet — he knew and played accordingly.",
+          "videoId": "CK6lVqclnJs"
+        },
+        {
+          "title": "Prelude in E Minor, Op. 28 No. 4",
+          "artist": "Chopin (Martha Argerich)",
+          "album": "Chopin: Preludes",
+          "year": 1977,
+          "note": "Twenty-five chords, one melody. The simplicity is devastating. Argerich lets it breathe.",
+          "videoId": "Tovh6JjaQ1A"
+        },
+        {
+          "title": "Nocturne in D-flat Major, Op. 27 No. 2",
+          "artist": "Chopin (Claudio Arrau)",
+          "album": "Chopin: Nocturnes",
+          "year": 1978,
+          "note": "Arrau's expansive rubato turns this into a meditation on time itself.",
+          "videoId": "bm8476lzXg0"
+        },
+        {
+          "title": "Étude in E Major, Op. 10 No. 3 (Tristesse)",
+          "artist": "Chopin (Vladimir Horowitz)",
+          "album": "Horowitz Plays Chopin",
+          "year": 1972,
+          "note": "The 'Tristesse' étude. Horowitz's singing tone makes the piano sound like a human voice.",
+          "videoId": "cdDzkiYTfTw"
+        },
+        {
+          "title": "Polonaise in A-flat Major, Op. 53 (Heroic)",
+          "artist": "Chopin (Maurizio Pollini)",
+          "album": "Chopin: Polonaises",
+          "year": 1976,
+          "note": "Chopin's most triumphant moment. Pollini's power is controlled and overwhelming.",
+          "videoId": "g1merC1LjAE"
+        },
+        {
+          "title": "Nocturne in F Minor, Op. 55 No. 1",
+          "artist": "Chopin (Nelson Freire)",
+          "album": "Chopin: Nocturnes",
+          "year": 2002,
+          "note": "Freire's warmth suits the late nocturnes perfectly. The middle section builds to real anguish.",
+          "videoId": "XCadSSm7fRw"
+        },
+        {
+          "title": "Fantaisie-Impromptu in C-sharp Minor, Op. 66",
+          "artist": "Chopin (Lang Lang)",
+          "album": "Chopin Album",
+          "year": 2010,
+          "note": "The piece every pianist learns. Lang Lang's technique is dazzling — the right hand flies.",
+          "videoId": "ih1GydTN6gQ"
+        }
       ]
     },
     {
@@ -24,16 +94,86 @@
       "description": "Claude Debussy's piano — color, light, and water rendered in sound.",
       "flow": "Debussy broke every rule of harmony and created a new language. These pieces shimmer and dissolve like reflections on water.",
       "songs": [
-        { "title": "Clair de Lune", "artist": "Debussy (Arturo Benedetti Michelangeli)", "album": "Debussy: Images, Suite bergamasque", "year": 1971, "note": "Michelangeli's crystalline tone turns moonlight into sound. The most perfect recording of the most perfect piece." },
-        { "title": "Rêverie", "artist": "Debussy (Alexis Weissenberg)", "album": "Debussy: Piano Works", "year": 1985, "note": "Debussy dismissed it as immature. Audiences disagreed — the dreamy melody is irresistible." },
-        { "title": "Arabesque No. 1", "artist": "Debussy (Jean-Yves Thibaudet)", "album": "Debussy: Piano Works", "year": 1995, "note": "Flowing arpeggios that trace patterns in the air. Thibaudet's touch is light as mist." },
-        { "title": "La fille aux cheveux de lin", "artist": "Debussy (Walter Gieseking)", "album": "Debussy: Préludes", "year": 1954, "note": "The girl with the flaxen hair. Gieseking's mono recording is still the definitive interpretation." },
-        { "title": "Reflets dans l'eau", "artist": "Debussy (Arturo Benedetti Michelangeli)", "album": "Debussy: Images", "year": 1971, "note": "Reflections in water. Michelangeli's pedaling creates actual liquid sound from a wooden instrument." },
-        { "title": "Prélude à l'après-midi d'un faune", "artist": "Debussy (transcr. Leonard Borwick)", "album": "Various", "year": 1910, "note": "Originally orchestral, but piano transcriptions capture the languid afternoon heat." },
-        { "title": "Doctor Gradus ad Parnassum", "artist": "Debussy (Aldo Ciccolini)", "album": "Debussy: Children's Corner", "year": 1991, "note": "From Children's Corner — a child practicing scales, but through Debussy's harmonic prism." },
-        { "title": "Golliwog's Cakewalk", "artist": "Debussy (Aldo Ciccolini)", "album": "Debussy: Children's Corner", "year": 1991, "note": "Ragtime meets French impressionism. Debussy quotes Wagner and winks." },
-        { "title": "Des pas sur la neige", "artist": "Debussy (Krystian Zimerman)", "album": "Debussy: Préludes", "year": 1994, "note": "Footsteps in the snow. Zimerman's desolate performance is winter distilled." },
-        { "title": "La Cathédrale engloutie", "artist": "Debussy (Walter Gieseking)", "album": "Debussy: Préludes", "year": 1954, "note": "The sunken cathedral rises from the ocean. Gieseking builds from silence to overwhelming grandeur." }
+        {
+          "title": "Clair de Lune",
+          "artist": "Debussy (Arturo Benedetti Michelangeli)",
+          "album": "Debussy: Images, Suite bergamasque",
+          "year": 1971,
+          "note": "Michelangeli's crystalline tone turns moonlight into sound. The most perfect recording of the most perfect piece.",
+          "videoId": "2eSQWansMOU"
+        },
+        {
+          "title": "Rêverie",
+          "artist": "Debussy (Alexis Weissenberg)",
+          "album": "Debussy: Piano Works",
+          "year": 1985,
+          "note": "Debussy dismissed it as immature. Audiences disagreed — the dreamy melody is irresistible.",
+          "videoId": "NKlcUvdCFZU"
+        },
+        {
+          "title": "Arabesque No. 1",
+          "artist": "Debussy (Jean-Yves Thibaudet)",
+          "album": "Debussy: Piano Works",
+          "year": 1995,
+          "note": "Flowing arpeggios that trace patterns in the air. Thibaudet's touch is light as mist.",
+          "videoId": "j15rS_Rf7_4"
+        },
+        {
+          "title": "La fille aux cheveux de lin",
+          "artist": "Debussy (Walter Gieseking)",
+          "album": "Debussy: Préludes",
+          "year": 1954,
+          "note": "The girl with the flaxen hair. Gieseking's mono recording is still the definitive interpretation.",
+          "videoId": "cmYYcp-whg8"
+        },
+        {
+          "title": "Reflets dans l'eau",
+          "artist": "Debussy (Arturo Benedetti Michelangeli)",
+          "album": "Debussy: Images",
+          "year": 1971,
+          "note": "Reflections in water. Michelangeli's pedaling creates actual liquid sound from a wooden instrument.",
+          "videoId": "LLbpQl1cCl8"
+        },
+        {
+          "title": "Prélude à l'après-midi d'un faune",
+          "artist": "Debussy (transcr. Leonard Borwick)",
+          "album": "Various",
+          "year": 1910,
+          "note": "Originally orchestral, but piano transcriptions capture the languid afternoon heat.",
+          "videoId": "HgHgCVUSLEw"
+        },
+        {
+          "title": "Doctor Gradus ad Parnassum",
+          "artist": "Debussy (Aldo Ciccolini)",
+          "album": "Debussy: Children's Corner",
+          "year": 1991,
+          "note": "From Children's Corner — a child practicing scales, but through Debussy's harmonic prism.",
+          "videoId": "r38pyf3vmXw"
+        },
+        {
+          "title": "Golliwog's Cakewalk",
+          "artist": "Debussy (Aldo Ciccolini)",
+          "album": "Debussy: Children's Corner",
+          "year": 1991,
+          "note": "Ragtime meets French impressionism. Debussy quotes Wagner and winks.",
+          "videoId": "wg41IVG2a70"
+        },
+        {
+          "title": "Des pas sur la neige",
+          "artist": "Debussy (Krystian Zimerman)",
+          "album": "Debussy: Préludes",
+          "year": 1994,
+          "note": "Footsteps in the snow. Zimerman's desolate performance is winter distilled.",
+          "videoId": "mBSOqjurm2Q"
+        },
+        {
+          "title": "La Cathédrale engloutie",
+          "artist": "Debussy (Walter Gieseking)",
+          "album": "Debussy: Préludes",
+          "year": 1954,
+          "note": "The sunken cathedral rises from the ocean. Gieseking builds from silence to overwhelming grandeur.",
+          "videoId": "Z30DIgDNRrU"
+        }
       ]
     },
     {
@@ -41,16 +181,86 @@
       "description": "Beethoven's final piano works — when he could no longer hear, he heard everything.",
       "flow": "The late Beethoven is music from beyond. Deaf and isolated, he composed works of devastating beauty that still challenge performers.",
       "songs": [
-        { "title": "Moonlight Sonata, 1st Movement", "artist": "Beethoven (Wilhelm Kempff)", "album": "Beethoven: Piano Sonatas", "year": 1965, "note": "Kempff's reading is slower and sadder than most. The broken triads fall like tears." },
-        { "title": "Pathétique Sonata, 2nd Movement", "artist": "Beethoven (Daniel Barenboim)", "album": "Beethoven: Piano Sonatas", "year": 1984, "note": "The slow movement is one of the most beautiful melodies Beethoven wrote. Barenboim sings it." },
-        { "title": "Piano Sonata No. 32, 2nd Movement", "artist": "Beethoven (Maurizio Pollini)", "album": "Beethoven: Late Sonatas", "year": 1977, "note": "Beethoven's last sonata movement. The proto-jazz rhythms and transcendent calm are music's strangest miracle." },
-        { "title": "Piano Sonata No. 30, 1st Movement", "artist": "Beethoven (Alfred Brendel)", "album": "Beethoven: Piano Sonatas", "year": 1995, "note": "Brendel's Late Beethoven has a conversational quality — like overhearing someone think." },
-        { "title": "Piano Sonata No. 31, 3rd Movement", "artist": "Beethoven (Igor Levit)", "album": "Beethoven: Late Piano Sonatas", "year": 2013, "note": "The fugue emerges from a lament. Levit's young hands play with the wisdom of centuries." },
-        { "title": "Emperor Concerto, 2nd Movement", "artist": "Beethoven (Murray Perahia)", "album": "Beethoven: Piano Concertos", "year": 1986, "note": "The adagio — hushed and hymn-like. Perahia floats above the orchestra." },
-        { "title": "Für Elise", "artist": "Beethoven (Wilhelm Kempff)", "album": "Beethoven: Bagatelles", "year": 1965, "note": "Everyone knows it. Few hear past the opening. Kempff reveals the depths in this tiny piece." },
-        { "title": "Piano Concerto No. 4, 2nd Movement", "artist": "Beethoven (Martha Argerich)", "album": "Beethoven: Piano Concerto No. 4", "year": 2004, "note": "Orpheus and the Furies. The piano whispers and the orchestra rages. Argerich is fearless." },
-        { "title": "Diabelli Variations, Theme", "artist": "Beethoven (Piotr Anderszewski)", "album": "Beethoven: Diabelli Variations", "year": 2000, "note": "33 variations on a waltz. Beethoven turns a trivial theme into a universe." },
-        { "title": "Bagatelle in A Minor, WoO 59", "artist": "Beethoven (Claudio Arrau)", "album": "Beethoven: Bagatelles", "year": 1986, "note": "Another recording of Für Elise — Arrau's reading has more weight and darkness than Kempff's." }
+        {
+          "title": "Moonlight Sonata, 1st Movement",
+          "artist": "Beethoven (Wilhelm Kempff)",
+          "album": "Beethoven: Piano Sonatas",
+          "year": 1965,
+          "note": "Kempff's reading is slower and sadder than most. The broken triads fall like tears.",
+          "videoId": "RbLqW7A3nks"
+        },
+        {
+          "title": "Pathétique Sonata, 2nd Movement",
+          "artist": "Beethoven (Daniel Barenboim)",
+          "album": "Beethoven: Piano Sonatas",
+          "year": 1984,
+          "note": "The slow movement is one of the most beautiful melodies Beethoven wrote. Barenboim sings it.",
+          "videoId": "vGq3-Fi_zQY"
+        },
+        {
+          "title": "Piano Sonata No. 32, 2nd Movement",
+          "artist": "Beethoven (Maurizio Pollini)",
+          "album": "Beethoven: Late Sonatas",
+          "year": 1977,
+          "note": "Beethoven's last sonata movement. The proto-jazz rhythms and transcendent calm are music's strangest miracle.",
+          "videoId": "r210E7bHB08"
+        },
+        {
+          "title": "Piano Sonata No. 30, 1st Movement",
+          "artist": "Beethoven (Alfred Brendel)",
+          "album": "Beethoven: Piano Sonatas",
+          "year": 1995,
+          "note": "Brendel's Late Beethoven has a conversational quality — like overhearing someone think.",
+          "videoId": "-TEGIkz85WE"
+        },
+        {
+          "title": "Piano Sonata No. 31, 3rd Movement",
+          "artist": "Beethoven (Igor Levit)",
+          "album": "Beethoven: Late Piano Sonatas",
+          "year": 2013,
+          "note": "The fugue emerges from a lament. Levit's young hands play with the wisdom of centuries.",
+          "videoId": "6rYm7NTv-kU"
+        },
+        {
+          "title": "Emperor Concerto, 2nd Movement",
+          "artist": "Beethoven (Murray Perahia)",
+          "album": "Beethoven: Piano Concertos",
+          "year": 1986,
+          "note": "The adagio — hushed and hymn-like. Perahia floats above the orchestra.",
+          "videoId": "175PLju79fM"
+        },
+        {
+          "title": "Für Elise",
+          "artist": "Beethoven (Wilhelm Kempff)",
+          "album": "Beethoven: Bagatelles",
+          "year": 1965,
+          "note": "Everyone knows it. Few hear past the opening. Kempff reveals the depths in this tiny piece.",
+          "videoId": "J3oCumjhF2k"
+        },
+        {
+          "title": "Piano Concerto No. 4, 2nd Movement",
+          "artist": "Beethoven (Martha Argerich)",
+          "album": "Beethoven: Piano Concerto No. 4",
+          "year": 2004,
+          "note": "Orpheus and the Furies. The piano whispers and the orchestra rages. Argerich is fearless.",
+          "videoId": "k0RaHMJvwnk"
+        },
+        {
+          "title": "Diabelli Variations, Theme",
+          "artist": "Beethoven (Piotr Anderszewski)",
+          "album": "Beethoven: Diabelli Variations",
+          "year": 2000,
+          "note": "33 variations on a waltz. Beethoven turns a trivial theme into a universe.",
+          "videoId": "8-hEc2yqv7g"
+        },
+        {
+          "title": "Bagatelle in A Minor, WoO 59",
+          "artist": "Beethoven (Claudio Arrau)",
+          "album": "Beethoven: Bagatelles",
+          "year": 1986,
+          "note": "Another recording of Für Elise — Arrau's reading has more weight and darkness than Kempff's.",
+          "videoId": "QWDUbcyQR0s"
+        }
       ]
     },
     {
@@ -58,16 +268,86 @@
       "description": "Franz Liszt — the first rock star, the greatest pianist who ever lived.",
       "flow": "Liszt played with a passion that made audiences faint. His music demands everything a pianist has — and then asks for more.",
       "songs": [
-        { "title": "Liebestraum No. 3", "artist": "Liszt (Claudio Arrau)", "album": "Liszt: Piano Works", "year": 1970, "note": "Dream of Love. Arrau's Chilean warmth brings out the ache beneath the sweetness." },
-        { "title": "Hungarian Rhapsody No. 2", "artist": "Liszt (György Cziffra)", "album": "Liszt: Hungarian Rhapsodies", "year": 1957, "note": "Cziffra's pyrotechnics are legendary. His Hungarian blood ignites Liszt's showpiece." },
-        { "title": "Consolation No. 3", "artist": "Liszt (Lazar Berman)", "album": "Liszt: Piano Works", "year": 1976, "note": "Liszt's gentle side. Berman's touch is as light as the title promises." },
-        { "title": "La Campanella", "artist": "Liszt (Evgeny Kissin)", "album": "Chopin & Liszt", "year": 1998, "note": "The little bell. Kissin's accuracy at speed is superhuman." },
-        { "title": "Sonata in B Minor", "artist": "Liszt (Krystian Zimerman)", "album": "Liszt: Piano Sonata", "year": 1991, "note": "One movement, thirty minutes, every human emotion. Zimerman's architecture is flawless." },
-        { "title": "Un Sospiro", "artist": "Liszt (Jorge Bolet)", "album": "Liszt: Piano Works", "year": 1985, "note": "A sigh. Bolet's hand-crossings make the melody float above waves of arpeggios." },
-        { "title": "Mephisto Waltz No. 1", "artist": "Liszt (Vladimir Horowitz)", "album": "Horowitz Encores", "year": 1971, "note": "The devil dances. Horowitz's demonic energy is perfectly suited to this satanic waltz." },
-        { "title": "Années de pèlerinage: Vallée d'Obermann", "artist": "Liszt (Lazar Berman)", "album": "Liszt: Années de pèlerinage", "year": 1977, "note": "Existential crisis set to piano. Berman's Russian soul matches Liszt's Swiss despair." },
-        { "title": "Transcendental Étude No. 4 (Mazeppa)", "artist": "Liszt (Boris Berezovsky)", "album": "Liszt: Transcendental Études", "year": 2005, "note": "Named after the Cossack leader tied to a wild horse. The étude gallops with similar fury." },
-        { "title": "Nuages Gris", "artist": "Liszt (Alfred Brendel)", "album": "Liszt: Late Piano Works", "year": 1991, "note": "Late Liszt — gray clouds. Brendel reveals the proto-impressionist who anticipated Debussy by thirty years." }
+        {
+          "title": "Liebestraum No. 3",
+          "artist": "Liszt (Claudio Arrau)",
+          "album": "Liszt: Piano Works",
+          "year": 1970,
+          "note": "Dream of Love. Arrau's Chilean warmth brings out the ache beneath the sweetness.",
+          "videoId": "mVnBZTwXwwM"
+        },
+        {
+          "title": "Hungarian Rhapsody No. 2",
+          "artist": "Liszt (György Cziffra)",
+          "album": "Liszt: Hungarian Rhapsodies",
+          "year": 1957,
+          "note": "Cziffra's pyrotechnics are legendary. His Hungarian blood ignites Liszt's showpiece.",
+          "videoId": "fnChH3cFPnY"
+        },
+        {
+          "title": "Consolation No. 3",
+          "artist": "Liszt (Lazar Berman)",
+          "album": "Liszt: Piano Works",
+          "year": 1976,
+          "note": "Liszt's gentle side. Berman's touch is as light as the title promises.",
+          "videoId": "JXQNj_2sljo"
+        },
+        {
+          "title": "La Campanella",
+          "artist": "Liszt (Evgeny Kissin)",
+          "album": "Chopin & Liszt",
+          "year": 1998,
+          "note": "The little bell. Kissin's accuracy at speed is superhuman.",
+          "videoId": "0FbQZCsYXVg"
+        },
+        {
+          "title": "Sonata in B Minor",
+          "artist": "Liszt (Krystian Zimerman)",
+          "album": "Liszt: Piano Sonata",
+          "year": 1991,
+          "note": "One movement, thirty minutes, every human emotion. Zimerman's architecture is flawless.",
+          "videoId": "GfgBORsUhW4"
+        },
+        {
+          "title": "Un Sospiro",
+          "artist": "Liszt (Jorge Bolet)",
+          "album": "Liszt: Piano Works",
+          "year": 1985,
+          "note": "A sigh. Bolet's hand-crossings make the melody float above waves of arpeggios.",
+          "videoId": "G4aTN84BfB0"
+        },
+        {
+          "title": "Mephisto Waltz No. 1",
+          "artist": "Liszt (Vladimir Horowitz)",
+          "album": "Horowitz Encores",
+          "year": 1971,
+          "note": "The devil dances. Horowitz's demonic energy is perfectly suited to this satanic waltz.",
+          "videoId": "Um1OmSQi_P4"
+        },
+        {
+          "title": "Années de pèlerinage: Vallée d'Obermann",
+          "artist": "Liszt (Lazar Berman)",
+          "album": "Liszt: Années de pèlerinage",
+          "year": 1977,
+          "note": "Existential crisis set to piano. Berman's Russian soul matches Liszt's Swiss despair.",
+          "videoId": "2mmNP75PaAY"
+        },
+        {
+          "title": "Transcendental Étude No. 4 (Mazeppa)",
+          "artist": "Liszt (Boris Berezovsky)",
+          "album": "Liszt: Transcendental Études",
+          "year": 2005,
+          "note": "Named after the Cossack leader tied to a wild horse. The étude gallops with similar fury.",
+          "videoId": "bERHoak63FA"
+        },
+        {
+          "title": "Nuages Gris",
+          "artist": "Liszt (Alfred Brendel)",
+          "album": "Liszt: Late Piano Works",
+          "year": 1991,
+          "note": "Late Liszt — gray clouds. Brendel reveals the proto-impressionist who anticipated Debussy by thirty years.",
+          "videoId": "LICZuL6fmqE"
+        }
       ]
     },
     {
@@ -75,16 +355,86 @@
       "description": "Erik Satie — the eccentric who invented ambient music a century early.",
       "flow": "Satie called his music 'furniture music' — something to exist alongside life, not demand attention. His simplicity is radical.",
       "songs": [
-        { "title": "Gymnopédie No. 1", "artist": "Satie (Pascal Rogé)", "album": "Satie: Piano Works", "year": 1983, "note": "Three notes, a chord, and silence. Rogé's reading is unhurried and perfectly balanced." },
-        { "title": "Gymnopédie No. 3", "artist": "Satie (Aldo Ciccolini)", "album": "Satie: Piano Works", "year": 1988, "note": "The third is slower and sadder than the first. Ciccolini's lifetime with Satie shows." },
-        { "title": "Gnossienne No. 1", "artist": "Satie (Alexandre Tharaud)", "album": "Satie: Piano Works", "year": 2009, "note": "No bar lines, no time signature. Satie's freedom is complete. Tharaud plays with quiet authority." },
-        { "title": "Gnossienne No. 3", "artist": "Satie (Reinbert de Leeuw)", "album": "Satie: Piano Works", "year": 2016, "note": "De Leeuw plays impossibly slowly. Each note hangs in the air like incense smoke." },
-        { "title": "Je te veux", "artist": "Satie (Pascal Rogé)", "album": "Satie: Piano Works", "year": 1983, "note": "I want you — a cabaret waltz. Satie wrote café music that transcends its purpose." },
-        { "title": "Trois morceaux en forme de poire", "artist": "Satie (Aldo Ciccolini)", "album": "Satie: Piano Works", "year": 1988, "note": "Three pieces in the shape of a pear. Debussy told Satie his music lacked form; this was his response." },
-        { "title": "Gymnopédie No. 2", "artist": "Satie (Anne Queffélec)", "album": "Satie: Piano Works", "year": 1988, "note": "The least played gymnopédie. Queffélec gives it equal care and it rewards her." },
-        { "title": "Gnossienne No. 4", "artist": "Satie (Alexandre Tharaud)", "album": "Satie: Piano Works", "year": 2009, "note": "Later gnossiennes are stranger and darker. Tharaud navigates the ambiguity beautifully." },
-        { "title": "Prélude de la porte héroïque du ciel", "artist": "Satie (Reinbert de Leeuw)", "album": "Satie: Piano Works", "year": 2016, "note": "Prelude to the heroic gate of heaven. Satie's mysticism is genuine beneath the wit." },
-        { "title": "Vexations (excerpt)", "artist": "Satie (Nicolas Horvath)", "album": "Vexations", "year": 2017, "note": "Satie wrote 'play this 840 times.' Horvath actually did it — 35 hours of the same page. Punk before punk." }
+        {
+          "title": "Gymnopédie No. 1",
+          "artist": "Satie (Pascal Rogé)",
+          "album": "Satie: Piano Works",
+          "year": 1983,
+          "note": "Three notes, a chord, and silence. Rogé's reading is unhurried and perfectly balanced.",
+          "videoId": "cic1RNHXa-k"
+        },
+        {
+          "title": "Gymnopédie No. 3",
+          "artist": "Satie (Aldo Ciccolini)",
+          "album": "Satie: Piano Works",
+          "year": 1988,
+          "note": "The third is slower and sadder than the first. Ciccolini's lifetime with Satie shows.",
+          "videoId": "lDYPaeOhXG8"
+        },
+        {
+          "title": "Gnossienne No. 1",
+          "artist": "Satie (Alexandre Tharaud)",
+          "album": "Satie: Piano Works",
+          "year": 2009,
+          "note": "No bar lines, no time signature. Satie's freedom is complete. Tharaud plays with quiet authority.",
+          "videoId": "sGmuCdz1oi0"
+        },
+        {
+          "title": "Gnossienne No. 3",
+          "artist": "Satie (Reinbert de Leeuw)",
+          "album": "Satie: Piano Works",
+          "year": 2016,
+          "note": "De Leeuw plays impossibly slowly. Each note hangs in the air like incense smoke.",
+          "videoId": "g8Yoz9Nh21k"
+        },
+        {
+          "title": "Je te veux",
+          "artist": "Satie (Pascal Rogé)",
+          "album": "Satie: Piano Works",
+          "year": 1983,
+          "note": "I want you — a cabaret waltz. Satie wrote café music that transcends its purpose.",
+          "videoId": "N2eOWEJ8rRg"
+        },
+        {
+          "title": "Trois morceaux en forme de poire",
+          "artist": "Satie (Aldo Ciccolini)",
+          "album": "Satie: Piano Works",
+          "year": 1988,
+          "note": "Three pieces in the shape of a pear. Debussy told Satie his music lacked form; this was his response.",
+          "videoId": "jlBEn--4T-o"
+        },
+        {
+          "title": "Gymnopédie No. 2",
+          "artist": "Satie (Anne Queffélec)",
+          "album": "Satie: Piano Works",
+          "year": 1988,
+          "note": "The least played gymnopédie. Queffélec gives it equal care and it rewards her.",
+          "videoId": "TL0xzp4zzBE"
+        },
+        {
+          "title": "Gnossienne No. 4",
+          "artist": "Satie (Alexandre Tharaud)",
+          "album": "Satie: Piano Works",
+          "year": 2009,
+          "note": "Later gnossiennes are stranger and darker. Tharaud navigates the ambiguity beautifully.",
+          "videoId": "T9_gb7-jVc0"
+        },
+        {
+          "title": "Prélude de la porte héroïque du ciel",
+          "artist": "Satie (Reinbert de Leeuw)",
+          "album": "Satie: Piano Works",
+          "year": 2016,
+          "note": "Prelude to the heroic gate of heaven. Satie's mysticism is genuine beneath the wit.",
+          "videoId": "8CX1NSswGZQ"
+        },
+        {
+          "title": "Vexations (excerpt)",
+          "artist": "Satie (Nicolas Horvath)",
+          "album": "Vexations",
+          "year": 2017,
+          "note": "Satie wrote 'play this 840 times.' Horvath actually did it — 35 hours of the same page. Punk before punk.",
+          "videoId": "KJEVRwCzyTU"
+        }
       ]
     },
     {
@@ -92,16 +442,86 @@
       "description": "Sergei Rachmaninoff — Russian romantic grandeur at its most overwhelming.",
       "flow": "Big hands, big emotions, big Russian melodies. Rachmaninoff's piano writing demands physical and emotional extremes.",
       "songs": [
-        { "title": "Piano Concerto No. 2, 1st Movement", "artist": "Rachmaninoff (Van Cliburn)", "album": "Rachmaninoff: Piano Concerto No. 2", "year": 1962, "note": "The opening chords build like a cathedral. Van Cliburn's Cold War triumph gave this piece new meaning." },
-        { "title": "Piano Concerto No. 2, 2nd Movement", "artist": "Rachmaninoff (Anna Fedorova)", "album": "Rachmaninoff: Piano Concerto No. 2", "year": 2013, "note": "Fedorova's performance went viral on YouTube. The adagio melody is one of the most beautiful ever written." },
-        { "title": "Piano Concerto No. 3, 1st Movement", "artist": "Rachmaninoff (Martha Argerich)", "album": "Rachmaninoff: Piano Concerto No. 3", "year": 1982, "note": "The hardest concerto in the standard repertoire. Argerich attacks it with terrifying energy." },
-        { "title": "Prelude in C-sharp Minor, Op. 3 No. 2", "artist": "Rachmaninoff (Sergei Rachmaninoff)", "album": "Rachmaninoff Plays Rachmaninoff", "year": 1928, "note": "The composer plays his own hit. The historical recording has crackle but the authority is absolute." },
-        { "title": "Prelude in G Minor, Op. 23 No. 5", "artist": "Rachmaninoff (Daniil Trifonov)", "album": "Rachmaninoff: Preludes", "year": 2010, "note": "Military march energy in the outer sections, tenderness in the middle. Trifonov is electrifying." },
-        { "title": "Rhapsody on a Theme of Paganini, Var. 18", "artist": "Rachmaninoff (Yuja Wang)", "album": "Rachmaninoff: Rhapsody on a Theme of Paganini", "year": 2011, "note": "The famous melody — the theme inverted. Wang's power and delicacy are equally remarkable." },
-        { "title": "Vocalise, Op. 34 No. 14", "artist": "Rachmaninoff (transcr. Zoltán Kocsis)", "album": "Rachmaninoff: Transcriptions", "year": 1984, "note": "Originally a song without words. The piano transcription preserves the voice-like melody." },
-        { "title": "Moment Musical No. 4 in E Minor", "artist": "Rachmaninoff (Sergei Rachmaninoff)", "album": "Rachmaninoff Plays Rachmaninoff", "year": 1940, "note": "The composer again. His rhythm is tighter and his rubato more subtle than modern pianists dare." },
-        { "title": "Étude-Tableau in E-flat Minor, Op. 39 No. 5", "artist": "Rachmaninoff (Sviatoslav Richter)", "album": "Rachmaninoff: Études-Tableaux", "year": 1983, "note": "Richter's power is volcanic. The études-tableaux are Rachmaninoff's most concentrated writing." },
-        { "title": "Piano Concerto No. 2, 3rd Movement", "artist": "Rachmaninoff (Khatia Buniatishvili)", "album": "Rachmaninoff: Piano Concerto No. 2", "year": 2017, "note": "The triumphant finale. Buniatishvili plays with abandon — Rachmaninoff's big ending demands it." }
+        {
+          "title": "Piano Concerto No. 2, 1st Movement",
+          "artist": "Rachmaninoff (Van Cliburn)",
+          "album": "Rachmaninoff: Piano Concerto No. 2",
+          "year": 1962,
+          "note": "The opening chords build like a cathedral. Van Cliburn's Cold War triumph gave this piece new meaning.",
+          "videoId": "FRX5uM9cEos"
+        },
+        {
+          "title": "Piano Concerto No. 2, 2nd Movement",
+          "artist": "Rachmaninoff (Anna Fedorova)",
+          "album": "Rachmaninoff: Piano Concerto No. 2",
+          "year": 2013,
+          "note": "Fedorova's performance went viral on YouTube. The adagio melody is one of the most beautiful ever written.",
+          "videoId": "CcdCVNbGxqI"
+        },
+        {
+          "title": "Piano Concerto No. 3, 1st Movement",
+          "artist": "Rachmaninoff (Martha Argerich)",
+          "album": "Rachmaninoff: Piano Concerto No. 3",
+          "year": 1982,
+          "note": "The hardest concerto in the standard repertoire. Argerich attacks it with terrifying energy.",
+          "videoId": "MOOfoW5_2iE"
+        },
+        {
+          "title": "Prelude in C-sharp Minor, Op. 3 No. 2",
+          "artist": "Rachmaninoff (Sergei Rachmaninoff)",
+          "album": "Rachmaninoff Plays Rachmaninoff",
+          "year": 1928,
+          "note": "The composer plays his own hit. The historical recording has crackle but the authority is absolute.",
+          "videoId": "SCm9O2KNEX4"
+        },
+        {
+          "title": "Prelude in G Minor, Op. 23 No. 5",
+          "artist": "Rachmaninoff (Daniil Trifonov)",
+          "album": "Rachmaninoff: Preludes",
+          "year": 2010,
+          "note": "Military march energy in the outer sections, tenderness in the middle. Trifonov is electrifying.",
+          "videoId": "GhBXx-2PadM"
+        },
+        {
+          "title": "Rhapsody on a Theme of Paganini, Var. 18",
+          "artist": "Rachmaninoff (Yuja Wang)",
+          "album": "Rachmaninoff: Rhapsody on a Theme of Paganini",
+          "year": 2011,
+          "note": "The famous melody — the theme inverted. Wang's power and delicacy are equally remarkable.",
+          "videoId": "9ytg7T9aR_E"
+        },
+        {
+          "title": "Vocalise, Op. 34 No. 14",
+          "artist": "Rachmaninoff (transcr. Zoltán Kocsis)",
+          "album": "Rachmaninoff: Transcriptions",
+          "year": 1984,
+          "note": "Originally a song without words. The piano transcription preserves the voice-like melody.",
+          "videoId": "VPZBTyRCzgY"
+        },
+        {
+          "title": "Moment Musical No. 4 in E Minor",
+          "artist": "Rachmaninoff (Sergei Rachmaninoff)",
+          "album": "Rachmaninoff Plays Rachmaninoff",
+          "year": 1940,
+          "note": "The composer again. His rhythm is tighter and his rubato more subtle than modern pianists dare.",
+          "videoId": "-cIC32_7P1E"
+        },
+        {
+          "title": "Étude-Tableau in E-flat Minor, Op. 39 No. 5",
+          "artist": "Rachmaninoff (Sviatoslav Richter)",
+          "album": "Rachmaninoff: Études-Tableaux",
+          "year": 1983,
+          "note": "Richter's power is volcanic. The études-tableaux are Rachmaninoff's most concentrated writing.",
+          "videoId": "s1GCy1-lbM4"
+        },
+        {
+          "title": "Piano Concerto No. 2, 3rd Movement",
+          "artist": "Rachmaninoff (Khatia Buniatishvili)",
+          "album": "Rachmaninoff: Piano Concerto No. 2",
+          "year": 2017,
+          "note": "The triumphant finale. Buniatishvili plays with abandon — Rachmaninoff's big ending demands it.",
+          "videoId": "fjAsT-5D0fw"
+        }
       ]
     },
     {
@@ -109,16 +529,86 @@
       "description": "Franz Schubert — the greatest melodist in classical music, alone at the piano.",
       "flow": "Schubert wrote over 600 songs. His piano music has the same melodic gift — every piece sings.",
       "songs": [
-        { "title": "Impromptu in G-flat Major, D. 899 No. 3", "artist": "Schubert (Alfred Brendel)", "album": "Schubert: Impromptus", "year": 1988, "note": "The most beautiful Schubert impromptu. Brendel's cantabile playing makes every note sing." },
-        { "title": "Impromptu in A-flat Major, D. 899 No. 4", "artist": "Schubert (Radu Lupu)", "album": "Schubert: Impromptus", "year": 1982, "note": "Lupu's mysterious sound suits late Schubert perfectly. The cascading figures shimmer." },
-        { "title": "Piano Sonata No. 21, 2nd Movement", "artist": "Schubert (Mitsuko Uchida)", "album": "Schubert: Piano Sonata D. 960", "year": 1997, "note": "Schubert's last sonata. The slow movement walks between worlds — this life and whatever comes next." },
-        { "title": "Moment Musical No. 3 in F Minor", "artist": "Schubert (Wilhelm Kempff)", "album": "Schubert: Moments Musicaux", "year": 1965, "note": "Kempff's simplicity lets the melody speak. The Russian-sounding dance is bittersweet." },
-        { "title": "Ständchen (Serenade)", "artist": "Schubert (Liszt transcription, Jorge Bolet)", "album": "Liszt: Schubert Transcriptions", "year": 1986, "note": "Liszt transcribed Schubert's song for solo piano. Bolet makes the piano sing the vocal line." },
-        { "title": "Wanderer Fantasy, 2nd Movement", "artist": "Schubert (Sviatoslav Richter)", "album": "Schubert: Wanderer Fantasy", "year": 1963, "note": "Richter's power contained in Schubert's lyrical writing. The slow movement is a hymn." },
-        { "title": "Piano Sonata No. 20, 2nd Movement", "artist": "Schubert (Mitsuko Uchida)", "album": "Schubert: Piano Sonata D. 959", "year": 1998, "note": "The middle section erupts into fury. Uchida navigates from serenity to storm and back." },
-        { "title": "Impromptu in B-flat Major, D. 935 No. 3", "artist": "Schubert (Alfred Brendel)", "album": "Schubert: Impromptus", "year": 1988, "note": "Theme and variations. Brendel's Schubert is a lifetime's work — he recorded these pieces three times." },
-        { "title": "Ave Maria", "artist": "Schubert (Liszt transcription, Khatia Buniatishvili)", "album": "Schubert: Piano Works", "year": 2019, "note": "The most famous melody in classical music, in Liszt's piano transcription." },
-        { "title": "Piano Sonata No. 21, 1st Movement", "artist": "Schubert (Radu Lupu)", "album": "Schubert: Piano Sonata D. 960", "year": 1982, "note": "The mysterious bass trill in the opening. Lupu's performance is contemplative and searching." }
+        {
+          "title": "Impromptu in G-flat Major, D. 899 No. 3",
+          "artist": "Schubert (Alfred Brendel)",
+          "album": "Schubert: Impromptus",
+          "year": 1988,
+          "note": "The most beautiful Schubert impromptu. Brendel's cantabile playing makes every note sing.",
+          "videoId": "2lMUCMY8Pjc"
+        },
+        {
+          "title": "Impromptu in A-flat Major, D. 899 No. 4",
+          "artist": "Schubert (Radu Lupu)",
+          "album": "Schubert: Impromptus",
+          "year": 1982,
+          "note": "Lupu's mysterious sound suits late Schubert perfectly. The cascading figures shimmer.",
+          "videoId": "Xms2oRZtjnM"
+        },
+        {
+          "title": "Piano Sonata No. 21, 2nd Movement",
+          "artist": "Schubert (Mitsuko Uchida)",
+          "album": "Schubert: Piano Sonata D. 960",
+          "year": 1997,
+          "note": "Schubert's last sonata. The slow movement walks between worlds — this life and whatever comes next.",
+          "videoId": "WUCR2xiHiHQ"
+        },
+        {
+          "title": "Moment Musical No. 3 in F Minor",
+          "artist": "Schubert (Wilhelm Kempff)",
+          "album": "Schubert: Moments Musicaux",
+          "year": 1965,
+          "note": "Kempff's simplicity lets the melody speak. The Russian-sounding dance is bittersweet.",
+          "videoId": "VRzuGwapSsM"
+        },
+        {
+          "title": "Ständchen (Serenade)",
+          "artist": "Schubert (Liszt transcription, Jorge Bolet)",
+          "album": "Liszt: Schubert Transcriptions",
+          "year": 1986,
+          "note": "Liszt transcribed Schubert's song for solo piano. Bolet makes the piano sing the vocal line.",
+          "videoId": "xLtS3hKiNK4"
+        },
+        {
+          "title": "Wanderer Fantasy, 2nd Movement",
+          "artist": "Schubert (Sviatoslav Richter)",
+          "album": "Schubert: Wanderer Fantasy",
+          "year": 1963,
+          "note": "Richter's power contained in Schubert's lyrical writing. The slow movement is a hymn.",
+          "videoId": "L7_ZYHRVm2E"
+        },
+        {
+          "title": "Piano Sonata No. 20, 2nd Movement",
+          "artist": "Schubert (Mitsuko Uchida)",
+          "album": "Schubert: Piano Sonata D. 959",
+          "year": 1998,
+          "note": "The middle section erupts into fury. Uchida navigates from serenity to storm and back.",
+          "videoId": "PNu9OxXprq0"
+        },
+        {
+          "title": "Impromptu in B-flat Major, D. 935 No. 3",
+          "artist": "Schubert (Alfred Brendel)",
+          "album": "Schubert: Impromptus",
+          "year": 1988,
+          "note": "Theme and variations. Brendel's Schubert is a lifetime's work — he recorded these pieces three times.",
+          "videoId": "xpXQNuce7jE"
+        },
+        {
+          "title": "Ave Maria",
+          "artist": "Schubert (Liszt transcription, Khatia Buniatishvili)",
+          "album": "Schubert: Piano Works",
+          "year": 2019,
+          "note": "The most famous melody in classical music, in Liszt's piano transcription.",
+          "videoId": "9h35VSz2Kkc"
+        },
+        {
+          "title": "Piano Sonata No. 21, 1st Movement",
+          "artist": "Schubert (Radu Lupu)",
+          "album": "Schubert: Piano Sonata D. 960",
+          "year": 1982,
+          "note": "The mysterious bass trill in the opening. Lupu's performance is contemplative and searching.",
+          "videoId": "Y8S4nrPQpY8"
+        }
       ]
     },
     {
@@ -126,16 +616,86 @@
       "description": "Contemporary pianists and composers who bring new life to the instrument.",
       "flow": "These artists prove the piano is still evolving — from minimalism to jazz-classical hybrids to electronic-acoustic fusions.",
       "songs": [
-        { "title": "Nuvole Bianche", "artist": "Ludovico Einaudi", "album": "Una Mattina", "year": 2004, "note": "Einaudi makes minimalism emotional. The arpeggios are simple; the effect is profound." },
-        { "title": "Experience", "artist": "Ludovico Einaudi", "album": "In a Time Lapse", "year": 2013, "note": "Builds from solo piano to full ensemble. Einaudi's most cinematic piece." },
-        { "title": "Opus 23", "artist": "Dustin O'Halloran", "album": "Piano Solos Vol. 2", "year": 2006, "note": "O'Halloran's film work (Transparent, Lion) made him famous. His solo pieces are even more intimate." },
-        { "title": "Comptine d'un autre été", "artist": "Yann Tiersen", "album": "Amélie OST", "year": 2001, "note": "The Amélie theme. Tiersen captures Paris whimsy in a melody that every piano student learns." },
-        { "title": "River Flows in You", "artist": "Yiruma", "album": "First Love", "year": 2001, "note": "The most-viewed piano piece on YouTube. Yiruma's melody is deceptively simple." },
-        { "title": "The Heart Asks Pleasure First", "artist": "Michael Nyman", "album": "The Piano OST", "year": 1993, "note": "Repetitive and hypnotic. Nyman's minimalism applied to romantic feeling." },
-        { "title": "Metamorphosis Two", "artist": "Philip Glass", "album": "Solo Piano", "year": 1989, "note": "Glass's arpeggiated patterns create a trance. The repetition becomes the content." },
-        { "title": "Written on the Sky", "artist": "Max Richter", "album": "The Blue Notebooks", "year": 2004, "note": "Richter blends piano with electronics. The result is intimate and vast simultaneously." },
-        { "title": "Saman", "artist": "Ólafur Arnalds", "album": "Island Songs", "year": 2016, "note": "Self-playing pianos respond to Arnalds' performance. Human touch meets algorithm." },
-        { "title": "Merry Go Round of Life", "artist": "Joe Hisaishi", "album": "Howl's Moving Castle OST", "year": 2004, "note": "Hisaishi's waltz captures Miyazaki's magic. The melody spins and enchants." }
+        {
+          "title": "Nuvole Bianche",
+          "artist": "Ludovico Einaudi",
+          "album": "Una Mattina",
+          "year": 2004,
+          "note": "Einaudi makes minimalism emotional. The arpeggios are simple; the effect is profound.",
+          "videoId": "VUCI-1vIbUo"
+        },
+        {
+          "title": "Experience",
+          "artist": "Ludovico Einaudi",
+          "album": "In a Time Lapse",
+          "year": 2013,
+          "note": "Builds from solo piano to full ensemble. Einaudi's most cinematic piece.",
+          "videoId": "eUDVUZZyA0M"
+        },
+        {
+          "title": "Opus 23",
+          "artist": "Dustin O'Halloran",
+          "album": "Piano Solos Vol. 2",
+          "year": 2006,
+          "note": "O'Halloran's film work (Transparent, Lion) made him famous. His solo pieces are even more intimate.",
+          "videoId": "Zx6gr_Ch9x8"
+        },
+        {
+          "title": "Comptine d'un autre été",
+          "artist": "Yann Tiersen",
+          "album": "Amélie OST",
+          "year": 2001,
+          "note": "The Amélie theme. Tiersen captures Paris whimsy in a melody that every piano student learns.",
+          "videoId": "PaXKf0JEzEA"
+        },
+        {
+          "title": "River Flows in You",
+          "artist": "Yiruma",
+          "album": "First Love",
+          "year": 2001,
+          "note": "The most-viewed piano piece on YouTube. Yiruma's melody is deceptively simple.",
+          "videoId": "7maJOI3QMu0"
+        },
+        {
+          "title": "The Heart Asks Pleasure First",
+          "artist": "Michael Nyman",
+          "album": "The Piano OST",
+          "year": 1993,
+          "note": "Repetitive and hypnotic. Nyman's minimalism applied to romantic feeling.",
+          "videoId": "toOShA7omUk"
+        },
+        {
+          "title": "Metamorphosis Two",
+          "artist": "Philip Glass",
+          "album": "Solo Piano",
+          "year": 1989,
+          "note": "Glass's arpeggiated patterns create a trance. The repetition becomes the content.",
+          "videoId": "eZGOlzvfbrc"
+        },
+        {
+          "title": "Written on the Sky",
+          "artist": "Max Richter",
+          "album": "The Blue Notebooks",
+          "year": 2004,
+          "note": "Richter blends piano with electronics. The result is intimate and vast simultaneously.",
+          "videoId": "yR2yB0NUuzc"
+        },
+        {
+          "title": "Saman",
+          "artist": "Ólafur Arnalds",
+          "album": "Island Songs",
+          "year": 2016,
+          "note": "Self-playing pianos respond to Arnalds' performance. Human touch meets algorithm.",
+          "videoId": "vqJuimZLcoY"
+        },
+        {
+          "title": "Merry Go Round of Life",
+          "artist": "Joe Hisaishi",
+          "album": "Howl's Moving Castle OST",
+          "year": 2004,
+          "note": "Hisaishi's waltz captures Miyazaki's magic. The melody spins and enchants.",
+          "videoId": "f7SS57LFPco"
+        }
       ]
     },
     {
@@ -143,16 +703,86 @@
       "description": "Robert and Clara Schumann — passionate, literary, and deeply intertwined.",
       "flow": "Robert's piano music is like reading a novel — characters appear, plots twist, emotions contradict. Clara's playing made it real.",
       "songs": [
-        { "title": "Träumerei", "artist": "Schumann (Vladimir Horowitz)", "album": "Horowitz at Home", "year": 1989, "note": "Dreaming. Horowitz recorded this near the end of his life. The simplicity is hard-won and profound." },
-        { "title": "Kinderszenen: Von fremden Ländern und Menschen", "artist": "Schumann (Martha Argerich)", "album": "Schumann: Kinderszenen", "year": 1984, "note": "Of foreign lands and peoples. Argerich opens Scenes from Childhood with wonderment." },
-        { "title": "Piano Concerto in A Minor, 1st Movement", "artist": "Schumann (Radu Lupu)", "album": "Schumann: Piano Concerto", "year": 1973, "note": "Written for Clara. Lupu's reading is flowing and passionate — a love letter performed." },
-        { "title": "Arabeske in C Major, Op. 18", "artist": "Schumann (Alfred Cortot)", "album": "Schumann: Piano Works", "year": 1935, "note": "Cortot's wrong notes are legendary. His poetry is more legendary. The Arabeske floats." },
-        { "title": "Fantasie in C Major, 1st Movement", "artist": "Schumann (Sviatoslav Richter)", "album": "Schumann: Fantasie", "year": 1962, "note": "Robert's love letter to Clara when they were forbidden to meet. Richter's intensity is overwhelming." },
-        { "title": "Carnaval: Chopin", "artist": "Schumann (Arthur Rubinstein)", "album": "Schumann: Carnaval", "year": 1962, "note": "Robert's musical portrait of Chopin. Rubinstein — who knew Chopin's tradition — plays it with authority." },
-        { "title": "Widmung (Liszt transcription)", "artist": "Schumann/Liszt (Evgeny Kissin)", "album": "Kissin: Encores", "year": 2005, "note": "Dedication — a love song Liszt turned into a piano showpiece. Kissin makes it both virtuosic and tender." },
-        { "title": "Piano Concerto in A Minor, 2nd Movement", "artist": "Clara Schumann (Isata Kanneh-Mason)", "album": "Romance: Piano Works", "year": 2019, "note": "Clara's concerto — overshadowed by Robert's but equally beautiful. Kanneh-Mason champions it." },
-        { "title": "Kreisleriana, No. 2", "artist": "Schumann (Martha Argerich)", "album": "Schumann: Kreisleriana", "year": 1984, "note": "Named after E.T.A. Hoffmann's character. Argerich's mercurial temperament is perfect for Schumann's mood swings." },
-        { "title": "Romance in F-sharp Major, Op. 28 No. 2", "artist": "Schumann (Hélène Grimaud)", "album": "Schumann: Piano Works", "year": 2010, "note": "Robert's most tender piano piece. Grimaud's tone is warm and the phrasing breathes naturally." }
+        {
+          "title": "Träumerei",
+          "artist": "Schumann (Vladimir Horowitz)",
+          "album": "Horowitz at Home",
+          "year": 1989,
+          "note": "Dreaming. Horowitz recorded this near the end of his life. The simplicity is hard-won and profound.",
+          "videoId": "3fhKaAX5dOc"
+        },
+        {
+          "title": "Kinderszenen: Von fremden Ländern und Menschen",
+          "artist": "Schumann (Martha Argerich)",
+          "album": "Schumann: Kinderszenen",
+          "year": 1984,
+          "note": "Of foreign lands and peoples. Argerich opens Scenes from Childhood with wonderment.",
+          "videoId": "M1_Yjqj9xSY"
+        },
+        {
+          "title": "Piano Concerto in A Minor, 1st Movement",
+          "artist": "Schumann (Radu Lupu)",
+          "album": "Schumann: Piano Concerto",
+          "year": 1973,
+          "note": "Written for Clara. Lupu's reading is flowing and passionate — a love letter performed.",
+          "videoId": "7U9l0PUv3lQ"
+        },
+        {
+          "title": "Arabeske in C Major, Op. 18",
+          "artist": "Schumann (Alfred Cortot)",
+          "album": "Schumann: Piano Works",
+          "year": 1935,
+          "note": "Cortot's wrong notes are legendary. His poetry is more legendary. The Arabeske floats.",
+          "videoId": "Ct2id-nXLyA"
+        },
+        {
+          "title": "Fantasie in C Major, 1st Movement",
+          "artist": "Schumann (Sviatoslav Richter)",
+          "album": "Schumann: Fantasie",
+          "year": 1962,
+          "note": "Robert's love letter to Clara when they were forbidden to meet. Richter's intensity is overwhelming.",
+          "videoId": "syGufXcH4bk"
+        },
+        {
+          "title": "Carnaval: Chopin",
+          "artist": "Schumann (Arthur Rubinstein)",
+          "album": "Schumann: Carnaval",
+          "year": 1962,
+          "note": "Robert's musical portrait of Chopin. Rubinstein — who knew Chopin's tradition — plays it with authority.",
+          "videoId": "3FmK5q8XXxE"
+        },
+        {
+          "title": "Widmung (Liszt transcription)",
+          "artist": "Schumann/Liszt (Evgeny Kissin)",
+          "album": "Kissin: Encores",
+          "year": 2005,
+          "note": "Dedication — a love song Liszt turned into a piano showpiece. Kissin makes it both virtuosic and tender.",
+          "videoId": "-5_jzx1mPLA"
+        },
+        {
+          "title": "Piano Concerto in A Minor, 2nd Movement",
+          "artist": "Clara Schumann (Isata Kanneh-Mason)",
+          "album": "Romance: Piano Works",
+          "year": 2019,
+          "note": "Clara's concerto — overshadowed by Robert's but equally beautiful. Kanneh-Mason champions it.",
+          "videoId": "3BL_6s_rtYI"
+        },
+        {
+          "title": "Kreisleriana, No. 2",
+          "artist": "Schumann (Martha Argerich)",
+          "album": "Schumann: Kreisleriana",
+          "year": 1984,
+          "note": "Named after E.T.A. Hoffmann's character. Argerich's mercurial temperament is perfect for Schumann's mood swings.",
+          "videoId": "cRNWaTJW-24"
+        },
+        {
+          "title": "Romance in F-sharp Major, Op. 28 No. 2",
+          "artist": "Schumann (Hélène Grimaud)",
+          "album": "Schumann: Piano Works",
+          "year": 2010,
+          "note": "Robert's most tender piano piece. Grimaud's tone is warm and the phrasing breathes naturally.",
+          "videoId": "bbdqL521aQA"
+        }
       ]
     },
     {
@@ -160,16 +790,86 @@
       "description": "Johannes Brahms' piano works — autumnal warmth and deep feeling.",
       "flow": "Brahms is the composer of autumn — rich colors, fading light, and the beauty of things passing. His piano works are intimate and profound.",
       "songs": [
-        { "title": "Intermezzo in A Major, Op. 118 No. 2", "artist": "Brahms (Radu Lupu)", "album": "Brahms: Piano Pieces", "year": 1976, "note": "The most beautiful intermezzo. Lupu's tone is warm velvet — Brahms at his most tender." },
-        { "title": "Intermezzo in E-flat Minor, Op. 118 No. 6", "artist": "Brahms (Glenn Gould)", "album": "Brahms: Intermezzi", "year": 1960, "note": "Gould — the Bach specialist — playing Brahms with unexpected passion. The darkness is real." },
-        { "title": "Rhapsody in G Minor, Op. 79 No. 2", "artist": "Brahms (Martha Argerich)", "album": "Brahms: Piano Works", "year": 1976, "note": "Argerich's fire meets Brahms' weight. The result is thrilling and turbulent." },
-        { "title": "Piano Concerto No. 2, 3rd Movement", "artist": "Brahms (Emil Gilels)", "album": "Brahms: Piano Concerto No. 2", "year": 1972, "note": "Cello and piano in duet. Gilels' touch is singing and the cellist responds." },
-        { "title": "Intermezzo in B-flat Minor, Op. 117 No. 2", "artist": "Brahms (Wilhelm Kempff)", "album": "Brahms: Piano Pieces", "year": 1963, "note": "Three intermezzi that Brahms called 'lullabies for my sorrows.' Kempff understands the sorrow." },
-        { "title": "Ballade in D Minor, Op. 10 No. 1 (Edward)", "artist": "Brahms (Julius Katchen)", "album": "Brahms: Ballades", "year": 1962, "note": "Based on a Scottish murder ballad. Young Brahms already writing with emotional depth." },
-        { "title": "Piano Concerto No. 1, 2nd Movement", "artist": "Brahms (Clifford Curzon)", "album": "Brahms: Piano Concerto No. 1", "year": 1962, "note": "Brahms wrote 'Benedictus qui venit' over this movement. Curzon plays it as a benediction." },
-        { "title": "Intermezzo in A Minor, Op. 76 No. 7", "artist": "Brahms (Hélène Grimaud)", "album": "Brahms: Piano Pieces", "year": 2005, "note": "Grimaud's Brahms is personal and searching. The minor key intermezzo aches quietly." },
-        { "title": "Waltz in A-flat Major, Op. 39 No. 15", "artist": "Brahms (Evgeny Kissin)", "album": "Brahms: Waltzes", "year": 2006, "note": "The famous waltz — a miniature that contains more feeling than most concertos." },
-        { "title": "Capriccio in B Minor, Op. 76 No. 2", "artist": "Brahms (Stephen Kovacevich)", "album": "Brahms: Piano Pieces", "year": 1984, "note": "Kovacevich's Brahms cycle is underrated. The capriccio's energy is controlled but fierce." }
+        {
+          "title": "Intermezzo in A Major, Op. 118 No. 2",
+          "artist": "Brahms (Radu Lupu)",
+          "album": "Brahms: Piano Pieces",
+          "year": 1976,
+          "note": "The most beautiful intermezzo. Lupu's tone is warm velvet — Brahms at his most tender.",
+          "videoId": "LtFxpnBhLLg"
+        },
+        {
+          "title": "Intermezzo in E-flat Minor, Op. 118 No. 6",
+          "artist": "Brahms (Glenn Gould)",
+          "album": "Brahms: Intermezzi",
+          "year": 1960,
+          "note": "Gould — the Bach specialist — playing Brahms with unexpected passion. The darkness is real.",
+          "videoId": "TU3d8drDOgY"
+        },
+        {
+          "title": "Rhapsody in G Minor, Op. 79 No. 2",
+          "artist": "Brahms (Martha Argerich)",
+          "album": "Brahms: Piano Works",
+          "year": 1976,
+          "note": "Argerich's fire meets Brahms' weight. The result is thrilling and turbulent.",
+          "videoId": "LId7GyalXD4"
+        },
+        {
+          "title": "Piano Concerto No. 2, 3rd Movement",
+          "artist": "Brahms (Emil Gilels)",
+          "album": "Brahms: Piano Concerto No. 2",
+          "year": 1972,
+          "note": "Cello and piano in duet. Gilels' touch is singing and the cellist responds.",
+          "videoId": "0KQSF2V7vh0"
+        },
+        {
+          "title": "Intermezzo in B-flat Minor, Op. 117 No. 2",
+          "artist": "Brahms (Wilhelm Kempff)",
+          "album": "Brahms: Piano Pieces",
+          "year": 1963,
+          "note": "Three intermezzi that Brahms called 'lullabies for my sorrows.' Kempff understands the sorrow.",
+          "videoId": "XTX_r6Hm2C8"
+        },
+        {
+          "title": "Ballade in D Minor, Op. 10 No. 1 (Edward)",
+          "artist": "Brahms (Julius Katchen)",
+          "album": "Brahms: Ballades",
+          "year": 1962,
+          "note": "Based on a Scottish murder ballad. Young Brahms already writing with emotional depth.",
+          "videoId": "YBJ4uiwhL0Y"
+        },
+        {
+          "title": "Piano Concerto No. 1, 2nd Movement",
+          "artist": "Brahms (Clifford Curzon)",
+          "album": "Brahms: Piano Concerto No. 1",
+          "year": 1962,
+          "note": "Brahms wrote 'Benedictus qui venit' over this movement. Curzon plays it as a benediction.",
+          "videoId": "a-8P32Qnrrk"
+        },
+        {
+          "title": "Intermezzo in A Minor, Op. 76 No. 7",
+          "artist": "Brahms (Hélène Grimaud)",
+          "album": "Brahms: Piano Pieces",
+          "year": 2005,
+          "note": "Grimaud's Brahms is personal and searching. The minor key intermezzo aches quietly.",
+          "videoId": "UgmMHtRV_c0"
+        },
+        {
+          "title": "Waltz in A-flat Major, Op. 39 No. 15",
+          "artist": "Brahms (Evgeny Kissin)",
+          "album": "Brahms: Waltzes",
+          "year": 2006,
+          "note": "The famous waltz — a miniature that contains more feeling than most concertos.",
+          "videoId": "oy6uV-eMOEs"
+        },
+        {
+          "title": "Capriccio in B Minor, Op. 76 No. 2",
+          "artist": "Brahms (Stephen Kovacevich)",
+          "album": "Brahms: Piano Pieces",
+          "year": 1984,
+          "note": "Kovacevich's Brahms cycle is underrated. The capriccio's energy is controlled but fierce.",
+          "videoId": "LkauJ16v2Zw"
+        }
       ]
     }
   ]
