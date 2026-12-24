@@ -8,7 +8,6 @@ const NAV_LINKS = [
   { href: '/player', label: 'Player' },
   { href: '/browse', label: 'Browse' },
   { href: '/ratings', label: 'History' },
-  { href: '/settings', label: 'Settings' },
   { href: '/guide', label: 'Help' },
 ]
 

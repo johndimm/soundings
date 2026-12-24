@@ -74,23 +74,24 @@ function readSettingsGlobalNotes(): string {
   return ''
 }
 
-const LLM_PROVIDERS: LLMProvider[] = ['anthropic', 'openai', 'deepseek', 'gemini']
-
-/** LLM provider is owned by Settings — player only reads it (never overwrites on persist). */
-function readStoredProvider(): LLMProvider {
-  try {
-    const raw = localStorage.getItem(SETTINGS_STORAGE_KEY)
-    if (raw) {
-      const parsed = JSON.parse(raw) as { provider?: string }
-      if (parsed.provider && LLM_PROVIDERS.includes(parsed.provider as LLMProvider)) {
-        return parsed.provider as LLMProvider
-      }
-    }
-  } catch {}
-  return 'deepseek'
-}
 const CHANNELS_STORAGE_KEY = 'earprint-channels'
 const ACTIVE_CHANNEL_KEY = 'earprint-active-channel'
+
+function newHistoryEntry(card: CardState, playedAt: number): HistoryEntry {
+  return {
+    track: card.track.name,
+    artist: card.track.artist,
+    albumArt: card.track.albumArt,
+    uri: card.track.uri ?? null,
+    source: card.track.source as PlaybackSource | undefined,
+    category: card.category,
+    categoryPaths: card.categoryPaths,
+    coords: card.coords,
+    stars: null,
+    listenFrac: 0,
+    playedAt,
+  }
+}
 
 type BrowseSong = { videoId: string; title: string; artist: string; album: string; note: string; channel: string }
 const CHANNELS_EXPORT_VERSION = 1
@@ -1236,6 +1237,14 @@ export default function PlayerClient({
     return Array.from(map.values())
   }, [])
 
+  /** When the current song started, kept across channel switches. */
+  const startedRef = useRef({ key: '', at: 0 })
+  const startedAtOf = useCallback(
+    (track: CardState['track']) =>
+      startedRef.current.key === trackPlayKey(track) ? startedRef.current.at : Date.now(),
+    []
+  )
+
   // ── Refs ─────────────────────────────────────────────────────────────────
   const accessTokenRef = useRef(initialAccessToken)
   const redirectToSpotifyLoginRef = useRef<(reason: string) => void>(() => {})
@@ -2043,8 +2052,8 @@ export default function PlayerClient({
       const base = cardHistoryRef.current
       const existingIdx = base.findIndex(e => e.track === cur.track.name && e.artist === cur.track.artist)
       const newHistory = existingIdx !== -1
-        ? base.map((e, i) => i === existingIdx ? historyEntry : e)
-        : dedupeHistory([...base, historyEntry])
+        ? base.map((e, i) => (i === existingIdx ? { ...historyEntry, playedAt: startedAtOf(cur.track) } : e))
+        : dedupeHistory([...base, { ...historyEntry, playedAt: startedAtOf(cur.track) }])
       setCardHistory(newHistory)
       cardHistoryRef.current = newHistory
       const newSession = existingIdx !== -1
@@ -2760,12 +2769,9 @@ export default function PlayerClient({
     settingsHydrated,
   ])
 
-  /** Persistent player stays mounted across routes — re-read LLM choice and source from Settings, clear expired cooldowns. */
+  /** Persistent player stays mounted across routes — re-read source from Settings, clear expired cooldowns. */
   useEffect(() => {
     if (isGuideDemo) return
-    const p = readStoredProvider()
-    setProvider(p)
-    providerRef.current = p
     if (!youtubeOnly) {
       const s = readSettingsSource()
       setSource(s)
@@ -2785,9 +2791,6 @@ export default function PlayerClient({
   useEffect(() => {
     if (isGuideDemo) return
     const onFocus = () => {
-      const p = readStoredProvider()
-      setProvider(p)
-      providerRef.current = p
       if (!youtubeOnly) {
         const s = readSettingsSource()
         setSource(s)
@@ -2824,9 +2827,6 @@ export default function PlayerClient({
     setTimePeriod(s.timePeriod ?? '')
     setPopularity(s.popularity ?? 50)
     setDiscovery(s.discovery ?? 50)
-    const storedProvider = readStoredProvider()
-    setProvider(storedProvider)
-    providerRef.current = storedProvider
     const fresh = applyFreshLoginIfNeeded()
     let hydratedSource: PlaybackSource = youtubeOnly ? 'youtube' : readSettingsSource()
     // Only override the stored source on a fresh login redirect — not on every page load.
@@ -3391,7 +3391,7 @@ export default function PlayerClient({
   }, [playBrowseSong, resumeLastHeard])
 
   // ── Persist active channel data on change (same snapshot as channel switch — includes DJ settings) ──
-  // Only while on /player: the shell keeps this component mounted on /channels / /settings. Playback
+  // Only while on /player: the shell keeps this component mounted on other pages. Playback
   // (e.g. auto-advance) still updates refs there — persisting would write stale non-active channels and
   // overwrite edits the user just saved on the Channels page.
   useEffect(() => {
@@ -3432,23 +3432,49 @@ export default function PlayerClient({
     const existingIdx = base.findIndex(
       e => e.track === currentCard.track.name && e.artist === currentCard.track.artist
     )
-    if (existingIdx !== -1) return
-    const entry: HistoryEntry = {
-      track: currentCard.track.name,
-      artist: currentCard.track.artist,
-      albumArt: currentCard.track.albumArt,
-      uri: currentCard.track.uri ?? null,
-      source: currentCard.track.source as PlaybackSource | undefined,
-      category: currentCard.category,
-      categoryPaths: currentCard.categoryPaths,
-      coords: currentCard.coords,
-      stars: null,
-      listenFrac: 0,
+    if (existingIdx !== -1) {
+      // Same song, another channel's list: this one may hold an older play.
+      const at = startedRef.current.key === trackPlayKey(currentCard.track) ? startedRef.current.at : 0
+      if (at <= (base[existingIdx]!.playedAt ?? 0)) return
+      const updated = base.map((e, i) => (i === existingIdx ? { ...e, playedAt: at } : e))
+      setCardHistory(updated)
+      cardHistoryRef.current = updated
+      return
     }
-    const newHistory = dedupeHistory([...base, entry])
+    const newHistory = dedupeHistory([...base, newHistoryEntry(currentCard, startedAtOf(currentCard.track))])
     setCardHistory(newHistory)
     cardHistoryRef.current = newHistory
-  }, [currentCard, isGuideDemo, historyReady, dedupeHistory])
+  }, [currentCard, activeChannelId, isGuideDemo, historyReady, dedupeHistory, startedAtOf])
+
+  /** Replaying a song moves it back to the top of History. */
+  const stampPlayedAt = useCallback(() => {
+    const card = currentCardRef.current
+    if (!card || isGuideDemo) return
+    const { track } = card
+    const at = Date.now()
+    startedRef.current = { key: trackPlayKey(track), at }
+
+    if (!window.location.pathname.startsWith('/player')) {
+      // Channels aren't persisted from here on other pages, so record this one play directly.
+      const activeId = localStorage.getItem(ACTIVE_CHANNEL_KEY)
+      saveChannels(loadChannels().map(ch => {
+        if (ch.id !== activeId) return ch
+        const isSong = (e: HistoryEntry) => e.track === track.name && e.artist === track.artist
+        return {
+          ...ch,
+          cardHistory: ch.cardHistory.some(isSong)
+            ? ch.cardHistory.map(e => (isSong(e) ? { ...e, playedAt: at } : e))
+            : [...ch.cardHistory, newHistoryEntry(card, at)],
+        }
+      }))
+    }
+
+    const newHistory = cardHistoryRef.current.map(e =>
+      e.track === track.name && e.artist === track.artist ? { ...e, playedAt: at } : e
+    )
+    setCardHistory(newHistory)
+    cardHistoryRef.current = newHistory
+  }, [isGuideDemo])
 
   // ── Spotify SDK ───────────────────────────────────────────────────────────
   useEffect(() => {
@@ -5778,8 +5804,8 @@ export default function PlayerClient({
     const base = cardHistoryRef.current
     const existingIdx = base.findIndex(e => e.track === cur.track.name && e.artist === cur.track.artist)
     const newCardHistory = existingIdx !== -1
-      ? base.map((e, i) => (i === existingIdx ? historyEntry : e))
-      : dedupeHistory([...base, historyEntry])
+      ? base.map((e, i) => (i === existingIdx ? { ...historyEntry, playedAt: startedAtOf(cur.track) } : e))
+      : dedupeHistory([...base, { ...historyEntry, playedAt: startedAtOf(cur.track) }])
     setCardHistory(newCardHistory)
     cardHistoryRef.current = newCardHistory
     const newSession = existingIdx !== -1
@@ -6530,6 +6556,7 @@ export default function PlayerClient({
               albumArt={currentCard.track.albumArt ?? undefined}
               onPlaybackStarted={() => {
                 setSongConfirmed(true); consecutiveFailsRef.current = 0; setYtThrottled(false)
+                stampPlayedAt()
                 window.dispatchEvent(new CustomEvent('earprint-now-playing', { detail: { videoId: currentCard.track.id } }))
                 try { localStorage.setItem('earprint-now-playing-id', currentCard.track.id) } catch {}
               }}
@@ -6932,7 +6959,7 @@ export default function PlayerClient({
                 coords: removed.coords,
                 source: removed.track.source as PlaybackSource | undefined,
               }
-              const newCardHistory = dedupeHistory([...base, historyEntry])
+              const newCardHistory = dedupeHistory([...base, { ...historyEntry, playedAt: Date.now() }])
               setCardHistory(newCardHistory)
               cardHistoryRef.current = newCardHistory
               const newSession = [...sessionHistoryRef.current, event]

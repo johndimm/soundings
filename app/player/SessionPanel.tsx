@@ -18,6 +18,8 @@ export interface HistoryEntry extends ListenEvent {
   source?: PlaybackSource
   /** Fraction of the track that was played, 0–1. */
   listenFrac?: number
+  /** Epoch ms when the track last started. Absent on entries saved before this was recorded. */
+  playedAt?: number
   // coords is inherited from ListenEvent (coords?: {x,y})
 }
 

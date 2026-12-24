@@ -117,12 +117,17 @@ export default function RatingsPage() {
   const [sortAsc, setSortAsc] = useState(false)
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(CHANNELS_STORAGE_KEY)
-      const loaded: Channel[] = raw ? JSON.parse(raw) : []
-      setChannels(loaded)
-    } catch {}
+    const load = () => {
+      try {
+        const raw = localStorage.getItem(CHANNELS_STORAGE_KEY)
+        const loaded: Channel[] = raw ? JSON.parse(raw) : []
+        setChannels(loaded)
+      } catch {}
+    }
+    load()
     setMounted(true)
+    window.addEventListener('earprint-now-playing', load)
+    return () => window.removeEventListener('earprint-now-playing', load)
   }, [])
 
   // Reset page when filters/sort change
@@ -144,7 +149,7 @@ export default function RatingsPage() {
     ? channels.filter(c => c.id === channelFilter)
     : channels
 
-  // Flatten all entries across channels, newest first within each channel
+  // Flatten all entries across channels, then sort
   const allEntries: FlatEntry[] = visibleChannels.flatMap(ch =>
     [...ch.cardHistory].reverse().map((entry, reversedIdx) => ({
       entry,
@@ -163,7 +168,11 @@ export default function RatingsPage() {
       cmp = a.channelName.localeCompare(b.channelName)
       if (cmp === 0) cmp = b.globalIndex - a.globalIndex
     }
-    // 'date': flatMap order is already newest-first (desc); treat that as the base
+    else {
+      // Entries saved before play times were recorded go last, newest first within their channel.
+      cmp = (b.entry.playedAt ?? 0) - (a.entry.playedAt ?? 0)
+      if (cmp === 0) cmp = b.globalIndex - a.globalIndex
+    }
     return sortAsc ? -cmp : cmp
   })
 
