@@ -74,6 +74,7 @@ export default function BrowsePage() {
   const [nowPlayingId, setNowPlayingId] = useState<string | null>(() => {
     try { return localStorage.getItem('earprint-now-playing-id') } catch { return null }
   })
+  const [initialSelections, setInitialSelections] = useState<Record<string, string> | undefined>(undefined)
   const [filtersOpen, setFiltersOpen] = useState(true)
   const playingRef = useRef<HTMLButtonElement>(null)
   const activeFilterCount = useRef(0)
@@ -88,6 +89,14 @@ export default function BrowsePage() {
       .catch(() => {})
       .finally(() => setLoading(false))
   }, [])
+
+  useEffect(() => {
+    if (!allSongs.length || !nowPlayingId || initialSelections) return
+    const song = allSongs.find(s => s.videoId === nowPlayingId)
+    if (song) {
+      setInitialSelections({ set: song.set })
+    }
+  }, [allSongs, nowPlayingId, initialSelections])
 
   useEffect(() => {
     const handler = (e: Event) => {
@@ -176,6 +185,7 @@ export default function BrowsePage() {
                   { title: 'Set', field: 'set' },
                   { title: 'Artist', field: 'artist' },
                 ]}
+                initialSelections={initialSelections}
               />
             )}
           </div>

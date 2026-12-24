@@ -24,6 +24,7 @@ interface FeatureFilterProps {
 
 export interface FeatureFilterHandle {
   clear: () => void
+  select: (value: string) => void
 }
 
 const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
@@ -35,6 +36,9 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
       clear() {
         setCheckedBoxes({})
         setShowAll(false)
+      },
+      select(value: string) {
+        setCheckedBoxes({ [value]: true })
       },
     }))
 

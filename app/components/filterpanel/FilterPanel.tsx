@@ -21,9 +21,10 @@ interface FilterPanelProps {
   filterFields: FilterField[]
   searchFields: string[]
   debug?: boolean
+  initialSelections?: Record<string, string>
 }
 
-const FilterPanel = ({ originalArray, callback, query, filterFields, searchFields, debug }: FilterPanelProps) => {
+const FilterPanel = ({ originalArray, callback, query, filterFields, searchFields, debug, initialSelections }: FilterPanelProps) => {
   const numFilters = filterFields.length + 1
   const allIn = useMemo(() => originalArray.map(() => true), [originalArray])
 
@@ -51,6 +52,22 @@ const FilterPanel = ({ originalArray, callback, query, filterFields, searchField
     outputMasksRef.current = masks
     setInputMasks(masks)
   }, [originalArray, numFilters, allIn])
+
+  const initialApplied = useRef(false)
+  useEffect(() => {
+    if (initialApplied.current || !initialSelections || !originalArray.length) return
+    const entries = Object.entries(initialSelections)
+    if (!entries.length) return
+    let applied = false
+    for (const [field, value] of entries) {
+      const idx = filterFields.findIndex(f => f.field === field)
+      if (idx >= 0 && refs[idx]?.current) {
+        refs[idx].current!.select(value)
+        applied = true
+      }
+    }
+    if (applied) initialApplied.current = true
+  }, [initialSelections, originalArray, filterFields, refs])
 
   const aggregateMasks = (sourceIdx: number, outputMask: boolean[]) => {
     const om = outputMasksRef.current
