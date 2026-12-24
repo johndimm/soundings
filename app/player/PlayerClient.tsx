@@ -918,38 +918,24 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
   starterChannelsTitle: string
 }) {
   const [channelGroups, setChannelGroups] = useState<Record<string, string[]>>({})
-  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set())
+  const [selectedGroup, setSelectedGroup] = useState<string | null>(null)
 
   useEffect(() => {
     fetch('/api/channel-groups').then(r => r.json()).then(setChannelGroups).catch(() => {})
   }, [])
 
-  // Auto-expand the group containing the active channel
+  // Auto-select the group containing the active channel
   useEffect(() => {
     if (!Object.keys(channelGroups).length) return
     const activeCh = channels.find(c => c.id === activeChannelId)
     if (!activeCh) return
     for (const [group, names] of Object.entries(channelGroups)) {
       if (names.includes(activeCh.name)) {
-        setExpandedGroups(prev => {
-          if (prev.has(group)) return prev
-          const next = new Set(prev)
-          next.add(group)
-          return next
-        })
+        setSelectedGroup(group)
         break
       }
     }
   }, [activeChannelId, channelGroups, channels])
-
-  const toggleGroup = (group: string) => {
-    setExpandedGroups(prev => {
-      const next = new Set(prev)
-      if (next.has(group)) next.delete(group)
-      else next.add(group)
-      return next
-    })
-  }
 
   const channelButtonProps = {
     editingChannelId, editingChannelName, onEditingChannelNameChange,
@@ -981,39 +967,41 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
 
   return (
     <>
-      {/* Mobile: grouped view */}
+      {/* Mobile: group pills + selected group's channels */}
       {hasGroups && (
-        <div className="lg:hidden overflow-y-auto max-h-[35vh] pb-1 [scrollbar-width:thin]" role="toolbar" aria-label="Channels">
+        <div className="lg:hidden" role="toolbar" aria-label="Channels">
           {showLoadStarterChannelsPill && (
             <button type="button" onClick={onLoadStartupChannels} disabled={loadingStartupChannels}
               className="w-full rounded-lg border border-indigo-400/70 bg-indigo-950/60 px-3 py-1.5 text-xs font-semibold text-indigo-100 mb-1">
               {loadingStartupChannels ? 'Loading…' : 'Load starter channels'}
             </button>
           )}
-          {groupOrder.filter(g => grouped[g]?.length).map(group => {
-            const isExpanded = expandedGroups.has(group)
-            const groupChannels = grouped[group]
-            const hasActive = groupChannels.some(c => c.id === activeChannelId)
-            return (
-              <div key={group} className="mb-0.5">
-                <button type="button" onClick={() => toggleGroup(group)}
-                  className={`w-full flex items-center justify-between px-2 py-1 text-xs font-semibold rounded transition-colors ${
-                    hasActive ? 'text-indigo-300 bg-indigo-950/50' : 'text-zinc-400 hover:bg-zinc-800'
+          <div className="flex flex-wrap gap-1 px-1 pb-1">
+            {groupOrder.filter(g => grouped[g]?.length).map(group => {
+              const isSelected = selectedGroup === group
+              const hasActive = grouped[group].some(c => c.id === activeChannelId)
+              return (
+                <button key={group} type="button" onClick={() => setSelectedGroup(isSelected ? null : group)}
+                  className={`rounded-full px-2 py-0.5 text-[10px] font-semibold transition-colors ${
+                    isSelected
+                      ? 'bg-indigo-600 text-white'
+                      : hasActive
+                        ? 'bg-indigo-950/60 text-indigo-300 border border-indigo-500/50'
+                        : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
                   }`}>
-                  <span>{group} ({groupChannels.length})</span>
-                  <span className="text-[10px]">{isExpanded ? '▲' : '▼'}</span>
+                  {group}
                 </button>
-                {isExpanded && (
-                  <div className="flex flex-wrap gap-1 px-1 py-1">
-                    {groupChannels.map(ch => (
-                      <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} {...channelButtonProps} />
-                    ))}
-                  </div>
-                )}
-              </div>
-            )
-          })}
-          {ungrouped.length > 0 && (
+              )
+            })}
+          </div>
+          {selectedGroup && grouped[selectedGroup] && (
+            <div className="flex flex-wrap gap-1 px-1 py-1 max-h-[20vh] overflow-y-auto [scrollbar-width:thin]">
+              {grouped[selectedGroup].map(ch => (
+                <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} {...channelButtonProps} />
+              ))}
+            </div>
+          )}
+          {ungrouped.length > 0 && !selectedGroup && (
             <div className="flex flex-wrap gap-1 px-1 py-1">
               {ungrouped.map(ch => (
                 <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} {...channelButtonProps} />
@@ -3210,11 +3198,12 @@ export default function PlayerClient({
         }
 
         // Auto-merge: add any factory channels missing from localStorage
-        const existing = new Set(channelsRef.current.map(c => c.id))
+        const currentChannels = channelsRef.current
+        const existing = new Set(currentChannels.map(c => c.id))
         const missing = (data.channels as Channel[]).filter(fc => fc.id.startsWith('builtin-') && !existing.has(fc.id))
         if (missing.length > 0) {
           const tagged = missing.map(ch => ({ ...ch, userCreated: false }))
-          const merged = [...channelsRef.current, ...tagged]
+          const merged = [...currentChannels, ...tagged]
           const sorted = saveChannels(merged)
           setChannels(sorted)
           channelsRef.current = sorted
