@@ -32,8 +32,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  width: 640,
-  maximumScale: 3,
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
   userScalable: true,
   themeColor: "#09090b",
 };
@@ -57,6 +58,40 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased bg-zinc-950`}
     >
       <body className="min-h-full flex flex-col bg-zinc-950">
+        <script dangerouslySetInnerHTML={{ __html: `
+          (function(){
+            var vv = window.visualViewport;
+            if (!vv) return;
+            var KEY = 'earprint-text-size';
+            var SIZES = [75,87,100,115,130];
+            var base;
+            try { base = parseInt(localStorage.getItem(KEY)) || 100; } catch(e) { base = 100; }
+            var timer;
+            vv.addEventListener('resize', function(){
+              clearTimeout(timer);
+              timer = setTimeout(function(){
+                var s = vv.scale;
+                if (Math.abs(s - 1) < 0.1) return;
+                var raw = Math.round(base * s);
+                var best = SIZES.reduce(function(a,b){ return Math.abs(b-raw) < Math.abs(a-raw) ? b : a; });
+                if (best === base) {
+                  best = s > 1 ? SIZES[Math.min(SIZES.indexOf(base)+1, SIZES.length-1)]
+                               : SIZES[Math.max(SIZES.indexOf(base)-1, 0)];
+                }
+                base = best;
+                document.documentElement.style.fontSize = best + '%';
+                try { localStorage.setItem(KEY, String(best)); } catch(e) {}
+                var m = document.querySelector('meta[name="viewport"]');
+                if (m) {
+                  m.setAttribute('content','width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no');
+                  setTimeout(function(){
+                    m.setAttribute('content','width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes');
+                  }, 100);
+                }
+              }, 400);
+            });
+          })();
+        `}} />
         <PersistentPlayerHost
           accessToken={accessToken}
           youtubeResolveTestFromServer={youtubeResolveTestFromServer}
