@@ -10,7 +10,7 @@ const GlobalStyles = () => {
 
 .fp_feature_filter {
   font-weight: 300;
-  font-size: 11pt;
+  font-size: 0.9167rem;
   max-height: 1000px;
   overflow: auto;
   clear: both;
@@ -18,7 +18,7 @@ const GlobalStyles = () => {
 
 .fp_feature_filter h3 {
   margin: 6px 0 2px;
-  font-size: 11pt;
+  font-size: 0.9167rem;
 }
 
 .fp_feature_filter input {
@@ -60,7 +60,7 @@ const GlobalStyles = () => {
 
 .fp_clear_button {
   cursor: pointer;
-  font-size: 10pt;
+  font-size: 0.8333rem;
   color: #666;
   white-space: nowrap;
   flex-shrink: 0;
@@ -72,7 +72,7 @@ const GlobalStyles = () => {
   margin-top: 10px;
   cursor: pointer;
   font-style: italic;
-  font-size: 10pt;
+  font-size: 0.8333rem;
 }
 
 .fp_feature_row {
@@ -105,7 +105,7 @@ const GlobalStyles = () => {
 }
 
 .fp_feature_count {
-  font-size: 9pt;
+  font-size: 0.75rem;
   color: gray;
 }
 
@@ -114,7 +114,7 @@ const GlobalStyles = () => {
 }
 
 .fp_debug {
-  font-size: 10pt;
+  font-size: 0.8333rem;
   border: 1px solid black;
   margin: 10px;
   padding: 3px;
@@ -125,7 +125,7 @@ const GlobalStyles = () => {
   border-radius: 3px;
   cursor: pointer;
   padding: 1px 5px;
-  font-size: 9pt;
+  font-size: 0.75rem;
   color: #888;
   flex-shrink: 0;
 }

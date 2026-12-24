@@ -229,7 +229,7 @@ export default function BrowsePage() {
         {/* Song list */}
         <div className="flex-1 min-h-0 overflow-y-auto">
           <div className="px-2 sm:px-4 py-1.5 sm:py-3 border-b border-zinc-200 bg-white sticky top-0 z-10">
-            <span className="text-[10px] sm:text-xs text-zinc-400">
+            <span className="text-[0.625rem] sm:text-xs text-zinc-400">
               {readyCount} ready / {totalCount} total tracks
             </span>
           </div>
@@ -271,11 +271,11 @@ export default function BrowsePage() {
                       <span className={`text-xs sm:text-sm truncate ${isPlaying ? 'text-indigo-600' : available ? 'text-zinc-500' : 'text-zinc-400'}`}>
                         — {song.title}
                       </span>
-                      <span className="text-[10px] text-zinc-300 shrink-0 ml-auto tabular-nums hidden sm:inline">
+                      <span className="text-[0.625rem] text-zinc-300 shrink-0 ml-auto tabular-nums hidden sm:inline">
                         {song.year}
                       </span>
                     </div>
-                    <p className={`text-[10px] sm:text-[11px] leading-snug truncate ${isPlaying ? 'text-indigo-500' : available ? 'text-zinc-400' : 'text-zinc-300'}`}>
+                    <p className={`text-[0.625rem] sm:text-[0.6875rem] leading-snug truncate ${isPlaying ? 'text-indigo-500' : available ? 'text-zinc-400' : 'text-zinc-300'}`}>
                       {song.channel} · {song.set}
                     </p>
                   </div>
