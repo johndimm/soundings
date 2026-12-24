@@ -87,14 +87,6 @@ export default function AppHeader({ ytSearchesRemaining }: AppHeaderProps) {
               <span className="text-zinc-500">/714</span>
             </div>
           )}
-          <a
-            href="/api/auth/logout"
-            className={`shrink-0 whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium transition-colors sm:px-2.5 sm:text-sm ${
-              isPlayer ? 'text-zinc-500 hover:text-white' : 'text-zinc-400 hover:text-zinc-900'
-            }`}
-          >
-            Logout
-          </a>
         </div>
       </div>
     </header>
