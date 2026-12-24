@@ -76,6 +76,10 @@ export default function BrowsePage() {
   })
   const [initialSelections, setInitialSelections] = useState<Record<string, string> | undefined>(undefined)
   const [filtersOpen, setFiltersOpen] = useState(true)
+  const [sidebarWidth, setSidebarWidth] = useState(() => {
+    try { return parseInt(localStorage.getItem('earprint-browse-sidebar') || '') || 160 } catch { return 160 }
+  })
+  const draggingRef = useRef(false)
   const playingRef = useRef<HTMLButtonElement>(null)
   const activeFilterCount = useRef(0)
 
@@ -163,6 +167,25 @@ export default function BrowsePage() {
     [filteredSongs],
   )
 
+  const onDragStart = useCallback((e: React.PointerEvent) => {
+    e.preventDefault()
+    draggingRef.current = true
+    let lastW = 0
+    const onMove = (ev: PointerEvent) => {
+      if (!draggingRef.current) return
+      lastW = Math.max(100, Math.min(500, ev.clientX))
+      setSidebarWidth(lastW)
+    }
+    const onUp = () => {
+      draggingRef.current = false
+      document.removeEventListener('pointermove', onMove)
+      document.removeEventListener('pointerup', onUp)
+      if (lastW) try { localStorage.setItem('earprint-browse-sidebar', String(lastW)) } catch {}
+    }
+    document.addEventListener('pointermove', onMove)
+    document.addEventListener('pointerup', onUp)
+  }, [])
+
   if (loading) {
     return (
       <div className="min-h-screen bg-zinc-50 text-zinc-900 flex flex-col">
@@ -181,8 +204,9 @@ export default function BrowsePage() {
     <div className="min-h-screen bg-zinc-50 text-zinc-900 flex flex-col">
       <AppHeader />
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row h-[calc(100dvh-2.75rem)] w-full min-h-0">
-        {/* FilterPanel sidebar */}
-        <div className="shrink-0 border-r border-zinc-200 bg-white sm:w-64 sm:overflow-y-auto">
+        {/* FilterPanel sidebar + drag handle */}
+        <div className="shrink-0 border-r border-zinc-200 bg-white sm:overflow-y-auto"
+          style={{ width: sidebarWidth }}>
           <button
             type="button"
             onClick={() => setFiltersOpen(o => !o)}
@@ -209,6 +233,15 @@ export default function BrowsePage() {
               />
             )}
           </div>
+        </div>
+
+        {/* Drag handle */}
+        <div
+          onPointerDown={onDragStart}
+          className="hidden sm:flex w-1.5 cursor-col-resize items-center justify-center bg-zinc-100 hover:bg-indigo-200 active:bg-indigo-300 transition-colors shrink-0"
+          title="Drag to resize"
+        >
+          <div className="w-0.5 h-8 rounded-full bg-zinc-300" />
         </div>
 
         {/* Song list */}
