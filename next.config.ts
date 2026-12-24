@@ -6,16 +6,8 @@ const nextConfig: NextConfig = {
   // Otherwise dev hydration waits on the HMR WebSocket, and a stalled socket gives a silent blank page.
   experimental: { reactDebugChannel: false },
   env: {
-    NEXT_PUBLIC_API_KEY: process.env.GEMINI_API_KEY ?? '',
-    VITE_API_KEY: process.env.GEMINI_API_KEY ?? '',
-    VITE_AI_PROVIDER: (
-      process.env.VITE_AI_PROVIDER ||
-      process.env.NEXT_PUBLIC_VITE_AI_PROVIDER ||
-      // When no cache proxy is configured the browser calls the LLM directly; use gemini
-      // since GEMINI_API_KEY is present. When the proxy IS configured, leave this empty so
-      // the proxy decides (deepseek, which has a key on Render.com).
-      (process.env.NEXT_PUBLIC_VITE_CACHE_URL || process.env.VITE_CACHE_URL || process.env.VITE_CACHE_API_URL ? '' : 'gemini')
-    ),
+    // Never put API keys here: these values are compiled into scripts every visitor can read.
+    VITE_AI_PROVIDER: process.env.VITE_AI_PROVIDER || process.env.NEXT_PUBLIC_VITE_AI_PROVIDER || '',
     NEXT_PUBLIC_VITE_CACHE_URL: (
       process.env.NEXT_PUBLIC_VITE_CACHE_URL ||
       process.env.VITE_CACHE_URL ||
