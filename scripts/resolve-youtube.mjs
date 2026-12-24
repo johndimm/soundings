@@ -69,14 +69,15 @@ async function sleep(ms) {
   return new Promise(r => setTimeout(r, ms))
 }
 
-/** oEmbed check — free, no quota. Returns true if video is embeddable. */
+/** oEmbed check — free, no quota. True if embeddable, false if not, null if YouTube gave no clear answer. */
 async function checkOembed(videoId) {
   try {
     const url = `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`
     const res = await fetch(url, { signal: AbortSignal.timeout(5000) })
-    return res.ok
+    if (res.ok) return true
+    return [400, 401, 403, 404].includes(res.status) ? false : null
   } catch {
-    return false
+    return null
   }
 }
 
@@ -114,6 +115,7 @@ async function searchYouTube(query) {
   const items = data.items ?? []
 
   // Try each result, verify with oEmbed
+  let unclear = false
   for (const item of items) {
     const videoId = item.id?.videoId
     if (!videoId) continue
@@ -124,17 +126,21 @@ async function searchYouTube(query) {
       const channel = decodeHtml(item.snippet?.channelTitle ?? '')
       return { videoId, title, channel }
     }
+    if (embeddable === null) unclear = true
     oembedFailed++
   }
 
-  return { videoId: null, reason: 'no_embeddable_result' }
+  return { videoId: null, reason: unclear ? 'oembed_unavailable' : 'no_embeddable_result' }
 }
 
 // Load all set files
 const files = fs.readdirSync(SETS_DIR)
   .filter(f => f.endsWith('.json'))
   .filter(f => !CATEGORY_FILTER || f.replace('.json', '') === CATEGORY_FILTER)
-  .sort()
+  // Fewest gaps first, so replacing a few dead links doesn't wait behind a channel that is mostly missing.
+  .map(f => [f, JSON.parse(fs.readFileSync(path.join(SETS_DIR, f), 'utf8')).sets.flatMap(s => s.songs).filter(s => !s.videoId).length])
+  .sort(([a, m], [b, n]) => m - n || a.localeCompare(b))
+  .map(([f]) => f)
 
 if (files.length === 0) {
   console.error(`No JSON files found${CATEGORY_FILTER ? ` matching "${CATEGORY_FILTER}"` : ''}`)

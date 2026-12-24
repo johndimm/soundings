@@ -1,11 +1,12 @@
 #!/bin/bash
 # Daily YouTube video ID resolver
-# Runs resolve-youtube.mjs, commits and pushes any new resolutions.
+# Clears links to videos that are gone, runs resolve-youtube.mjs, commits and pushes any new resolutions.
 
 cd "$(dirname "$0")/.."
 
 echo "$(date): Starting daily resolve..."
 
+node scripts/check-embeds.mjs --fix
 node scripts/resolve-youtube.mjs --limit 1000 2>&1 | tee /tmp/soundings-resolve.log
 
 # Commit and push if any sets changed
