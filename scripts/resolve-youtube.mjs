@@ -45,6 +45,8 @@ const CATEGORY_FILTER = categoryFlag !== -1 ? args[categoryFlag + 1] : null
 const limitFlag = args.indexOf('--limit')
 const SEARCH_LIMIT = limitFlag !== -1 ? parseInt(args[limitFlag + 1], 10) : 1100
 
+const REMOVED_LOG = path.join(__dirname, '..', 'data', 'removed-tracks.jsonl')
+
 // Stats
 let searched = 0
 let found = 0
@@ -202,10 +204,12 @@ for (const file of files) {
           console.log(`  ... ${searched} searched, ${found} found (${rate}%), ${notFound} not found`)
         }
       } else {
-        song.videoId = null // explicitly mark as attempted
+        song._removeFailed = true
         fileModified = true
         notFound++
         fileNotFound++
+        const entry = { artist: song.artist, title: song.title, set: set.title, file, reason: result.reason, date: new Date().toISOString().slice(0, 10) }
+        fs.appendFileSync(REMOVED_LOG, JSON.stringify(entry) + '\n')
         console.log(`  ✗ ${query.slice(0, 70)} — ${result.reason}`)
       }
 
@@ -217,6 +221,17 @@ for (const file of files) {
   }
 
   if (fileModified) {
+    // Remove songs that failed resolution
+    for (const set of data.sets) {
+      const before = set.songs.length
+      set.songs = set.songs.filter(s => !s._removeFailed)
+      const removed = before - set.songs.length
+      if (removed > 0) {
+        console.log(`  Removed ${removed} unfetchable track(s) from "${set.title}"`)
+      }
+    }
+    // Remove empty sets
+    data.sets = data.sets.filter(s => s.songs.length > 0)
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + '\n')
   }
 
