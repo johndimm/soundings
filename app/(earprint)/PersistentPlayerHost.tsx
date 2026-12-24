@@ -130,7 +130,7 @@ function PersistentPlayerHostInner({
     pendingShareGate
   const isPlayerRoute = pathname.startsWith('/player')
   const pathNorm = pathname.replace(/\/+$/, '')
-  const isStaticPage = pathNorm === '/privacy' || pathNorm === '/terms'
+  const isStaticPage = pathNorm === '/privacy' || pathNorm === '/terms' || pathNorm === '/playback-log'
   // Never mount the player on the auth/landing page — the YouTube cookie can
   // make canPlay=true even when the user has no active session.
   const isAuthPage = pathNorm === ''

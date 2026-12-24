@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import AppHeader from '@/app/components/AppHeader'
 import FilterPanel from '@/app/components/filterpanel/FilterPanel'
 import { getCachedBrowseCatalog, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
@@ -112,52 +112,28 @@ export default function BrowsePage() {
     setFilteredSongs(filtered)
   }, [])
 
-  const playableSets = useMemo(
-    () => new Set(allSongs.filter(s => s.videoId).map(s => s.set)),
-    [allSongs],
-  )
-
-  const playSet = useCallback((setName: string) => {
-    const songs = allSongs.filter(s => s.set === setName && s.videoId)
-    if (!songs.length) return
-    const channelId = ensureChannelExists(songs[0].channel)
-    if (channelId) switchToChannel(channelId)
-    const playlist = songs.map(s => ({
-      videoId: s.videoId!,
-      title: s.title,
-      artist: s.artist,
-      album: s.album,
-      note: s.note,
-    }))
-    window.dispatchEvent(
-      new CustomEvent('earprint-browse-play', {
-        detail: { song: playlist[0], playlist, startIndex: 0 },
-      }),
-    )
-  }, [allSongs])
-
   const playSong = useCallback(
     (song: FlatSong) => {
       if (!song.videoId) return
       const channelId = ensureChannelExists(song.channel)
       if (channelId) switchToChannel(channelId)
 
-      const sameSongSet = filteredSongs.filter(s => s.set === song.set && s.videoId)
-      const playlist = sameSongSet.map(s => ({
+      const playable = filteredSongs.filter(s => s.videoId)
+      const playlist = playable.map(s => ({
         videoId: s.videoId!,
         title: s.title,
         artist: s.artist,
         album: s.album,
         note: s.note,
       }))
-      const startIndex = playlist.findIndex(s => s.videoId === song.videoId)
+      const startIndex = playable.indexOf(song)
 
       window.dispatchEvent(
         new CustomEvent('earprint-browse-play', {
           detail: {
             song: { videoId: song.videoId, title: song.title, artist: song.artist, album: song.album, note: song.note },
             playlist,
-            startIndex: startIndex >= 0 ? startIndex : 0,
+            startIndex,
           },
         }),
       )
@@ -229,7 +205,6 @@ export default function BrowsePage() {
                   { title: 'Artist', field: 'artist' },
                 ]}
                 initialSelections={initialSelections}
-                onPlayField={{ field: 'set', callback: playSet, playable: playableSets }}
               />
             )}
           </div>

@@ -6484,6 +6484,7 @@ export default function PlayerClient({
             >
               Try again
             </button>
+            <a href="/playback-log" target="_blank" className="ml-3 text-xs underline">Playback log</a>
           </div>
         )}
 

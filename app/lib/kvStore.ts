@@ -134,3 +134,44 @@ export async function kvGet<T = unknown>(key: string): Promise<T | null> {
     return null
   }
 }
+
+const memLists: Map<string, string[]> = new Map()
+
+async function kvPipeline(cmds: (string | number)[][]): Promise<{ result?: unknown }[] | null> {
+  const cfg = getKvConfig()
+  if (!cfg) return null
+  try {
+    const r = await fetch(`${cfg.url}/pipeline`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${cfg.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(cmds),
+      cache: 'no-store',
+    })
+    if (!r.ok) {
+      console.warn('[kv] pipeline failed', r.status)
+      return null
+    }
+    return (await r.json()) as { result?: unknown }[]
+  } catch (e) {
+    console.warn('[kv] pipeline threw', e)
+    return null
+  }
+}
+
+/** Prepend a JSON value to a list, keeping only the newest `maxEntries`. */
+export async function kvListPush(key: string, value: unknown, maxEntries: number): Promise<boolean> {
+  const serialized = JSON.stringify(value)
+  if (!isKvConfigured()) {
+    memLists.set(key, [serialized, ...(memLists.get(key) ?? [])].slice(0, maxEntries))
+    return true
+  }
+  return (await kvPipeline([['LPUSH', key, serialized], ['LTRIM', key, 0, maxEntries - 1]])) !== null
+}
+
+/** Newest-first list contents, or null when the store can't be reached. */
+export async function kvListRange<T>(key: string, maxEntries: number): Promise<T[] | null> {
+  const raw = isKvConfigured()
+    ? ((await kvPipeline([['LRANGE', key, 0, maxEntries - 1]]))?.[0]?.result as string[] | undefined)
+    : (memLists.get(key) ?? [])
+  return raw ? raw.map(s => JSON.parse(s) as T) : null
+}

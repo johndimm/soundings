@@ -1,6 +1,7 @@
 'use client'
 import { useRef, useImperativeHandle, forwardRef, useMemo, useEffect, useState, useCallback } from 'react'
 import { extractYoutubeVideoIdLoose } from '@/app/lib/youtubeVideoId'
+import { noteEmbedLoad, recordPlayback } from '@/app/lib/playbackLog'
 
 // ── Minimal YT IFrame API types ──────────────────────────────────────────────
 interface YTPlayer {
@@ -160,7 +161,22 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
   const autoplayTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined)
   const playbackStartedFiredRef = useRef(false)
 
+  /** Buffering is not playing: YouTube buffers and then reports error 150 for videos it refuses. */
+  const noteBuffering = useCallback(() => {
+    hasStartedPlayingRef.current = true
+  }, [])
+
+  const reportError = useCallback((code: number) => {
+    if (errorFiredRef.current) return
+    errorFiredRef.current = true
+    if (loadedVideoIdRef.current) recordPlayback(loadedVideoIdRef.current, false, code)
+    onErrorRef.current?.(code)
+  }, [])
+
   const confirmPlaybackStarted = useCallback((source: string, t?: number) => {
+    // A resumed video reports its start offset as the current time before it has played anything.
+    if (typeof t === 'number' && t <= startAtMsRef.current / 1000 + 0.25) return
+    if (errorFiredRef.current) return
     hasStartedPlayingRef.current = true
     if (typeof t === 'number' && t > 0) iframeCurrentTimeRef.current = t
     setBlocked(prev => {
@@ -172,6 +188,7 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
     }
     if (!playbackStartedFiredRef.current) {
       playbackStartedFiredRef.current = true
+      if (loadedVideoIdRef.current) recordPlayback(loadedVideoIdRef.current, true)
       onPlaybackStartedRef.current?.()
     }
   }, [])
@@ -217,7 +234,8 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
               const resumeSec = Math.max(0, startAtMsRef.current / 1000)
               try { e.target.seekTo(resumeSec > 0 ? resumeSec : 0, true) } catch {}
               console.info('[yt] onReady', { state: s, pending: pendingPlayRef.current, resumeSec })
-              if (s === 1 || s === 3) confirmPlaybackStarted('onReady', undefined)
+              if (s === 1) confirmPlaybackStarted('onReady', undefined)
+              if (s === 3) noteBuffering()
               if (pendingPlayRef.current || s === -1 || s === 2 || s === 5) {
                 pendingPlayRef.current = false
                 e.target.playVideo()
@@ -228,7 +246,8 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
           },
           onStateChange: e => {
             console.info('[yt] state', e.data)
-            if (e.data === 1 || e.data === 3) confirmPlaybackStarted('onStateChange', undefined)
+            if (e.data === 1) confirmPlaybackStarted('onStateChange', undefined)
+            if (e.data === 3) noteBuffering()
             const resumeSec = Math.max(0, startAtMsRef.current / 1000)
             if (e.data === 1 && !didSeekToZeroOnPlayRef.current && resumeSec <= 0) {
               didSeekToZeroOnPlayRef.current = true
@@ -247,9 +266,8 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
             console.warn('[yt] onError', e.data)
             if (e.data === 5) {
               setBlocked(true)
-            } else if (!errorFiredRef.current) {
-              errorFiredRef.current = true
-              onErrorRef.current?.(e.data)
+            } else {
+              reportError(e.data)
             }
           },
         },
@@ -267,15 +285,15 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
           if (t > 0) confirmPlaybackStarted('infoDelivery', t)
         } else if (msg?.event === 'onStateChange') {
           const state = Number(msg.info)
-          if (state === 1 || state === 3) confirmPlaybackStarted('postMessage-state', undefined)
+          if (state === 1) confirmPlaybackStarted('postMessage-state', undefined)
+          if (state === 3) noteBuffering()
         } else if (msg?.event === 'onError') {
           const code = Number(msg.info)
           console.info('[yt] postMessage onError', code)
           if (code === 5) {
             setBlocked(true)
-          } else if (!errorFiredRef.current) {
-            errorFiredRef.current = true
-            onErrorRef.current?.(code)
+          } else {
+            reportError(code)
           }
         }
       } catch {}
@@ -286,7 +304,7 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
       clearInterval(pollTimer)
       window.removeEventListener('message', handleMessage)
     }
-  }, [confirmPlaybackStarted])
+  }, [confirmPlaybackStarted, noteBuffering, reportError])
 
   // Load new video when videoId or generation changes.
   // First load is handled by the iframe's initial src attribute.
@@ -299,6 +317,7 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
 
     loadedVideoIdRef.current = normalizedId
     loadedGenerationRef.current = generation
+    if (!isSameVideo) noteEmbedLoad()
 
     if (isFirstLoad) {
       console.info('[yt] first load', { normalizedId })

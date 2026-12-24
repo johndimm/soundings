@@ -1,0 +1,34 @@
+import type { PlaybackLogEntry } from '@/app/lib/playbackLog'
+import { kvListPush, kvListRange } from '@/app/lib/kvStore'
+
+const LOG_KEY = 'earprint:playback-log:v1'
+const MAX_ENTRIES = 5000
+
+const count = (v: unknown) =>
+  typeof v === 'number' && Number.isFinite(v) ? Math.min(Math.max(0, Math.floor(v)), 100_000) : 0
+
+export async function POST(req: Request) {
+  const b = (await req.json().catch(() => null)) as Record<string, unknown> | null
+  if (!b || typeof b.videoId !== 'string' || !/^[\w-]{11}$/.test(b.videoId) || typeof b.ok !== 'boolean') {
+    return Response.json({ ok: false }, { status: 400 })
+  }
+  const entry: PlaybackLogEntry = {
+    t: Date.now(),
+    videoId: b.videoId,
+    ok: b.ok,
+    ...(typeof b.code === 'number' ? { code: count(b.code) } : {}),
+    device: typeof b.device === 'string' && /^\w{1,12}$/.test(b.device) ? b.device : 'unknown',
+    host: req.headers.get('host')?.slice(0, 80) ?? '',
+    loads10m: count(b.loads10m),
+    loads1h: count(b.loads1h),
+    loads24h: count(b.loads24h),
+  }
+  const saved = await kvListPush(LOG_KEY, entry, MAX_ENTRIES)
+  return Response.json({ ok: saved }, { status: saved ? 200 : 503 })
+}
+
+export async function GET() {
+  const entries = await kvListRange<PlaybackLogEntry>(LOG_KEY, MAX_ENTRIES)
+  if (!entries) return Response.json({ error: 'log store unavailable' }, { status: 503 })
+  return Response.json(entries, { headers: { 'Cache-Control': 'no-store' } })
+}
