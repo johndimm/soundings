@@ -150,7 +150,7 @@ export default function BrowsePage() {
       <AppHeader />
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row h-[calc(100dvh-2.75rem)] w-full min-h-0">
         {/* FilterPanel sidebar */}
-        <div className="sm:w-64 shrink-0 overflow-y-auto border-r border-zinc-200 bg-white p-2">
+        <div className="max-h-[40dvh] sm:max-h-none sm:w-64 shrink-0 overflow-y-auto border-r border-zinc-200 bg-white p-2 text-sm sm:text-base">
           {allSongs.length > 0 && (
             <FilterPanel
               originalArray={allSongs}
@@ -185,7 +185,7 @@ export default function BrowsePage() {
                   type="button"
                   disabled={!available}
                   onClick={available ? () => playSong(song) : undefined}
-                  className={`w-full text-left flex items-center gap-3 px-4 py-2 transition-colors ${
+                  className={`w-full text-left flex items-center gap-2 sm:gap-3 px-2 sm:px-4 py-1.5 sm:py-2 transition-colors ${
                     isPlaying
                       ? 'bg-indigo-100 border-l-4 border-l-indigo-500'
                       : available
@@ -197,18 +197,18 @@ export default function BrowsePage() {
                     <img
                       src={`https://img.youtube.com/vi/${song.videoId}/default.jpg`}
                       alt=""
-                      className={`w-12 h-9 rounded object-cover shrink-0 ${isPlaying ? 'ring-2 ring-indigo-500' : ''}`}
+                      className={`w-9 h-7 sm:w-12 sm:h-9 rounded object-cover shrink-0 ${isPlaying ? 'ring-2 ring-indigo-500' : ''}`}
                     />
                   ) : (
-                    <div className="w-12 h-9 rounded bg-zinc-200 shrink-0" />
+                    <div className="w-9 h-7 sm:w-12 sm:h-9 rounded bg-zinc-200 shrink-0" />
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline gap-1.5 min-w-0">
                       {isPlaying && <span className="text-indigo-600 text-xs font-bold shrink-0">▶</span>}
-                      <span className={`text-sm truncate ${isPlaying ? 'font-bold text-indigo-900' : available ? 'font-medium text-zinc-900' : 'text-zinc-500'}`}>
+                      <span className={`text-xs sm:text-sm truncate ${isPlaying ? 'font-bold text-indigo-900' : available ? 'font-medium text-zinc-900' : 'text-zinc-500'}`}>
                         {song.artist}
                       </span>
-                      <span className={`text-sm truncate ${isPlaying ? 'text-indigo-600' : available ? 'text-zinc-500' : 'text-zinc-400'}`}>
+                      <span className={`text-xs sm:text-sm truncate ${isPlaying ? 'text-indigo-600' : available ? 'text-zinc-500' : 'text-zinc-400'}`}>
                         — {song.title}
                       </span>
                       <span className="text-[10px] text-zinc-300 shrink-0 ml-auto tabular-nums hidden sm:inline">
