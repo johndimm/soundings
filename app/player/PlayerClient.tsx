@@ -6160,7 +6160,7 @@ export default function PlayerClient({
           ref={albumPanelRef}
           data-guide="album-panel"
           className={`relative rounded-2xl overflow-hidden w-full bg-zinc-900 short:col-start-1 short:row-start-1 short:row-span-4 short:self-start ${
-            isYoutubeCard ? 'aspect-video' : 'aspect-[4/3]'
+            isYoutubeCard ? 'aspect-video' : 'aspect-[4/3] short:aspect-video'
           }`}
           style={{ cursor: currentCard ? 'pointer' : 'default' }}
           onClick={currentCard ? togglePlayback : undefined}

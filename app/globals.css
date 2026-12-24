@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* A phone held sideways: too short to stack the video above everything else. */
-@custom-variant short (@media (orientation: landscape) and (max-height: 500px) and (max-width: 1023px));
+@custom-variant short (@media (orientation: landscape) and (max-height: 600px) and (max-width: 1023px));
 
 :root {
   --background: #09090b;
