@@ -22,9 +22,10 @@ interface FilterPanelProps {
   searchFields: string[]
   debug?: boolean
   initialSelections?: Record<string, string>
+  onPlayField?: { field: string; callback: (value: string) => void }
 }
 
-const FilterPanel = ({ originalArray, callback, query, filterFields, searchFields, debug, initialSelections }: FilterPanelProps) => {
+const FilterPanel = ({ originalArray, callback, query, filterFields, searchFields, debug, initialSelections, onPlayField }: FilterPanelProps) => {
   const numFilters = filterFields.length + 1
   const allIn = useMemo(() => originalArray.map(() => true), [originalArray])
 
@@ -126,6 +127,7 @@ const FilterPanel = ({ originalArray, callback, query, filterFields, searchField
           callback={(data) => aggregateMasks(idx, data)}
           inputMasks={inputMasks[idx]}
           isList={val.isList}
+          onPlayValue={onPlayField && onPlayField.field === val.field ? onPlayField.callback : undefined}
         />
         {debugMasks}
       </div>

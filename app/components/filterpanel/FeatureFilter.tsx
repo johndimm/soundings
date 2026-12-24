@@ -20,6 +20,7 @@ interface FeatureFilterProps {
   inputMasks: boolean[] | undefined
   order: string
   isList?: boolean
+  onPlayValue?: (value: string) => void
 }
 
 export interface FeatureFilterHandle {
@@ -28,7 +29,7 @@ export interface FeatureFilterHandle {
 }
 
 const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
-  ({ title, originalArray, field, callback, inputMasks, order, isList }, ref) => {
+  ({ title, originalArray, field, callback, inputMasks, order, isList, onPlayValue }, ref) => {
     const [checkedBoxes, setCheckedBoxes] = useState<Record<string, boolean>>({})
     const [showAll, setShowAll] = useState(false)
 
@@ -138,13 +139,21 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
       if (!showAll && idx >= DEFAULT_NUM_USERS) return null
 
       return (
-        <div key={idx}>
+        <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
           <input
             type="checkbox"
             onChange={checkboxClicked}
             name={val}
             checked={val in checkedBoxes && checkedBoxes[val]}
           />
+          {onPlayValue && counts[val] > 0 && (
+            <span
+              className="fp_pointer"
+              title={`Play ${val}`}
+              style={{ color: '#6366f1', fontSize: '10px', flexShrink: 0 }}
+              onClick={(e) => { e.stopPropagation(); onPlayValue(val) }}
+            >&#9654;</span>
+          )}
           <span
             className="fp_pointer"
             title={val}

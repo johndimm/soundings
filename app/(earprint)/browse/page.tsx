@@ -115,6 +115,25 @@ export default function BrowsePage() {
     setFilteredSongs(filtered)
   }, [])
 
+  const playSet = useCallback((setName: string) => {
+    const songs = allSongs.filter(s => s.set === setName && s.videoId)
+    if (!songs.length) return
+    const channelId = ensureChannelExists(songs[0].channel)
+    if (channelId) switchToChannel(channelId)
+    const playlist = songs.map(s => ({
+      videoId: s.videoId!,
+      title: s.title,
+      artist: s.artist,
+      album: s.album,
+      note: s.note,
+    }))
+    window.dispatchEvent(
+      new CustomEvent('earprint-browse-play', {
+        detail: { song: playlist[0], playlist, startIndex: 0 },
+      }),
+    )
+  }, [allSongs])
+
   const playSong = useCallback(
     (song: FlatSong) => {
       if (!song.videoId) return
@@ -186,6 +205,7 @@ export default function BrowsePage() {
                   { title: 'Artist', field: 'artist' },
                 ]}
                 initialSelections={initialSelections}
+                onPlayField={{ field: 'set', callback: playSet }}
               />
             )}
           </div>
