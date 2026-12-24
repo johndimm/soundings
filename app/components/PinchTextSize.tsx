@@ -26,7 +26,11 @@ export default function PinchTextSize() {
       const size = TEXT_SIZES.reduce((a, b) => (Math.abs(b - wanted) < Math.abs(a - wanted) ? b : a))
       if (size !== current) {
         current = size
+        // Keep the video where it is while the channels above it grow or shrink.
+        const video = location.pathname.startsWith('/player') ? document.querySelector('[data-guide=album-panel]') : null
+        const top = video?.getBoundingClientRect().top ?? 0
         applyTextSize(size)
+        if (video) window.scrollBy(0, video.getBoundingClientRect().top - top)
       }
     }
     const onEnd = () => { start = null }

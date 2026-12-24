@@ -17,7 +17,8 @@ import { normalizeCategoryTree, type CategoryTree } from '@/app/lib/categoryTree
 import SessionPanel, { HistoryEntry } from './SessionPanel'
 import { writeNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
 import PlayerConstellationsEmbed from './PlayerConstellationsEmbed'
-import { SetList, type SetListHandle, type PlayableSong } from './SetList'
+import { SetList, markHeard, type SetListHandle, type PlayableSong } from './SetList'
+import { loadBrowseCatalog } from '@/app/lib/browseCatalog'
 import { queueNewChannelFromGraphNode } from '@/app/lib/queueNewChannelFromGraphNode'
 import type { GraphNode } from '@johndimm/constellations/types'
 import AppHeader from '@/app/components/AppHeader'
@@ -2990,6 +2991,10 @@ export default function PlayerClient({
     lastPlayedUriRef.current = null
     window.dispatchEvent(new CustomEvent('earprint-now-playing', { detail: { videoId: song.videoId } }))
     try { localStorage.setItem('earprint-now-playing-id', song.videoId) } catch {}
+    // Whichever channels have this song shouldn't pick it again until they start over.
+    loadBrowseCatalog()
+      .then(songs => songs.forEach(s => { if (s.videoId === song.videoId) markHeard(s.channelSlug, song.videoId) }))
+      .catch(() => {})
 
     if (changesChannel) {
       loadChannelIntoState(songChannel, { keepCurrentSong: true })
@@ -6028,7 +6033,9 @@ export default function PlayerClient({
     <div data-guide="full-player" className="min-h-screen min-w-[min(100%,900px)] bg-black text-white flex flex-col overflow-x-hidden">
       {/* Global nav header */}
       <AppHeader ytSearchesRemaining={source === 'youtube' ? ytSearchesRemaining : null} />
-      <div className="flex flex-1 flex-col min-h-0 px-3 py-3 sm:px-4 sm:py-4 lg:px-8 lg:py-6 short:py-2">
+      {/* Side padding here is in px so the video and the map keep their size when the text size changes;
+          resizing them on every step of a pinch stalls the page. */}
+      <div className="flex flex-1 flex-col min-h-0 px-[12px] py-3 sm:px-[16px] sm:py-4 lg:px-8 lg:py-6 short:py-[8px]">
         <div
           className={`mx-auto flex w-full flex-1 flex-col gap-4 min-h-0 ${
             showChannelPanel
@@ -6129,11 +6136,11 @@ export default function PlayerClient({
       )}
 
       {/* Body */}
-      <div className="flex flex-1 flex-col items-stretch gap-3 overflow-y-auto p-4 short:p-0">
+      <div className="flex flex-1 flex-col items-stretch gap-3 overflow-y-auto px-[16px] py-4 short:p-0">
 
         {/* Single column — player panel + stars/next + session panel */}
         {/* Phone held sideways: the video on the left, sized to fit under the header; the rest beside it */}
-        <div className="flex w-full max-w-[800px] flex-col gap-3 short:grid short:max-w-none short:grid-cols-[min(60%,calc((100dvh-3.75rem)*16/9))_minmax(0,1fr)] short:grid-rows-[auto_auto_auto_1fr] short:gap-2">
+        <div className="flex w-full max-w-[800px] flex-col gap-3 short:grid short:max-w-none short:grid-cols-[min(60%,calc((100dvh-72px)*16/9))_minmax(0,1fr)] short:grid-rows-[auto_auto_auto_1fr] short:gap-[8px]">
 
         {/* YouTube throttle banner */}
         {ytThrottled && (
@@ -6398,7 +6405,7 @@ export default function PlayerClient({
         )}
 
         {/* Session panel */}
-        <div data-guide="sidebar" className="w-full px-4 py-4 border border-zinc-800 rounded-2xl bg-zinc-950">
+        <div data-guide="sidebar" className="w-full px-[16px] py-4 border border-zinc-800 rounded-2xl bg-zinc-950">
           <SessionPanel
             queue={queue}
             loadingNext={loadingQueue}

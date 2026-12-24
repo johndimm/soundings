@@ -53,7 +53,7 @@ function getHeardMulti(slugs: string[]): Set<string> {
   return all
 }
 
-function markHeard(slug: string, videoId: string) {
+export function markHeard(slug: string, videoId: string) {
   const heard = getHeard(slug)
   heard.add(videoId)
   localStorage.setItem(heardKey(slug), JSON.stringify([...heard]))

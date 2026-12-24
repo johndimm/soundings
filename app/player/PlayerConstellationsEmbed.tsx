@@ -76,7 +76,7 @@ export default function PlayerConstellationsEmbed({
 }) {
   return (
     <div id="soundings-constellations" className="w-full shrink-0">
-      <div className="mx-auto w-full max-w-[800px] px-4 pb-4">
+      <div className="mx-auto w-full max-w-[800px] px-[16px] pb-4">
         <Suspense
           fallback={
             <div className="h-[min(75vh,900px)] min-h-[320px] bg-slate-950 flex items-center justify-center text-slate-400 text-sm">

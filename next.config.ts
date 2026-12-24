@@ -3,8 +3,13 @@ import type { NextConfig } from 'next'
 /** Ensures .env.local values are visible to server + client bundles after `next dev` / `next build`. */
 const nextConfig: NextConfig = {
   transpilePackages: ['@johndimm/constellations'],
-  // Otherwise dev hydration waits on the HMR WebSocket, and a stalled socket gives a silent blank page.
-  experimental: { reactDebugChannel: false },
+  experimental: {
+    // Otherwise dev hydration waits on the HMR WebSocket, and a stalled socket gives a silent blank page.
+    reactDebugChannel: false,
+    // Pages fetched in advance by the header links stay usable all day. Asking the server again after a
+    // deploy makes Next.js reload the whole page, which interrupts the song.
+    staleTimes: { static: 24 * 60 * 60 },
+  },
   env: {
     // Never put API keys here: these values are compiled into scripts every visitor can read.
     VITE_AI_PROVIDER: process.env.VITE_AI_PROVIDER || process.env.NEXT_PUBLIC_VITE_AI_PROVIDER || '',

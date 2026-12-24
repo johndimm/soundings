@@ -7,6 +7,7 @@ export type FlatSong = {
   videoId?: string | null
   set: string
   channel: string
+  channelSlug: string
   channelGroup: string
   /** One spelling per artist, so "the Beatles" and "The Beatles" filter as one. `artist` stays as listed. */
   artistName: string

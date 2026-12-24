@@ -79,6 +79,7 @@ export default function AppHeader({ ytSearchesRemaining }: AppHeaderProps) {
               <Link
                 key={href}
                 href={href}
+                prefetch
                 className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors sm:px-3 sm:text-sm ${linkClass(href)}`}
               >
                 {label}

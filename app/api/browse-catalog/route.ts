@@ -40,6 +40,7 @@ export async function GET() {
             videoId: song.videoId || null,
             set: set.title,
             channel,
+            channelSlug: data.slug,
             channelGroup,
           })
         }
