@@ -1,9 +1,10 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import AppHeader from '@/app/components/AppHeader'
 import FilterPanel from '@/app/components/filterpanel/FilterPanel'
-import { getCachedBrowseCatalog, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
+import { artistKey, getCachedBrowseCatalog, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 
 const CHANNELS_STORAGE_KEY = 'earprint-channels'
 const ACTIVE_CHANNEL_KEY = 'earprint-active-channel'
@@ -57,26 +58,27 @@ function switchToChannel(channelId: string) {
   } catch {}
 }
 
-function selectionsFor(songs: FlatSong[], videoId: string | null) {
+/** What to tick on arrival: the artist asked for, otherwise the playing song's set. */
+function selectionsFor(songs: FlatSong[], videoId: string | null, artist: string | null): Partial<FlatSong> | undefined {
+  const byArtist = artist && songs.find(s => artistKey(s.artist) === artistKey(artist))
+  if (byArtist) return { artistName: byArtist.artistName }
   const playing = videoId ? songs.find(s => s.videoId === videoId) : undefined
   return playing && { channelGroup: playing.channelGroup, channel: playing.channel, set: playing.set }
 }
 
-function songsInSetOf(songs: FlatSong[], videoId: string | null) {
-  const sel = selectionsFor(songs, videoId)
-  return sel ? songs.filter(s => s.set === sel.set && s.channel === sel.channel) : songs
+function matching(songs: FlatSong[], sel: Partial<FlatSong> | undefined) {
+  return sel ? songs.filter(s => Object.entries(sel).every(([k, v]) => s[k as keyof FlatSong] === v)) : songs
 }
 
 export default function BrowsePage() {
+  const artistParam = useSearchParams().get('artist')
   const [allSongs, setAllSongs] = useState<FlatSong[]>(() => getCachedBrowseCatalog() ?? [])
   const [loading, setLoading] = useState(() => !getCachedBrowseCatalog())
   const [nowPlayingId, setNowPlayingId] = useState<string | null>(() => {
     try { return localStorage.getItem('earprint-now-playing-id') } catch { return null }
   })
-  const [filteredSongs, setFilteredSongs] = useState<FlatSong[]>(() => songsInSetOf(allSongs, nowPlayingId))
-  const [initialSelections, setInitialSelections] = useState<Record<string, string> | undefined>(() =>
-    selectionsFor(allSongs, nowPlayingId),
-  )
+  const [initialSelections, setInitialSelections] = useState(() => selectionsFor(allSongs, nowPlayingId, artistParam))
+  const [filteredSongs, setFilteredSongs] = useState<FlatSong[]>(() => matching(allSongs, initialSelections))
   const [filtersOpen, setFiltersOpen] = useState(true)
   const [sidebarWidth, setSidebarWidth] = useState<number | null>(() => {
     try { return parseInt(localStorage.getItem(SIDEBAR_WIDTH_KEY) || '') || null } catch { return null }
@@ -91,8 +93,9 @@ export default function BrowsePage() {
     loadBrowseCatalog()
       .then(data => {
         setAllSongs(data)
-        setFilteredSongs(songsInSetOf(data, nowPlayingId))
-        setInitialSelections(selectionsFor(data, nowPlayingId))
+        const sel = selectionsFor(data, nowPlayingId, artistParam)
+        setFilteredSongs(matching(data, sel))
+        setInitialSelections(sel)
       })
       .catch(() => {})
       .finally(() => setLoading(false))
@@ -202,9 +205,9 @@ export default function BrowsePage() {
                   { title: 'Group', field: 'channelGroup' },
                   { title: 'Channel', field: 'channel' },
                   { title: 'Set', field: 'set' },
-                  { title: 'Artist', field: 'artist' },
+                  { title: 'Artist', field: 'artistName' },
                 ]}
-                initialSelections={initialSelections}
+                initialSelections={initialSelections as Record<string, string> | undefined}
               />
             )}
           </div>

@@ -6,7 +6,6 @@ import AppHeader from '@/app/components/AppHeader'
 import MusicMap from '@/app/player/MusicMap'
 import { normalizeSpotifyTrackId } from '@/app/lib/spotifyTrackId'
 import type { HistoryEntry } from '@/app/player/SessionPanel'
-import { queueNewChannelFromTrack } from '@/app/lib/queueNewChannelFromTrack'
 import type { CardState, PlaybackSource, Track } from '@/app/lib/playback/types'
 
 /**
@@ -433,16 +432,7 @@ export default function RatingsPage() {
                   )}
                   </button>
                   <div className="flex-1 min-w-0">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        queueNewChannelFromTrack(entry.track, entry.artist, path => router.push(path))
-                      }
-                      title="Create a channel from this track"
-                      className="text-black text-xs font-medium truncate block w-full text-left hover:text-green-700 transition-colors"
-                    >
-                      {entry.track}
-                    </button>
+                    <p className="text-black text-xs font-medium truncate">{entry.track}</p>
                     <p className="text-zinc-500 text-xs truncate">{entry.artist}</p>
                   </div>
                 </div>

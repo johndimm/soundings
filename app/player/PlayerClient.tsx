@@ -1,6 +1,6 @@
 'use client'
 
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type MouseEvent, type RefObject } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { SpotifyTrack } from '@/app/lib/spotify'
@@ -19,7 +19,6 @@ import { writeNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
 import PlayerConstellationsEmbed from './PlayerConstellationsEmbed'
 import { SetList, type SetListHandle, type PlayableSong } from './SetList'
 import { queueNewChannelFromGraphNode } from '@/app/lib/queueNewChannelFromGraphNode'
-import { queueNewChannelFromTrack } from '@/app/lib/queueNewChannelFromTrack'
 import type { GraphNode } from '@johndimm/constellations/types'
 import AppHeader from '@/app/components/AppHeader'
 import { recordFetch, readStats } from '@/app/lib/callTracker'
@@ -127,20 +126,6 @@ async function fetchWebPlaybackDeviceIdFromSpotifyApi(token: string): Promise<st
   } catch {
     return null
   }
-}
-
-interface CareerWork {
-  title: string
-  year: number
-  search: string
-  reason?: string
-  isCurrent?: boolean
-}
-
-interface CareerMode {
-  artistName: string
-  works: CareerWork[]
-  currentIndex: number
 }
 
 interface Channel {
@@ -808,11 +793,11 @@ function trySpotifyRedirect(
 }
 
 const ChannelButton = memo(function ChannelButton({
-  ch, isActive, deletable, editingChannelId, editingChannelName,
+  ch, isActive, editingChannelId, editingChannelName,
   onEditingChannelNameChange, onRenameChannel, onFinishRename, onCancelRename,
-  onSelectChannel, shuffleChannelIds, onStartRename, onDeleteChannel, activeTabRef,
+  onSelectChannel, shuffleChannelIds, onStartRename, activeTabRef,
 }: {
-  ch: Channel; isActive: boolean; deletable: boolean
+  ch: Channel; isActive: boolean
   editingChannelId: string | null; editingChannelName: string
   onEditingChannelNameChange: (name: string) => void
   onRenameChannel: (id: string, name: string) => void
@@ -820,7 +805,6 @@ const ChannelButton = memo(function ChannelButton({
   onSelectChannel: (id: string, addToShuffle?: boolean) => void
   shuffleChannelIds: Set<string>
   onStartRename: (id: string, name: string) => void
-  onDeleteChannel: (id: string) => void
   activeTabRef: RefObject<HTMLDivElement | null>
 }) {
   return (
@@ -862,9 +846,7 @@ const ChannelButton = memo(function ChannelButton({
             onClick={() => { if (isActive) onStartRename(ch.id, ch.name); else onSelectChannel(ch.id, false) }}
             aria-pressed={isActive}
             aria-current={isActive ? 'true' : undefined}
-            className={`min-w-0 flex-1 rounded-full py-1 pl-2 text-left text-xs font-semibold transition-colors sm:py-1.5 sm:pl-2.5 sm:text-sm lg:flex lg:items-center lg:rounded-xl lg:py-2 lg:pl-2.5 ${
-              deletable ? 'pr-7 sm:pr-9' : 'pr-2.5 sm:pr-3.5'
-            } ${
+            className={`min-w-0 flex-1 rounded-full py-1 pl-2 text-left text-xs font-semibold transition-colors sm:py-1.5 sm:pl-2.5 sm:text-sm lg:flex lg:items-center lg:rounded-xl lg:py-2 lg:pl-2.5 pr-2.5 sm:pr-3.5 ${
               isActive || shuffleChannelIds.has(ch.id)
                 ? 'bg-indigo-600 text-white shadow-md'
                 : 'border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800'
@@ -873,20 +855,6 @@ const ChannelButton = memo(function ChannelButton({
             <span className="block truncate">{ch.name}</span>
           </button>
         </div>
-      )}
-      {deletable && (
-        <button
-          type="button"
-          onClick={e => { e.preventDefault(); e.stopPropagation(); onDeleteChannel(ch.id) }}
-          className={`absolute right-1 top-1/2 z-10 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-sm leading-none opacity-100 transition-opacity sm:pointer-events-none sm:opacity-0 sm:group-hover:pointer-events-auto sm:group-hover:opacity-100 lg:pointer-events-auto lg:opacity-100 ${
-            isActive
-              ? 'text-zinc-300 hover:bg-white/10 hover:text-red-300'
-              : 'text-zinc-500 hover:bg-red-900/30 hover:text-red-400'
-          }`}
-          aria-label={`Delete channel ${ch.name}`}
-        >
-          ×
-        </button>
       )}
     </div>
   )
@@ -905,9 +873,6 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
   onCancelRename,
   onSelectChannel,
   onStartRename,
-  onDeleteChannel,
-  onDeleteAllCustomChannels,
-  customChannelCount,
   showLoadStarterChannelsPill,
   loadingStartupChannels,
   onLoadStartupChannels,
@@ -925,9 +890,6 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
   onSelectChannel: (id: string, addToShuffle?: boolean) => void
   shuffleChannelIds: Set<string>
   onStartRename: (id: string, name: string) => void
-  onDeleteChannel: (id: string) => void
-  onDeleteAllCustomChannels?: () => void
-  customChannelCount: number
   showLoadStarterChannelsPill: boolean
   loadingStartupChannels: boolean
   onLoadStartupChannels: () => void
@@ -956,8 +918,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
   const channelButtonProps = {
     editingChannelId, editingChannelName, onEditingChannelNameChange,
     onRenameChannel, onFinishRename, onCancelRename, onSelectChannel,
-    shuffleChannelIds, onStartRename, onDeleteChannel, activeTabRef,
-    deletable: channels.length > 1,
+    shuffleChannelIds, onStartRename, activeTabRef,
   }
 
   // Build grouped mobile view
@@ -1048,16 +1009,6 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
         {channels.map(ch => (
           <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} {...channelButtonProps} />
         ))}
-        {customChannelCount > 0 && onDeleteAllCustomChannels && (
-          <button
-            type="button"
-            onClick={onDeleteAllCustomChannels}
-            className="shrink-0 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-400 transition-colors hover:border-red-800 hover:bg-red-950/40 hover:text-red-300 lg:w-full lg:rounded-xl lg:py-2 lg:text-left"
-            title={`Delete all ${customChannelCount} custom channels`}
-          >
-            Clear all ({customChannelCount})
-          </button>
-        )}
         <Link
           href="/channels?new=1"
           className="flex size-8 shrink-0 items-center justify-center rounded-full border border-dashed border-zinc-700 bg-zinc-900 text-lg font-light leading-none text-zinc-400 transition-colors hover:border-indigo-500 hover:bg-indigo-950 hover:text-indigo-400 lg:size-9 lg:shrink-0 lg:self-center"
@@ -1216,10 +1167,6 @@ export default function PlayerClient({
   const [editingChannelName, setEditingChannelName] = useState('')
   const [channelSearchText, setChannelSearchText] = useState('')
   const activeTabRef = useRef<HTMLDivElement | null>(null)
-  const [careerMode, setCareerMode] = useState<CareerMode | null>(null)
-  const careerModeRef = useRef<CareerMode | null>(null)
-  const [careerLoading, setCareerLoading] = useState(false)
-  const [careerLoadingArtist, setCareerLoadingArtist] = useState<string | null>(null)
   const resolveOneSuggestionRef = useRef<((s: SongSuggestion) => Promise<CardState | null>) | null>(null)
   const [settingsDirty, setSettingsDirty] = useState(false)
   const settingsInitRef = useRef(false)
@@ -1293,8 +1240,6 @@ export default function PlayerClient({
   const [lastHeardCard, setLastHeardCard] = useState<CardState | null>(null)
   /** Album panel for `auto 100%` width vs intrinsic — skip `albumPan` when the art already fits horizontally. */
   const albumPanelRef = useRef<HTMLDivElement | null>(null)
-  /** Bumps on `fullscreenchange` so in-panel career controls stay in sync with element fullscreen. */
-  const [careerPanelFsRepaint, setCareerPanelFsRepaint] = useState(0)
   const albumArtIntrinsicRef = useRef<{ w: number; h: number } | null>(null)
   const [albumArtNeedsPan, setAlbumArtNeedsPan] = useState(true)
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
@@ -1319,22 +1264,10 @@ export default function PlayerClient({
   const durationRef = useRef(0)
   const isPausedRef = useRef(true)
   const advanceRef = useRef<((playedToEnd?: boolean) => void) | null>(null)
-  /** When true, Spotify/YouTube may advance when the track reaches the end. Default off — user clicks Next. */
-  const [autoNextAtEnd, setAutoNextAtEnd] = useState(false)
-  const autoNextAtEndRef = useRef(false)
   const [displayMode] = useState<'tracks' | 'covers'>('tracks')
   const displayModeRef = useRef(displayMode)
   displayModeRef.current = displayMode
 
-  useEffect(() => {
-    try {
-      const v = localStorage.getItem('earprint-auto-next-at-end')
-      if (v === '1') {
-        setAutoNextAtEnd(true)
-        autoNextAtEndRef.current = true
-      }
-    } catch {}
-  }, [])
   const pendingFadeInRef = useRef(false)
   const channelSwitchingRef = useRef(false)
   const deviceIdRef = useRef<string | null>(null)
@@ -1769,97 +1702,6 @@ export default function PlayerClient({
     }
   }, [snapshotCurrentChannel, loadChannelIntoState, isGuideDemo, fadeOutCurrentPlayback])
 
-  const deleteChannel = useCallback(
-    async (id: string) => {
-      let updated = channelsRef.current.filter(c => c.id !== id)
-      if (updated.length === 0) {
-        const newId = genChannelId()
-        updated = [
-          {
-            id: newId,
-            name: 'New Channel',
-            isAutoNamed: true,
-            cardHistory: [],
-            sessionHistory: [],
-            profile: '',
-            currentCard: null,
-            queue: [],
-            createdAt: Date.now(),
-            userCreated: true,
-          },
-        ]
-      }
-
-      if (id !== activeChannelIdRef.current) {
-        const sorted = saveChannels(updated)
-        setChannels(sorted)
-        channelsRef.current = sorted
-        return
-      }
-
-      // Deleting the active channel: fade out first, then drop the tab + load replacement
-      // so activeChannelId never points at a removed id during the fade.
-      if (channelSwitchingRef.current) return
-      const replacement = updated[0]
-      channelSwitchingRef.current = true
-      try {
-        const willPlay = peekNextCard(replacement) != null
-        const hadCurrent = currentCardRef.current != null
-        if (!isGuideDemo && hadCurrent) {
-          if (willPlay) pendingFadeInRef.current = true
-          await fadeOutCurrentPlayback()
-        }
-        const sorted = saveChannels(updated)
-        setChannels(sorted)
-        channelsRef.current = sorted
-        loadChannelIntoState(replacement)
-        if (!isGuideDemo && playerRef.current && hadCurrent && !willPlay) {
-          pendingFadeInRef.current = false
-          await playerRef.current.setVolume(1)
-        }
-      } finally {
-        channelSwitchingRef.current = false
-      }
-    },
-    [loadChannelIntoState, isGuideDemo, fadeOutCurrentPlayback]
-  )
-
-  const deleteAllCustomChannels = useCallback(async () => {
-    const customCount = countCustomChannels(channelsRef.current)
-    if (customCount === 0) return
-    if (
-      !window.confirm(
-        `Delete all ${customCount} custom channel${customCount !== 1 ? 's' : ''}? The All channel is kept.`
-      )
-    ) {
-      return
-    }
-    const allChannel =
-      channelsRef.current.find(c => c.id === ALL_CHANNEL_ID) ?? makeAllChannel()
-    const updated = [allChannel]
-
-    if (channelSwitchingRef.current) return
-    channelSwitchingRef.current = true
-    try {
-      const willPlay = peekNextCard(allChannel) != null
-      const hadCurrent = currentCardRef.current != null
-      if (!isGuideDemo && hadCurrent) {
-        if (willPlay) pendingFadeInRef.current = true
-        await fadeOutCurrentPlayback()
-      }
-      const sorted = saveChannels(updated)
-      setChannels(sorted)
-      channelsRef.current = sorted
-      loadChannelIntoState(allChannel)
-      if (!isGuideDemo && playerRef.current && hadCurrent && !willPlay) {
-        pendingFadeInRef.current = false
-        await playerRef.current.setVolume(1)
-      }
-    } finally {
-      channelSwitchingRef.current = false
-    }
-  }, [loadChannelIntoState, isGuideDemo, fadeOutCurrentPlayback])
-
   const renameChannel = useCallback((id: string, name: string) => {
     setChannels(prev => {
       const updated = prev.map(ch => ch.id === id ? { ...ch, name: name.trim() || ch.name, isAutoNamed: false } : ch)
@@ -1880,12 +1722,6 @@ export default function PlayerClient({
       return updated
     })
   }, [])
-
-  const openNewChannelFromTrack = useCallback((track: string, artist: string, album?: string) => {
-    queueNewChannelFromTrack(track, artist, path => {
-      router.push(path)
-    }, { album })
-  }, [router])
 
   const createChannelWithNotes = useCallback(async (notes: string, channelName?: string) => {
     if (channelSwitchingRef.current) return
@@ -1932,104 +1768,8 @@ export default function PlayerClient({
     activeTabRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' })
   }, [activeChannelId])
 
-  const enterCareerMode = useCallback(async (artistName: string) => {
-    // Show the artist name immediately while the LLM fetches
-    setCareerLoadingArtist(artistName)
-    setCareerLoading(true)
-    try {
-      const cur = currentCardRef.current
-      const trackTitle = cur?.track.name ?? ''
-      const albumTitle = cur?.track.album ?? ''
-      const params = new URLSearchParams({
-        artist: artistName,
-        source: sourceRef.current ?? 'spotify',
-        provider: providerRef.current ?? 'deepseek',
-        ...(trackTitle && { track: trackTitle }),
-        ...(albumTitle && { album: albumTitle }),
-      })
-      const res = await fetch(`/api/career-discography?${params}`, { credentials: 'same-origin' })
-      const data = (await res.json().catch(() => ({}))) as {
-        works?: CareerWork[]
-        error?: string
-        message?: string
-      }
-      if (!res.ok) {
-        const msg = [data.error, data.message].filter(Boolean).join(' — ') || `HTTP ${res.status}`
-        throw new Error(msg)
-      }
-      const works: CareerWork[] = data.works ?? []
-      if (works.length === 0) return
-
-      console.info('[career] works', works.map((w, i) => `${i}: ${w.year} ${w.title}${w.isCurrent ? ' ← CURRENT' : ''}`))
-      console.info('[career] track:', trackTitle, '| album:', albumTitle)
-
-      // Pass 0: LLM-marked match (most reliable — works even for YouTube where album='' )
-      let currentIndex = works.findIndex(w => w.isCurrent === true)
-
-      if (currentIndex === -1) {
-        // Fallback client-side matching for cases where LLM didn't mark isCurrent
-        const normalize = (s: string) =>
-          s.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim()
-        const stripEdition = (s: string) =>
-          s.replace(/\s*[\(\[].*?[\)\]]/g, '').trim()
-
-        if (cur) {
-          const album = normalize(stripEdition(albumTitle))
-          const year = cur.track.releaseYear
-
-          let idx = album ? works.findIndex(w => normalize(w.title) === album) : -1
-
-          if (idx === -1 && album.length >= 6) {
-            idx = works.findIndex(w => {
-              const title = normalize(w.title)
-              return title.length >= 6 && (album.includes(title) || title.includes(album))
-            })
-          }
-
-          if (idx === -1 && year) {
-            const yearIdxs = works.reduce<number[]>((acc, w, i) => {
-              if (w.year === year) acc.push(i)
-              return acc
-            }, [])
-            if (yearIdxs.length === 1) idx = yearIdxs[0]
-          }
-
-          if (idx !== -1) currentIndex = idx
-        }
-      }
-
-      if (currentIndex === -1) currentIndex = 0
-
-      const cm: CareerMode = { artistName, works, currentIndex }
-      navBackStackRef.current = []
-      setNavBackDepth(0)
-      setCareerMode(cm)
-      careerModeRef.current = cm
-
-      // Suspend regular DJ flow
-      if (suggestionBufferRef.current.length > 0) {
-        setSuggestionBuffer([])
-        suggestionBufferRef.current = []
-      }
-      if (queueRef.current.length > 0) {
-        setQueue([])
-        queueRef.current = []
-      }
-    } catch (e) {
-      console.error('[career] enterCareerMode error', e)
-    } finally {
-      setCareerLoading(false)
-      setCareerLoadingArtist(null)
-    }
-  }, [])
-
-  const exitCareerMode = useCallback(() => {
-    setCareerMode(null)
-    careerModeRef.current = null
-  }, [])
-
   const pushNavBack = useCallback((leaving: CardState | null) => {
-    if (suppressNavPushRef.current || !leaving || careerModeRef.current) return
+    if (suppressNavPushRef.current || !leaving) return
     const stack = navBackStackRef.current
     const key = trackPlayKey(leaving.track)
     if (stack.length > 0 && trackPlayKey(stack[stack.length - 1]!.track) === key) return
@@ -2037,82 +1777,7 @@ export default function PlayerClient({
     setNavBackDepth(navBackStackRef.current.length)
   }, [])
 
-  const careerGo = useCallback(async (delta: number) => {
-    const cm = careerModeRef.current
-    if (!cm || delta === 0) return
-    const newIndex = cm.currentIndex + delta
-    if (newIndex < 0 || newIndex >= cm.works.length) return
-
-    // Record current track in history
-    const cur = currentCardRef.current
-    if (cur) {
-      const userStars = currentStarsRef.current
-      const stars = computeRecordedListenStars(userStars, durationRef.current, sliderRef.current)
-      const listenFrac = durationRef.current > 0
-        ? Math.min(1, Math.max(0, sliderRef.current) / durationRef.current)
-        : undefined
-      const event: ListenEvent = { track: cur.track.name, artist: cur.track.artist, stars, coords: cur.coords, categoryPaths: cur.categoryPaths }
-      const historyEntry: HistoryEntry = {
-        ...event,
-        albumArt: cur.track.albumArt,
-        uri: cur.track.uri ?? cur.track.videoId ?? null,
-        category: cur.category,
-        categoryPaths: cur.categoryPaths,
-        coords: cur.coords,
-        source: cur.track.source as PlaybackSource | undefined,
-        listenFrac,
-      }
-      const base = cardHistoryRef.current
-      const existingIdx = base.findIndex(e => e.track === cur.track.name && e.artist === cur.track.artist)
-      const newHistory = existingIdx !== -1
-        ? base.map((e, i) => (i === existingIdx ? { ...historyEntry, playedAt: startedAtOf(cur.track) } : e))
-        : dedupeHistory([...base, { ...historyEntry, playedAt: startedAtOf(cur.track) }])
-      setCardHistory(newHistory)
-      cardHistoryRef.current = newHistory
-      const newSession = existingIdx !== -1
-        ? sessionHistoryRef.current.map(e => e.track === cur.track.name && e.artist === cur.track.artist ? event : e)
-        : [...sessionHistoryRef.current, event]
-      setSessionHistory(newSession)
-      sessionHistoryRef.current = newSession
-    }
-
-    const newCm = { ...cm, currentIndex: newIndex }
-    setCareerMode(newCm)
-    careerModeRef.current = newCm
-
-    if (!isGuideDemo) {
-      pendingFadeInRef.current = true
-      await fadeOutCurrentPlayback()
-    }
-
-    const work = cm.works[newIndex]
-    const suggestion: SongSuggestion = {
-      search: work.search,
-      reason: `${cm.artistName} — ${work.title} (${work.year})`,
-    }
-
-    setCareerLoading(true)
-    setCurrentCard(null)
-    currentCardRef.current = null
-
-    try {
-      const card = await resolveOneSuggestionRef.current?.(suggestion) ?? null
-      if (card) {
-        setCurrentCard(card)
-        currentCardRef.current = card
-        setPlayGeneration(g => g + 1)
-        lastPlayedUriRef.current = null
-      }
-    } finally {
-      setCareerLoading(false)
-    }
-  }, [dedupeHistory, isGuideDemo, fadeOutCurrentPlayback])
-
   const goToPreviousCard = useCallback(async () => {
-    if (careerModeRef.current) {
-      await careerGo(-1)
-      return
-    }
     const stack = navBackStackRef.current
     if (stack.length === 0) return
     const prev = stack[stack.length - 1]!
@@ -2133,30 +1798,9 @@ export default function PlayerClient({
     setPlayGeneration(g => g + 1)
     lastPlayedUriRef.current = null
     suppressNavPushRef.current = false
-  }, [careerGo, fadeOutCurrentPlayback, isGuideDemo])
+  }, [fadeOutCurrentPlayback, isGuideDemo])
 
-  const prevDisabled = careerMode
-    ? careerLoading || careerMode.currentIndex === 0
-    : navBackDepth === 0
-
-  useEffect(() => {
-    const onFs = () => setCareerPanelFsRepaint(n => n + 1)
-    document.addEventListener('fullscreenchange', onFs)
-    return () => document.removeEventListener('fullscreenchange', onFs)
-  }, [])
-
-  const toggleAlbumPanelFullscreen = useCallback((e: MouseEvent<HTMLButtonElement>) => {
-    e.stopPropagation()
-    const el = albumPanelRef.current
-    if (!el) return
-    if (document.fullscreenElement === el) {
-      void document.exitFullscreen()
-    } else {
-      const r = el.requestFullscreen?.bind(el)
-      if (r) void r()
-      else (el as unknown as { webkitRequestFullscreen?: () => void }).webkitRequestFullscreen?.call(el)
-    }
-  }, [])
+  const prevDisabled = navBackDepth === 0
 
   /**
    * Load startup channels from the server-side factory files the user curated:
@@ -3565,7 +3209,6 @@ export default function PlayerClient({
           // The local 250ms timer is frozen by the browser when backgrounded, so this is
           // the only reliable signal for auto-advance while the app is not visible.
           if (
-            autoNextAtEndRef.current &&
             state.paused &&
             state.position === 0 &&
             !autoAdvanceRef.current &&
@@ -3656,19 +3299,6 @@ export default function PlayerClient({
         sliderRef.current = currentTimeSec * 1000
         setSliderPosition(currentTimeSec * 1000)
       }
-      const endThreshold = Math.max(1000, durationRef.current - 1500)
-      if (
-        autoNextAtEndRef.current &&
-        durationRef.current > 0 &&
-        sliderRef.current >= endThreshold
-      ) {
-        if (!autoAdvanceRef.current) {
-          autoAdvanceRef.current = true
-          advanceRef.current?.(true)
-        }
-      } else if (sliderRef.current < endThreshold - 1000) {
-        autoAdvanceRef.current = false
-      }
     }, TICK)
     return () => clearInterval(interval)
   }, [currentCard, isGuideDemo])
@@ -3712,7 +3342,7 @@ export default function PlayerClient({
       sliderRef.current = next
       setSliderPosition(next)
       const endThreshold = Math.max(1000, durationRef.current - 1500)
-      if (autoNextAtEndRef.current && next >= endThreshold) {
+      if (next >= endThreshold) {
         if (!autoAdvanceRef.current) {
           autoAdvanceRef.current = true
           advanceRef.current?.(true)
@@ -3765,7 +3395,6 @@ export default function PlayerClient({
       // Wall-clock check: if enough time has passed for the track to have ended while
       // backgrounded (JS timer was frozen), advance now rather than reclaiming the old track.
       if (
-        autoNextAtEndRef.current &&
         !autoAdvanceRef.current &&
         expectedTrackEndAtRef.current > 0 &&
         Date.now() >= expectedTrackEndAtRef.current
@@ -4605,10 +4234,6 @@ export default function PlayerClient({
       /** Retry / clear-history: allow LLM with no listen history and no DJ settings. */
       bypassEmptyChannelGate = false
     ) => {
-    if (careerModeRef.current) {
-      console.info('fetchToBuffer: skipping — career mode active')
-      return
-    }
     if (setListRef.current?.hasSet()) {
       console.info('fetchToBuffer: skipping — set channel uses deck-of-cards playback')
       return
@@ -5665,7 +5290,6 @@ export default function PlayerClient({
   // ── Auto-fill: move DJ buffer → now playing / Up Next, or fetch more LLM suggestions ──
   useEffect(() => {
     if (isGuideDemo) return
-    if (careerMode) return
     if (!historyReady) {
       if (!djQueueLoggedHistoryWaitRef.current) {
         djQueueLoggedHistoryWaitRef.current = true
@@ -5786,7 +5410,6 @@ export default function PlayerClient({
 
     void run()
   }, [
-    careerMode,
     currentCard,
     queue.length,
     suggestionBuffer.length,
@@ -6275,20 +5898,9 @@ export default function PlayerClient({
           className={`${layout === 'overlay' ? 'bg-black/95 backdrop-blur-sm' : 'bg-transparent'} px-3 sm:px-5 pb-3 sm:pb-5 ${innerPointerClass}`}
         >
           <div className="flex items-center gap-2 min-w-0">
-            <button
-              type="button"
-              onClick={() =>
-                openNewChannelFromTrack(
-                  currentCard.track.name,
-                  currentCard.track.artist,
-                  currentCard.track.album,
-                )
-              }
-              title="Create a channel from this track"
-              className="text-white font-bold text-lg truncate leading-tight hover:text-green-400 transition-colors text-left flex-1 min-w-0"
-            >
+            <span className="text-white font-bold text-lg truncate leading-tight flex-1 min-w-0">
               {currentCard.track.name}
-            </button>
+            </span>
             <a
               href={
                 isYt
@@ -6308,47 +5920,23 @@ export default function PlayerClient({
             </a>
           </div>
           <p
-            className={`truncate transition-all ${careerMode ? 'text-indigo-300 text-xl font-semibold mt-0.5' : 'text-zinc-300 text-sm'}`}
+            className="truncate text-zinc-300 text-sm"
           >
-            {currentCard.track.artists && currentCard.track.artists.length > 1
-              ? currentCard.track.artists.map((a, i) => (
-                  <span key={a}>
-                    {i > 0 && ', '}
-                    <button
-                      type="button"
-                      onClick={() => void enterCareerMode(a)}
-                      className={
-                        careerMode
-                          ? 'hover:text-indigo-100 transition-colors'
-                          : 'hover:text-indigo-300 transition-colors'
-                      }
-                      title={`Follow ${a}'s career`}
-                    >
-                      {a}
-                    </button>
-                  </span>
-                ))
-              : (
-                  <button
-                    type="button"
-                    onClick={() => void enterCareerMode(currentCard.track.artist)}
-                    className={
-                      careerMode
-                        ? 'hover:text-indigo-100 transition-colors'
-                        : 'hover:text-indigo-300 transition-colors'
-                    }
-                    title={`Follow ${currentCard.track.artist}'s career`}
-                  >
-                    {currentCard.track.artist}
-                  </button>
-                )}
+            <button
+              type="button"
+              onClick={() => router.push(`/browse?artist=${encodeURIComponent(currentCard.track.artist)}`)}
+              className="hover:text-indigo-300 transition-colors"
+              title={`See ${currentCard.track.artist} in Browse`}
+            >
+              {currentCard.track.artist}
+            </button>
             {(() => {
               const ry = currentCard.track.releaseYear
               const year =
                 ry && ry > 1990 ? ry : (currentCard.composed ?? ry)
               return year ? (
                 <span
-                  className={`ml-2 ${careerMode ? 'text-indigo-500 text-sm font-normal' : 'text-zinc-500'}`}
+                  className="ml-2 text-zinc-500"
                 >
                   {year}
                 </span>
@@ -6397,8 +5985,7 @@ export default function PlayerClient({
                 if (isYt) {
                   youtubePlayerRef.current?.seek(v)
                 } else if (duration > 0 && v >= duration - 1500) {
-                  if (autoNextAtEndRef.current) advanceWithFade()
-                  else playerRef.current?.seek(v)
+                  advanceWithFade()
                 } else {
                   playerRef.current?.seek(v)
                 }
@@ -6409,8 +5996,7 @@ export default function PlayerClient({
                 if (isYt) {
                   youtubePlayerRef.current?.seek(v)
                 } else if (duration > 0 && v >= duration - 1500) {
-                  if (autoNextAtEndRef.current) advanceWithFade()
-                  else playerRef.current?.seek(v)
+                  advanceWithFade()
                 } else {
                   playerRef.current?.seek(v)
                 }
@@ -6455,7 +6041,6 @@ export default function PlayerClient({
                 onCancelRename={() => setEditingChannelId(null)}
                 shuffleChannelIds={shuffleChannelIds}
                 onSelectChannel={(id, addToShuffle) => {
-                  exitCareerMode()
                   if (addToShuffle) {
                     setListRef.current?.suppressNextAutoPlay()
                     setShuffleChannelIds(prev => {
@@ -6473,9 +6058,6 @@ export default function PlayerClient({
                   setEditingChannelId(id)
                   setEditingChannelName(name)
                 }}
-                onDeleteChannel={deleteChannel}
-                onDeleteAllCustomChannels={() => void deleteAllCustomChannels()}
-                customChannelCount={countCustomChannels(channels)}
                 showLoadStarterChannelsPill={showLoadStarterChannelsPill}
                 loadingStartupChannels={loadingStartupChannels}
                 onLoadStartupChannels={handleLoadStartupChannels}
@@ -6485,26 +6067,6 @@ export default function PlayerClient({
           )}
           <div className="flex min-w-0 flex-col flex-1 min-h-0">
 
-      {(careerMode || careerLoadingArtist) && (
-        <div className="border-b border-indigo-800/60 bg-indigo-950/70 px-4 py-2 flex w-full max-w-[800px] items-center gap-3">
-          <span className="text-xl font-bold text-indigo-200 shrink-0">
-            {careerMode?.artistName ?? careerLoadingArtist}
-          </span>
-          {careerMode && (
-            <span className="text-xs text-indigo-500 shrink-0">
-              {careerMode.currentIndex + 1} / {careerMode.works.length}
-            </span>
-          )}
-          {careerLoading && <span className="text-xs text-indigo-400 animate-pulse">Loading…</span>}
-          <button
-            type="button"
-            onClick={exitCareerMode}
-            className="ml-auto text-xs text-indigo-500 hover:text-indigo-300 transition-colors shrink-0"
-          >
-            Exit career mode
-          </button>
-        </div>
-      )}
       {startupChannelsError && showLoadStarterChannelsPill && (
         <div className="px-6 py-2 text-xs text-red-400 text-center border-b border-zinc-900">
           {startupChannelsError}
@@ -6607,7 +6169,7 @@ export default function PlayerClient({
               }}
               onEnded={() => {
                 if (playNextFromBrowse()) return
-                if (autoNextAtEndRef.current || setListRef.current?.hasSet()) advanceRef.current?.(true)
+                advanceRef.current?.(true)
               }}
               onPlayerError={code => {
                 const c = currentCardRef.current
@@ -6740,114 +6302,6 @@ export default function PlayerClient({
           {currentCard && !isYoutubeCard && renderAlbumTrackMeta('overlay')}
 
 
-          {careerMode && (() => {
-            if (typeof document === 'undefined') return null
-            // Re-read on careerPanelFsRepaint so in-video chrome follows panel / document fullscreen
-            const fsEl = document.fullscreenElement
-            const panel = albumPanelRef.current
-            const inPanelFs = panel != null && fsEl === panel
-            const inPageFs = fsEl === document.documentElement
-            const inAnyFs = inPanelFs || inPageFs
-            const isYouTube = currentCard && (currentCard.track.source as string) === 'youtube'
-
-            if (!inAnyFs) {
-              if (currentCard) {
-                return (
-                  <div
-                    className="absolute top-0 right-0 z-[35] p-2 sm:p-3 pointer-events-auto"
-                    data-career-panel-fs-tick={careerPanelFsRepaint}
-                  >
-                    <button
-                      type="button"
-                      onClick={toggleAlbumPanelFullscreen}
-                      className="rounded-lg border border-zinc-600/80 bg-zinc-900/90 px-2.5 py-1.5 text-xs sm:text-sm font-medium text-zinc-200 shadow-sm hover:bg-zinc-800 transition-colors"
-                      title={
-                        isYouTube
-                          ? 'Use this full screen (not YouTube’s) to keep career Back, ←, and Next on top of the video'
-                          : 'Full screen the album area so career Back, ←, and Next stay on screen'
-                      }
-                    >
-                      Full screen
-                    </button>
-                  </div>
-                )
-              }
-              return null
-            }
-
-            return (
-            <div
-              className="absolute inset-0 z-[35] flex flex-col justify-between pointer-events-none"
-              data-career-panel-fs-tick={careerPanelFsRepaint}
-            >
-              <div className="flex items-start justify-between gap-2 p-2 sm:p-3 bg-gradient-to-b from-black/90 via-black/50 to-transparent pointer-events-auto">
-                <button
-                  type="button"
-                  onClick={e => {
-                    e.stopPropagation()
-                    exitCareerMode()
-                  }}
-                  className="shrink-0 rounded-lg border border-zinc-600/80 bg-zinc-900/90 px-3 py-1.5 text-sm font-medium text-white shadow-sm hover:bg-zinc-800 transition-colors"
-                >
-                  ← Back
-                </button>
-                {inPanelFs && currentCard && (
-                  <button
-                    type="button"
-                    onClick={toggleAlbumPanelFullscreen}
-                    className="shrink-0 rounded-lg border border-zinc-600/80 bg-zinc-900/90 px-2.5 py-1.5 text-sm font-medium text-zinc-200 shadow-sm hover:bg-zinc-800 transition-colors"
-                    title="Exit full screen (panel)"
-                    aria-label="Exit full screen for the album and video area"
-                  >
-                    Exit full
-                  </button>
-                )}
-                {inPageFs && !inPanelFs && currentCard && (
-                  <button
-                    type="button"
-                    onClick={e => {
-                      e.stopPropagation()
-                      void document.exitFullscreen()
-                    }}
-                    className="shrink-0 rounded-lg border border-zinc-600/80 bg-zinc-900/90 px-2.5 py-1.5 text-sm font-medium text-zinc-200 shadow-sm hover:bg-zinc-800 transition-colors"
-                    title="Leave browser full screen (Esc also works)"
-                  >
-                    Exit full
-                  </button>
-                )}
-              </div>
-              {currentCard && (
-                <div className="flex justify-center gap-2 p-2 pb-28 sm:pb-36 pointer-events-auto">
-                  <button
-                    type="button"
-                    onClick={e => {
-                      e.stopPropagation()
-                      void goToPreviousCard()
-                    }}
-                    disabled={prevDisabled}
-                    className="flex min-w-[2.75rem] items-center justify-center rounded-full border border-indigo-500/50 bg-indigo-900/95 px-3 py-2.5 text-xl font-bold text-white shadow-lg hover:bg-indigo-800 active:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"
-                    aria-label="Previous work in career"
-                    title="Previous in career"
-                  >
-                    ←
-                  </button>
-                  <button
-                    type="button"
-                    onClick={e => {
-                      e.stopPropagation()
-                      void careerGo(1)
-                    }}
-                    disabled={careerLoading || careerMode.currentIndex >= careerMode.works.length - 1}
-                    className="min-w-[4.5rem] rounded-full bg-white/95 px-4 py-2.5 text-sm font-bold text-black shadow-lg hover:bg-zinc-200 active:bg-zinc-300 disabled:cursor-not-allowed disabled:opacity-40"
-                    aria-label="Next work in career"
-                  >
-                    Next
-                  </button>
-                </div>
-              )}
-            </div>
-            )
-          })()}
         </div>
 
         {currentCard && isYoutubeCard && renderAlbumTrackMeta('stacked')}
@@ -6866,11 +6320,10 @@ export default function PlayerClient({
             </button>
             <button
               type="button"
-              onClick={() => careerMode ? void careerGo(1) : advanceWithFade()}
-              disabled={careerLoading || (careerMode ? careerMode.currentIndex >= careerMode.works.length - 1 : false)}
+              onClick={() => advanceWithFade()}
               className="min-h-[44px] min-w-[5rem] flex-1 py-3 text-base font-bold bg-white text-black rounded-2xl hover:bg-zinc-200 active:bg-zinc-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors sm:text-lg"
             >
-              {careerLoading ? '…' : 'Next'}
+              Next
             </button>
             <button
               type="button"
@@ -6928,22 +6381,6 @@ export default function PlayerClient({
                 </span>
               </button>
             )}
-            <label className="flex items-center gap-2 text-xs text-zinc-500 cursor-pointer select-none pl-0.5">
-              <input
-                type="checkbox"
-                className="accent-zinc-400 rounded border-zinc-600"
-                checked={autoNextAtEnd}
-                onChange={e => {
-                  const v = e.target.checked
-                  setAutoNextAtEnd(v)
-                  autoNextAtEndRef.current = v
-                  try {
-                    localStorage.setItem('earprint-auto-next-at-end', v ? '1' : '0')
-                  } catch {}
-                }}
-              />
-              Auto-advance when a track ends
-            </label>
           </div>
         )}
 
@@ -6966,11 +6403,6 @@ export default function PlayerClient({
               queue.length >= QUEUE_TARGET &&
               Boolean(currentCard)
             }
-            careerWorks={careerMode?.works}
-            careerCurrentIndex={careerMode?.currentIndex}
-            careerLoading={careerLoading}
-            careerLoadingArtist={careerLoadingArtist}
-            onCareerGo={delta => void careerGo(delta)}
             onRemoveQueueItem={(index) => {
               const q = queueRef.current
               if (index < 0 || index >= q.length) return

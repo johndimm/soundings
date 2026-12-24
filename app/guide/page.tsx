@@ -69,8 +69,9 @@ export default function GuidePage() {
             items={[
               ['Next', 'Plays another song: the next one on your list if you started from Browse or History, otherwise one you haven’t heard yet from the current channel.'],
               ['Prev', 'Goes back to the song before.'],
+              ['Pause', 'Click the video. Click again to carry on.'],
               ['Red slider', 'Drag it to move within the song.'],
-              ['Artist name', 'Click it to step through that artist’s work in order.'],
+              ['Artist name', 'Click it to see that artist’s songs in Browse.'],
               ['↗', 'Opens the video on YouTube.'],
               ['Share button', 'Makes a link to the current channel and song.'],
               ['Back to what you were hearing', 'Appears after you start something from Browse or History. Click it to return to the earlier song. Otherwise that song comes back when your list ends.'],
@@ -88,7 +89,6 @@ export default function GuidePage() {
             items={[
               ['Click a name', 'Switches to that channel.'],
               ['Tick a box', 'Mixes that channel in with the current one. The song that is playing carries on.'],
-              ['×', 'Removes the channel from the list. Built-in channels return when you reload the page.'],
             ]}
           />
           <p>On a computer, scroll the channel list to see all of them.</p>

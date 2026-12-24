@@ -1,14 +1,8 @@
 'use client'
 
-import { useRef, useEffect, useState } from 'react'
+import { useState } from 'react'
 import { ListenEvent } from '@/app/lib/llm'
 import { type CardState, type PlaybackSource } from '@/app/lib/playback/types'
-
-export interface CareerWorkEntry {
-  title: string
-  year: number
-  reason?: string
-}
 
 export interface HistoryEntry extends ListenEvent {
   albumArt: string | null
@@ -92,13 +86,6 @@ interface Props {
   promotingDjPending?: boolean
   /** DJ rows are waiting because the 3-slot queue is full. */
   pendingQueueBlocked?: boolean
-  /** When set, the queue section is replaced by the career discography. */
-  careerWorks?: CareerWorkEntry[]
-  careerCurrentIndex?: number
-  careerLoading?: boolean
-  /** Artist name while the discography is still being fetched (before careerWorks is set). */
-  careerLoadingArtist?: string | null
-  onCareerGo?: (delta: number) => void
   /** Hide the queue/up-next section (e.g. when a set list handles playback). */
   hideQueue?: boolean
 }
@@ -113,80 +100,17 @@ export default function SessionPanel({
   pendingSuggestions,
   promotingDjPending = false,
   pendingQueueBlocked = false,
-  careerWorks,
-  careerCurrentIndex = 0,
-  careerLoading = false,
-  careerLoadingArtist,
-  onCareerGo,
   hideQueue = false,
 }: Props) {
   const queueCount = queue.length
   const pendingCount = pendingSuggestions.length
-  const currentCareerRef = useRef<HTMLDivElement | null>(null)
-
-  useEffect(() => {
-    currentCareerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-  }, [careerCurrentIndex])
-
   return (
     <div className="flex flex-col gap-4 text-white w-full">
 
       {/* Taste profile */}
-      {profile && !careerWorks && !careerLoadingArtist && <ProfileView profile={profile} onEdit={onProfileChange} />}
+      {profile && <ProfileView profile={profile} onEdit={onProfileChange} />}
 
-      {careerLoadingArtist && !careerWorks ? (
-        <div className="flex flex-col items-center gap-3 py-10 text-center">
-          <div className="w-6 h-6 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
-          <div>
-            <p className="text-xs text-indigo-400 uppercase tracking-wide">Building discography for</p>
-            <p className="text-lg font-semibold text-indigo-200 mt-1">{careerLoadingArtist}</p>
-          </div>
-        </div>
-      ) : careerWorks ? (
-        <div className="flex flex-col gap-1">
-          <span className="text-xs text-zinc-500 uppercase tracking-wide">Career</span>
-          <div className="flex flex-col gap-0.5 mt-1">
-            {careerWorks.map((work, i) => {
-              const isCurrent = i === careerCurrentIndex
-              const isPast = i < careerCurrentIndex
-              return (
-                <div
-                  key={i}
-                  ref={isCurrent ? currentCareerRef : null}
-                >
-                  <button
-                    type="button"
-                    disabled={careerLoading}
-                    onClick={() => onCareerGo?.(i - careerCurrentIndex)}
-                    className={`w-full text-left rounded-xl px-3 py-2 transition-colors flex flex-col gap-0.5 ${
-                      isCurrent
-                        ? 'bg-indigo-900/60 border border-indigo-700/60'
-                        : isPast
-                        ? 'hover:bg-zinc-900/60 opacity-50'
-                        : 'hover:bg-zinc-900/60'
-                    } disabled:cursor-not-allowed`}
-                  >
-                    <div className="flex items-baseline gap-2">
-                      <span className={`tabular-nums text-xs shrink-0 ${isCurrent ? 'text-indigo-400' : 'text-zinc-600'}`}>
-                        {work.year}
-                      </span>
-                      <span className={`text-sm font-medium truncate ${isCurrent ? 'text-white' : isPast ? 'text-zinc-400' : 'text-zinc-300'}`}>
-                        {work.title}
-                      </span>
-                      {isCurrent && <span className="text-indigo-400 text-xs ml-auto shrink-0">▶</span>}
-                    </div>
-                    {work.reason && (
-                      <p className={`text-xs leading-snug line-clamp-2 ${isCurrent ? 'text-indigo-300/80' : 'text-zinc-600'}`}>
-                        {work.reason}
-                      </p>
-                    )}
-                  </button>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      ) : hideQueue ? null : (
+      {hideQueue ? null : (
         <div data-guide="up-next" className="flex flex-col gap-1">
           <div className="flex items-center justify-between w-full">
             <span className="text-xs text-zinc-500 uppercase tracking-wide">
