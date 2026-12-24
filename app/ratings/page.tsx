@@ -113,7 +113,6 @@ export default function RatingsPage() {
   const [mounted, setMounted] = useState(false)
   const [page, setPage] = useState(1)
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
-  const [starFilter, setStarFilter] = useState<number | 'unrated' | null>(null)
   const [sortBy, setSortBy] = useState<'date' | 'title' | 'stars' | 'listened' | 'channel'>('date')
   const [sortAsc, setSortAsc] = useState(false)
 
@@ -130,7 +129,7 @@ export default function RatingsPage() {
   useEffect(() => {
     setPage(1)
     setSelectedKeys(new Set())
-  }, [channelFilter, starFilter, sortBy, sortAsc])
+  }, [channelFilter, sortBy, sortAsc])
 
   const saveChannels = (updated: Channel[]) => {
     setChannels(updated)
@@ -145,7 +144,7 @@ export default function RatingsPage() {
     ? channels.filter(c => c.id === channelFilter)
     : channels
 
-  // Flatten all entries across channels, newest first within each channel, then apply star filter
+  // Flatten all entries across channels, newest first within each channel
   const allEntries: FlatEntry[] = visibleChannels.flatMap(ch =>
     [...ch.cardHistory].reverse().map((entry, reversedIdx) => ({
       entry,
@@ -153,11 +152,7 @@ export default function RatingsPage() {
       channelName: ch.name,
       globalIndex: ch.cardHistory.length - 1 - reversedIdx,
     }))
-  ).filter(fe => {
-    if (starFilter === null) return true
-    if (starFilter === 'unrated') return fe.entry.stars == null
-    return (fe.entry.stars ?? 0) >= starFilter
-  }).sort((a, b) => {
+  ).sort((a, b) => {
     let cmp = 0
     if (sortBy === 'title') cmp = (a.entry.track ?? '').localeCompare(b.entry.track ?? '')
     else if (sortBy === 'stars') cmp = (b.entry.stars ?? -1) - (a.entry.stars ?? -1)
@@ -344,21 +339,8 @@ export default function RatingsPage() {
           </div>
         </div>
 
-        {/* Filters + sort */}
-        <div className="px-4 pb-2 space-y-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {([null, 'unrated', 1, 2, 3, 4, 5] as const).map(v => {
-              const active = starFilter === v
-              const label = v === null ? 'All' : v === 'unrated' ? 'Unrated' : '★'.repeat(v) + '+'
-              return (
-                <button key={String(v)} onClick={() => setStarFilter(active ? null : v)}
-                  className={`text-xs px-2.5 py-1 rounded-full border transition-colors ${
-                    active ? 'bg-zinc-900 border-zinc-800 text-white' : 'border-zinc-300 text-zinc-500 hover:text-black hover:border-zinc-500'
-                  }`}
-                >{label}</button>
-              )
-            })}
-          </div>
+        {/* Sort */}
+        <div className="px-4 pb-2">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mr-1">Sort</span>
             {([
@@ -385,10 +367,8 @@ export default function RatingsPage() {
         <div className="flex-1 px-4 flex flex-col gap-1">
           {allEntries.length === 0 && (
             <p className="text-zinc-400 text-sm py-4">
-              {starFilter !== null ? 'No tracks match this filter.' : 'No history yet. Head to the '}
-              {starFilter === null && (
-                <><a href="/player" className="underline text-zinc-500 hover:text-black">Player</a> to start listening.</>
-              )}
+              No history yet. Head to the{' '}
+              <a href="/player" className="underline text-zinc-500 hover:text-black">Player</a> to start listening.
             </p>
           )}
 
