@@ -57,9 +57,14 @@ function switchToChannel(channelId: string) {
   } catch {}
 }
 
-function songsInSetOf(songs: FlatSong[], videoId: string | null) {
+function selectionsFor(songs: FlatSong[], videoId: string | null) {
   const playing = videoId ? songs.find(s => s.videoId === videoId) : undefined
-  return playing ? songs.filter(s => s.set === playing.set) : songs
+  return playing && { channelGroup: playing.channelGroup, channel: playing.channel, set: playing.set }
+}
+
+function songsInSetOf(songs: FlatSong[], videoId: string | null) {
+  const sel = selectionsFor(songs, videoId)
+  return sel ? songs.filter(s => s.set === sel.set && s.channel === sel.channel) : songs
 }
 
 export default function BrowsePage() {
@@ -69,10 +74,9 @@ export default function BrowsePage() {
     try { return localStorage.getItem('earprint-now-playing-id') } catch { return null }
   })
   const [filteredSongs, setFilteredSongs] = useState<FlatSong[]>(() => songsInSetOf(allSongs, nowPlayingId))
-  const [initialSelections, setInitialSelections] = useState<Record<string, string> | undefined>(() => {
-    const song = nowPlayingId ? allSongs.find(s => s.videoId === nowPlayingId) : undefined
-    return song ? { set: song.set } : undefined
-  })
+  const [initialSelections, setInitialSelections] = useState<Record<string, string> | undefined>(() =>
+    selectionsFor(allSongs, nowPlayingId),
+  )
   const [filtersOpen, setFiltersOpen] = useState(true)
   const [sidebarWidth, setSidebarWidth] = useState<number | null>(() => {
     try { return parseInt(localStorage.getItem(SIDEBAR_WIDTH_KEY) || '') || null } catch { return null }
@@ -88,8 +92,7 @@ export default function BrowsePage() {
       .then(data => {
         setAllSongs(data)
         setFilteredSongs(songsInSetOf(data, nowPlayingId))
-        const song = data.find(s => s.videoId && s.videoId === nowPlayingId)
-        if (song) setInitialSelections({ set: song.set })
+        setInitialSelections(selectionsFor(data, nowPlayingId))
       })
       .catch(() => {})
       .finally(() => setLoading(false))
