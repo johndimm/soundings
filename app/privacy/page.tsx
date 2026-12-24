@@ -20,10 +20,10 @@ export default function PrivacyPolicy() {
             information is collected, where it lives, how it is used, and your rights over it.
           </p>
           <p className="text-zinc-300 leading-relaxed">
-            <strong className="text-white">The short version:</strong> your personal data — ratings,
-            listening history, and preferences — never leaves your device. It is stored exclusively in
-            your browser's localStorage. We have no user accounts and no server-side database of user
-            data.
+            <strong className="text-white">The short version:</strong> your ratings, listening
+            history, and preferences are stored in your browser's localStorage. Our server keeps a
+            playback log of which videos played or failed, labelled with a random code for your
+            browser. We have no user accounts, and the log does not contain your name or email.
           </p>
         </section>
 
@@ -133,6 +133,16 @@ export default function PrivacyPolicy() {
             <li>UI settings and playback state (localStorage / sessionStorage)</li>
             <li>Spotify access token (browser cookie, scoped to this domain)</li>
           </ul>
+          <p className="text-sm font-medium text-zinc-400 mb-2">Stored on our server</p>
+          <ul className="list-disc list-inside text-zinc-300 space-y-2 ml-2 mb-6">
+            <li>
+              <strong className="text-white">Playback log:</strong> Each time a video plays or fails,
+              we save the video, the time, whether it played (and YouTube's error code if not), the
+              site address, how many videos your browser loaded in the last 10 minutes, hour, and
+              day, and a random code for your browser. We use it to find broken videos. Reading it
+              requires a password.
+            </li>
+          </ul>
           <p className="text-sm font-medium text-zinc-400 mb-2">Sent to our backend (not stored)</p>
           <ul className="list-disc list-inside text-zinc-300 space-y-2 ml-2">
             <li>
@@ -179,8 +189,8 @@ export default function PrivacyPolicy() {
             </li>
             <li>
               <strong className="text-white">localStorage:</strong> Used to store your play history,
-              ratings, and preferences. This is the primary store for all personalization data and
-              never leaves your browser.
+              ratings, and preferences. This is the primary store for all personalization data.
+              It also holds the random code used in the playback log.
             </li>
             <li>
               <strong className="text-white">sessionStorage:</strong> Used for temporary state such as
@@ -206,7 +216,8 @@ export default function PrivacyPolicy() {
           <h2 className="text-lg font-semibold mb-3 text-zinc-100 border-b border-zinc-800 pb-2">Data Retention</h2>
           <p className="text-zinc-300 leading-relaxed">
             Your personal data (history, ratings, preferences) persists in your browser's localStorage
-            until you clear it or use the in-app delete option. We hold no copy of it. Server-side
+            until you clear it or use the in-app delete option. The playback log on our server
+            keeps the newest 5,000 entries from all visitors; older ones are deleted. Server-side
             technical logs are retained briefly for debugging and then deleted. Spotify session cookies
             expire when the token expires or you log out.
           </p>

@@ -5,6 +5,8 @@ import AppHeader from '@/app/components/AppHeader'
 import { loadBrowseCatalog } from '@/app/lib/browseCatalog'
 import type { PlaybackLogEntry } from '@/app/lib/playbackLog'
 
+const PASSWORD_KEY = 'earprint-log-password'
+
 const BUCKETS = [
   { label: '1–5', max: 5 },
   { label: '6–10', max: 10 },
@@ -24,13 +26,34 @@ function failRate(entries: PlaybackLogEntry[]) {
 export default function PlaybackLogPage() {
   const [entries, setEntries] = useState<PlaybackLogEntry[] | null>(null)
   const [error, setError] = useState(false)
+  const [locked, setLocked] = useState<'ask' | 'wrong' | null>(null)
   const [names, setNames] = useState<Map<string, string>>(new Map())
 
+  const load = async (password: string) => {
+    setError(false)
+    try {
+      const r = await fetch('/api/playback-log', {
+        headers: { Authorization: `Bearer ${encodeURIComponent(password)}` },
+      })
+      if (r.status === 401) {
+        sessionStorage.removeItem(PASSWORD_KEY)
+        setLocked('wrong')
+        return
+      }
+      if (!r.ok) throw new Error(String(r.status))
+      setEntries(await r.json())
+      setLocked(null)
+      sessionStorage.setItem(PASSWORD_KEY, password)
+    } catch {
+      setError(true)
+    }
+  }
+
   useEffect(() => {
-    fetch('/api/playback-log')
-      .then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then(setEntries)
-      .catch(() => setError(true))
+    // Kept for this tab only, so a reload doesn't ask again.
+    const saved = sessionStorage.getItem(PASSWORD_KEY)
+    if (saved) void load(saved)
+    else setLocked('ask')
     loadBrowseCatalog()
       .then(songs => setNames(new Map(songs.filter(s => s.videoId).map(s => [s.videoId!, `${s.artist} — ${s.title}`]))))
       .catch(() => {})
@@ -60,7 +83,28 @@ export default function PlaybackLogPage() {
       <main className="mx-auto w-full max-w-[800px] space-y-6 p-4">
         <h1 className="text-xl font-semibold">Failed tracks and playback log</h1>
         {error && <p className="text-red-700">The log could not be loaded.</p>}
-        {!entries && !error && <p className="text-zinc-500">Loading…</p>}
+        {!entries && !error && !locked && <p className="text-zinc-500">Loading…</p>}
+        {locked && (
+          <form
+            className="flex flex-wrap items-center gap-2"
+            onSubmit={e => {
+              e.preventDefault()
+              void load(String(new FormData(e.currentTarget).get('password') ?? ''))
+            }}
+          >
+            <label htmlFor="log-password">Password</label>
+            <input
+              id="log-password"
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              required
+              className="rounded border border-zinc-400 px-2 py-1 text-base"
+            />
+            <button type="submit" className="rounded bg-zinc-900 px-3 py-1.5 text-white">Open report</button>
+            {locked === 'wrong' && <p role="alert" className="w-full text-red-700">That password didn’t work.</p>}
+          </form>
+        )}
         {entries && (
           <>
             <p>{failRate(entries)}. Recording began December 24, 2026; the newest 5,000 attempts are kept.</p>

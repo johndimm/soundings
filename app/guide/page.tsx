@@ -138,7 +138,7 @@ export default function GuidePage() {
           </p>
           <p>
             The <Link href="/playback-log" className={linkClass}>failed tracks report</Link> lists each track that
-            failed, when it failed, and whether it had played before.
+            failed, when it failed, and whether it had played before. It needs a password.
           </p>
         </Section>
 
@@ -148,8 +148,10 @@ export default function GuidePage() {
             Clearing the browser’s data for this site erases them.
           </p>
           <p>
-            Each time a video plays or fails, Soundings also records the song, the time and a random code for your
-            browser. That is what the failed tracks report is made from, and anyone who opens the report can see it.
+            The playback log is different: it is stored on the Soundings server, not in your browser. Each time a
+            video plays or fails, it saves the song, the time, the site address, how many videos you loaded recently,
+            and a random code for your browser. It does not save your name or email. The failed tracks report is made
+            from this log and needs a password to open.
           </p>
           <p>
             <Link href="/privacy" className={linkClass}>Privacy</Link>
