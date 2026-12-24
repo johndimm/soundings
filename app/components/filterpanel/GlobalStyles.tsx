@@ -22,7 +22,7 @@ const GlobalStyles = () => {
 }
 
 .fp_feature_filter input {
-  margin-right: 6px;
+  margin: 0 2px 0 0;
 }
 
 .fp_feature_filter input[type='text'] {
@@ -73,6 +73,24 @@ const GlobalStyles = () => {
   cursor: pointer;
   font-style: italic;
   font-size: 10pt;
+}
+
+.fp_feature_row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fp_feature_row > * {
+  flex-shrink: 0;
+}
+
+.fp_feature_row > .fp_feature_name {
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 20rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .fp_feature_count {

@@ -18,6 +18,7 @@ type FlatSong = {
 
 const CHANNELS_STORAGE_KEY = 'earprint-channels'
 const ACTIVE_CHANNEL_KEY = 'earprint-active-channel'
+const SIDEBAR_WIDTH_KEY = 'earprint-browse-sidebar-width'
 
 function ensureChannelExists(categoryName: string): string {
   try {
@@ -76,8 +77,8 @@ export default function BrowsePage() {
   })
   const [initialSelections, setInitialSelections] = useState<Record<string, string> | undefined>(undefined)
   const [filtersOpen, setFiltersOpen] = useState(true)
-  const [sidebarWidth, setSidebarWidth] = useState(() => {
-    try { return parseInt(localStorage.getItem('earprint-browse-sidebar') || '') || 215 } catch { return 215 }
+  const [sidebarWidth, setSidebarWidth] = useState<number | null>(() => {
+    try { return parseInt(localStorage.getItem(SIDEBAR_WIDTH_KEY) || '') || null } catch { return null }
   })
   const draggingRef = useRef(false)
   const sidebarRef = useRef<HTMLDivElement>(null)
@@ -182,7 +183,7 @@ export default function BrowsePage() {
       draggingRef.current = false
       document.removeEventListener('pointermove', onMove)
       document.removeEventListener('pointerup', onUp)
-      if (lastW) try { localStorage.setItem('earprint-browse-sidebar', String(lastW)) } catch {}
+      if (lastW) try { localStorage.setItem(SIDEBAR_WIDTH_KEY, String(lastW)) } catch {}
     }
     document.addEventListener('pointermove', onMove)
     document.addEventListener('pointerup', onUp)
@@ -207,9 +208,9 @@ export default function BrowsePage() {
       <AppHeader />
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row h-[calc(100dvh-2.75rem)] w-full min-h-0">
         {/* FilterPanel sidebar + drag handle */}
-        <div className="shrink-0 border-r border-zinc-200 bg-white sm:w-[var(--sidebar-w)] sm:overflow-y-auto"
+        <div className="shrink-0 border-r border-zinc-200 bg-white sm:w-[var(--sidebar-w)] sm:max-w-[45%] [scrollbar-gutter:stable] sm:overflow-y-auto"
           ref={sidebarRef}
-          style={{ '--sidebar-w': `${sidebarWidth}px` } as React.CSSProperties}>
+          style={{ '--sidebar-w': sidebarWidth ? `${sidebarWidth}px` : 'max-content' } as React.CSSProperties}>
           <button
             type="button"
             onClick={() => setFiltersOpen(o => !o)}
@@ -241,8 +242,12 @@ export default function BrowsePage() {
         {/* Drag handle */}
         <div
           onPointerDown={onDragStart}
+          onDoubleClick={() => {
+            setSidebarWidth(null)
+            try { localStorage.removeItem(SIDEBAR_WIDTH_KEY) } catch {}
+          }}
           className="hidden sm:flex w-1.5 touch-none cursor-col-resize items-center justify-center bg-zinc-100 hover:bg-indigo-200 active:bg-indigo-300 transition-colors shrink-0"
-          title="Drag to resize"
+          title="Drag to resize, double-click to fit"
         >
           <div className="w-0.5 h-8 rounded-full bg-zinc-300" />
         </div>

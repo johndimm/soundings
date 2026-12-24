@@ -3,13 +3,7 @@
 import React, { useState, useEffect, forwardRef, useImperativeHandle } from 'react'
 
 const DEFAULT_NUM_USERS = 11
-const MAXCHAR_CATEGORY = 20
 const MAX_CHECKBOXES = 150
-
-function shorten(str: string, maxLen: number, separator = ' ') {
-  if (str.length <= maxLen) return str
-  return str.substr(0, str.lastIndexOf(separator, maxLen)) + ' . . .'
-}
 
 interface FeatureFilterProps {
   title: string
@@ -126,9 +120,6 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
     const counts = updateCounts()
 
     const makeCheckbox = (val: string, idx: number) => {
-      let short = shorten(val, MAXCHAR_CATEGORY)
-      if (short.length === 0) short = 'None'
-
       const count =
         counts[val] > 1 ? <span className="fp_feature_count">({counts[val]})</span> : null
 
@@ -139,10 +130,9 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
       if (!showAll && idx >= DEFAULT_NUM_USERS) return null
 
       return (
-        <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
+        <div key={idx} className="fp_feature_row">
           <input
             type="checkbox"
-            style={{ flexShrink: 0 }}
             onChange={checkboxClicked}
             name={val}
             checked={val in checkedBoxes && checkedBoxes[val]}
@@ -156,13 +146,14 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
             >&#9654;</span>
           )}
           <span
-            className="fp_pointer"
+            className="fp_pointer fp_feature_name"
             title={val}
             style={{ color }}
             onClick={() => selectOnly(val)}
           >
-            {short} {count}
+            {val || 'None'}
           </span>
+          {count}
         </div>
       )
     }
