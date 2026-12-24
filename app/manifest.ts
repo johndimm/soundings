@@ -5,22 +5,15 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Soundings",
     short_name: "Soundings",
     description: "Music discovery that learns your taste",
-    start_url: "/",
+    id: "/",
+    start_url: "/player",
     display: "standalone",
     background_color: "#09090b",
     theme_color: "#09090b",
     icons: [
-      {
-        src: "/icon.png",
-        sizes: "512x512",
-        type: "image/png",
-      },
-      {
-        src: "/icon.png",
-        sizes: "512x512",
-        type: "image/png",
-        purpose: "maskable",
-      },
+      { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/icon.png", sizes: "512x512", type: "image/png" },
+      { src: "/icon-maskable.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   };
 }
