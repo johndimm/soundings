@@ -30,26 +30,16 @@ const GlobalStyles = () => {
 }
 
 .fp_filter_panel {
-  width: 250px;
-  float: left;
-  margin: 10px;
-  padding: 10px;
-  border: 1px solid gray;
-  margin-bottom: 100px;
+  padding: 4px;
 }
 
 .fp_buttons {
-  width: 100%;
-  clear: both;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 4px;
 }
 
 .fp_clear_button {
-  float: right;
-  cursor: pointer;
-}
-
-.fp_home_button {
-  float: left;
   cursor: pointer;
 }
 
