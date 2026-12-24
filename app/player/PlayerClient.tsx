@@ -846,7 +846,7 @@ const ChannelButton = memo(function ChannelButton({
             onClick={() => { if (isActive) onStartRename(ch.id, ch.name); else onSelectChannel(ch.id, false) }}
             aria-pressed={isActive}
             aria-current={isActive ? 'true' : undefined}
-            className={`min-w-0 flex-1 rounded-full py-1 pl-2 text-left text-xs font-semibold transition-colors sm:py-1.5 sm:pl-2.5 sm:text-sm lg:flex lg:items-center lg:rounded-xl lg:py-2 lg:pl-2.5 pr-2.5 sm:pr-3.5 ${
+            className={`min-w-0 flex-1 rounded-full py-1 pl-2 text-left text-xs font-semibold transition-colors sm:py-1.5 sm:pl-2.5 sm:text-sm lg:rounded-md lg:py-0.5 lg:pl-1.5 lg:text-[13px] lg:leading-5 pr-2.5 sm:pr-3.5 lg:pr-1.5 ${
               isActive || shuffleChannelIds.has(ch.id)
                 ? 'bg-indigo-600 text-white shadow-md'
                 : 'border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800'
@@ -988,10 +988,10 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
         </div>
       )}
 
-      {/* Desktop/tablet: flat list */}
+      {/* Desktop: every channel under its group, in two columns when there is room */}
       <div
         data-guide="channels"
-        className={`${hasGroups ? 'hidden lg:flex' : 'flex'} flex-wrap items-center gap-1.5 overflow-y-auto max-h-[30vh] pb-1 [scrollbar-width:thin] sm:flex-nowrap sm:flex-row sm:overflow-x-auto sm:overflow-y-visible sm:max-h-none sm:overscroll-x-contain sm:gap-2 sm:[-webkit-overflow-scrolling:touch] sm:[scrollbar-color:rgba(63,63,70,0.65)_transparent] lg:flex-col lg:flex-wrap-reverse lg:items-stretch lg:overflow-y-auto lg:overflow-x-visible lg:pb-0 lg:[scrollbar-width:auto] lg:max-h-[min(72vh,560px)]`}
+        className={`${hasGroups ? 'hidden lg:block' : ''} max-h-[30vh] overflow-y-auto [scrollbar-width:thin] lg:max-h-[calc(100dvh-6rem)]`}
         role="toolbar"
         aria-label="Channels"
       >
@@ -1001,22 +1001,28 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
             onClick={onLoadStartupChannels}
             disabled={loadingStartupChannels}
             title={starterChannelsTitle}
-            className="shrink-0 rounded-full border border-indigo-400/70 bg-indigo-950/60 px-4 py-2 text-sm font-semibold text-indigo-100 shadow-sm transition-colors hover:border-indigo-300 hover:bg-indigo-900/70 disabled:cursor-wait disabled:opacity-60 lg:w-full lg:rounded-xl lg:py-2.5 lg:text-left"
+            className="mb-2 w-full rounded-xl border border-indigo-400/70 bg-indigo-950/60 px-4 py-2 text-left text-sm font-semibold text-indigo-100 transition-colors hover:border-indigo-300 hover:bg-indigo-900/70 disabled:cursor-wait disabled:opacity-60"
           >
             {loadingStartupChannels ? 'Loading…' : 'Load starter channels'}
           </button>
         )}
-        {channels.map(ch => (
-          <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} {...channelButtonProps} />
-        ))}
-        <Link
-          href="/channels?new=1"
-          className="flex size-8 shrink-0 items-center justify-center rounded-full border border-dashed border-zinc-700 bg-zinc-900 text-lg font-light leading-none text-zinc-400 transition-colors hover:border-indigo-500 hover:bg-indigo-950 hover:text-indigo-400 lg:size-9 lg:shrink-0 lg:self-center"
-          title="Create a new channel"
-          aria-label="Create a new channel"
-        >
-          +
-        </Link>
+        <div className="gap-x-4 xl:columns-2">
+          {ungrouped.length > 0 && (
+            <div className="mb-2 flex break-inside-avoid flex-wrap gap-1 lg:flex-col lg:gap-0.5">
+              {ungrouped.map(ch => (
+                <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} {...channelButtonProps} />
+              ))}
+            </div>
+          )}
+          {groupOrder.filter(g => grouped[g]?.length).map(group => (
+            <div key={group} role="group" aria-label={group} className="mb-2 flex break-inside-avoid flex-col gap-0.5">
+              <p className="text-[11px] font-semibold text-zinc-500">{group}</p>
+              {grouped[group].map(ch => (
+                <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} {...channelButtonProps} />
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </>
   )
@@ -6026,7 +6032,7 @@ export default function PlayerClient({
         <div
           className={`mx-auto flex w-full flex-1 flex-col gap-4 min-h-0 ${
             showChannelPanel
-              ? 'max-w-[min(100%,90rem)] lg:grid lg:grid-cols-[minmax(12rem,18rem)_minmax(0,1fr)] lg:items-start lg:gap-x-4 lg:gap-y-0 xl:grid-cols-[minmax(13rem,20rem)_minmax(0,1fr)] xl:gap-x-5'
+              ? 'max-w-[min(100%,90rem)] lg:grid lg:grid-cols-[minmax(12rem,18rem)_minmax(0,1fr)] lg:items-start lg:gap-x-4 lg:gap-y-0 xl:grid-cols-[26rem_minmax(0,1fr)] xl:gap-x-5'
               : 'max-w-[800px]'
           }`}
         >

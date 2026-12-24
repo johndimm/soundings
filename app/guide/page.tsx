@@ -91,7 +91,6 @@ export default function GuidePage() {
               ['Tick a box', 'Mixes that channel in with the current one. The song that is playing carries on.'],
             ]}
           />
-          <p>On a computer, scroll the channel list to see all of them.</p>
         </Section>
 
         <Section id="browse">
