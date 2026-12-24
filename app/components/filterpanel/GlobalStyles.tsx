@@ -10,14 +10,19 @@ const GlobalStyles = () => {
 
 .fp_feature_filter {
   font-weight: 300;
-  font-size: 12pt;
+  font-size: 11pt;
   max-height: 1000px;
   overflow: auto;
   clear: both;
 }
 
+.fp_feature_filter h3 {
+  margin: 6px 0 2px;
+  font-size: 11pt;
+}
+
 .fp_feature_filter input {
-  margin-right: 10px;
+  margin-right: 6px;
 }
 
 .fp_feature_filter input[type='text'] {

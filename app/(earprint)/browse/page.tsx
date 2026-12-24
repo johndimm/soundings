@@ -74,7 +74,9 @@ export default function BrowsePage() {
   const [nowPlayingId, setNowPlayingId] = useState<string | null>(() => {
     try { return localStorage.getItem('earprint-now-playing-id') } catch { return null }
   })
+  const [filtersOpen, setFiltersOpen] = useState(true)
   const playingRef = useRef<HTMLButtonElement>(null)
+  const activeFilterCount = useRef(0)
 
   useEffect(() => {
     fetch('/api/browse-catalog')
@@ -152,27 +154,37 @@ export default function BrowsePage() {
       <AppHeader />
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row h-[calc(100dvh-2.75rem)] w-full min-h-0">
         {/* FilterPanel sidebar */}
-        <div className="max-h-[40dvh] sm:max-h-none sm:w-64 shrink-0 overflow-y-auto border-r border-zinc-200 bg-white p-2 text-sm sm:text-base">
-          {allSongs.length > 0 && (
-            <FilterPanel
-              originalArray={allSongs}
-              callback={handleFilterChange}
-              query=""
-              searchFields={['title', 'artist', 'album', 'note']}
-              filterFields={[
-                { title: 'Group', field: 'channelGroup' },
-                { title: 'Channel', field: 'channel' },
-                { title: 'Set', field: 'set' },
-                { title: 'Artist', field: 'artist' },
-              ]}
-            />
-          )}
+        <div className="shrink-0 border-r border-zinc-200 bg-white sm:w-64 sm:overflow-y-auto">
+          <button
+            type="button"
+            onClick={() => setFiltersOpen(o => !o)}
+            className="sm:hidden w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-zinc-500 bg-zinc-50 border-b border-zinc-200"
+          >
+            <span>Filters {totalCount < allSongs.length ? `(${totalCount} of ${allSongs.length})` : ''}</span>
+            <span>{filtersOpen ? '▲' : '▼'}</span>
+          </button>
+          <div className={`${filtersOpen ? 'max-h-[35dvh]' : 'max-h-0'} sm:max-h-none overflow-y-auto overflow-x-hidden transition-[max-height] duration-200 p-2 text-sm`}>
+            {allSongs.length > 0 && (
+              <FilterPanel
+                originalArray={allSongs}
+                callback={handleFilterChange}
+                query=""
+                searchFields={['title', 'artist', 'album', 'note']}
+                filterFields={[
+                  { title: 'Group', field: 'channelGroup' },
+                  { title: 'Channel', field: 'channel' },
+                  { title: 'Set', field: 'set' },
+                  { title: 'Artist', field: 'artist' },
+                ]}
+              />
+            )}
+          </div>
         </div>
 
         {/* Song list */}
         <div className="flex-1 min-h-0 overflow-y-auto">
-          <div className="px-4 py-3 border-b border-zinc-200 bg-white sticky top-0 z-10">
-            <span className="text-xs text-zinc-400">
+          <div className="px-2 sm:px-4 py-1.5 sm:py-3 border-b border-zinc-200 bg-white sticky top-0 z-10">
+            <span className="text-[10px] sm:text-xs text-zinc-400">
               {readyCount} ready / {totalCount} total tracks
             </span>
           </div>
@@ -199,10 +211,10 @@ export default function BrowsePage() {
                     <img
                       src={`https://img.youtube.com/vi/${song.videoId}/default.jpg`}
                       alt=""
-                      className={`w-9 h-7 sm:w-12 sm:h-9 rounded object-cover shrink-0 ${isPlaying ? 'ring-2 ring-indigo-500' : ''}`}
+                      className={`hidden sm:block w-12 h-9 rounded object-cover shrink-0 ${isPlaying ? 'ring-2 ring-indigo-500' : ''}`}
                     />
                   ) : (
-                    <div className="w-9 h-7 sm:w-12 sm:h-9 rounded bg-zinc-200 shrink-0" />
+                    <div className="hidden sm:block w-12 h-9 rounded bg-zinc-200 shrink-0" />
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline gap-1.5 min-w-0">
@@ -217,7 +229,7 @@ export default function BrowsePage() {
                         {song.year}
                       </span>
                     </div>
-                    <p className={`text-[11px] leading-snug truncate ${isPlaying ? 'text-indigo-500' : available ? 'text-zinc-400' : 'text-zinc-300'}`}>
+                    <p className={`text-[10px] sm:text-[11px] leading-snug truncate ${isPlaying ? 'text-indigo-500' : available ? 'text-zinc-400' : 'text-zinc-300'}`}>
                       {song.channel} · {song.set}
                     </p>
                   </div>
