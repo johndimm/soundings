@@ -3168,6 +3168,7 @@ export default function PlayerClient({
     setPlayGeneration(g => g + 1)
     lastPlayedUriRef.current = null
     window.dispatchEvent(new CustomEvent('earprint-now-playing', { detail: { videoId: song.videoId } }))
+    try { localStorage.setItem('earprint-now-playing-id', song.videoId) } catch {}
   }, [])
 
   useEffect(() => {
@@ -6316,6 +6317,7 @@ export default function PlayerClient({
               onPlaybackStarted={() => {
                 setSongConfirmed(true); consecutiveFailsRef.current = 0; setYtThrottled(false)
                 window.dispatchEvent(new CustomEvent('earprint-now-playing', { detail: { videoId: currentCard.track.id } }))
+                try { localStorage.setItem('earprint-now-playing-id', currentCard.track.id) } catch {}
               }}
               onEnded={() => {
                 const pl = browsePlaylistRef.current

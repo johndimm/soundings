@@ -71,7 +71,9 @@ export default function BrowsePage() {
   const [allSongs, setAllSongs] = useState<FlatSong[]>([])
   const [filteredSongs, setFilteredSongs] = useState<FlatSong[]>([])
   const [loading, setLoading] = useState(true)
-  const [nowPlayingId, setNowPlayingId] = useState<string | null>(null)
+  const [nowPlayingId, setNowPlayingId] = useState<string | null>(() => {
+    try { return localStorage.getItem('earprint-now-playing-id') } catch { return null }
+  })
   const playingRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -96,7 +98,7 @@ export default function BrowsePage() {
 
   useEffect(() => {
     playingRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
-  }, [nowPlayingId])
+  }, [nowPlayingId, filteredSongs])
 
   const handleFilterChange = useCallback((filtered: FlatSong[]) => {
     setFilteredSongs(filtered)
