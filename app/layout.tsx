@@ -32,7 +32,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  width: 640,
+  width: "device-width",
+  initialScale: 1,
   maximumScale: 5,
   userScalable: true,
   themeColor: "#09090b",
@@ -57,18 +58,6 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased bg-zinc-950`}
     >
       <body className="min-h-full flex flex-col bg-zinc-950">
-        <script dangerouslySetInnerHTML={{ __html: `
-          (function(){
-            function setVP(){
-              var w = window.innerWidth > window.innerHeight ? 1080 : 640;
-              var m = document.querySelector('meta[name="viewport"]');
-              if(m) m.setAttribute('content','width='+w+',maximum-scale=5,user-scalable=yes');
-            }
-            setVP();
-            window.addEventListener('orientationchange', function(){ setTimeout(setVP, 100) });
-            window.matchMedia('(orientation: portrait)').addEventListener('change', setVP);
-          })();
-        `}} />
         <PersistentPlayerHost
           accessToken={accessToken}
           youtubeResolveTestFromServer={youtubeResolveTestFromServer}
