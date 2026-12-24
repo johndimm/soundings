@@ -121,9 +121,6 @@ const FilterPanel = ({ originalArray, callback, query, filterFields, searchField
     <div className="fp_filter_panel">
       <GlobalStyles />
       <div className="fp_buttons">
-        <div className="fp_home_button" onClick={() => (window.location.href = '/')}>
-          home
-        </div>
         <div className="fp_clear_button" onClick={clearInterface}>
           clear
         </div>
