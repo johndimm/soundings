@@ -51,9 +51,8 @@ const SearchFilter = ({ title, originalArray, callback, query, searchFields }: S
 
   return (
     <div className="fp_feature_filter">
-      <h3>{title}</h3>
       <form onSubmit={(e) => newQuery(((e.target as HTMLFormElement)[0] as HTMLInputElement).value, e)}>
-        <input id="inputQuery" type="text" name="query" defaultValue={queryString} />
+        <input id="inputQuery" type="text" name="query" defaultValue={queryString} placeholder={title} />
         <span className="fp_clear_search" onClick={clearSearch}>
           X
         </span>

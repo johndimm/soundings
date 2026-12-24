@@ -26,7 +26,15 @@ const GlobalStyles = () => {
 }
 
 .fp_feature_filter input[type='text'] {
-  width: 153px;
+  width: calc(100% - 30px);
+  max-width: 200px;
+  box-sizing: border-box;
+}
+
+.fp_feature_filter form {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .fp_feature_filter span {
@@ -41,11 +49,13 @@ const GlobalStyles = () => {
 .fp_buttons {
   display: flex;
   justify-content: flex-end;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .fp_clear_button {
   cursor: pointer;
+  font-size: 10pt;
+  color: #666;
 }
 
 .fp_more_link {
@@ -74,11 +84,13 @@ const GlobalStyles = () => {
 }
 
 .fp_clear_search {
-  border: 1px solid gray;
+  border: 1px solid #ccc;
+  border-radius: 3px;
   cursor: pointer;
-  padding: 2px;
-  font-size: 10pt;
-  margin-left: -5px;
+  padding: 1px 5px;
+  font-size: 9pt;
+  color: #888;
+  flex-shrink: 0;
 }
 `}</style>
     </div>
