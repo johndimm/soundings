@@ -82,7 +82,7 @@ function newHistoryEntry(card: CardState, playedAt: number): HistoryEntry {
     track: card.track.name,
     artist: card.track.artist,
     albumArt: card.track.albumArt,
-    uri: card.track.uri ?? null,
+    uri: card.track.uri ?? card.track.videoId ?? null,
     source: card.track.source as PlaybackSource | undefined,
     category: card.category,
     categoryPaths: card.categoryPaths,
@@ -2042,7 +2042,7 @@ export default function PlayerClient({
       const historyEntry: HistoryEntry = {
         ...event,
         albumArt: cur.track.albumArt,
-        uri: cur.track.uri ?? null,
+        uri: cur.track.uri ?? cur.track.videoId ?? null,
         category: cur.category,
         categoryPaths: cur.categoryPaths,
         coords: cur.coords,
@@ -5794,7 +5794,7 @@ export default function PlayerClient({
     const historyEntry: HistoryEntry = {
       ...event,
       albumArt: cur.track.albumArt,
-      uri: cur.track.uri ?? null,
+      uri: cur.track.uri ?? cur.track.videoId ?? null,
       category: cur.category,
       categoryPaths: cur.categoryPaths,
       coords: cur.coords,
@@ -6953,7 +6953,7 @@ export default function PlayerClient({
               const historyEntry: HistoryEntry = {
                 ...event,
                 albumArt: removed.track.albumArt,
-                uri: removed.track.uri ?? null,
+                uri: removed.track.uri ?? removed.track.videoId ?? null,
                 category: removed.category,
                 categoryPaths: removed.categoryPaths,
                 coords: removed.coords,

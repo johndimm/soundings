@@ -17,7 +17,8 @@ import type { CardState, PlaybackSource, Track } from '@/app/lib/playback/types'
 function historyEntryToCardState(entry: HistoryEntry): CardState | null {
   const src: PlaybackSource = entry.source ?? 'spotify'
   if (src === 'youtube') {
-    const videoId = (entry.uri ?? '').trim()
+    // Older entries were saved without an id, but their thumbnail URL contains it.
+    const videoId = entry.uri?.trim() || entry.albumArt?.match(/\/vi\/([\w-]{11})\//)?.[1]
     if (!videoId) return null
     const track: Track = {
       id: videoId,
@@ -211,21 +212,32 @@ export default function RatingsPage() {
     router.push('/player')
   }
 
-  const handlePlaySelectedKeys = () => {
-    if (selectedKeys.size === 0) return
-    const ordered: CardState[] = allEntries
-      .filter(fe => selectedKeys.has(encodeSelectionKey(fe.channelId, fe.globalIndex)))
-      .map(fe => historyEntryToCardState(fe.entry))
-      .filter((c): c is CardState => c !== null)
-    if (ordered.length === 0) return
-    enqueueAndGoToPlayer(ordered)
-    setSelectedKeys(new Set())
+  /** Play `list` from `startIndex` on, in the order shown. */
+  const playList = (list: FlatEntry[], startIndex: number) => {
+    const card = historyEntryToCardState(list[startIndex].entry)
+    if (!card) return
+    if (card.track.source === 'spotify') {
+      enqueueAndGoToPlayer([card])
+      return
+    }
+    const playlist = list.slice(startIndex).flatMap(fe => {
+      const track = historyEntryToCardState(fe.entry)?.track
+      return track?.videoId
+        ? [{ videoId: track.videoId, title: track.name, artist: track.artist, album: '', note: '', channel: fe.channelName }]
+        : []
+    })
+    window.dispatchEvent(new CustomEvent('earprint-browse-play', { detail: { playlist, startIndex: 0 } }))
+    router.push('/player')
   }
 
-  const handlePlayHistoryEntry = (entry: HistoryEntry) => {
-    const card = historyEntryToCardState(entry)
-    if (!card) return
-    enqueueAndGoToPlayer([card])
+  const handlePlaySelectedKeys = () => {
+    if (selectedKeys.size === 0) return
+    const selected = allEntries.filter(
+      fe => selectedKeys.has(encodeSelectionKey(fe.channelId, fe.globalIndex)) && historyEntryToCardState(fe.entry)
+    )
+    if (selected.length === 0) return
+    playList(selected, 0)
+    setSelectedKeys(new Set())
   }
 
   const handleRemoveSelectedKeys = () => {
@@ -403,7 +415,7 @@ export default function RatingsPage() {
                   <button
                     type="button"
                     disabled={!canPlay}
-                    onClick={() => handlePlayHistoryEntry(entry)}
+                    onClick={() => playList(allEntries, (page - 1) * PAGE_SIZE + i)}
                     className={`flex-shrink-0 disabled:opacity-40 disabled:cursor-not-allowed ${
                       canPlay ? 'cursor-pointer hover:opacity-80' : ''
                     }`}
