@@ -84,6 +84,9 @@ export default function PlaybackLogPage() {
                         <div className={workedBefore ? 'text-emerald-700' : 'text-zinc-500'}>
                           {workedBefore ? `Worked before: last played ${when(workedBefore.t)}` : 'No earlier play recorded'}
                         </div>
+                        {failures[0].gone !== undefined && (
+                          <div>{failures[0].gone ? 'No longer on YouTube' : 'Still on YouTube, but it refused to play'}</div>
+                        )}
                         {workedSince && <div className="text-emerald-700">Working again: played {when(workedSince.t)}</div>}
                       </li>
                     ))}

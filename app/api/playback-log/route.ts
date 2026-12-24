@@ -1,4 +1,5 @@
 import type { PlaybackLogEntry } from '@/app/lib/playbackLog'
+import { isVideoGone } from '@/app/lib/youtubeVideoGone'
 import { kvListPush, kvListRange } from '@/app/lib/kvStore'
 
 const LOG_KEY = 'earprint:playback-log:v1'
@@ -12,13 +13,17 @@ export async function POST(req: Request) {
   if (!b || typeof b.videoId !== 'string' || !/^[\w-]{11}$/.test(b.videoId) || typeof b.ok !== 'boolean') {
     return Response.json({ ok: false }, { status: 400 })
   }
+  const host = req.headers.get('host')?.slice(0, 80) ?? ''
+  // Vercel opens each new deployment at its own URL to take a preview image; that isn't listening.
+  if (host === process.env.VERCEL_URL) return Response.json({ ok: true, skipped: true })
   const entry: PlaybackLogEntry = {
     t: Date.now(),
     videoId: b.videoId,
     ok: b.ok,
     ...(typeof b.code === 'number' ? { code: count(b.code) } : {}),
+    ...(b.ok ? {} : { gone: await isVideoGone(b.videoId) }),
     device: typeof b.device === 'string' && /^\w{1,12}$/.test(b.device) ? b.device : 'unknown',
-    host: req.headers.get('host')?.slice(0, 80) ?? '',
+    host,
     loads10m: count(b.loads10m),
     loads1h: count(b.loads1h),
     loads24h: count(b.loads24h),

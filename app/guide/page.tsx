@@ -133,9 +133,9 @@ export default function GuidePage() {
 
         <Section id="trouble">
           <p>
-            <strong>“Video unavailable”</strong> usually means YouTube is refusing to play videos here for a while, not
-            that the song is gone. Soundings skips to another song. After two failures in a row it pauses and shows a
-            message. Wait 15 to 30 minutes, then choose <strong>Try again</strong>.
+            <strong>“Video unavailable”</strong> means the video has been taken off YouTube, or YouTube is refusing to
+            play videos here for a while. Soundings skips to another song. If YouTube refuses two in a row that do
+            exist, Soundings pauses and says so. Wait 15 to 30 minutes, then choose <strong>Try again</strong>.
           </p>
           <p>
             The <Link href="/playback-log" className={linkClass}>failed tracks report</Link> lists each track that

@@ -5,6 +5,8 @@ export type PlaybackLogEntry = {
   ok: boolean
   /** YouTube IFrame API error code when `ok` is false */
   code?: number
+  /** On failures: YouTube says the video itself is removed, private or not embeddable */
+  gone?: boolean
   /** Random per-browser id, so usage on one device can be told apart from another */
   device: string
   host: string

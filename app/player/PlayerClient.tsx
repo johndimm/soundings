@@ -5536,20 +5536,26 @@ export default function PlayerClient({
   advanceRef.current = advanceWithFade
 
   // Skip an unplayable YouTube track without recording it in history/taste profile.
-  const skipUnplayable = useCallback(() => {
+  const skipUnplayable = useCallback(async () => {
     const cur = currentCardRef.current
     if (!cur) return
 
+    // A video that no longer exists says nothing about whether YouTube is refusing us.
+    const gone = await fetch(`/api/yt-embeddable?id=${encodeURIComponent(cur.track.id)}`)
+      .then(async r => r.ok && ((await r.json()) as { gone?: boolean }).gone === true)
+      .catch(() => false)
+    if (currentCardRef.current !== cur) return
+
     const sl = setListRef.current
-    consecutiveFailsRef.current += 1
+    if (!gone) consecutiveFailsRef.current += 1
     console.warn('[player] skipUnplayable:', cur.track.name, '—', cur.track.artist,
-      `(${consecutiveFailsRef.current} consecutive failures)`)
+      gone ? '(no longer on YouTube)' : `(${consecutiveFailsRef.current} consecutive failures)`)
     lastPlayedUriRef.current = null
 
     // Mark for session skip so it's not picked again
     if (cur.track.videoId) sl?.markFailed(cur.track.videoId)
 
-    // After 2 different songs fail, YouTube is throttling all embeds
+    // After 2 different existing videos fail, YouTube is throttling all embeds
     if (consecutiveFailsRef.current >= 2) {
       console.warn('[player] YouTube is throttling embeds — pausing')
       setYtThrottled(true)
@@ -6126,7 +6132,7 @@ export default function PlayerClient({
         {ytThrottled && (
           <div className="rounded-xl bg-amber-900/60 border border-amber-700/50 px-4 py-3 text-sm text-amber-200">
             <p className="font-semibold">YouTube is temporarily blocking playback</p>
-            <p className="text-amber-300/80 mt-1">Too many embed requests — wait a minute or two, then try again.</p>
+            <p className="text-amber-300/80 mt-1">It refused two videos in a row that do exist. This usually clears in 15 to 30 minutes.</p>
             <button
               type="button"
               className="mt-2 rounded-lg bg-amber-700/50 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-600/50 transition-colors"
@@ -6174,7 +6180,7 @@ export default function PlayerClient({
               onPlayerError={code => {
                 const c = currentCardRef.current
                 console.warn('[player] YouTube unplayable error:', code, c?.track.name, '—', c?.track.artist, `(${c?.track.id})`, '— skipping')
-                skipUnplayable()
+                void skipUnplayable()
               }}
             />
             </div>
