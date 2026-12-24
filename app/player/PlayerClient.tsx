@@ -983,7 +983,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
     <>
       {/* Mobile: grouped view */}
       {hasGroups && (
-        <div className="sm:hidden overflow-y-auto max-h-[35vh] pb-1 [scrollbar-width:thin]" role="toolbar" aria-label="Channels">
+        <div className="lg:hidden overflow-y-auto max-h-[35vh] pb-1 [scrollbar-width:thin]" role="toolbar" aria-label="Channels">
           {showLoadStarterChannelsPill && (
             <button type="button" onClick={onLoadStartupChannels} disabled={loadingStartupChannels}
               className="w-full rounded-lg border border-indigo-400/70 bg-indigo-950/60 px-3 py-1.5 text-xs font-semibold text-indigo-100 mb-1">
@@ -1026,7 +1026,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
       {/* Desktop/tablet: flat list */}
       <div
         data-guide="channels"
-        className={`${hasGroups ? 'hidden sm:flex' : 'flex'} flex-wrap items-center gap-1.5 overflow-y-auto max-h-[30vh] pb-1 [scrollbar-width:thin] sm:flex-nowrap sm:flex-row sm:overflow-x-auto sm:overflow-y-visible sm:max-h-none sm:overscroll-x-contain sm:gap-2 sm:[-webkit-overflow-scrolling:touch] sm:[scrollbar-color:rgba(63,63,70,0.65)_transparent] lg:flex-col lg:flex-wrap-reverse lg:items-stretch lg:overflow-y-auto lg:overflow-x-visible lg:pb-0 lg:[scrollbar-width:auto] lg:max-h-[min(72vh,560px)]`}
+        className={`${hasGroups ? 'hidden lg:flex' : 'flex'} flex-wrap items-center gap-1.5 overflow-y-auto max-h-[30vh] pb-1 [scrollbar-width:thin] sm:flex-nowrap sm:flex-row sm:overflow-x-auto sm:overflow-y-visible sm:max-h-none sm:overscroll-x-contain sm:gap-2 sm:[-webkit-overflow-scrolling:touch] sm:[scrollbar-color:rgba(63,63,70,0.65)_transparent] lg:flex-col lg:flex-wrap-reverse lg:items-stretch lg:overflow-y-auto lg:overflow-x-visible lg:pb-0 lg:[scrollbar-width:auto] lg:max-h-[min(72vh,560px)]`}
         role="toolbar"
         aria-label="Channels"
       >
