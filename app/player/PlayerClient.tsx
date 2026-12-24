@@ -3069,6 +3069,7 @@ export default function PlayerClient({
         chs = [ch]
         activeId = id
         finalizeChannelHydration(chs, activeId, true)
+        setMounted(true)
         return
       }
 
@@ -3088,6 +3089,7 @@ export default function PlayerClient({
       if (allOnlyEmptyWipe) {
         const activeIdLocal = activeId && chs.some(c => c.id === activeId) ? activeId : chs[0].id
         finalizeChannelHydration(chs, activeIdLocal, true)
+        setMounted(true)
         return
       }
 
@@ -3158,6 +3160,7 @@ export default function PlayerClient({
         }
         if (cancelled) return
         finalizeChannelHydration(chs, activeId, true)
+        setMounted(true)
       })()
 
       return () => {

@@ -142,6 +142,7 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
         <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
           <input
             type="checkbox"
+            style={{ flexShrink: 0 }}
             onChange={checkboxClicked}
             name={val}
             checked={val in checkedBoxes && checkedBoxes[val]}

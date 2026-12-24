@@ -3,6 +3,8 @@ import type { NextConfig } from 'next'
 /** Ensures .env.local values are visible to server + client bundles after `next dev` / `next build`. */
 const nextConfig: NextConfig = {
   transpilePackages: ['@johndimm/constellations'],
+  // Otherwise dev hydration waits on the HMR WebSocket, and a stalled socket gives a silent blank page.
+  experimental: { reactDebugChannel: false },
   env: {
     NEXT_PUBLIC_API_KEY: process.env.GEMINI_API_KEY ?? '',
     VITE_API_KEY: process.env.GEMINI_API_KEY ?? '',

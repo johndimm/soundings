@@ -77,9 +77,10 @@ export default function BrowsePage() {
   const [initialSelections, setInitialSelections] = useState<Record<string, string> | undefined>(undefined)
   const [filtersOpen, setFiltersOpen] = useState(true)
   const [sidebarWidth, setSidebarWidth] = useState(() => {
-    try { return parseInt(localStorage.getItem('earprint-browse-sidebar') || '') || 160 } catch { return 160 }
+    try { return parseInt(localStorage.getItem('earprint-browse-sidebar') || '') || 215 } catch { return 215 }
   })
   const draggingRef = useRef(false)
+  const sidebarRef = useRef<HTMLDivElement>(null)
   const playingRef = useRef<HTMLButtonElement>(null)
   const activeFilterCount = useRef(0)
 
@@ -171,9 +172,10 @@ export default function BrowsePage() {
     e.preventDefault()
     draggingRef.current = true
     let lastW = 0
+    const left = sidebarRef.current?.getBoundingClientRect().left ?? 0
     const onMove = (ev: PointerEvent) => {
       if (!draggingRef.current) return
-      lastW = Math.max(100, Math.min(500, ev.clientX))
+      lastW = Math.max(100, Math.min(500, ev.clientX - left))
       setSidebarWidth(lastW)
     }
     const onUp = () => {
@@ -205,8 +207,9 @@ export default function BrowsePage() {
       <AppHeader />
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row h-[calc(100dvh-2.75rem)] w-full min-h-0">
         {/* FilterPanel sidebar + drag handle */}
-        <div className="shrink-0 border-r border-zinc-200 bg-white sm:overflow-y-auto"
-          style={{ width: sidebarWidth }}>
+        <div className="shrink-0 border-r border-zinc-200 bg-white sm:w-[var(--sidebar-w)] sm:overflow-y-auto"
+          ref={sidebarRef}
+          style={{ '--sidebar-w': `${sidebarWidth}px` } as React.CSSProperties}>
           <button
             type="button"
             onClick={() => setFiltersOpen(o => !o)}
@@ -238,7 +241,7 @@ export default function BrowsePage() {
         {/* Drag handle */}
         <div
           onPointerDown={onDragStart}
-          className="hidden sm:flex w-1.5 cursor-col-resize items-center justify-center bg-zinc-100 hover:bg-indigo-200 active:bg-indigo-300 transition-colors shrink-0"
+          className="hidden sm:flex w-1.5 touch-none cursor-col-resize items-center justify-center bg-zinc-100 hover:bg-indigo-200 active:bg-indigo-300 transition-colors shrink-0"
           title="Drag to resize"
         >
           <div className="w-0.5 h-8 rounded-full bg-zinc-300" />
