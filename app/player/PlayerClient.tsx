@@ -77,6 +77,19 @@ function readSettingsGlobalNotes(): string {
 const CHANNELS_STORAGE_KEY = 'earprint-channels'
 const ACTIVE_CHANNEL_KEY = 'earprint-active-channel'
 
+/** What was playing and where, so a reload picks up from there. Kept apart from channels because it is written every few seconds. */
+const RESUME_KEY = 'earprint-resume'
+type ResumePoint = { channelId: string; card: CardState; positionMs: number }
+
+function readResumePoint(): ResumePoint | null {
+  try {
+    const p = JSON.parse(localStorage.getItem(RESUME_KEY) ?? 'null') as ResumePoint | null
+    return p?.card?.track && typeof p.positionMs === 'number' ? p : null
+  } catch {
+    return null
+  }
+}
+
 function newHistoryEntry(card: CardState, playedAt: number): HistoryEntry {
   return {
     track: card.track.name,
@@ -2954,6 +2967,12 @@ export default function PlayerClient({
       }
 
       const active = chsLocal.find(c => c.id === activeIdLocal)!
+      const resume = readResumePoint()
+      if (resume?.channelId === active.id) {
+        active.currentCard = resume.card
+        active.playbackTrackUri = trackPlayKey(resume.card.track)
+        active.playbackPositionMs = resume.positionMs
+      }
 
       if (
         chsLocal.length === 1 &&
@@ -3653,6 +3672,32 @@ export default function PlayerClient({
     }, TICK)
     return () => clearInterval(interval)
   }, [currentCard, isGuideDemo])
+
+  useEffect(() => {
+    if (isGuideDemo || !historyReady) return
+    const save = () => {
+      const card = currentCardRef.current
+      const channelId = localStorage.getItem(ACTIVE_CHANNEL_KEY)
+      if (!card || !channelId) return
+      const key = trackPlayKey(card.track)
+      // Until the song really starts the player reports 0, which would lose the saved position.
+      if (startedRef.current.key !== key) {
+        const saved = readResumePoint()
+        if (saved && saved.channelId === channelId && trackPlayKey(saved.card.track) === key) return
+      }
+      const point: ResumePoint = { channelId, card, positionMs: sliderRef.current }
+      try { localStorage.setItem(RESUME_KEY, JSON.stringify(point)) } catch {}
+    }
+    const onHidden = () => { if (document.visibilityState === 'hidden') save() }
+    const interval = setInterval(save, 3000)
+    window.addEventListener('pagehide', save)
+    document.addEventListener('visibilitychange', onHidden)
+    return () => {
+      clearInterval(interval)
+      window.removeEventListener('pagehide', save)
+      document.removeEventListener('visibilitychange', onHidden)
+    }
+  }, [isGuideDemo, historyReady])
 
   // ── Local progress animation (no Spotify API calls) ──────────────────────
   useEffect(() => {
