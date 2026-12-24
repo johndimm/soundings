@@ -125,16 +125,13 @@ export default function BrowsePage() {
         artist: s.artist,
         album: s.album,
         note: s.note,
+        channel: s.channel,
       }))
       const startIndex = playable.indexOf(song)
 
       window.dispatchEvent(
         new CustomEvent('earprint-browse-play', {
-          detail: {
-            song: { videoId: song.videoId, title: song.title, artist: song.artist, album: song.album, note: song.note },
-            playlist,
-            startIndex,
-          },
+          detail: { playlist, startIndex },
         }),
       )
     },

@@ -91,6 +91,8 @@ function readStoredProvider(): LLMProvider {
 }
 const CHANNELS_STORAGE_KEY = 'earprint-channels'
 const ACTIVE_CHANNEL_KEY = 'earprint-active-channel'
+
+type BrowseSong = { videoId: string; title: string; artist: string; album: string; note: string; channel: string }
 const CHANNELS_EXPORT_VERSION = 1
 
 /** Must match `new Spotify.Player({ name })` — used to resolve a fresh `device_id` after play 404. */
@@ -3283,10 +3285,21 @@ export default function PlayerClient({
   }, [pathname, historyReady, isGuideDemo, loadChannelIntoState])
 
   // ── Browse-play: listen for custom events from the Browse page ──
-  const browsePlaylistRef = useRef<{ videoId: string; title: string; artist: string; album: string; note: string }[]>([])
+  const browsePlaylistRef = useRef<BrowseSong[]>([])
   const browsePlaylistIndexRef = useRef(0)
 
-  const playBrowseSong = useCallback((song: { videoId: string; title: string; artist: string; album: string; note: string }) => {
+  const playBrowseSong = useCallback((song: BrowseSong) => {
+    const onPlayer = window.location.pathname.startsWith('/player')
+    const songChannel = (onPlayer ? channelsRef.current : loadChannels()).find(
+      c => c.name.toLowerCase() === song.channel.toLowerCase()
+    )
+    const changesChannel = onPlayer && songChannel && songChannel.id !== activeChannelIdRef.current
+    if (changesChannel) {
+      const saved = saveChannels(snapshotCurrentChannel())
+      setChannels(saved)
+      channelsRef.current = saved
+    }
+
     const card: CardState = {
       track: {
         id: song.videoId,
@@ -3308,18 +3321,26 @@ export default function PlayerClient({
     lastPlayedUriRef.current = null
     window.dispatchEvent(new CustomEvent('earprint-now-playing', { detail: { videoId: song.videoId } }))
     try { localStorage.setItem('earprint-now-playing-id', song.videoId) } catch {}
-  }, [])
+
+    if (changesChannel) {
+      loadChannelIntoState(songChannel, { keepCurrentSong: true })
+    } else if (songChannel && !onPlayer) {
+      // Applied when the user comes back to the player.
+      try { localStorage.setItem(ACTIVE_CHANNEL_KEY, songChannel.id) } catch {}
+    }
+  }, [snapshotCurrentChannel, loadChannelIntoState])
 
   useEffect(() => {
     const handler = (e: Event) => {
       const detail = (e as CustomEvent).detail as {
-        song: { videoId: string; title: string; artist: string; album: string; note: string }
-        playlist: { videoId: string; title: string; artist: string; album: string; note: string }[]
+        playlist: BrowseSong[]
         startIndex: number
       }
+      const song = detail.playlist[detail.startIndex]
+      if (!song) return
       channelPickedRef.current = false
       const cur = currentCardRef.current
-      if (cur && !lastHeardRef.current && browsePlaylistRef.current.length === 0 && cur.track.id !== detail.song.videoId) {
+      if (cur && !lastHeardRef.current && browsePlaylistRef.current.length === 0 && cur.track.id !== song.videoId) {
         lastHeardRef.current = {
           card: cur,
           channelId: activeChannelIdRef.current,
@@ -3329,7 +3350,7 @@ export default function PlayerClient({
       }
       browsePlaylistRef.current = detail.playlist
       browsePlaylistIndexRef.current = detail.startIndex
-      playBrowseSong(detail.song)
+      playBrowseSong(song)
     }
     window.addEventListener('earprint-browse-play', handler)
     return () => window.removeEventListener('earprint-browse-play', handler)
