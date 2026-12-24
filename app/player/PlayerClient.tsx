@@ -6028,7 +6028,7 @@ export default function PlayerClient({
     <div data-guide="full-player" className="min-h-screen min-w-[min(100%,900px)] bg-black text-white flex flex-col overflow-x-hidden">
       {/* Global nav header */}
       <AppHeader ytSearchesRemaining={source === 'youtube' ? ytSearchesRemaining : null} />
-      <div className="flex flex-1 flex-col min-h-0 px-3 py-3 sm:px-4 sm:py-4 lg:px-8 lg:py-6">
+      <div className="flex flex-1 flex-col min-h-0 px-3 py-3 sm:px-4 sm:py-4 lg:px-8 lg:py-6 short:py-2">
         <div
           className={`mx-auto flex w-full flex-1 flex-col gap-4 min-h-0 ${
             showChannelPanel
@@ -6037,7 +6037,7 @@ export default function PlayerClient({
           }`}
         >
           {showChannelPanel && (
-            <aside className="flex min-w-0 flex-col gap-2 sm:gap-3 lg:sticky lg:top-11 lg:z-10 lg:max-h-[calc(100dvh-3.5rem)] lg:self-start lg:pr-1">
+            <aside className="flex min-w-0 flex-col gap-2 short:order-last sm:gap-3 lg:sticky lg:top-11 lg:z-10 lg:max-h-[calc(100dvh-3.5rem)] lg:self-start lg:pr-1">
               <p className="hidden text-[11px] font-semibold uppercase tracking-wide text-zinc-500 lg:block">
                 Channels
               </p>
@@ -6129,10 +6129,11 @@ export default function PlayerClient({
       )}
 
       {/* Body */}
-      <div className="flex flex-1 flex-col items-stretch gap-3 overflow-y-auto p-4">
+      <div className="flex flex-1 flex-col items-stretch gap-3 overflow-y-auto p-4 short:p-0">
 
         {/* Single column — player panel + stars/next + session panel */}
-        <div className="flex w-full max-w-[800px] flex-col gap-3">
+        {/* Phone held sideways: the video on the left, sized to fit under the header; the rest beside it */}
+        <div className="flex w-full max-w-[800px] flex-col gap-3 short:grid short:max-w-none short:grid-cols-[min(60%,calc((100dvh-3.75rem)*16/9))_minmax(0,1fr)] short:grid-rows-[auto_auto_auto_1fr] short:gap-2">
 
         {/* YouTube throttle banner */}
         {ytThrottled && (
@@ -6158,7 +6159,7 @@ export default function PlayerClient({
         <div
           ref={albumPanelRef}
           data-guide="album-panel"
-          className={`relative rounded-2xl overflow-hidden w-full bg-zinc-900 ${
+          className={`relative rounded-2xl overflow-hidden w-full bg-zinc-900 short:col-start-1 short:row-start-1 short:row-span-4 short:self-start ${
             isYoutubeCard ? 'aspect-video' : 'aspect-[4/3]'
           }`}
           style={{ cursor: currentCard ? 'pointer' : 'default' }}

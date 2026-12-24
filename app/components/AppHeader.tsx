@@ -2,7 +2,8 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { DEFAULT_TEXT_SIZE, TEXT_SIZES, TEXT_SIZE_EVENT, applyTextSize, readTextSize } from '@/app/lib/textSize'
 
 const NAV_LINKS = [
   { href: '/player', label: 'Player' },
@@ -11,10 +12,6 @@ const NAV_LINKS = [
   { href: '/guide', label: 'Help' },
 ]
 
-const TEXT_SIZE_KEY = 'earprint-text-size'
-const SIZES = [75, 87, 100, 115, 130]
-const DEFAULT_SIZE = 100
-
 interface AppHeaderProps {
   ytSearchesRemaining?: number | null
 }
@@ -22,30 +19,19 @@ interface AppHeaderProps {
 export default function AppHeader({ ytSearchesRemaining }: AppHeaderProps) {
   const pathname = usePathname()
   const isPlayer = pathname.startsWith('/player')
-  const [textSize, setTextSize] = useState(DEFAULT_SIZE)
+  const [textSize, setTextSize] = useState(DEFAULT_TEXT_SIZE)
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(TEXT_SIZE_KEY)
-      if (saved) {
-        const size = Number(saved)
-        if (SIZES.includes(size)) {
-          setTextSize(size)
-          document.documentElement.style.fontSize = `${size}%`
-        }
-      }
-    } catch {}
+    const onChange = (e: Event) => setTextSize((e as CustomEvent<number>).detail)
+    window.addEventListener(TEXT_SIZE_EVENT, onChange)
+    applyTextSize(readTextSize())
+    return () => window.removeEventListener(TEXT_SIZE_EVENT, onChange)
   }, [])
 
-  const changeSize = useCallback((delta: number) => {
-    setTextSize(prev => {
-      const idx = SIZES.indexOf(prev)
-      const next = SIZES[Math.max(0, Math.min(SIZES.length - 1, idx + delta))]
-      document.documentElement.style.fontSize = `${next}%`
-      try { localStorage.setItem(TEXT_SIZE_KEY, String(next)) } catch {}
-      return next
-    })
-  }, [])
+  const changeSize = (delta: number) => {
+    const idx = TEXT_SIZES.indexOf(readTextSize())
+    applyTextSize(TEXT_SIZES[Math.max(0, Math.min(TEXT_SIZES.length - 1, idx + delta))])
+  }
 
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(href + '/')
@@ -109,11 +95,11 @@ export default function AppHeader({ ytSearchesRemaining }: AppHeaderProps) {
           }`}
         >
           <div className="flex items-center gap-0.5">
-            <button type="button" onClick={() => changeSize(-1)} disabled={textSize <= SIZES[0]}
+            <button type="button" onClick={() => changeSize(-1)} disabled={textSize <= TEXT_SIZES[0]}
               className={`px-1.5 py-0.5 text-xs font-bold rounded transition-colors ${
                 isPlayer ? 'text-zinc-400 hover:text-white disabled:text-zinc-700' : 'text-zinc-400 hover:text-zinc-900 disabled:text-zinc-200'
               }`} aria-label="Decrease text size">A-</button>
-            <button type="button" onClick={() => changeSize(1)} disabled={textSize >= SIZES[SIZES.length - 1]}
+            <button type="button" onClick={() => changeSize(1)} disabled={textSize >= TEXT_SIZES[TEXT_SIZES.length - 1]}
               className={`px-1.5 py-0.5 text-xs font-bold rounded transition-colors ${
                 isPlayer ? 'text-zinc-400 hover:text-white disabled:text-zinc-700' : 'text-zinc-400 hover:text-zinc-900 disabled:text-zinc-200'
               }`} aria-label="Increase text size">A+</button>
