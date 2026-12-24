@@ -22,7 +22,7 @@ interface FilterPanelProps {
   searchFields: string[]
   debug?: boolean
   initialSelections?: Record<string, string>
-  onPlayField?: { field: string; callback: (value: string) => void }
+  onPlayField?: { field: string; callback: (value: string) => void; playable?: Set<string> }
 }
 
 const FilterPanel = ({ originalArray, callback, query, filterFields, searchFields, debug, initialSelections, onPlayField }: FilterPanelProps) => {
@@ -47,14 +47,18 @@ const FilterPanel = ({ originalArray, callback, query, filterFields, searchField
     return masks
   })
 
+  const masksForArray = useRef(originalArray)
   useEffect(() => {
+    // Filters report their initial selection before this runs; resetting on mount would discard it.
+    if (masksForArray.current === originalArray) return
+    masksForArray.current = originalArray
     const masks: boolean[][] = []
     for (let i = 0; i < numFilters; i++) masks.push(allIn)
     outputMasksRef.current = masks
     setInputMasks(masks)
   }, [originalArray, numFilters, allIn])
 
-  const initialApplied = useRef(false)
+  const initialApplied = useRef(Boolean(initialSelections))
   useEffect(() => {
     if (initialApplied.current || !initialSelections || !originalArray.length) return
     const entries = Object.entries(initialSelections)
@@ -128,6 +132,8 @@ const FilterPanel = ({ originalArray, callback, query, filterFields, searchField
           inputMasks={inputMasks[idx]}
           isList={val.isList}
           onPlayValue={onPlayField && onPlayField.field === val.field ? onPlayField.callback : undefined}
+          playableValues={onPlayField?.playable}
+          initialValue={initialSelections?.[val.field]}
         />
         {debugMasks}
       </div>

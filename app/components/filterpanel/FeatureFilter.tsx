@@ -15,6 +15,8 @@ interface FeatureFilterProps {
   order: string
   isList?: boolean
   onPlayValue?: (value: string) => void
+  playableValues?: Set<string>
+  initialValue?: string
 }
 
 export interface FeatureFilterHandle {
@@ -23,8 +25,10 @@ export interface FeatureFilterHandle {
 }
 
 const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
-  ({ title, originalArray, field, callback, inputMasks, order, isList, onPlayValue }, ref) => {
-    const [checkedBoxes, setCheckedBoxes] = useState<Record<string, boolean>>({})
+  ({ title, originalArray, field, callback, inputMasks, order, isList, onPlayValue, playableValues, initialValue }, ref) => {
+    const [checkedBoxes, setCheckedBoxes] = useState<Record<string, boolean>>(
+      () => (initialValue ? { [initialValue]: true } : {}),
+    )
     const [showAll, setShowAll] = useState(false)
 
     useImperativeHandle(ref, () => ({
@@ -138,12 +142,16 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
             checked={val in checkedBoxes && checkedBoxes[val]}
           />
           {onPlayValue && counts[val] > 0 && (
-            <span
-              className="fp_pointer"
+            <button
+              type="button"
+              className="fp_play_button"
               title={`Play ${val}`}
-              style={{ color: '#6366f1', fontSize: '10px', flexShrink: 0 }}
-              onClick={(e) => { e.stopPropagation(); onPlayValue(val) }}
-            >&#9654;</span>
+              aria-label={`Play ${val}`}
+              disabled={playableValues ? !playableValues.has(val) : false}
+              onClick={() => onPlayValue(val)}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+            </button>
           )}
           <span
             className="fp_pointer fp_feature_name"

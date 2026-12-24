@@ -1,20 +1,9 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import AppHeader from '@/app/components/AppHeader'
 import FilterPanel from '@/app/components/filterpanel/FilterPanel'
-
-type FlatSong = {
-  title: string
-  artist: string
-  album: string
-  year: string
-  note: string
-  videoId?: string | null
-  set: string
-  channel: string
-  channelGroup: string
-}
+import { getCachedBrowseCatalog, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 
 const CHANNELS_STORAGE_KEY = 'earprint-channels'
 const ACTIVE_CHANNEL_KEY = 'earprint-active-channel'
@@ -68,14 +57,22 @@ function switchToChannel(channelId: string) {
   } catch {}
 }
 
+function songsInSetOf(songs: FlatSong[], videoId: string | null) {
+  const playing = videoId ? songs.find(s => s.videoId === videoId) : undefined
+  return playing ? songs.filter(s => s.set === playing.set) : songs
+}
+
 export default function BrowsePage() {
-  const [allSongs, setAllSongs] = useState<FlatSong[]>([])
-  const [filteredSongs, setFilteredSongs] = useState<FlatSong[]>([])
-  const [loading, setLoading] = useState(true)
+  const [allSongs, setAllSongs] = useState<FlatSong[]>(() => getCachedBrowseCatalog() ?? [])
+  const [loading, setLoading] = useState(() => !getCachedBrowseCatalog())
   const [nowPlayingId, setNowPlayingId] = useState<string | null>(() => {
     try { return localStorage.getItem('earprint-now-playing-id') } catch { return null }
   })
-  const [initialSelections, setInitialSelections] = useState<Record<string, string> | undefined>(undefined)
+  const [filteredSongs, setFilteredSongs] = useState<FlatSong[]>(() => songsInSetOf(allSongs, nowPlayingId))
+  const [initialSelections, setInitialSelections] = useState<Record<string, string> | undefined>(() => {
+    const song = nowPlayingId ? allSongs.find(s => s.videoId === nowPlayingId) : undefined
+    return song ? { set: song.set } : undefined
+  })
   const [filtersOpen, setFiltersOpen] = useState(true)
   const [sidebarWidth, setSidebarWidth] = useState<number | null>(() => {
     try { return parseInt(localStorage.getItem(SIDEBAR_WIDTH_KEY) || '') || null } catch { return null }
@@ -86,23 +83,17 @@ export default function BrowsePage() {
   const activeFilterCount = useRef(0)
 
   useEffect(() => {
-    fetch('/api/browse-catalog')
-      .then(r => r.json())
-      .then((data: FlatSong[]) => {
+    if (getCachedBrowseCatalog() === allSongs) return
+    loadBrowseCatalog()
+      .then(data => {
         setAllSongs(data)
-        setFilteredSongs(data)
+        setFilteredSongs(songsInSetOf(data, nowPlayingId))
+        const song = data.find(s => s.videoId && s.videoId === nowPlayingId)
+        if (song) setInitialSelections({ set: song.set })
       })
       .catch(() => {})
       .finally(() => setLoading(false))
   }, [])
-
-  useEffect(() => {
-    if (!allSongs.length || !nowPlayingId || initialSelections) return
-    const song = allSongs.find(s => s.videoId === nowPlayingId)
-    if (song) {
-      setInitialSelections({ set: song.set })
-    }
-  }, [allSongs, nowPlayingId, initialSelections])
 
   useEffect(() => {
     const handler = (e: Event) => {
@@ -120,6 +111,11 @@ export default function BrowsePage() {
   const handleFilterChange = useCallback((filtered: FlatSong[]) => {
     setFilteredSongs(filtered)
   }, [])
+
+  const playableSets = useMemo(
+    () => new Set(allSongs.filter(s => s.videoId).map(s => s.set)),
+    [allSongs],
+  )
 
   const playSet = useCallback((setName: string) => {
     const songs = allSongs.filter(s => s.set === setName && s.videoId)
@@ -233,7 +229,7 @@ export default function BrowsePage() {
                   { title: 'Artist', field: 'artist' },
                 ]}
                 initialSelections={initialSelections}
-                onPlayField={{ field: 'set', callback: playSet }}
+                onPlayField={{ field: 'set', callback: playSet, playable: playableSets }}
               />
             )}
           </div>

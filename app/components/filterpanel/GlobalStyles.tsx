@@ -93,6 +93,45 @@ const GlobalStyles = () => {
   text-overflow: ellipsis;
 }
 
+.fp_play_button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin: 2px 4px 2px 0;
+  border: 0;
+  border-radius: 9999px;
+  background: #4f46e5;
+  color: white;
+  cursor: pointer;
+}
+
+.fp_play_button:hover {
+  background: #4338ca;
+}
+
+.fp_play_button:disabled {
+  display: none;
+}
+
+.fp_play_button svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+@media (pointer: coarse) {
+  .fp_play_button {
+    width: 36px;
+    height: 36px;
+  }
+  .fp_play_button svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
 .fp_feature_count {
   font-size: 9pt;
   color: gray;

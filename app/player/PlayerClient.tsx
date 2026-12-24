@@ -1262,6 +1262,11 @@ export default function PlayerClient({
   const playerRef = useRef<SpotifyPlayer | null>(null)
   const youtubePlayerRef = useRef<YoutubePlayerHandle | null>(null)
   const setListRef = useRef<SetListHandle | null>(null)
+  /** True only after the user picks a channel; otherwise a set list may not replace a song that is already on. */
+  const channelPickedRef = useRef(false)
+  /** What the player was on before the user started something from Browse; resumes when that finishes. */
+  const lastHeardRef = useRef<{ card: CardState; channelId: string; positionMs: number } | null>(null)
+  const [lastHeardCard, setLastHeardCard] = useState<CardState | null>(null)
   /** Album panel for `auto 100%` width vs intrinsic — skip `albumPan` when the art already fits horizontally. */
   const albumPanelRef = useRef<HTMLDivElement | null>(null)
   /** Bumps on `fullscreenchange` so in-panel career controls stay in sync with element fullscreen. */
@@ -1553,15 +1558,24 @@ export default function PlayerClient({
     })
   }, [])
 
-  const loadChannelIntoState = useCallback((ch: Channel) => {
+  const loadChannelIntoState = useCallback((ch: Channel, { keepCurrentSong = false } = {}) => {
     const restoredQueue = [...(ch.queue ?? [])]
     const restoredCurrent = ch.currentCard ?? null
-    const nextCurrent = restoredCurrent ?? restoredQueue.shift() ?? null
+    const nextCurrent = keepCurrentSong
+      ? currentCardRef.current
+      : (restoredCurrent ?? restoredQueue.shift() ?? null)
+    channelPickedRef.current = !keepCurrentSong
+    if (!keepCurrentSong) {
+      browsePlaylistRef.current = []
+      lastHeardRef.current = null
+      setLastHeardCard(null)
+    }
 
     // If the track being restored is the one already playing, don't reset
     // lastPlayedUriRef — that would cause the play effect to restart it from scratch.
     const restoredKey = nextCurrent ? trackPlayKey(nextCurrent.track) : null
-    const alreadyPlaying = restoredKey !== null && restoredKey === lastPlayedUriRef.current
+    const alreadyPlaying =
+      keepCurrentSong || (restoredKey !== null && restoredKey === lastPlayedUriRef.current)
 
     if (
       !alreadyPlaying &&
@@ -3215,6 +3229,8 @@ export default function PlayerClient({
     })()
   }, [dedupeHistory, isGuideDemo, youtubeOnly])
 
+  const resumeLastHeardRef = useRef<() => void>(() => {})
+
   // Persistent shell: returning from Channels / Settings must re-read localStorage (initial load only runs once).
   const prevPathnameRef = useRef<string | null>(null)
   useEffect(() => {
@@ -3250,7 +3266,18 @@ export default function PlayerClient({
     if (skipChannelReloadOnPlayerEnterRef.current) {
       skipChannelReloadOnPlayerEnterRef.current = false
     } else {
-      loadChannelIntoState(active)
+      const yt = youtubePlayerRef.current
+      const state = yt?.getPlayerState()
+      const idle = state === 0 || state === 2 || state === 5
+      if (idle && lastHeardRef.current) {
+        resumeLastHeardRef.current()
+        return
+      }
+      loadChannelIntoState(active, { keepCurrentSong: currentCardRef.current !== null })
+      if (idle) {
+        yt?.play()
+        isPausedRef.current = false
+      }
     }
 
   }, [pathname, historyReady, isGuideDemo, loadChannelIntoState])
@@ -3273,6 +3300,7 @@ export default function PlayerClient({
       },
       reason: song.note,
     }
+    setYoutubeStartAtMs(0)
     setCurrentCard(card)
     currentCardRef.current = card
     setSongConfirmed(false)
@@ -3289,6 +3317,16 @@ export default function PlayerClient({
         playlist: { videoId: string; title: string; artist: string; album: string; note: string }[]
         startIndex: number
       }
+      channelPickedRef.current = false
+      const cur = currentCardRef.current
+      if (cur && !lastHeardRef.current && browsePlaylistRef.current.length === 0 && cur.track.id !== detail.song.videoId) {
+        lastHeardRef.current = {
+          card: cur,
+          channelId: activeChannelIdRef.current,
+          positionMs: sliderRef.current,
+        }
+        setLastHeardCard(cur)
+      }
       browsePlaylistRef.current = detail.playlist
       browsePlaylistIndexRef.current = detail.startIndex
       playBrowseSong(detail.song)
@@ -3296,6 +3334,40 @@ export default function PlayerClient({
     window.addEventListener('earprint-browse-play', handler)
     return () => window.removeEventListener('earprint-browse-play', handler)
   }, [playBrowseSong])
+
+  const resumeLastHeard = useCallback(() => {
+    const last = lastHeardRef.current
+    if (!last) return
+    const chs = loadChannels()
+    const ch = chs.find(c => c.id === last.channelId) ?? chs[0]
+    if (!ch) return
+    setChannels(chs)
+    channelsRef.current = chs
+    loadChannelIntoState({
+      ...ch,
+      currentCard: last.card,
+      playbackTrackUri: trackPlayKey(last.card.track),
+      playbackPositionMs: last.positionMs,
+    })
+    channelPickedRef.current = false
+    setSongConfirmed(false)
+    setPlayGeneration(g => g + 1)
+  }, [loadChannelIntoState])
+  resumeLastHeardRef.current = resumeLastHeard
+
+  /** Next song of the set started from Browse, then the song that was on before it. */
+  const playNextFromBrowse = useCallback(() => {
+    const next = browsePlaylistRef.current[browsePlaylistIndexRef.current + 1]
+    if (next) {
+      browsePlaylistIndexRef.current += 1
+      playBrowseSong(next)
+      return true
+    }
+    browsePlaylistRef.current = []
+    if (!lastHeardRef.current) return false
+    resumeLastHeard()
+    return true
+  }, [playBrowseSong, resumeLastHeard])
 
   // ── Persist active channel data on change (same snapshot as channel switch — includes DJ settings) ──
   // Only while on /player: the shell keeps this component mounted on /channels / /settings. Playback
@@ -5700,6 +5772,8 @@ export default function PlayerClient({
     setPlayGeneration(g => g + 1)
     lastPlayedUriRef.current = null
 
+    if (playNextFromBrowse()) return
+
     // For set-based channels, pick a random unheard song instead of using the queue
     const sl = setListRef.current
     if (sl?.hasSet()) {
@@ -5725,7 +5799,7 @@ export default function PlayerClient({
       currentCardRef.current = null
       setCurrentCard(null)
     }
-  }, [dedupeHistory, fetchToBuffer, pushNavBack])
+  }, [dedupeHistory, fetchToBuffer, pushNavBack, playNextFromBrowse])
   const advanceWithFade = useCallback(async (playedToEnd = false) => {
     const player = playerRef.current
     const isYt = (currentCardRef.current?.track.source as string | undefined) === 'youtube'
@@ -5767,6 +5841,13 @@ export default function PlayerClient({
       return
     }
 
+    if (browsePlaylistRef.current.length > 0) {
+      setTimeout(() => {
+        if (currentCardRef.current === cur && !playNextFromBrowse()) advanceRef.current?.(false)
+      }, 2000)
+      return
+    }
+
     // For set channels, pick another unheard song after delay
     if (sl?.hasSet()) {
       const next = sl.pickNextUnheard()
@@ -5795,7 +5876,7 @@ export default function PlayerClient({
       setCurrentCard(null)
     }
     if (suggestionBufferRef.current.length === 0) fetchToBuffer()
-  }, [fetchToBuffer])
+  }, [fetchToBuffer, playNextFromBrowse])
 
   // ── Remove history entries ────────────────────────────────────────────────
   const handleRemoveMultiple = useCallback((indices: number[]) => {
@@ -6431,13 +6512,7 @@ export default function PlayerClient({
                 try { localStorage.setItem('earprint-now-playing-id', currentCard.track.id) } catch {}
               }}
               onEnded={() => {
-                const pl = browsePlaylistRef.current
-                const idx = browsePlaylistIndexRef.current
-                if (pl.length > 0 && idx + 1 < pl.length) {
-                  browsePlaylistIndexRef.current = idx + 1
-                  playBrowseSong(pl[idx + 1])
-                  return
-                }
+                if (playNextFromBrowse()) return
                 if (autoNextAtEndRef.current || setListRef.current?.hasSet()) advanceRef.current?.(true)
               }}
               onPlayerError={code => {
@@ -6746,6 +6821,19 @@ export default function PlayerClient({
                 {shareStatus.text}
               </div>
             )}
+            {lastHeardCard && (
+              <button
+                type="button"
+                onClick={resumeLastHeard}
+                className="flex w-full min-w-0 items-center gap-3 rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-left text-sm text-zinc-200 hover:bg-zinc-800"
+              >
+                <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-white">▶</span>
+                <span className="min-w-0">
+                  <span className="block text-xs text-zinc-500">Back to what you were hearing</span>
+                  <span className="block truncate">{lastHeardCard.track.name} — {lastHeardCard.track.artist}</span>
+                </span>
+              </button>
+            )}
             <label className="flex items-center gap-2 text-xs text-zinc-500 cursor-pointer select-none pl-0.5">
               <input
                 type="checkbox"
@@ -6868,7 +6956,9 @@ export default function PlayerClient({
             setPlayGeneration(g => g + 1)
             lastPlayedUriRef.current = null
           }}
+          shouldAutoPlay={() => channelPickedRef.current || currentCardRef.current === null}
           onAutoPlay={(song) => {
+            channelPickedRef.current = false
             const card = cardFromSetSong(song)
             setCurrentCard(card)
             currentCardRef.current = card

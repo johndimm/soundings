@@ -68,8 +68,9 @@ export const SetList = forwardRef<SetListHandle, {
   channelNames: string[]
   onPlaySong: (song: PlayableSong) => void
   onAutoPlay?: (song: PlayableSong) => void
+  shouldAutoPlay?: () => boolean
   hidden?: boolean
-}>(function SetList({ channelNames, onPlaySong, onAutoPlay, hidden }, ref) {
+}>(function SetList({ channelNames, onPlaySong, onAutoPlay, shouldAutoPlay, hidden }, ref) {
   const [channels, setChannels] = useState<ChannelData[]>([])
   const [loading, setLoading] = useState(false)
   const [expandedSet, setExpandedSet] = useState<number | null>(0)
@@ -115,7 +116,7 @@ export const SetList = forwardRef<SetListHandle, {
       const heard = getHeardMulti(allSlugs)
       setHeardSet(heard)
 
-      if (onAutoPlay && loaded.length > 0 && !suppressAutoPlayRef.current) {
+      if (onAutoPlay && loaded.length > 0 && !suppressAutoPlayRef.current && (shouldAutoPlay?.() ?? true)) {
         const pool = loaded.flatMap(ch => ch.allPlayable)
         const unheard = pool.filter(s => !heard.has(s.videoId))
         const candidates = unheard.length > 0 ? unheard : pool

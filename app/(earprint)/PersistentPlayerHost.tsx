@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import PlayerClientWrapper from '@/app/player/PlayerClientWrapper'
 import { applyFreshLoginIfNeeded } from '@/app/lib/freshLogin'
 import { parseShareId } from '@/app/lib/shareId'
+import { loadBrowseCatalog } from '@/app/lib/browseCatalog'
 
 function readPendingShareGate(): boolean {
   if (typeof window === 'undefined') return false
@@ -47,6 +48,12 @@ function PersistentPlayerHostInner({
   const [guideDemo, setGuideDemo] = useState<string | null>(null)
   /** OAuth can strip `?share=`; sessionStorage still has the id until PlayerClient consumes it. */
   const [pendingShareGate, setPendingShareGate] = useState(false)
+  useEffect(() => {
+    // Wait until the player has settled so the preload doesn't compete with it on a phone.
+    const t = setTimeout(() => { loadBrowseCatalog().catch(() => {}) }, 1500)
+    return () => clearTimeout(t)
+  }, [])
+
   useLayoutEffect(() => {
     setPendingShareGate(readPendingShareGate())
   }, [])
