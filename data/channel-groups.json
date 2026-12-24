@@ -1,0 +1,52 @@
+{
+  "Rock": [
+    "A History of Rock Music",
+    "Classic Rock",
+    "Heavy Metal",
+    "Punk & Post-Punk",
+    "Essential Albums"
+  ],
+  "Jazz": [
+    "Bebop",
+    "Cool Jazz"
+  ],
+  "Classical": [
+    "Baroque",
+    "Chamber Music",
+    "Orchestral Classical",
+    "Romantic Piano"
+  ],
+  "Soul / R&B": [
+    "Blues",
+    "Funk",
+    "Modern R&B",
+    "Motown",
+    "Soul & R&B"
+  ],
+  "Singer-Songwriter": [
+    "Indie Folk",
+    "Laurel Canyon",
+    "Singer-Songwriter"
+  ],
+  "World": [
+    "Afrobeat",
+    "Bossa Nova",
+    "Latin & Salsa",
+    "Reggae"
+  ],
+  "Electronic": [
+    "Ambient & Electronic",
+    "Deep House",
+    "Synthwave",
+    "Trip-Hop"
+  ],
+  "Country": [
+    "Classic Country"
+  ],
+  "Hip-Hop": [
+    "Golden Age Hip-Hop"
+  ],
+  "Soundtracks": [
+    "Film Scores"
+  ]
+}

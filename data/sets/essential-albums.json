@@ -1,0 +1,900 @@
+{
+  "category": "Essential Albums",
+  "slug": "essential-albums",
+  "sets": [
+    {
+      "title": "Dark Side of the Moon — Pink Floyd (1973)",
+      "description": "One of the best-selling albums of all time. 937 weeks on the Billboard 200.",
+      "flow": "A seamless suite about life, death, money, and madness.",
+      "songs": [
+        {
+          "title": "Speak to Me",
+          "artist": "Pink Floyd",
+          "album": "The Dark Side of the Moon",
+          "year": 1973,
+          "note": "A heartbeat opens the journey. Every theme of the album hinted in one minute.",
+          "videoId": null
+        },
+        {
+          "title": "Breathe (In the Air)",
+          "artist": "Pink Floyd",
+          "album": "The Dark Side of the Moon",
+          "year": 1973,
+          "note": "Gilmour's slide guitar floats over one of rock's most meditative grooves.",
+          "videoId": null
+        },
+        {
+          "title": "On the Run",
+          "artist": "Pink Floyd",
+          "album": "The Dark Side of the Moon",
+          "year": 1973,
+          "note": "Synthesizer chaos — the anxiety of modern travel compressed into three minutes.",
+          "videoId": null
+        },
+        {
+          "title": "Time",
+          "artist": "Pink Floyd",
+          "album": "The Dark Side of the Moon",
+          "year": 1973,
+          "note": "Those alarm clocks. Then the most urgent guitar solo Gilmour ever played.",
+          "videoId": null
+        },
+        {
+          "title": "The Great Gig in the Sky",
+          "artist": "Pink Floyd",
+          "album": "The Dark Side of the Moon",
+          "year": 1973,
+          "note": "Clare Torry's wordless vocal is one of the most extraordinary performances in rock.",
+          "videoId": null
+        },
+        {
+          "title": "Money",
+          "artist": "Pink Floyd",
+          "album": "The Dark Side of the Moon",
+          "year": 1973,
+          "note": "Cash registers in 7/4 time. The riff that made prog rock a hit.",
+          "videoId": null
+        },
+        {
+          "title": "Us and Them",
+          "artist": "Pink Floyd",
+          "album": "The Dark Side of the Moon",
+          "year": 1973,
+          "note": "Wright's piano and Gilmour's sax arrangement create cathedral-sized melancholy.",
+          "videoId": null
+        },
+        {
+          "title": "Any Colour You Like",
+          "artist": "Pink Floyd",
+          "album": "The Dark Side of the Moon",
+          "year": 1973,
+          "note": "A synthesizer jam that proves improvisation can be architecture.",
+          "videoId": null
+        },
+        {
+          "title": "Brain Damage",
+          "artist": "Pink Floyd",
+          "album": "The Dark Side of the Moon",
+          "year": 1973,
+          "note": "The lunatic is on the grass. Waters writes about Syd Barrett without naming him.",
+          "videoId": null
+        },
+        {
+          "title": "Eclipse",
+          "artist": "Pink Floyd",
+          "album": "The Dark Side of the Moon",
+          "year": 1973,
+          "note": "Everything under the sun is in tune — but the sun is eclipsed by the moon. The heartbeat returns.",
+          "videoId": null
+        }
+      ]
+    },
+    {
+      "title": "Abbey Road — The Beatles (1969)",
+      "description": "The last album The Beatles recorded together. That crosswalk became the most famous in the world.",
+      "flow": "Side one's standalone songs give way to side two's legendary medley.",
+      "songs": [
+        {
+          "title": "Come Together",
+          "artist": "The Beatles",
+          "album": "Abbey Road",
+          "year": 1969,
+          "note": "Lennon's swampy bass riff and nonsense poetry. He got here, he got flat-top.",
+          "videoId": null
+        },
+        {
+          "title": "Something",
+          "artist": "The Beatles",
+          "album": "Abbey Road",
+          "year": 1969,
+          "note": "Sinatra called it the greatest love song of the past fifty years. Harrison's finest.",
+          "videoId": "VWO3nEuWo4k"
+        },
+        {
+          "title": "Maxwell's Silver Hammer",
+          "artist": "The Beatles",
+          "album": "Abbey Road",
+          "year": 1969,
+          "note": "McCartney's dark humor wrapped in music-hall sweetness.",
+          "videoId": null
+        },
+        {
+          "title": "Oh! Darling",
+          "artist": "The Beatles",
+          "album": "Abbey Road",
+          "year": 1969,
+          "note": "McCartney screaming his lungs out. He came in every morning to get the voice raw enough.",
+          "videoId": null
+        },
+        {
+          "title": "Octopus's Garden",
+          "artist": "The Beatles",
+          "album": "Abbey Road",
+          "year": 1969,
+          "note": "Ringo's second and last Beatles composition. Pure joy.",
+          "videoId": null
+        },
+        {
+          "title": "I Want You (She's So Heavy)",
+          "artist": "The Beatles",
+          "album": "Abbey Road",
+          "year": 1969,
+          "note": "Nearly eight minutes of obsession, ending in an abrupt tape cut. Proto-metal.",
+          "videoId": null
+        },
+        {
+          "title": "Here Comes the Sun",
+          "artist": "The Beatles",
+          "album": "Abbey Road",
+          "year": 1969,
+          "note": "Harrison wrote it in Eric Clapton's garden, escaping Apple business meetings.",
+          "videoId": null
+        },
+        {
+          "title": "Because",
+          "artist": "The Beatles",
+          "album": "Abbey Road",
+          "year": 1969,
+          "note": "Three-part harmony inspired by Beethoven's Moonlight Sonata played backwards.",
+          "videoId": null
+        },
+        {
+          "title": "You Never Give Me Your Money",
+          "artist": "The Beatles",
+          "album": "Abbey Road",
+          "year": 1969,
+          "note": "The medley begins. McCartney's bitterness about the band's finances becomes art.",
+          "videoId": null
+        },
+        {
+          "title": "Sun King",
+          "artist": "The Beatles",
+          "album": "Abbey Road",
+          "year": 1969,
+          "note": "Dreamy Lennon over Fleetwood Mac-inspired guitar. The fake Italian is perfect.",
+          "videoId": null
+        },
+        {
+          "title": "Mean Mr. Mustard",
+          "artist": "The Beatles",
+          "album": "Abbey Road",
+          "year": 1969,
+          "note": "Written in India. Twenty seconds of character sketch.",
+          "videoId": null
+        },
+        {
+          "title": "Polythene Pam",
+          "artist": "The Beatles",
+          "album": "Abbey Road",
+          "year": 1969,
+          "note": "Lennon's Liverpool accent at full throttle.",
+          "videoId": null
+        },
+        {
+          "title": "She Came In Through the Bathroom Window",
+          "artist": "The Beatles",
+          "album": "Abbey Road",
+          "year": 1969,
+          "note": "About a fan who literally climbed through the window. McCartney bass at its best.",
+          "videoId": null
+        },
+        {
+          "title": "Golden Slumbers",
+          "artist": "The Beatles",
+          "album": "Abbey Road",
+          "year": 1969,
+          "note": "McCartney found the lyrics in a Thomas Dekker poem at his father's piano.",
+          "videoId": null
+        },
+        {
+          "title": "Carry That Weight",
+          "artist": "The Beatles",
+          "album": "Abbey Road",
+          "year": 1969,
+          "note": "All four Beatles singing together for the last time. Boy, you're gonna carry that weight.",
+          "videoId": null
+        },
+        {
+          "title": "The End",
+          "artist": "The Beatles",
+          "album": "Abbey Road",
+          "year": 1969,
+          "note": "Ringo's only drum solo. Then: the love you take is equal to the love you make.",
+          "videoId": null
+        },
+        {
+          "title": "Her Majesty",
+          "artist": "The Beatles",
+          "album": "Abbey Road",
+          "year": 1969,
+          "note": "Twenty-three seconds. The first hidden track in rock history.",
+          "videoId": null
+        }
+      ]
+    },
+    {
+      "title": "Kind of Blue — Miles Davis (1959)",
+      "description": "The best-selling jazz album of all time. Modal jazz distilled to perfection.",
+      "flow": "Five tracks, each a first or second take. Nothing wasted.",
+      "songs": [
+        {
+          "title": "So What",
+          "artist": "Miles Davis",
+          "album": "Kind of Blue",
+          "year": 1959,
+          "note": "Two chords. Bill Evans's piano intro, then that bass figure. Jazz changed right here.",
+          "videoId": null
+        },
+        {
+          "title": "Freddie Freeloader",
+          "artist": "Miles Davis",
+          "album": "Kind of Blue",
+          "year": 1959,
+          "note": "The one blues on the album. Wynton Kelly replaces Evans on piano — swings harder.",
+          "videoId": null
+        },
+        {
+          "title": "Blue in Green",
+          "artist": "Miles Davis",
+          "album": "Kind of Blue",
+          "year": 1959,
+          "note": "Evans and Davis both claimed authorship. Five minutes of heartbreak either way.",
+          "videoId": null
+        },
+        {
+          "title": "All Blues",
+          "artist": "Miles Davis",
+          "album": "Kind of Blue",
+          "year": 1959,
+          "note": "A 6/8 blues with a waltz feel. The muted trumpet is Miles at his most intimate.",
+          "videoId": null
+        },
+        {
+          "title": "Flamenco Sketches",
+          "artist": "Miles Davis",
+          "album": "Kind of Blue",
+          "year": 1959,
+          "note": "Each soloist moves through five scales at their own pace. Pure listening music.",
+          "videoId": null
+        }
+      ]
+    },
+    {
+      "title": "Rumours — Fleetwood Mac (1977)",
+      "description": "Written while two couples in the band were breaking up. 40 million copies sold.",
+      "flow": "Every song is about someone else in the room. The harmonies are immaculate anyway.",
+      "songs": [
+        {
+          "title": "Second Hand News",
+          "artist": "Fleetwood Mac",
+          "album": "Rumours",
+          "year": 1977,
+          "note": "Buckingham's bouncy kiss-off to Nicks. The muted guitar is basically him strumming a chair.",
+          "videoId": null
+        },
+        {
+          "title": "Dreams",
+          "artist": "Fleetwood Mac",
+          "album": "Rumours",
+          "year": 1977,
+          "note": "Nicks wrote it in ten minutes in the studio. Thunder only happens when it's raining.",
+          "videoId": null
+        },
+        {
+          "title": "Never Going Back Again",
+          "artist": "Fleetwood Mac",
+          "album": "Rumours",
+          "year": 1977,
+          "note": "Buckingham's fingerpicking masterclass. Deceptively simple.",
+          "videoId": null
+        },
+        {
+          "title": "Don't Stop",
+          "artist": "Fleetwood Mac",
+          "album": "Rumours",
+          "year": 1977,
+          "note": "Christine McVie tells her ex-husband to look forward. He plays drums on it anyway.",
+          "videoId": null
+        },
+        {
+          "title": "Go Your Own Way",
+          "artist": "Fleetwood Mac",
+          "album": "Rumours",
+          "year": 1977,
+          "note": "Buckingham to Nicks: packing up, shacking up. She hated it. Sang it anyway.",
+          "videoId": null
+        },
+        {
+          "title": "Songbird",
+          "artist": "Fleetwood Mac",
+          "album": "Rumours",
+          "year": 1977,
+          "note": "Christine alone at the piano, 3 AM in an empty auditorium. One take.",
+          "videoId": null
+        },
+        {
+          "title": "The Chain",
+          "artist": "Fleetwood Mac",
+          "album": "Rumours",
+          "year": 1977,
+          "note": "The only song all five wrote together. That bass line break is Formula 1's theme.",
+          "videoId": null
+        },
+        {
+          "title": "You Make Loving Fun",
+          "artist": "Fleetwood Mac",
+          "album": "Rumours",
+          "year": 1977,
+          "note": "Christine wrote it about the band's lighting director. Told John it was about her dog.",
+          "videoId": null
+        },
+        {
+          "title": "I Don't Want to Know",
+          "artist": "Fleetwood Mac",
+          "album": "Rumours",
+          "year": 1977,
+          "note": "Nicks and Buckingham harmonizing about not wanting to know — while knowing everything.",
+          "videoId": null
+        },
+        {
+          "title": "Oh Daddy",
+          "artist": "Fleetwood Mac",
+          "album": "Rumours",
+          "year": 1977,
+          "note": "Christine's most understated vocal on the album. About Mick Fleetwood.",
+          "videoId": null
+        },
+        {
+          "title": "Gold Dust Woman",
+          "artist": "Fleetwood Mac",
+          "album": "Rumours",
+          "year": 1977,
+          "note": "Nicks in full witch mode. The cowbell and distorted guitar build to something primal.",
+          "videoId": null
+        }
+      ]
+    },
+    {
+      "title": "Nevermind — Nirvana (1991)",
+      "description": "Knocked Michael Jackson off #1 and ended the '80s overnight.",
+      "flow": "Punk energy with pop hooks. The quiet-loud-quiet formula that defined a decade.",
+      "songs": [
+        {
+          "title": "Smells Like Teen Spirit",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "Four chords that killed hair metal. Cobain said he was trying to rip off the Pixies.",
+          "videoId": null
+        },
+        {
+          "title": "In Bloom",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "About the fans who sing along but don't know what it means. Cobain's self-awareness.",
+          "videoId": null
+        },
+        {
+          "title": "Come as You Are",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "That chorus-drenched riff borrowed from Killing Joke. Come as you are, as a friend.",
+          "videoId": null
+        },
+        {
+          "title": "Breed",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "Pure velocity. Grohl's drumming is a controlled demolition.",
+          "videoId": null
+        },
+        {
+          "title": "Lithium",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "Verse whisper, chorus scream. The bipolar structure IS the subject.",
+          "videoId": null
+        },
+        {
+          "title": "Polly",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "Acoustic and chilling. Based on a real kidnapping case. Cobain sings from the captor's view.",
+          "videoId": null
+        },
+        {
+          "title": "Territorial Pissings",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "Novoselic sings 'Get Together' before the band tears it apart. 2:22 of chaos.",
+          "videoId": null
+        },
+        {
+          "title": "Drain You",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "Cobain's favorite Nirvana song. The noise break in the middle is baby toys.",
+          "videoId": null
+        },
+        {
+          "title": "Lounge Act",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "Novoselic's best bass line. About Cobain's relationship with Tobi Vail.",
+          "videoId": null
+        },
+        {
+          "title": "Stay Away",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "Originally called 'Pay to Play.' Punk-speed fury.",
+          "videoId": null
+        },
+        {
+          "title": "On a Plain",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "The most self-referential lyrics: 'I'll start this off without any words.'",
+          "videoId": null
+        },
+        {
+          "title": "Something in the Way",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "Cobain whispered it so quietly the band had to tiptoe around him. Cello and all.",
+          "videoId": null
+        }
+      ]
+    },
+    {
+      "title": "What's Going On — Marvin Gaye (1971)",
+      "description": "Motown told him not to release it. It became the label's fastest-selling album ever.",
+      "flow": "A continuous suite about war, poverty, ecology, and God. Soul music as social commentary.",
+      "songs": [
+        {
+          "title": "What's Going On",
+          "artist": "Marvin Gaye",
+          "album": "What's Going On",
+          "year": 1971,
+          "note": "Inspired by police brutality his brother witnessed. The party sounds are real — Gaye's homecoming.",
+          "videoId": null
+        },
+        {
+          "title": "What's Happening Brother",
+          "artist": "Marvin Gaye",
+          "album": "What's Going On",
+          "year": 1971,
+          "note": "A Vietnam vet returns home and doesn't recognize the country. Gaye's brother Frankie's story.",
+          "videoId": null
+        },
+        {
+          "title": "Flyin' High (In the Friendly Sky)",
+          "artist": "Marvin Gaye",
+          "album": "What's Going On",
+          "year": 1971,
+          "note": "About drug addiction. The strings soar while the lyrics describe falling.",
+          "videoId": null
+        },
+        {
+          "title": "Save the Children",
+          "artist": "Marvin Gaye",
+          "album": "What's Going On",
+          "year": 1971,
+          "note": "Who really cares? Gaye asks it without cynicism — a genuine plea.",
+          "videoId": null
+        },
+        {
+          "title": "God Is Love",
+          "artist": "Marvin Gaye",
+          "album": "What's Going On",
+          "year": 1971,
+          "note": "A brief prayer that connects the social to the spiritual.",
+          "videoId": null
+        },
+        {
+          "title": "Mercy Mercy Me (The Ecology)",
+          "artist": "Marvin Gaye",
+          "album": "What's Going On",
+          "year": 1971,
+          "note": "Environmental protest as a soul ballad. The sax solo is Gaye himself.",
+          "videoId": null
+        },
+        {
+          "title": "Right On",
+          "artist": "Marvin Gaye",
+          "album": "What's Going On",
+          "year": 1971,
+          "note": "Nearly seven minutes of groove. The congas and bass carry a message of perseverance.",
+          "videoId": null
+        },
+        {
+          "title": "Wholy Holy",
+          "artist": "Marvin Gaye",
+          "album": "What's Going On",
+          "year": 1971,
+          "note": "If we believe in love. Gospel conviction in a pop song.",
+          "videoId": null
+        },
+        {
+          "title": "Inner City Blues (Make Me Wanna Holler)",
+          "artist": "Marvin Gaye",
+          "album": "What's Going On",
+          "year": 1971,
+          "note": "Inflation, taxes, crime. The album's anger finally surfaces. That electric piano.",
+          "videoId": null
+        }
+      ]
+    },
+    {
+      "title": "OK Computer — Radiohead (1997)",
+      "description": "Predicted the anxieties of the internet age before most people were online.",
+      "flow": "Alienation, technology, capitalism — wrapped in some of the most beautiful guitar music ever recorded.",
+      "songs": [
+        {
+          "title": "Airbag",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "An amazingly lucky survival. DJ Shadow-inspired drums meet Jonny's guitar orchestra.",
+          "videoId": null
+        },
+        {
+          "title": "Paranoid Android",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "Three songs bolted together like Bohemian Rhapsody for the anxiety age.",
+          "videoId": null
+        },
+        {
+          "title": "Subterranean Homesick Alien",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "Watching humans from above. Rhodes piano shimmers like starlight.",
+          "videoId": null
+        },
+        {
+          "title": "Exit Music (For a Film)",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "Written for Romeo + Juliet. The choir and bass hit like a wall collapsing.",
+          "videoId": null
+        },
+        {
+          "title": "Let Down",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "Transport, connections, being crushed like a bug. The most underrated track.",
+          "videoId": null
+        },
+        {
+          "title": "Karma Police",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "This is what you get. Piano-driven menace that became an anthem despite itself.",
+          "videoId": null
+        },
+        {
+          "title": "Fitter Happier",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "A computer voice reads self-help platitudes. The album's thesis statement.",
+          "videoId": null
+        },
+        {
+          "title": "Electioneering",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "The most aggressive track. Riot shields and cattle prods — Radiohead go punk.",
+          "videoId": null
+        },
+        {
+          "title": "Climbing Up the Walls",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "Thom said it's the voice of the serial killer inside everyone. The strings scream.",
+          "videoId": null
+        },
+        {
+          "title": "No Surprises",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "A beautiful melody about suicide. The glockenspiel is devastatingly gentle.",
+          "videoId": null
+        },
+        {
+          "title": "Lucky",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "Pull me out of the aircrash. Originally recorded live for a War Child compilation.",
+          "videoId": null
+        },
+        {
+          "title": "The Tourist",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "Jonny Greenwood's song. Slow down. The bell at the end closes the album perfectly.",
+          "videoId": null
+        }
+      ]
+    },
+    {
+      "title": "Blue — Joni Mitchell (1971)",
+      "description": "Rolling Stone's #3 album of all time. Confessional songwriting stripped to the bone.",
+      "flow": "Every song is a wound. Mitchell's voice and dulcimer are almost unbearably intimate.",
+      "songs": [
+        {
+          "title": "All I Want",
+          "artist": "Joni Mitchell",
+          "album": "Blue",
+          "year": 1971,
+          "note": "Dulcimer and longing. The opening track sets the emotional stakes immediately.",
+          "videoId": null
+        },
+        {
+          "title": "My Old Man",
+          "artist": "Joni Mitchell",
+          "album": "Blue",
+          "year": 1971,
+          "note": "About Graham Nash. When he's gone, the bed's too big, the frying pan's too wide.",
+          "videoId": null
+        },
+        {
+          "title": "Little Green",
+          "artist": "Joni Mitchell",
+          "album": "Blue",
+          "year": 1971,
+          "note": "About the daughter she gave up for adoption. No one knew for 25 years.",
+          "videoId": null
+        },
+        {
+          "title": "Carey",
+          "artist": "Joni Mitchell",
+          "album": "Blue",
+          "year": 1971,
+          "note": "A red-haired cook in a cave in Crete. The most joyful song on the album.",
+          "videoId": null
+        },
+        {
+          "title": "Blue",
+          "artist": "Joni Mitchell",
+          "album": "Blue",
+          "year": 1971,
+          "note": "Songs are like tattoos. Piano and voice, nothing else needed.",
+          "videoId": null
+        },
+        {
+          "title": "California",
+          "artist": "Joni Mitchell",
+          "album": "Blue",
+          "year": 1971,
+          "note": "Homesick in Europe. Will you take me as I am? The dulcimer dances.",
+          "videoId": null
+        },
+        {
+          "title": "This Flight Tonight",
+          "artist": "Joni Mitchell",
+          "album": "Blue",
+          "year": 1971,
+          "note": "Looking down from a plane at a city of light. Nazareth covered it as hard rock.",
+          "videoId": null
+        },
+        {
+          "title": "River",
+          "artist": "Joni Mitchell",
+          "album": "Blue",
+          "year": 1971,
+          "note": "Jingle Bells on piano, then heartbreak. The Christmas song that isn't one.",
+          "videoId": null
+        },
+        {
+          "title": "A Case of You",
+          "artist": "Joni Mitchell",
+          "album": "Blue",
+          "year": 1971,
+          "note": "I could drink a case of you and still be on my feet. About Leonard Cohen.",
+          "videoId": null
+        },
+        {
+          "title": "The Last Time I Saw Richard",
+          "artist": "Joni Mitchell",
+          "album": "Blue",
+          "year": 1971,
+          "note": "A conversation in a Detroit bar. The cynic versus the romantic. Mitchell is both.",
+          "videoId": null
+        }
+      ]
+    },
+    {
+      "title": "Led Zeppelin IV — Led Zeppelin (1971)",
+      "description": "No title, no band name on the cover. 37 million copies sold anyway.",
+      "flow": "From folk to fury and back. The most versatile hard rock album ever made.",
+      "songs": [
+        {
+          "title": "Black Dog",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin IV",
+          "year": 1971,
+          "note": "Named after a dog that wandered around the studio. That a cappella/riff call-and-response.",
+          "videoId": null
+        },
+        {
+          "title": "Rock and Roll",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin IV",
+          "year": 1971,
+          "note": "Born from a Bonham drum warm-up. It's been a long time since I rock and rolled.",
+          "videoId": null
+        },
+        {
+          "title": "The Battle of Evermore",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin IV",
+          "year": 1971,
+          "note": "Plant picked up a mandolin for the first time. Sandy Denny duets — Tolkien in song.",
+          "videoId": null
+        },
+        {
+          "title": "Stairway to Heaven",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin IV",
+          "year": 1971,
+          "note": "The most requested song in radio history. Never released as a single.",
+          "videoId": null
+        },
+        {
+          "title": "Misty Mountain Hop",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin IV",
+          "year": 1971,
+          "note": "A park sit-in gone wrong. Jones's electric piano drives the groove.",
+          "videoId": null
+        },
+        {
+          "title": "Four Sticks",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin IV",
+          "year": 1971,
+          "note": "Bonham played with two sticks in each hand. The odd meter fights against itself.",
+          "videoId": null
+        },
+        {
+          "title": "Going to California",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin IV",
+          "year": 1971,
+          "note": "Acoustic and gentle. Written for Joni Mitchell. Standing on a hill in my mountain of dreams.",
+          "videoId": null
+        },
+        {
+          "title": "When the Levee Breaks",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin IV",
+          "year": 1971,
+          "note": "Bonham's drums recorded in a stairwell at Headley Grange. The most sampled beat in hip-hop.",
+          "videoId": null
+        }
+      ]
+    },
+    {
+      "title": "Purple Rain — Prince (1984)",
+      "description": "Soundtrack to the film, but the music eclipsed everything. 25 million copies sold.",
+      "flow": "Minneapolis funk, rock guitar, synth pop, and gospel — all from one person's mind.",
+      "songs": [
+        {
+          "title": "Let's Go Crazy",
+          "artist": "Prince",
+          "album": "Purple Rain",
+          "year": 1984,
+          "note": "Dearly beloved, we are gathered here today. A sermon that explodes into the greatest guitar solo.",
+          "videoId": null
+        },
+        {
+          "title": "Take Me with U",
+          "artist": "Prince",
+          "album": "Purple Rain",
+          "year": 1984,
+          "note": "Apollonia duets on a rush of romantic synth-pop. Prince at his most accessible.",
+          "videoId": null
+        },
+        {
+          "title": "The Beautiful Ones",
+          "artist": "Prince",
+          "album": "Purple Rain",
+          "year": 1984,
+          "note": "Starts as a ballad, ends with Prince screaming. Do you want him or do you want me?",
+          "videoId": null
+        },
+        {
+          "title": "Computer Blue",
+          "artist": "Prince",
+          "album": "Purple Rain",
+          "year": 1984,
+          "note": "Originally a 14-minute epic, cut to under four. The guitar interplay with Wendy and Lisa.",
+          "videoId": null
+        },
+        {
+          "title": "Darling Nikki",
+          "artist": "Prince",
+          "album": "Purple Rain",
+          "year": 1984,
+          "note": "The song that made Tipper Gore create the PMRC. Backwards message at the end.",
+          "videoId": null
+        },
+        {
+          "title": "When Doves Cry",
+          "artist": "Prince",
+          "album": "Purple Rain",
+          "year": 1984,
+          "note": "No bass line. Prince removed it at the last minute. The emptiness IS the hook.",
+          "videoId": null
+        },
+        {
+          "title": "I Would Die 4 U",
+          "artist": "Prince",
+          "album": "Purple Rain",
+          "year": 1984,
+          "note": "Synth-driven devotion. Prince as a messianic figure — not entirely joking.",
+          "videoId": null
+        },
+        {
+          "title": "Baby I'm a Star",
+          "artist": "Prince",
+          "album": "Purple Rain",
+          "year": 1984,
+          "note": "The concert finale. James Brown energy filtered through Minneapolis funk.",
+          "videoId": null
+        },
+        {
+          "title": "Purple Rain",
+          "artist": "Prince",
+          "album": "Purple Rain",
+          "year": 1984,
+          "note": "Eight minutes and the guitar weeps. The live version from the film is transcendent.",
+          "videoId": null
+        }
+      ]
+    }
+  ]
+}

@@ -3142,35 +3142,48 @@ export default function PlayerClient({
       loadChannelIntoState(active)
     }
 
-    // Browse-play handoff: a song was selected on the Browse page.
-    try {
-      const raw = sessionStorage.getItem('earprint-browse-play')
-      if (raw) {
-        sessionStorage.removeItem('earprint-browse-play')
-        const song = JSON.parse(raw) as { videoId?: string; title?: string; artist?: string; album?: string; note?: string }
-        if (song.videoId) {
-          const card: CardState = {
-            track: {
-              id: song.videoId,
-              videoId: song.videoId,
-              source: 'youtube' as const,
-              name: song.title ?? '',
-              artist: song.artist ?? '',
-              album: song.album ?? '',
-              albumArt: `https://img.youtube.com/vi/${song.videoId}/hqdefault.jpg`,
-              durationMs: 0,
-            },
-            reason: song.note ?? '',
-          }
-          setCurrentCard(card)
-          currentCardRef.current = card
-          setSongConfirmed(false)
-          setPlayGeneration(g => g + 1)
-          lastPlayedUriRef.current = null
-        }
-      }
-    } catch {}
   }, [pathname, historyReady, isGuideDemo, loadChannelIntoState])
+
+  // ── Browse-play: listen for custom events from the Browse page ──
+  const browsePlaylistRef = useRef<{ videoId: string; title: string; artist: string; album: string; note: string }[]>([])
+  const browsePlaylistIndexRef = useRef(0)
+
+  const playBrowseSong = useCallback((song: { videoId: string; title: string; artist: string; album: string; note: string }) => {
+    const card: CardState = {
+      track: {
+        id: song.videoId,
+        videoId: song.videoId,
+        source: 'youtube' as const,
+        name: song.title,
+        artist: song.artist,
+        album: song.album,
+        albumArt: `https://img.youtube.com/vi/${song.videoId}/hqdefault.jpg`,
+        durationMs: 0,
+      },
+      reason: song.note,
+    }
+    setCurrentCard(card)
+    currentCardRef.current = card
+    setSongConfirmed(false)
+    setPlayGeneration(g => g + 1)
+    lastPlayedUriRef.current = null
+    window.dispatchEvent(new CustomEvent('earprint-now-playing', { detail: { videoId: song.videoId } }))
+  }, [])
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent).detail as {
+        song: { videoId: string; title: string; artist: string; album: string; note: string }
+        playlist: { videoId: string; title: string; artist: string; album: string; note: string }[]
+        startIndex: number
+      }
+      browsePlaylistRef.current = detail.playlist
+      browsePlaylistIndexRef.current = detail.startIndex
+      playBrowseSong(detail.song)
+    }
+    window.addEventListener('earprint-browse-play', handler)
+    return () => window.removeEventListener('earprint-browse-play', handler)
+  }, [playBrowseSong])
 
   // ── Persist active channel data on change (same snapshot as channel switch — includes DJ settings) ──
   // Only while on /player: the shell keeps this component mounted on /channels / /settings. Playback
@@ -6145,52 +6158,6 @@ export default function PlayerClient({
               <p className="hidden text-[11px] font-semibold uppercase tracking-wide text-zinc-500 lg:block">
                 Channels
               </p>
-              <div className="shrink-0 rounded-xl border border-zinc-800/90 bg-zinc-950/80 p-2 sm:rounded-2xl sm:p-3">
-                <label htmlFor="channel-notes-prompt" className="mb-1 hidden text-xs font-medium text-zinc-400 sm:block">
-                  New channel
-                </label>
-                <div className="flex flex-row items-stretch gap-1.5 sm:flex-col sm:gap-2">
-                  <div className="relative min-w-0 flex-1">
-                    <textarea
-                      id="channel-notes-prompt"
-                      value={channelSearchText}
-                      onChange={e => setChannelSearchText(e.target.value)}
-                      onKeyDown={e => {
-                        if (e.key !== 'Enter' || e.shiftKey) return
-                        e.preventDefault()
-                        if (!channelSearchText.trim()) return
-                        void createChannelWithNotes(channelSearchText)
-                        setChannelSearchText('')
-                      }}
-                      placeholder="Genres, artists, era…"
-                      rows={1}
-                      className="min-h-8 max-h-16 w-full resize-none rounded-lg border border-zinc-700 bg-zinc-900 px-2 py-1.5 pr-7 text-xs leading-snug text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 sm:min-h-9 sm:max-h-none sm:resize-y sm:px-3 sm:py-2 sm:pr-8 sm:text-sm"
-                    />
-                    {channelSearchText.length > 0 && (
-                      <button
-                        type="button"
-                        onPointerDown={e => e.preventDefault()}
-                        onClick={() => setChannelSearchText('')}
-                        className="absolute right-1 top-1 z-10 flex h-6 w-6 items-center justify-center rounded text-sm leading-none text-zinc-500 transition-colors hover:bg-zinc-800 hover:text-zinc-200 sm:right-1.5 sm:top-1.5 sm:h-7 sm:w-7 sm:text-base"
-                        title="Clear"
-                        aria-label="Clear"
-                      >
-                        ×
-                      </button>
-                    )}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => { void createChannelWithNotes(channelSearchText); setChannelSearchText('') }}
-                    disabled={!channelSearchText.trim()}
-                    title="Create a new channel with this text"
-                    className="h-8 shrink-0 self-stretch rounded-lg bg-indigo-600 px-2.5 text-xs font-semibold text-white transition-colors hover:bg-indigo-500 disabled:pointer-events-none disabled:opacity-40 sm:h-10 sm:w-full sm:px-3 sm:text-sm"
-                  >
-                    <span className="sm:hidden">Add</span>
-                    <span className="hidden sm:inline">Create channel</span>
-                  </button>
-                </div>
-              </div>
               <PlayerChannelsToolbar
                 channels={channels}
                 activeChannelId={activeChannelId}
@@ -6346,8 +6313,18 @@ export default function PlayerClient({
               generation={playGeneration}
               startAtMs={youtubeStartAtMs}
               albumArt={currentCard.track.albumArt ?? undefined}
-              onPlaybackStarted={() => { setSongConfirmed(true); consecutiveFailsRef.current = 0; setYtThrottled(false) }}
+              onPlaybackStarted={() => {
+                setSongConfirmed(true); consecutiveFailsRef.current = 0; setYtThrottled(false)
+                window.dispatchEvent(new CustomEvent('earprint-now-playing', { detail: { videoId: currentCard.track.id } }))
+              }}
               onEnded={() => {
+                const pl = browsePlaylistRef.current
+                const idx = browsePlaylistIndexRef.current
+                if (pl.length > 0 && idx + 1 < pl.length) {
+                  browsePlaylistIndexRef.current = idx + 1
+                  playBrowseSong(pl[idx + 1])
+                  return
+                }
                 if (autoNextAtEndRef.current || setListRef.current?.hasSet()) advanceRef.current?.(true)
               }}
               onPlayerError={code => {
