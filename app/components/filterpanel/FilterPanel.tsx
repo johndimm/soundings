@@ -120,19 +120,18 @@ const FilterPanel = ({ originalArray, callback, query, filterFields, searchField
   return (
     <div className="fp_filter_panel">
       <GlobalStyles />
-      <div className="fp_buttons">
+      <div className="fp_top_row">
+        <SearchFilter
+          title="Search"
+          originalArray={originalArray}
+          callback={(data) => aggregateMasks(searchIdx, data)}
+          query={query}
+          searchFields={searchFields}
+        />
         <div className="fp_clear_button" onClick={clearInterface}>
           clear
         </div>
       </div>
-
-      <SearchFilter
-        title="Search"
-        originalArray={originalArray}
-        callback={(data) => aggregateMasks(searchIdx, data)}
-        query={query}
-        searchFields={searchFields}
-      />
       {filters}
     </div>
   )

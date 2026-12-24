@@ -46,16 +46,24 @@ const GlobalStyles = () => {
   padding: 4px;
 }
 
-.fp_buttons {
+.fp_top_row {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
   margin-bottom: 2px;
+}
+
+.fp_top_row .fp_feature_filter {
+  flex: 1;
+  min-width: 0;
 }
 
 .fp_clear_button {
   cursor: pointer;
   font-size: 10pt;
   color: #666;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .fp_more_link {
