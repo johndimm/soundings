@@ -7,16 +7,86 @@
       "description": "Where it all began — Massive Attack, Portishead, Tricky, and the Bristol underground.",
       "flow": "Slow, heavy, atmospheric",
       "songs": [
-        {"title": "Teardrop", "artist": "Massive Attack", "album": "Mezzanine", "year": 1998, "note": "Elizabeth Fraser's voice over a heartbeat sample. Became the House theme — but it's so much more."},
-        {"title": "Unfinished Sympathy", "artist": "Massive Attack", "album": "Blue Lines", "year": 1991, "note": "Voted one of the greatest songs of all time repeatedly. The string arrangement is flawless."},
-        {"title": "Glory Box", "artist": "Portishead", "album": "Dummy", "year": 1994, "note": "Beth Gibbons' voice over Isaac Hayes' guitar sample. Desire and desperation entwined."},
-        {"title": "Sour Times", "artist": "Portishead", "album": "Dummy", "year": 1994, "note": "Lalo Schifrin's Mission Impossible theme sampled into something completely new and haunted."},
-        {"title": "Safe from Harm", "artist": "Massive Attack", "album": "Blue Lines", "year": 1991, "note": "Shara Nelson's vocals over Billy Cobham's drums. Dub meets soul meets menace."},
-        {"title": "Hell Is Round the Corner", "artist": "Tricky", "album": "Maxinquaye", "year": 1995, "note": "Same Isaac Hayes sample as Glory Box — Tricky and Portishead used it simultaneously."},
-        {"title": "Wandering Star", "artist": "Portishead", "album": "Dummy", "year": 1994, "note": "Beth Gibbons sounds like she's singing from the bottom of a well. Incredibly bleak and beautiful."},
-        {"title": "Angel", "artist": "Massive Attack", "album": "Mezzanine", "year": 1998, "note": "Horace Andy's falsetto over a crushing bass line. The tension never resolves."},
-        {"title": "Black Steel", "artist": "Tricky", "album": "Maxinquaye", "year": 1995, "note": "Public Enemy's Black Steel in the Hour of Chaos rebuilt as a whispered nightmare. Martina sings."},
-        {"title": "Protection", "artist": "Massive Attack", "album": "Protection", "year": 1994, "note": "Tracey Thorn's voice is warm velvet. The contrast with the dark production is what makes it."}
+        {
+          "title": "Teardrop",
+          "artist": "Massive Attack",
+          "album": "Mezzanine",
+          "year": 1998,
+          "note": "Elizabeth Fraser's voice over a heartbeat sample. Became the House theme — but it's so much more.",
+          "videoId": null
+        },
+        {
+          "title": "Unfinished Sympathy",
+          "artist": "Massive Attack",
+          "album": "Blue Lines",
+          "year": 1991,
+          "note": "Voted one of the greatest songs of all time repeatedly. The string arrangement is flawless.",
+          "videoId": null
+        },
+        {
+          "title": "Glory Box",
+          "artist": "Portishead",
+          "album": "Dummy",
+          "year": 1994,
+          "note": "Beth Gibbons' voice over Isaac Hayes' guitar sample. Desire and desperation entwined.",
+          "videoId": "4qQyUi4zfDs"
+        },
+        {
+          "title": "Sour Times",
+          "artist": "Portishead",
+          "album": "Dummy",
+          "year": 1994,
+          "note": "Lalo Schifrin's Mission Impossible theme sampled into something completely new and haunted.",
+          "videoId": null
+        },
+        {
+          "title": "Safe from Harm",
+          "artist": "Massive Attack",
+          "album": "Blue Lines",
+          "year": 1991,
+          "note": "Shara Nelson's vocals over Billy Cobham's drums. Dub meets soul meets menace.",
+          "videoId": null
+        },
+        {
+          "title": "Hell Is Round the Corner",
+          "artist": "Tricky",
+          "album": "Maxinquaye",
+          "year": 1995,
+          "note": "Same Isaac Hayes sample as Glory Box — Tricky and Portishead used it simultaneously.",
+          "videoId": null
+        },
+        {
+          "title": "Wandering Star",
+          "artist": "Portishead",
+          "album": "Dummy",
+          "year": 1994,
+          "note": "Beth Gibbons sounds like she's singing from the bottom of a well. Incredibly bleak and beautiful.",
+          "videoId": null
+        },
+        {
+          "title": "Angel",
+          "artist": "Massive Attack",
+          "album": "Mezzanine",
+          "year": 1998,
+          "note": "Horace Andy's falsetto over a crushing bass line. The tension never resolves.",
+          "videoId": null
+        },
+        {
+          "title": "Black Steel",
+          "artist": "Tricky",
+          "album": "Maxinquaye",
+          "year": 1995,
+          "note": "Public Enemy's Black Steel in the Hour of Chaos rebuilt as a whispered nightmare. Martina sings.",
+          "videoId": null
+        },
+        {
+          "title": "Protection",
+          "artist": "Massive Attack",
+          "album": "Protection",
+          "year": 1994,
+          "note": "Tracey Thorn's voice is warm velvet. The contrast with the dark production is what makes it.",
+          "videoId": null
+        }
       ]
     },
     {
@@ -24,16 +94,86 @@
       "description": "The global downtempo scene — from DJ Shadow to Bonobo.",
       "flow": "Cinematic, sample-rich, immersive",
       "songs": [
-        {"title": "Building Steam with a Grain of Salt", "artist": "DJ Shadow", "album": "Endtroducing.....", "year": 1996, "note": "The first album made entirely from samples. This track is a hip-hop symphony."},
-        {"title": "Midnight in a Perfect World", "artist": "DJ Shadow", "album": "Endtroducing.....", "year": 1996, "note": "A beat that feels like floating. Shadow's turntablism becomes meditation."},
-        {"title": "Noctuary", "artist": "Bonobo", "album": "Black Sands", "year": 2010, "note": "Bonobo's organic electronic music breathes like a living thing. Warm and intricate."},
-        {"title": "Kerala", "artist": "Bonobo", "album": "Migration", "year": 2017, "note": "Named after the Indian state. Bonobo builds worlds from texture and rhythm."},
-        {"title": "Acid Rain", "artist": "Amon Tobin", "album": "Bricolage", "year": 1997, "note": "Brazilian-born, raised everywhere. Tobin chops jazz samples into something alien."},
-        {"title": "Breathe", "artist": "Telepopmusik", "album": "Genetic World", "year": 2001, "note": "Just breathe. French downtempo at its most blissful."},
-        {"title": "Teardrop", "artist": "Massive Attack", "album": "Mezzanine", "year": 1998, "note": "Elizabeth Fraser sang into the night. The result is one of the defining songs of the 90s."},
-        {"title": "Stem", "artist": "DJ Shadow", "album": "Endtroducing.....", "year": 1996, "note": "Organ-heavy melancholy. Shadow's sample archaeology unearths forgotten beauty."},
-        {"title": "Kiara", "artist": "Bonobo", "album": "The North Borders", "year": 2013, "note": "Strings, beats, and wide-open spaces. Bonobo makes electronic music feel natural."},
-        {"title": "1000 Lies", "artist": "Nightmares on Wax", "album": "Smokers Delight", "year": 1995, "note": "Leeds' contribution to trip-hop. Hazy, warm, and deeply groovy."}
+        {
+          "title": "Building Steam with a Grain of Salt",
+          "artist": "DJ Shadow",
+          "album": "Endtroducing.....",
+          "year": 1996,
+          "note": "The first album made entirely from samples. This track is a hip-hop symphony.",
+          "videoId": null
+        },
+        {
+          "title": "Midnight in a Perfect World",
+          "artist": "DJ Shadow",
+          "album": "Endtroducing.....",
+          "year": 1996,
+          "note": "A beat that feels like floating. Shadow's turntablism becomes meditation.",
+          "videoId": null
+        },
+        {
+          "title": "Noctuary",
+          "artist": "Bonobo",
+          "album": "Black Sands",
+          "year": 2010,
+          "note": "Bonobo's organic electronic music breathes like a living thing. Warm and intricate.",
+          "videoId": null
+        },
+        {
+          "title": "Kerala",
+          "artist": "Bonobo",
+          "album": "Migration",
+          "year": 2017,
+          "note": "Named after the Indian state. Bonobo builds worlds from texture and rhythm.",
+          "videoId": null
+        },
+        {
+          "title": "Acid Rain",
+          "artist": "Amon Tobin",
+          "album": "Bricolage",
+          "year": 1997,
+          "note": "Brazilian-born, raised everywhere. Tobin chops jazz samples into something alien.",
+          "videoId": null
+        },
+        {
+          "title": "Breathe",
+          "artist": "Telepopmusik",
+          "album": "Genetic World",
+          "year": 2001,
+          "note": "Just breathe. French downtempo at its most blissful.",
+          "videoId": null
+        },
+        {
+          "title": "Teardrop",
+          "artist": "Massive Attack",
+          "album": "Mezzanine",
+          "year": 1998,
+          "note": "Elizabeth Fraser sang into the night. The result is one of the defining songs of the 90s.",
+          "videoId": null
+        },
+        {
+          "title": "Stem",
+          "artist": "DJ Shadow",
+          "album": "Endtroducing.....",
+          "year": 1996,
+          "note": "Organ-heavy melancholy. Shadow's sample archaeology unearths forgotten beauty.",
+          "videoId": null
+        },
+        {
+          "title": "Kiara",
+          "artist": "Bonobo",
+          "album": "The North Borders",
+          "year": 2013,
+          "note": "Strings, beats, and wide-open spaces. Bonobo makes electronic music feel natural.",
+          "videoId": null
+        },
+        {
+          "title": "1000 Lies",
+          "artist": "Nightmares on Wax",
+          "album": "Smokers Delight",
+          "year": 1995,
+          "note": "Leeds' contribution to trip-hop. Hazy, warm, and deeply groovy.",
+          "videoId": null
+        }
       ]
     },
     {
@@ -41,16 +181,86 @@
       "description": "The noir side — music that sounds like rainy night car chases in black and white.",
       "flow": "Tense, shadowy, hypnotic",
       "songs": [
-        {"title": "Roads", "artist": "Portishead", "album": "Dummy", "year": 1994, "note": "Beth Gibbons' live at Roseland NYC version might be the greatest live performance ever filmed."},
-        {"title": "Dissolved Girl", "artist": "Massive Attack", "album": "Mezzanine", "year": 1998, "note": "Sara Jay's voice is submerged in distortion. Used in The Matrix — perfect placement."},
-        {"title": "Strangers", "artist": "Portishead", "album": "Dummy", "year": 1994, "note": "Spy-movie strings over hip-hop beats. Portishead made paranoia sound gorgeous."},
-        {"title": "Overcome", "artist": "Tricky", "album": "Maxinquaye", "year": 1995, "note": "Tricky mutters over Martina Topley-Bird. It shouldn't work. It's mesmerizing."},
-        {"title": "Machine Gun", "artist": "Portishead", "album": "Third", "year": 2008, "note": "Portishead returned after 11 years with this — industrial, brutal, brilliant."},
-        {"title": "Risingson", "artist": "Massive Attack", "album": "Mezzanine", "year": 1998, "note": "The heaviest thing Massive Attack ever made. The bass is physically oppressive."},
-        {"title": "Six Underground", "artist": "Sneaker Pimps", "album": "Becoming X", "year": 1996, "note": "Kelli Dayton's voice is cool detachment over warm beats. Trip-hop's pop moment."},
-        {"title": "Humming", "artist": "Portishead", "album": "Dummy", "year": 1994, "note": "An old movie dialogue sample and a haunted waltz. Gibbons sounds like a ghost."},
-        {"title": "It Could Be Sweet", "artist": "Portishead", "album": "Dummy", "year": 1994, "note": "The Dummy closer. After 49 minutes of darkness, a glimmer of something tender."},
-        {"title": "Ponderosa", "artist": "Tricky", "album": "Maxinquaye", "year": 1995, "note": "Named after the Bonanza ranch but sounds like a fever dream. Tricky is a category of one."}
+        {
+          "title": "Roads",
+          "artist": "Portishead",
+          "album": "Dummy",
+          "year": 1994,
+          "note": "Beth Gibbons' live at Roseland NYC version might be the greatest live performance ever filmed.",
+          "videoId": null
+        },
+        {
+          "title": "Dissolved Girl",
+          "artist": "Massive Attack",
+          "album": "Mezzanine",
+          "year": 1998,
+          "note": "Sara Jay's voice is submerged in distortion. Used in The Matrix — perfect placement.",
+          "videoId": null
+        },
+        {
+          "title": "Strangers",
+          "artist": "Portishead",
+          "album": "Dummy",
+          "year": 1994,
+          "note": "Spy-movie strings over hip-hop beats. Portishead made paranoia sound gorgeous.",
+          "videoId": null
+        },
+        {
+          "title": "Overcome",
+          "artist": "Tricky",
+          "album": "Maxinquaye",
+          "year": 1995,
+          "note": "Tricky mutters over Martina Topley-Bird. It shouldn't work. It's mesmerizing.",
+          "videoId": null
+        },
+        {
+          "title": "Machine Gun",
+          "artist": "Portishead",
+          "album": "Third",
+          "year": 2008,
+          "note": "Portishead returned after 11 years with this — industrial, brutal, brilliant.",
+          "videoId": null
+        },
+        {
+          "title": "Risingson",
+          "artist": "Massive Attack",
+          "album": "Mezzanine",
+          "year": 1998,
+          "note": "The heaviest thing Massive Attack ever made. The bass is physically oppressive.",
+          "videoId": null
+        },
+        {
+          "title": "Six Underground",
+          "artist": "Sneaker Pimps",
+          "album": "Becoming X",
+          "year": 1996,
+          "note": "Kelli Dayton's voice is cool detachment over warm beats. Trip-hop's pop moment.",
+          "videoId": null
+        },
+        {
+          "title": "Humming",
+          "artist": "Portishead",
+          "album": "Dummy",
+          "year": 1994,
+          "note": "An old movie dialogue sample and a haunted waltz. Gibbons sounds like a ghost.",
+          "videoId": null
+        },
+        {
+          "title": "It Could Be Sweet",
+          "artist": "Portishead",
+          "album": "Dummy",
+          "year": 1994,
+          "note": "The Dummy closer. After 49 minutes of darkness, a glimmer of something tender.",
+          "videoId": null
+        },
+        {
+          "title": "Ponderosa",
+          "artist": "Tricky",
+          "album": "Maxinquaye",
+          "year": 1995,
+          "note": "Named after the Bonanza ranch but sounds like a fever dream. Tricky is a category of one.",
+          "videoId": null
+        }
       ]
     },
     {
@@ -58,16 +268,86 @@
       "description": "Where trip-hop meets soul, R&B, and hip-hop — warm beats, human voices.",
       "flow": "Sensual, smoky, groove-driven",
       "songs": [
-        {"title": "Wanderlust", "artist": "Bjork", "album": "Homogenic", "year": 1997, "note": "Bjork's trip-hop-adjacent masterpiece. Icelandic volcanism meets Bristol bass."},
-        {"title": "Half Light", "artist": "UNKLE", "album": "Psyence Fiction", "year": 1998, "note": "DJ Shadow and James Lavelle recruited Thom Yorke and made something dark and yearning."},
-        {"title": "Feather", "artist": "Nujabes", "album": "Modal Soul", "year": 2005, "note": "Japanese producer who fused jazz samples with hip-hop beats. Beautiful and bittersweet."},
-        {"title": "Luv (sic.) Pt. 3", "artist": "Nujabes ft. Shing02", "album": "Modal Soul", "year": 2005, "note": "Nujabes died in a car accident in 2010. His music lives on as a whole genre — lo-fi hip-hop."},
-        {"title": "It's Yours", "artist": "Morcheeba", "album": "Big Calm", "year": 1998, "note": "Skye Edwards' voice is honey over gently psychedelic beats. Big Calm is a perfect album title."},
-        {"title": "The Sea", "artist": "Morcheeba", "album": "Big Calm", "year": 1998, "note": "Morcheeba at their most cinematic. Trip-hop with sunlight."},
-        {"title": "Numb", "artist": "Portishead", "album": "Dummy", "year": 1994, "note": "The opening track sets the tone — a sample from Lalo Schifrin and Beth Gibbons' haunted vocal."},
-        {"title": "In the Waiting Line", "artist": "Zero 7", "album": "Simple Things", "year": 2001, "note": "Featured in Garden State. Sia before she was Sia — vulnerable and lovely."},
-        {"title": "Destiny", "artist": "Zero 7", "album": "Simple Things", "year": 2001, "note": "Sia again, before the wig. Zero 7 made the warmest trip-hop — almost jazz."},
-        {"title": "5 Man Army", "artist": "Massive Attack", "album": "Blue Lines", "year": 1991, "note": "The posse cut from Blue Lines. Each MC brings a different energy. Bristol hip-hop."}
+        {
+          "title": "Wanderlust",
+          "artist": "Bjork",
+          "album": "Homogenic",
+          "year": 1997,
+          "note": "Bjork's trip-hop-adjacent masterpiece. Icelandic volcanism meets Bristol bass.",
+          "videoId": null
+        },
+        {
+          "title": "Half Light",
+          "artist": "UNKLE",
+          "album": "Psyence Fiction",
+          "year": 1998,
+          "note": "DJ Shadow and James Lavelle recruited Thom Yorke and made something dark and yearning.",
+          "videoId": null
+        },
+        {
+          "title": "Feather",
+          "artist": "Nujabes",
+          "album": "Modal Soul",
+          "year": 2005,
+          "note": "Japanese producer who fused jazz samples with hip-hop beats. Beautiful and bittersweet.",
+          "videoId": null
+        },
+        {
+          "title": "Luv (sic.) Pt. 3",
+          "artist": "Nujabes ft. Shing02",
+          "album": "Modal Soul",
+          "year": 2005,
+          "note": "Nujabes died in a car accident in 2010. His music lives on as a whole genre — lo-fi hip-hop.",
+          "videoId": null
+        },
+        {
+          "title": "It's Yours",
+          "artist": "Morcheeba",
+          "album": "Big Calm",
+          "year": 1998,
+          "note": "Skye Edwards' voice is honey over gently psychedelic beats. Big Calm is a perfect album title.",
+          "videoId": null
+        },
+        {
+          "title": "The Sea",
+          "artist": "Morcheeba",
+          "album": "Big Calm",
+          "year": 1998,
+          "note": "Morcheeba at their most cinematic. Trip-hop with sunlight.",
+          "videoId": null
+        },
+        {
+          "title": "Numb",
+          "artist": "Portishead",
+          "album": "Dummy",
+          "year": 1994,
+          "note": "The opening track sets the tone — a sample from Lalo Schifrin and Beth Gibbons' haunted vocal.",
+          "videoId": null
+        },
+        {
+          "title": "In the Waiting Line",
+          "artist": "Zero 7",
+          "album": "Simple Things",
+          "year": 2001,
+          "note": "Featured in Garden State. Sia before she was Sia — vulnerable and lovely.",
+          "videoId": null
+        },
+        {
+          "title": "Destiny",
+          "artist": "Zero 7",
+          "album": "Simple Things",
+          "year": 2001,
+          "note": "Sia again, before the wig. Zero 7 made the warmest trip-hop — almost jazz.",
+          "videoId": null
+        },
+        {
+          "title": "5 Man Army",
+          "artist": "Massive Attack",
+          "album": "Blue Lines",
+          "year": 1991,
+          "note": "The posse cut from Blue Lines. Each MC brings a different energy. Bristol hip-hop.",
+          "videoId": null
+        }
       ]
     },
     {
@@ -75,16 +355,86 @@
       "description": "The experimental edge — where trip-hop meets IDM and abstract hip-hop.",
       "flow": "Fractured, inventive, challenging",
       "songs": [
-        {"title": "Windowlicker", "artist": "Aphex Twin", "album": "Windowlicker EP", "year": 1999, "note": "Richard D. James at his most accessible — and that's still very weird. The video is legendary."},
-        {"title": "Only You", "artist": "Portishead", "album": "Portishead", "year": 1997, "note": "The second album went harder and darker. Gibbons sounds like she's disintegrating."},
-        {"title": "Cowboys", "artist": "Portishead", "album": "Portishead", "year": 1997, "note": "Western movie samples turned claustrophobic. The self-titled album is underrated."},
-        {"title": "Inertia Creeps", "artist": "Massive Attack", "album": "Mezzanine", "year": 1998, "note": "3D's voice is barely above a whisper. The beat lurches like something predatory."},
-        {"title": "Rabbit in Your Headlights", "artist": "UNKLE", "album": "Psyence Fiction", "year": 1998, "note": "Thom Yorke vocals and a Jonathan Glazer video. Trip-hop as existential crisis."},
-        {"title": "Blood on the Motorway", "artist": "DJ Shadow", "album": "The Private Press", "year": 2002, "note": "An 8-minute epic. Shadow builds a cathedral from other people's discarded sounds."},
-        {"title": "Firmament", "artist": "Amon Tobin", "album": "Supermodified", "year": 2000, "note": "Jazz samples twisted beyond recognition. Tobin's production is surgical and organic."},
-        {"title": "Survival", "artist": "Tricky", "album": "Pre-Millennium Tension", "year": 1996, "note": "Darker than Maxinquaye. Tricky at his most paranoid and brilliant."},
-        {"title": "Small Hours", "artist": "DJ Shadow", "album": "Endtroducing.....", "year": 1996, "note": "The sadness of obsolete technology. Shadow's turntable finds beauty in what others threw away."},
-        {"title": "Atlantique Sud", "artist": "Massive Attack", "album": "Heligoland", "year": 2010, "note": "Massive Attack's most underrated album. This track is subtle and devastating."}
+        {
+          "title": "Windowlicker",
+          "artist": "Aphex Twin",
+          "album": "Windowlicker EP",
+          "year": 1999,
+          "note": "Richard D. James at his most accessible — and that's still very weird. The video is legendary.",
+          "videoId": null
+        },
+        {
+          "title": "Only You",
+          "artist": "Portishead",
+          "album": "Portishead",
+          "year": 1997,
+          "note": "The second album went harder and darker. Gibbons sounds like she's disintegrating.",
+          "videoId": null
+        },
+        {
+          "title": "Cowboys",
+          "artist": "Portishead",
+          "album": "Portishead",
+          "year": 1997,
+          "note": "Western movie samples turned claustrophobic. The self-titled album is underrated.",
+          "videoId": null
+        },
+        {
+          "title": "Inertia Creeps",
+          "artist": "Massive Attack",
+          "album": "Mezzanine",
+          "year": 1998,
+          "note": "3D's voice is barely above a whisper. The beat lurches like something predatory.",
+          "videoId": null
+        },
+        {
+          "title": "Rabbit in Your Headlights",
+          "artist": "UNKLE",
+          "album": "Psyence Fiction",
+          "year": 1998,
+          "note": "Thom Yorke vocals and a Jonathan Glazer video. Trip-hop as existential crisis.",
+          "videoId": null
+        },
+        {
+          "title": "Blood on the Motorway",
+          "artist": "DJ Shadow",
+          "album": "The Private Press",
+          "year": 2002,
+          "note": "An 8-minute epic. Shadow builds a cathedral from other people's discarded sounds.",
+          "videoId": null
+        },
+        {
+          "title": "Firmament",
+          "artist": "Amon Tobin",
+          "album": "Supermodified",
+          "year": 2000,
+          "note": "Jazz samples twisted beyond recognition. Tobin's production is surgical and organic.",
+          "videoId": null
+        },
+        {
+          "title": "Survival",
+          "artist": "Tricky",
+          "album": "Pre-Millennium Tension",
+          "year": 1996,
+          "note": "Darker than Maxinquaye. Tricky at his most paranoid and brilliant.",
+          "videoId": null
+        },
+        {
+          "title": "Small Hours",
+          "artist": "DJ Shadow",
+          "album": "Endtroducing.....",
+          "year": 1996,
+          "note": "The sadness of obsolete technology. Shadow's turntable finds beauty in what others threw away.",
+          "videoId": null
+        },
+        {
+          "title": "Atlantique Sud",
+          "artist": "Massive Attack",
+          "album": "Heligoland",
+          "year": 2010,
+          "note": "Massive Attack's most underrated album. This track is subtle and devastating.",
+          "videoId": null
+        }
       ]
     },
     {
@@ -92,16 +442,86 @@
       "description": "The 3am playlist — music for when the city is asleep.",
       "flow": "Intimate, hazy, nocturnal",
       "songs": [
-        {"title": "Paradise Circus", "artist": "Massive Attack", "album": "Heligoland", "year": 2010, "note": "Hope Sandoval of Mazzy Star sings. Two of the dreamiest acts in music, together."},
-        {"title": "It's a Fire", "artist": "Portishead", "album": "Dummy", "year": 1994, "note": "The gentlest thing on Dummy. Gibbons is almost tender here."},
-        {"title": "Mysterons", "artist": "Portishead", "album": "Dummy", "year": 1994, "note": "Theremin and despair. The first track that introduced the world to Portishead."},
-        {"title": "Light My Fire", "artist": "Massive Attack", "album": "Collected", "year": 2006, "note": "Not a Doors cover — a smoldering late-period track."},
-        {"title": "Psyche", "artist": "Massive Attack", "album": "Protection", "year": 1994, "note": "Tracey Thorn sings about vulnerability. The beats cradle her voice."},
-        {"title": "Aftermath", "artist": "Tricky", "album": "Maxinquaye", "year": 1995, "note": "The quiet track. Tricky and Martina barely there, like smoke dissolving."},
-        {"title": "Stripped", "artist": "Morcheeba", "album": "Who Can You Trust?", "year": 1996, "note": "Debut album rawness. Morcheeba before they smoothed their edges."},
-        {"title": "The Bay", "artist": "Metronomy", "album": "The English Riviera", "year": 2011, "note": "Post-trip-hop seaside daydream. Devon's answer to Bristol."},
-        {"title": "Live with Me", "artist": "Massive Attack", "album": "100th Window", "year": 2003, "note": "Sinead O'Connor's voice over 3D's production. Sparse and powerful."},
-        {"title": "Give Me a Reason", "artist": "Portishead", "album": "Dummy", "year": 1994, "note": "Dummy's secret weapon — a quieter moment that cuts deeper than the singles."}
+        {
+          "title": "Paradise Circus",
+          "artist": "Massive Attack",
+          "album": "Heligoland",
+          "year": 2010,
+          "note": "Hope Sandoval of Mazzy Star sings. Two of the dreamiest acts in music, together.",
+          "videoId": null
+        },
+        {
+          "title": "It's a Fire",
+          "artist": "Portishead",
+          "album": "Dummy",
+          "year": 1994,
+          "note": "The gentlest thing on Dummy. Gibbons is almost tender here.",
+          "videoId": null
+        },
+        {
+          "title": "Mysterons",
+          "artist": "Portishead",
+          "album": "Dummy",
+          "year": 1994,
+          "note": "Theremin and despair. The first track that introduced the world to Portishead.",
+          "videoId": null
+        },
+        {
+          "title": "Light My Fire",
+          "artist": "Massive Attack",
+          "album": "Collected",
+          "year": 2006,
+          "note": "Not a Doors cover — a smoldering late-period track.",
+          "videoId": null
+        },
+        {
+          "title": "Psyche",
+          "artist": "Massive Attack",
+          "album": "Protection",
+          "year": 1994,
+          "note": "Tracey Thorn sings about vulnerability. The beats cradle her voice.",
+          "videoId": null
+        },
+        {
+          "title": "Aftermath",
+          "artist": "Tricky",
+          "album": "Maxinquaye",
+          "year": 1995,
+          "note": "The quiet track. Tricky and Martina barely there, like smoke dissolving.",
+          "videoId": null
+        },
+        {
+          "title": "Stripped",
+          "artist": "Morcheeba",
+          "album": "Who Can You Trust?",
+          "year": 1996,
+          "note": "Debut album rawness. Morcheeba before they smoothed their edges.",
+          "videoId": null
+        },
+        {
+          "title": "The Bay",
+          "artist": "Metronomy",
+          "album": "The English Riviera",
+          "year": 2011,
+          "note": "Post-trip-hop seaside daydream. Devon's answer to Bristol.",
+          "videoId": null
+        },
+        {
+          "title": "Live with Me",
+          "artist": "Massive Attack",
+          "album": "100th Window",
+          "year": 2003,
+          "note": "Sinead O'Connor's voice over 3D's production. Sparse and powerful.",
+          "videoId": null
+        },
+        {
+          "title": "Give Me a Reason",
+          "artist": "Portishead",
+          "album": "Dummy",
+          "year": 1994,
+          "note": "Dummy's secret weapon — a quieter moment that cuts deeper than the singles.",
+          "videoId": null
+        }
       ]
     },
     {
@@ -109,16 +529,86 @@
       "description": "The songs every trip-hop list agrees on — the definitive tracks.",
       "flow": "The canon, all in one place",
       "songs": [
-        {"title": "Karmacoma", "artist": "Massive Attack", "album": "Protection", "year": 1994, "note": "Tricky's last major contribution to Massive Attack before going solo. Dub-noir perfection."},
-        {"title": "Pedestal", "artist": "Portishead", "album": "Dummy", "year": 1994, "note": "Cinematic strings and hip-hop drums. Dummy is on every best-albums-of-the-90s list."},
-        {"title": "Pumpkin", "artist": "Tricky", "album": "Maxinquaye", "year": 1995, "note": "Warm and strange. Maxinquaye is Tricky's undisputed masterpiece."},
-        {"title": "Daydreaming", "artist": "Massive Attack", "album": "Blue Lines", "year": 1991, "note": "Smooth, jazzy, and deeply cool. Blue Lines invented a genre almost by accident."},
-        {"title": "Over and Over", "artist": "Portishead", "album": "Third", "year": 2008, "note": "The comeback album proved they were still vital. This track is krautrock-trip-hop."},
-        {"title": "Lately", "artist": "Massive Attack", "album": "Blue Lines", "year": 1991, "note": "The most soulful track on Blue Lines. Trip-hop started as music for a party."},
-        {"title": "Spy", "artist": "Morcheeba", "album": "Who Can You Trust?", "year": 1996, "note": "Paranoia and groove. Morcheeba's debut is their darkest and best."},
-        {"title": "Absurd", "artist": "Fluke", "album": "Risotto", "year": 1997, "note": "More electronic than classic trip-hop but essential to the era. Big beat meets downtempo."},
-        {"title": "7 Seconds", "artist": "Youssou N'Dour & Neneh Cherry", "album": "The Guide", "year": 1994, "note": "Senegalese-Swedish collaboration. Cherry's connection to Massive Attack runs deep."},
-        {"title": "Man Next Door", "artist": "Massive Attack", "album": "Protection", "year": 1994, "note": "A John Holt reggae cover reimagined as slow-motion dread. Horace Andy's falsetto chills."}
+        {
+          "title": "Karmacoma",
+          "artist": "Massive Attack",
+          "album": "Protection",
+          "year": 1994,
+          "note": "Tricky's last major contribution to Massive Attack before going solo. Dub-noir perfection.",
+          "videoId": null
+        },
+        {
+          "title": "Pedestal",
+          "artist": "Portishead",
+          "album": "Dummy",
+          "year": 1994,
+          "note": "Cinematic strings and hip-hop drums. Dummy is on every best-albums-of-the-90s list.",
+          "videoId": null
+        },
+        {
+          "title": "Pumpkin",
+          "artist": "Tricky",
+          "album": "Maxinquaye",
+          "year": 1995,
+          "note": "Warm and strange. Maxinquaye is Tricky's undisputed masterpiece.",
+          "videoId": null
+        },
+        {
+          "title": "Daydreaming",
+          "artist": "Massive Attack",
+          "album": "Blue Lines",
+          "year": 1991,
+          "note": "Smooth, jazzy, and deeply cool. Blue Lines invented a genre almost by accident.",
+          "videoId": null
+        },
+        {
+          "title": "Over and Over",
+          "artist": "Portishead",
+          "album": "Third",
+          "year": 2008,
+          "note": "The comeback album proved they were still vital. This track is krautrock-trip-hop.",
+          "videoId": null
+        },
+        {
+          "title": "Lately",
+          "artist": "Massive Attack",
+          "album": "Blue Lines",
+          "year": 1991,
+          "note": "The most soulful track on Blue Lines. Trip-hop started as music for a party.",
+          "videoId": null
+        },
+        {
+          "title": "Spy",
+          "artist": "Morcheeba",
+          "album": "Who Can You Trust?",
+          "year": 1996,
+          "note": "Paranoia and groove. Morcheeba's debut is their darkest and best.",
+          "videoId": null
+        },
+        {
+          "title": "Absurd",
+          "artist": "Fluke",
+          "album": "Risotto",
+          "year": 1997,
+          "note": "More electronic than classic trip-hop but essential to the era. Big beat meets downtempo.",
+          "videoId": null
+        },
+        {
+          "title": "7 Seconds",
+          "artist": "Youssou N'Dour & Neneh Cherry",
+          "album": "The Guide",
+          "year": 1994,
+          "note": "Senegalese-Swedish collaboration. Cherry's connection to Massive Attack runs deep.",
+          "videoId": null
+        },
+        {
+          "title": "Man Next Door",
+          "artist": "Massive Attack",
+          "album": "Protection",
+          "year": 1994,
+          "note": "A John Holt reggae cover reimagined as slow-motion dread. Horace Andy's falsetto chills.",
+          "videoId": null
+        }
       ]
     },
     {
@@ -126,16 +616,86 @@
       "description": "Modern artists carrying the trip-hop DNA forward.",
       "flow": "New voices, familiar shadows",
       "songs": [
-        {"title": "Intro", "artist": "The xx", "album": "xx", "year": 2009, "note": "The most minimal intro in modern music. Every note matters because there are so few."},
-        {"title": "Crystalised", "artist": "The xx", "album": "xx", "year": 2009, "note": "Boy-girl vocals barely touching over beats made of negative space. Post-trip-hop."},
-        {"title": "On Hold", "artist": "The xx", "album": "I See You", "year": 2017, "note": "Jamie xx's production brings his solo warmth to the band's intimacy."},
-        {"title": "Oblivion", "artist": "Grimes", "album": "Visions", "year": 2012, "note": "Claire Boucher made this album in three weeks on GarageBand. Synth-pop-trip-hop."},
-        {"title": "Retrograde", "artist": "James Blake", "album": "Overgrown", "year": 2013, "note": "Dubstep meets soul. Blake's voice cracks open and the bass swallows everything."},
-        {"title": "Limit to Your Love", "artist": "James Blake", "album": "James Blake", "year": 2011, "note": "A Feist cover deconstructed to its atoms. The sub-bass is a physical experience."},
-        {"title": "Blood Bank", "artist": "Bon Iver", "album": "Blood Bank EP", "year": 2009, "note": "Vernon's falsetto over gentle electronic textures. The folk-trip-hop continuum."},
-        {"title": "Myth", "artist": "Beach House", "album": "Bloom", "year": 2012, "note": "Dream pop that owes a debt to trip-hop's atmosphere. Victoria Legrand's voice floats."},
-        {"title": "Video Games", "artist": "Lana Del Rey", "album": "Born to Die", "year": 2011, "note": "Cinematic sadness over minimal production. Trip-hop's emotional DNA lives here."},
-        {"title": "All I Need", "artist": "Radiohead", "album": "In Rainbows", "year": 2007, "note": "Radiohead absorbed trip-hop and made something both more delicate and heavier."}
+        {
+          "title": "Intro",
+          "artist": "The xx",
+          "album": "xx",
+          "year": 2009,
+          "note": "The most minimal intro in modern music. Every note matters because there are so few.",
+          "videoId": null
+        },
+        {
+          "title": "Crystalised",
+          "artist": "The xx",
+          "album": "xx",
+          "year": 2009,
+          "note": "Boy-girl vocals barely touching over beats made of negative space. Post-trip-hop.",
+          "videoId": null
+        },
+        {
+          "title": "On Hold",
+          "artist": "The xx",
+          "album": "I See You",
+          "year": 2017,
+          "note": "Jamie xx's production brings his solo warmth to the band's intimacy.",
+          "videoId": null
+        },
+        {
+          "title": "Oblivion",
+          "artist": "Grimes",
+          "album": "Visions",
+          "year": 2012,
+          "note": "Claire Boucher made this album in three weeks on GarageBand. Synth-pop-trip-hop.",
+          "videoId": null
+        },
+        {
+          "title": "Retrograde",
+          "artist": "James Blake",
+          "album": "Overgrown",
+          "year": 2013,
+          "note": "Dubstep meets soul. Blake's voice cracks open and the bass swallows everything.",
+          "videoId": null
+        },
+        {
+          "title": "Limit to Your Love",
+          "artist": "James Blake",
+          "album": "James Blake",
+          "year": 2011,
+          "note": "A Feist cover deconstructed to its atoms. The sub-bass is a physical experience.",
+          "videoId": null
+        },
+        {
+          "title": "Blood Bank",
+          "artist": "Bon Iver",
+          "album": "Blood Bank EP",
+          "year": 2009,
+          "note": "Vernon's falsetto over gentle electronic textures. The folk-trip-hop continuum.",
+          "videoId": null
+        },
+        {
+          "title": "Myth",
+          "artist": "Beach House",
+          "album": "Bloom",
+          "year": 2012,
+          "note": "Dream pop that owes a debt to trip-hop's atmosphere. Victoria Legrand's voice floats.",
+          "videoId": null
+        },
+        {
+          "title": "Video Games",
+          "artist": "Lana Del Rey",
+          "album": "Born to Die",
+          "year": 2011,
+          "note": "Cinematic sadness over minimal production. Trip-hop's emotional DNA lives here.",
+          "videoId": null
+        },
+        {
+          "title": "All I Need",
+          "artist": "Radiohead",
+          "album": "In Rainbows",
+          "year": 2007,
+          "note": "Radiohead absorbed trip-hop and made something both more delicate and heavier.",
+          "videoId": null
+        }
       ]
     },
     {
@@ -143,16 +703,86 @@
       "description": "The brighter side — when trip-hop chills out instead of darkening.",
       "flow": "Warm, lush, sun-dappled",
       "songs": [
-        {"title": "Wandering Star", "artist": "Portishead", "album": "Dummy", "year": 1994, "note": "Actually dark, but the rhythm is hypnotically calming. Trip-hop's contradictions."},
-        {"title": "Rome Wasn't Built in a Day", "artist": "Morcheeba", "album": "Big Calm", "year": 1998, "note": "Skye Edwards at her most reassuring. Big Calm is trip-hop's warmest album."},
-        {"title": "Part of the Process", "artist": "Morcheeba", "album": "Big Calm", "year": 1998, "note": "Smooth, wise, and groove-perfect. Morcheeba deserved bigger recognition."},
-        {"title": "Nothing Lasts Forever", "artist": "Lamb", "album": "Lamb", "year": 1996, "note": "Manchester duo — Lou Rhodes' voice over Andy Barlow's production. Gorgeous."},
-        {"title": "Gorecki", "artist": "Lamb", "album": "Lamb", "year": 1996, "note": "Named after the Polish composer. Drum and bass energy with trip-hop soul."},
-        {"title": "Remind Me", "artist": "Royksopp", "album": "Melody A.M.", "year": 2001, "note": "Norwegian electronic duo. The Geico ad brought it to millions. Melancholic sunshine."},
-        {"title": "Eple", "artist": "Royksopp", "album": "Melody A.M.", "year": 2001, "note": "Apple in Norwegian. Playful, melodic, with a hint of Nordic melancholy underneath."},
-        {"title": "Saltwater", "artist": "Chicane", "album": "Behind the Sun", "year": 1999, "note": "Balearic trance-trip-hop crossover. Ibiza sunsets in audio form."},
-        {"title": "Canned Heat", "artist": "Jamiroquai", "album": "Synkronized", "year": 1999, "note": "Jay Kay's cosmic funk. Trip-hop's dancefloor-friendly cousin."},
-        {"title": "Air", "artist": "Talking Heads", "album": "Fear of Music", "year": 1979, "note": "Proto-trip-hop from 1979. Byrne's anxiety over Adrian Belew's atmospheric guitar."}
+        {
+          "title": "Wandering Star",
+          "artist": "Portishead",
+          "album": "Dummy",
+          "year": 1994,
+          "note": "Actually dark, but the rhythm is hypnotically calming. Trip-hop's contradictions.",
+          "videoId": null
+        },
+        {
+          "title": "Rome Wasn't Built in a Day",
+          "artist": "Morcheeba",
+          "album": "Big Calm",
+          "year": 1998,
+          "note": "Skye Edwards at her most reassuring. Big Calm is trip-hop's warmest album.",
+          "videoId": null
+        },
+        {
+          "title": "Part of the Process",
+          "artist": "Morcheeba",
+          "album": "Big Calm",
+          "year": 1998,
+          "note": "Smooth, wise, and groove-perfect. Morcheeba deserved bigger recognition.",
+          "videoId": null
+        },
+        {
+          "title": "Nothing Lasts Forever",
+          "artist": "Lamb",
+          "album": "Lamb",
+          "year": 1996,
+          "note": "Manchester duo — Lou Rhodes' voice over Andy Barlow's production. Gorgeous.",
+          "videoId": null
+        },
+        {
+          "title": "Gorecki",
+          "artist": "Lamb",
+          "album": "Lamb",
+          "year": 1996,
+          "note": "Named after the Polish composer. Drum and bass energy with trip-hop soul.",
+          "videoId": null
+        },
+        {
+          "title": "Remind Me",
+          "artist": "Royksopp",
+          "album": "Melody A.M.",
+          "year": 2001,
+          "note": "Norwegian electronic duo. The Geico ad brought it to millions. Melancholic sunshine.",
+          "videoId": null
+        },
+        {
+          "title": "Eple",
+          "artist": "Royksopp",
+          "album": "Melody A.M.",
+          "year": 2001,
+          "note": "Apple in Norwegian. Playful, melodic, with a hint of Nordic melancholy underneath.",
+          "videoId": null
+        },
+        {
+          "title": "Saltwater",
+          "artist": "Chicane",
+          "album": "Behind the Sun",
+          "year": 1999,
+          "note": "Balearic trance-trip-hop crossover. Ibiza sunsets in audio form.",
+          "videoId": null
+        },
+        {
+          "title": "Canned Heat",
+          "artist": "Jamiroquai",
+          "album": "Synkronized",
+          "year": 1999,
+          "note": "Jay Kay's cosmic funk. Trip-hop's dancefloor-friendly cousin.",
+          "videoId": null
+        },
+        {
+          "title": "Air",
+          "artist": "Talking Heads",
+          "album": "Fear of Music",
+          "year": 1979,
+          "note": "Proto-trip-hop from 1979. Byrne's anxiety over Adrian Belew's atmospheric guitar.",
+          "videoId": null
+        }
       ]
     },
     {
@@ -160,16 +790,86 @@
       "description": "The ambient-trip-hop continuum — music for headphones and closed eyes.",
       "flow": "Floating, drifting, dissolving",
       "songs": [
-        {"title": "One Day", "artist": "Bjork", "album": "Homogenic", "year": 1997, "note": "Bjork's strings and beats merge into something volcanic and tender."},
-        {"title": "Porcelain", "artist": "Moby", "album": "Play", "year": 1999, "note": "Moby at his most delicate. Play sold 12 million copies and every track was licensed."},
-        {"title": "Natural Blues", "artist": "Moby", "album": "Play", "year": 1999, "note": "A Vera Hall field recording reimagined as electronic meditation. Haunting and respectful."},
-        {"title": "Sailing", "artist": "Lamb", "album": "What Sound", "year": 2001, "note": "Lou Rhodes' voice sailing over intricate beats. Trip-hop at its most graceful."},
-        {"title": "To Build a Home", "artist": "The Cinematic Orchestra", "album": "Ma Fleur", "year": 2007, "note": "Patrick Watson's voice and a piano. Used in a thousand emotional montages for good reason."},
-        {"title": "Arrival of the Birds", "artist": "The Cinematic Orchestra", "album": "Ma Fleur", "year": 2007, "note": "Strings building from nothing to everything. Used in The Theory of Everything."},
-        {"title": "Flim", "artist": "Aphex Twin", "album": "Come to Daddy EP", "year": 1997, "note": "Richard D. James' most beautiful track. A music box from another planet."},
-        {"title": "She Moves Through the Fair", "artist": "Sinead O'Connor", "album": "Sean-Nos Nua", "year": 2002, "note": "An Irish traditional transformed. O'Connor's voice is heartbreaking in its purity."},
-        {"title": "Protection", "artist": "Massive Attack", "album": "Protection", "year": 1994, "note": "Tracey Thorn's vocal takes your breath away. Everything But the Girl meets Bristol."},
-        {"title": "Sour Times", "artist": "Portishead", "album": "Dummy", "year": 1994, "note": "The song that introduced most people to trip-hop. Twenty-nine years later, still chilling."}
+        {
+          "title": "One Day",
+          "artist": "Bjork",
+          "album": "Homogenic",
+          "year": 1997,
+          "note": "Bjork's strings and beats merge into something volcanic and tender.",
+          "videoId": null
+        },
+        {
+          "title": "Porcelain",
+          "artist": "Moby",
+          "album": "Play",
+          "year": 1999,
+          "note": "Moby at his most delicate. Play sold 12 million copies and every track was licensed.",
+          "videoId": null
+        },
+        {
+          "title": "Natural Blues",
+          "artist": "Moby",
+          "album": "Play",
+          "year": 1999,
+          "note": "A Vera Hall field recording reimagined as electronic meditation. Haunting and respectful.",
+          "videoId": null
+        },
+        {
+          "title": "Sailing",
+          "artist": "Lamb",
+          "album": "What Sound",
+          "year": 2001,
+          "note": "Lou Rhodes' voice sailing over intricate beats. Trip-hop at its most graceful.",
+          "videoId": null
+        },
+        {
+          "title": "To Build a Home",
+          "artist": "The Cinematic Orchestra",
+          "album": "Ma Fleur",
+          "year": 2007,
+          "note": "Patrick Watson's voice and a piano. Used in a thousand emotional montages for good reason.",
+          "videoId": null
+        },
+        {
+          "title": "Arrival of the Birds",
+          "artist": "The Cinematic Orchestra",
+          "album": "Ma Fleur",
+          "year": 2007,
+          "note": "Strings building from nothing to everything. Used in The Theory of Everything.",
+          "videoId": null
+        },
+        {
+          "title": "Flim",
+          "artist": "Aphex Twin",
+          "album": "Come to Daddy EP",
+          "year": 1997,
+          "note": "Richard D. James' most beautiful track. A music box from another planet.",
+          "videoId": null
+        },
+        {
+          "title": "She Moves Through the Fair",
+          "artist": "Sinead O'Connor",
+          "album": "Sean-Nos Nua",
+          "year": 2002,
+          "note": "An Irish traditional transformed. O'Connor's voice is heartbreaking in its purity.",
+          "videoId": null
+        },
+        {
+          "title": "Protection",
+          "artist": "Massive Attack",
+          "album": "Protection",
+          "year": 1994,
+          "note": "Tracey Thorn's vocal takes your breath away. Everything But the Girl meets Bristol.",
+          "videoId": null
+        },
+        {
+          "title": "Sour Times",
+          "artist": "Portishead",
+          "album": "Dummy",
+          "year": 1994,
+          "note": "The song that introduced most people to trip-hop. Twenty-nine years later, still chilling.",
+          "videoId": "k7NwZ0GkdMQ"
+        }
       ]
     }
   ]
