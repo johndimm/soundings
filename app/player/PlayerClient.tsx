@@ -835,7 +835,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
   return (
     <div
       data-guide="channels"
-      className="flex flex-nowrap items-center gap-2 overflow-x-auto overscroll-x-contain pb-1 [-webkit-overflow-scrolling:touch] [scrollbar-color:rgba(63,63,70,0.65)_transparent] [scrollbar-width:thin] lg:flex-col lg:items-stretch lg:overflow-y-auto lg:overflow-x-visible lg:pb-0 lg:[scrollbar-width:auto] lg:max-h-[min(72vh,560px)]"
+      className="flex flex-wrap items-center gap-1.5 overflow-y-auto max-h-[30vh] pb-1 [scrollbar-width:thin] sm:flex-nowrap sm:flex-row sm:overflow-x-auto sm:overflow-y-visible sm:max-h-none sm:overscroll-x-contain sm:gap-2 sm:[-webkit-overflow-scrolling:touch] sm:[scrollbar-color:rgba(63,63,70,0.65)_transparent] lg:flex-col lg:flex-wrap-reverse lg:items-stretch lg:overflow-y-auto lg:overflow-x-visible lg:pb-0 lg:[scrollbar-width:auto] lg:max-h-[min(72vh,560px)]"
       role="toolbar"
       aria-label="Channels"
     >
@@ -886,7 +886,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
                     onSelectChannel(ch.id, true)
                   }}
                   aria-label={`${shuffleChannelIds.has(ch.id) ? 'Remove' : 'Add'} ${ch.name} ${shuffleChannelIds.has(ch.id) ? 'from' : 'to'} mix`}
-                  className={`flex-none flex items-center justify-center w-5 h-5 rounded border transition-colors ${
+                  className={`flex-none flex items-center justify-center w-4 h-4 sm:w-5 sm:h-5 rounded border transition-colors ${
                     shuffleChannelIds.has(ch.id) || isActive
                       ? 'border-indigo-400 bg-indigo-600 text-white'
                       : 'border-zinc-600 bg-zinc-800 text-transparent hover:border-zinc-400'
@@ -902,8 +902,8 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
                   }}
                   aria-pressed={isActive}
                   aria-current={isActive ? 'true' : undefined}
-                  className={`min-w-0 flex-1 rounded-full py-1.5 pl-2.5 text-left text-sm font-semibold transition-colors lg:flex lg:items-center lg:rounded-xl lg:py-2 lg:pl-2.5 ${
-                    deletable ? 'pr-9' : 'pr-3.5'
+                  className={`min-w-0 flex-1 rounded-full py-1 pl-2 text-left text-xs font-semibold transition-colors sm:py-1.5 sm:pl-2.5 sm:text-sm lg:flex lg:items-center lg:rounded-xl lg:py-2 lg:pl-2.5 ${
+                    deletable ? 'pr-7 sm:pr-9' : 'pr-2.5 sm:pr-3.5'
                   } ${
                     isActive || shuffleChannelIds.has(ch.id)
                       ? 'bg-indigo-600 text-white shadow-md'
