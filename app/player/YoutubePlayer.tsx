@@ -116,6 +116,7 @@ export type YoutubePlayerHandle = {
   fadeOut: () => Promise<void>
   getCurrentTime: () => number
   getDuration: () => number
+  getPlayerState: () => number
   play: () => void
   pause: () => void
   seek: (ms: number) => void
@@ -378,6 +379,9 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
     },
     getDuration: () => {
       try { return ytPlayerRef.current?.getDuration() ?? 0 } catch { return 0 }
+    },
+    getPlayerState: () => {
+      try { return ytPlayerRef.current?.getPlayerState() ?? -1 } catch { return -1 }
     },
     play: () => {
       const via = invoke(ytPlayerRef.current, iframeRef.current, 'playVideo')

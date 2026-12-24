@@ -97,6 +97,8 @@ interface Props {
   /** Artist name while the discography is still being fetched (before careerWorks is set). */
   careerLoadingArtist?: string | null
   onCareerGo?: (delta: number) => void
+  /** Hide the queue/up-next section (e.g. when a set list handles playback). */
+  hideQueue?: boolean
 }
 
 export default function SessionPanel({
@@ -114,6 +116,7 @@ export default function SessionPanel({
   careerLoading = false,
   careerLoadingArtist,
   onCareerGo,
+  hideQueue = false,
 }: Props) {
   const queueCount = queue.length
   const pendingCount = pendingSuggestions.length
@@ -181,7 +184,7 @@ export default function SessionPanel({
             })}
           </div>
         </div>
-      ) : (
+      ) : hideQueue ? null : (
         <div data-guide="up-next" className="flex flex-col gap-1">
           <div className="flex items-center justify-between w-full">
             <span className="text-xs text-zinc-500 uppercase tracking-wide">

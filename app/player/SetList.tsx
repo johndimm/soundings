@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useImperativeHandle, forwardRef, useState, useMemo } from 'react'
+import { useCallback, useEffect, useImperativeHandle, forwardRef, useRef, useState, useMemo } from 'react'
 
 type SetSong = {
   title: string
@@ -30,6 +30,7 @@ export type SetListHandle = {
   hasSet: () => boolean
   markHeardByVideoId: (videoId: string) => void
   markFailed: (videoId: string) => void
+  suppressNextAutoPlay: () => void
 }
 
 function heardKey(slug: string) {
@@ -67,13 +68,15 @@ export const SetList = forwardRef<SetListHandle, {
   channelNames: string[]
   onPlaySong: (song: PlayableSong) => void
   onAutoPlay?: (song: PlayableSong) => void
-}>(function SetList({ channelNames, onPlaySong, onAutoPlay }, ref) {
+  hidden?: boolean
+}>(function SetList({ channelNames, onPlaySong, onAutoPlay, hidden }, ref) {
   const [channels, setChannels] = useState<ChannelData[]>([])
   const [loading, setLoading] = useState(false)
   const [expandedSet, setExpandedSet] = useState<number | null>(0)
   const [heardSet, setHeardSet] = useState<Set<string>>(new Set())
   const [sessionSkips, setSessionSkips] = useState<Set<string>>(new Set())
   const [currentVideoId, setCurrentVideoId] = useState<string | null>(null)
+  const suppressAutoPlayRef = useRef(false)
 
   const allPlayable = useMemo(() =>
     channels.flatMap(ch => ch.allPlayable).filter(s => !sessionSkips.has(s.videoId)),
@@ -112,7 +115,7 @@ export const SetList = forwardRef<SetListHandle, {
       const heard = getHeardMulti(allSlugs)
       setHeardSet(heard)
 
-      if (onAutoPlay && loaded.length > 0) {
+      if (onAutoPlay && loaded.length > 0 && !suppressAutoPlayRef.current) {
         const pool = loaded.flatMap(ch => ch.allPlayable)
         const unheard = pool.filter(s => !heard.has(s.videoId))
         const candidates = unheard.length > 0 ? unheard : pool
@@ -125,6 +128,7 @@ export const SetList = forwardRef<SetListHandle, {
           onAutoPlay({ artist: pick.artist, title: pick.title, videoId: pick.videoId, note: pick.note })
         }
       }
+      suppressAutoPlayRef.current = false
     }).finally(() => { if (!stale) setLoading(false) })
 
     return () => { stale = true }
@@ -180,6 +184,7 @@ export const SetList = forwardRef<SetListHandle, {
     hasSet: () => channels.length > 0 && allPlayable.length > 0,
     markHeardByVideoId,
     markFailed: markFailedCb,
+    suppressNextAutoPlay: () => { suppressAutoPlayRef.current = true },
   }), [pickNextUnheard, channels, allPlayable, markHeardByVideoId, markFailedCb])
 
   if (loading) return <p className="text-xs text-zinc-500 px-2 py-4">Loading set list…</p>
@@ -187,6 +192,8 @@ export const SetList = forwardRef<SetListHandle, {
 
   const totalPlayable = allPlayable.length
   const heardCount = heardSet.size
+
+  if (hidden) return null
 
   return (
     <div className="mt-4">

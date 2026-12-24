@@ -1,0 +1,267 @@
+{
+  "category": "Orchestral Classical",
+  "slug": "orchestral-classical",
+  "sets": [
+    {
+      "title": "Essential Symphonies",
+      "description": "The towering symphonies that define the orchestral tradition — from Beethoven's heroism to Dvořák's homesickness.",
+      "flow": "Opens with the most famous four notes in music, builds through Romantic grandeur, and closes with the raw emotional power of late Tchaikovsky.",
+      "songs": [
+        {
+          "title": "Symphony No. 5 in C Minor - I. Allegro con brio",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Symphony No. 5",
+          "year": 1808,
+          "note": "Four notes that changed music forever. Fate knocking at the door.",
+          "videoId": "yKl4T5BnhOA"
+        },
+        {
+          "title": "Symphony No. 9 - IV. Ode to Joy",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Symphony No. 9",
+          "year": 1824,
+          "note": "A deaf composer's vision of universal brotherhood. The first symphony to use voices.",
+          "videoId": "rOjHhS5MtvA"
+        },
+        {
+          "title": "Symphony No. 40 in G Minor - I. Molto allegro",
+          "artist": "Wolfgang Amadeus Mozart",
+          "album": "Mozart: Symphony No. 40",
+          "year": 1788,
+          "note": "Urgent, dark, almost modern. Mozart at his most emotionally exposed.",
+          "videoId": "JTc1mDieQI8"
+        },
+        {
+          "title": "Symphony No. 9 'From the New World' - IV. Allegro con fuoco",
+          "artist": "Antonín Dvořák",
+          "album": "Dvořák: Symphony No. 9",
+          "year": 1893,
+          "note": "A Czech in New York, hearing America through European ears. That brass fanfare is pure exhilaration.",
+          "videoId": "jVDofBFtvwA"
+        },
+        {
+          "title": "Symphony No. 6 'Pathétique' - IV. Adagio lamentoso",
+          "artist": "Pyotr Ilyich Tchaikovsky",
+          "album": "Tchaikovsky: Symphony No. 6",
+          "year": 1893,
+          "note": "A symphony that ends in despair. Tchaikovsky died nine days after the premiere.",
+          "videoId": "unjMJxfeX50"
+        },
+        {
+          "title": "Symphony No. 3 'Eroica' - I. Allegro con brio",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Symphony No. 3",
+          "year": 1804,
+          "note": "The symphony that broke the mold. Originally dedicated to Napoleon, then furiously un-dedicated.",
+          "videoId": "InxT4S6wQf4"
+        },
+        {
+          "title": "Symphony No. 5 in C-sharp Minor - IV. Adagietto",
+          "artist": "Gustav Mahler",
+          "album": "Mahler: Symphony No. 5",
+          "year": 1904,
+          "note": "A love letter to Alma, made famous by Death in Venice. Strings and harp, nothing else needed.",
+          "videoId": "URKGIa0p_bI"
+        },
+        {
+          "title": "Symphony No. 7 in A Major - II. Allegretto",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Symphony No. 7",
+          "year": 1812,
+          "note": "Wagner called this 'the apotheosis of the dance.' The relentless rhythm is hypnotic.",
+          "videoId": "mgHxmAsINDk"
+        },
+        {
+          "title": "Symphony No. 5 in E Minor - IV. Finale: Andante maestoso",
+          "artist": "Pyotr Ilyich Tchaikovsky",
+          "album": "Tchaikovsky: Symphony No. 5",
+          "year": 1888,
+          "note": "The fate motif transformed from darkness to blazing triumph. One of music's great redemption arcs.",
+          "videoId": "a_B02BZp-5Y"
+        },
+        {
+          "title": "Symphony No. 8 'Unfinished' - I. Allegro moderato",
+          "artist": "Franz Schubert",
+          "album": "Schubert: Symphony No. 8",
+          "year": 1822,
+          "note": "Two movements of perfection. Why he stopped remains one of music's great mysteries.",
+          "videoId": "0mnrHf7p0jM"
+        }
+      ]
+    },
+    {
+      "title": "Concerto Masterworks",
+      "description": "Soloist against orchestra — the great duels and dialogues of the concerto tradition.",
+      "flow": "From the most famous piano concerto opening to the violin's lyric heights, each track showcases the thrill of one instrument standing against a hundred.",
+      "songs": [
+        {
+          "title": "Piano Concerto No. 1 in B-flat Minor - I. Allegro non troppo",
+          "artist": "Pyotr Ilyich Tchaikovsky",
+          "album": "Tchaikovsky: Piano Concerto No. 1",
+          "year": 1875,
+          "note": "Those massive opening chords are the most recognizable in all concerto literature.",
+          "videoId": "BWerj8FcprM"
+        },
+        {
+          "title": "Violin Concerto in D Major - I. Allegro moderato",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Violin Concerto",
+          "year": 1806,
+          "note": "Five quiet timpani strokes open the greatest violin concerto. Nobility in every phrase.",
+          "videoId": "0Cg_0jepxzs"
+        },
+        {
+          "title": "Piano Concerto No. 2 in C Minor - I. Moderato",
+          "artist": "Sergei Rachmaninoff",
+          "album": "Rachmaninoff: Piano Concerto No. 2",
+          "year": 1901,
+          "note": "Written after emerging from depression. The opening chords build like a cathedral rising from silence.",
+          "videoId": "rEGOihjqO9w"
+        },
+        {
+          "title": "Piano Concerto No. 21 in C Major - II. Andante",
+          "artist": "Wolfgang Amadeus Mozart",
+          "album": "Mozart: Piano Concerto No. 21",
+          "year": 1785,
+          "note": "The 'Elvira Madigan' slow movement. Mozart's most serene and heartbreaking melody.",
+          "videoId": "df-eLzao63I"
+        },
+        {
+          "title": "Cello Concerto in E Minor - I. Adagio",
+          "artist": "Edward Elgar",
+          "album": "Elgar: Cello Concerto",
+          "year": 1919,
+          "note": "Written after WWI, haunted by loss. Jacqueline du Pré's recording made it immortal.",
+          "videoId": "UBZsGSx0MRo"
+        },
+        {
+          "title": "Violin Concerto in E Minor - I. Allegro molto appassionato",
+          "artist": "Felix Mendelssohn",
+          "album": "Mendelssohn: Violin Concerto",
+          "year": 1844,
+          "note": "No orchestral introduction — the violin leaps in immediately with that soaring melody.",
+          "videoId": "o1dBg__wsuo"
+        },
+        {
+          "title": "Piano Concerto No. 23 in A Major - II. Adagio",
+          "artist": "Wolfgang Amadeus Mozart",
+          "album": "Mozart: Piano Concerto No. 23",
+          "year": 1786,
+          "note": "F-sharp minor desolation in the middle of a sunny concerto. Mozart's emotional depth revealed.",
+          "videoId": "bJnm0j98k3g"
+        },
+        {
+          "title": "Concerto for Two Violins in D Minor - I. Vivace",
+          "artist": "Johann Sebastian Bach",
+          "album": "Bach: Concerto for Two Violins",
+          "year": 1730,
+          "note": "Two violins intertwine in conversation. The slow movement is one of Bach's most achingly beautiful.",
+          "videoId": "DjzMacAZlCE"
+        },
+        {
+          "title": "Piano Concerto No. 5 'Emperor' - I. Allegro",
+          "artist": "Ludwig van Beethoven",
+          "album": "Beethoven: Piano Concerto No. 5",
+          "year": 1811,
+          "note": "The piano crashes in with massive chords before the orchestra even gets started. Pure Beethoven swagger.",
+          "videoId": "hDXWK3W477w"
+        },
+        {
+          "title": "Violin Concerto in D Major - III. Finale: Allegro vivacissimo",
+          "artist": "Pyotr Ilyich Tchaikovsky",
+          "album": "Tchaikovsky: Violin Concerto",
+          "year": 1878,
+          "note": "A critic called it music 'you can hear stink.' The audience disagreed. Wildly.",
+          "videoId": "CTE08SS8fNk"
+        }
+      ]
+    },
+    {
+      "title": "Orchestral Showpieces",
+      "description": "Overtures, tone poems, and standalone works — orchestral fireworks that need no symphony around them.",
+      "flow": "Opens with dawn itself, builds through nationalistic fire and fairy-tale storytelling, and closes with the most famous melody Ravel ever wrote.",
+      "songs": [
+        {
+          "title": "Also sprach Zarathustra - Opening",
+          "artist": "Richard Strauss",
+          "album": "Strauss: Also sprach Zarathustra",
+          "year": 1896,
+          "note": "Sunrise as cosmic event. Kubrick borrowed it; the universe kept it.",
+          "videoId": "IFPwm0e_K98"
+        },
+        {
+          "title": "The Planets - Mars, the Bringer of War",
+          "artist": "Gustav Holst",
+          "album": "Holst: The Planets",
+          "year": 1916,
+          "note": "Relentless 5/4 rhythm, brutal brass. Every sci-fi and film score owes this a debt.",
+          "videoId": "Jmk5frp6-3Q"
+        },
+        {
+          "title": "1812 Overture",
+          "artist": "Pyotr Ilyich Tchaikovsky",
+          "album": "Tchaikovsky: 1812 Overture",
+          "year": 1882,
+          "note": "Real cannons. Real church bells. Tchaikovsky hated it. Everyone else loves it.",
+          "videoId": "VbxgYlcNxE8"
+        },
+        {
+          "title": "Ride of the Valkyries",
+          "artist": "Richard Wagner",
+          "album": "Wagner: Die Walküre",
+          "year": 1870,
+          "note": "Eight warrior goddesses on flying horses. The ultimate orchestral adrenaline rush.",
+          "videoId": "GGU1P6lBW6Q"
+        },
+        {
+          "title": "Night on Bald Mountain",
+          "artist": "Modest Mussorgsky",
+          "album": "Mussorgsky: Night on Bald Mountain",
+          "year": 1867,
+          "note": "A witches' sabbath in sound. Disney's Fantasia made it unforgettable.",
+          "videoId": "iCEDfZgDPS8"
+        },
+        {
+          "title": "Finlandia",
+          "artist": "Jean Sibelius",
+          "album": "Sibelius: Finlandia",
+          "year": 1900,
+          "note": "Finland's unofficial anthem. So powerful the Russian Empire banned performances.",
+          "videoId": "F5zg_af9b8c"
+        },
+        {
+          "title": "In the Hall of the Mountain King",
+          "artist": "Edvard Grieg",
+          "album": "Grieg: Peer Gynt Suite",
+          "year": 1875,
+          "note": "Starts as a whisper, ends as a stampede. The original slow build.",
+          "videoId": "kLp_Hh6DKWc"
+        },
+        {
+          "title": "The Sorcerer's Apprentice",
+          "artist": "Paul Dukas",
+          "album": "Dukas: The Sorcerer's Apprentice",
+          "year": 1897,
+          "note": "Mickey Mouse and enchanted brooms. The orchestra tells the story better than any words.",
+          "videoId": "U4rp3aSCpnY"
+        },
+        {
+          "title": "Boléro",
+          "artist": "Maurice Ravel",
+          "album": "Ravel: Boléro",
+          "year": 1928,
+          "note": "One melody, one rhythm, fifteen minutes of slowly building obsession. Ravel called it 'orchestral tissue without music.'",
+          "videoId": "r30D3SW4OVw"
+        },
+        {
+          "title": "Danse macabre",
+          "artist": "Camille Saint-Saëns",
+          "album": "Saint-Saëns: Danse macabre",
+          "year": 1874,
+          "note": "Death tunes his violin and the skeletons dance. The xylophone is their bones rattling.",
+          "videoId": "YyknBTm_YyM"
+        }
+      ]
+    }
+  ]
+}

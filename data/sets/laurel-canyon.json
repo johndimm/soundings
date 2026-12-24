@@ -1,0 +1,267 @@
+{
+  "category": "Laurel Canyon",
+  "slug": "laurel-canyon",
+  "sets": [
+    {
+      "title": "Canyon Essentials",
+      "description": "The songs that defined the Laurel Canyon sound — harmony-rich folk rock from the hills above LA.",
+      "flow": "Opens with the song that started it all, moves through the greatest harmonies ever recorded, and settles into golden-hour warmth.",
+      "songs": [
+        {
+          "title": "A Horse with No Name",
+          "artist": "America",
+          "album": "America",
+          "year": 1972,
+          "note": "Dewey Bunnell wrote it in the English countryside, dreaming of the American desert. The hypnotic two-chord groove became their signature.",
+          "videoId": "zSAJ0l4OBHM"
+        },
+        {
+          "title": "Suite: Judy Blue Eyes",
+          "artist": "Crosby, Stills & Nash",
+          "album": "Crosby, Stills & Nash",
+          "year": 1969,
+          "note": "Stephen Stills wrote this sprawling suite for Judy Collins. The harmonies at the end — doo doo doo doo doo — are the sound of Laurel Canyon itself.",
+          "videoId": "cMJug2iz_Gw"
+        },
+        {
+          "title": "Our House",
+          "artist": "Crosby, Stills, Nash & Young",
+          "album": "Déjà Vu",
+          "year": 1970,
+          "note": "Graham Nash wrote it about domestic life with Joni Mitchell on Lookout Mountain Avenue. Pure canyon warmth.",
+          "videoId": "iqc7CEE0ekE"
+        },
+        {
+          "title": "Teach Your Children",
+          "artist": "Crosby, Stills, Nash & Young",
+          "album": "Déjà Vu",
+          "year": 1970,
+          "note": "Nash's gentle anthem with Jerry Garcia on pedal steel. The generational message still resonates.",
+          "videoId": "EkaKwXddT_I"
+        },
+        {
+          "title": "Helplessly Hoping",
+          "artist": "Crosby, Stills & Nash",
+          "album": "Crosby, Stills & Nash",
+          "year": 1969,
+          "note": "Three voices weaving around each other in perfect alliterative poetry. The trio at their most intimate.",
+          "videoId": "doIEwMSuFCw"
+        },
+        {
+          "title": "Ventura Highway",
+          "artist": "America",
+          "album": "Homecoming",
+          "year": 1972,
+          "note": "Sun-drenched California dreaming with that unmistakable guitar figure. Bunnell capturing the freedom of the open road.",
+          "videoId": "tnV7dRMbMm4"
+        },
+        {
+          "title": "Carry On",
+          "artist": "Crosby, Stills, Nash & Young",
+          "album": "Déjà Vu",
+          "year": 1970,
+          "note": "Stills spliced two fragments into one epic. The quiet 'carry on' gives way to 'Questions' — acoustic beauty into electric fire.",
+          "videoId": "nP0VBB7BO64"
+        },
+        {
+          "title": "Sister Golden Hair",
+          "artist": "America",
+          "album": "Hearts",
+          "year": 1975,
+          "note": "Gerry Beckley's jangly pop perfection. The opening guitar riff is instantly recognizable.",
+          "videoId": "XIycEe59Auc"
+        },
+        {
+          "title": "Wooden Ships",
+          "artist": "Crosby, Stills & Nash",
+          "album": "Crosby, Stills & Nash",
+          "year": 1969,
+          "note": "Co-written with Jefferson Airplane's Paul Kantner. A post-apocalyptic folk-rock voyage.",
+          "videoId": "5bFMnPKbVFo"
+        },
+        {
+          "title": "Tin Man",
+          "artist": "America",
+          "album": "Holiday",
+          "year": 1974,
+          "note": "Oz without a heart. Bunnell's dreamy metaphor floats on one of their warmest arrangements.",
+          "videoId": "FXvJMxQq3Qs"
+        }
+      ]
+    },
+    {
+      "title": "Canyon Neighbors",
+      "description": "The other voices in the canyon — the singer-songwriters and bands who shared those winding roads.",
+      "flow": "From Joni's blue to Jackson Browne's golden, through the Eagles' country rock and James Taylor's quiet fire.",
+      "songs": [
+        {
+          "title": "A Case of You",
+          "artist": "Joni Mitchell",
+          "album": "Blue",
+          "year": 1971,
+          "note": "Joni at her most confessional, accompanying herself on dulcimer. 'I could drink a case of you and still be on my feet.'",
+          "videoId": "0YuaZcylk_o"
+        },
+        {
+          "title": "Doctor My Eyes",
+          "artist": "Jackson Browne",
+          "album": "Jackson Browne",
+          "year": 1972,
+          "note": "Browne's debut single, with a young David Lindley on fiddle. Canyon pop at its catchiest.",
+          "videoId": "wWMdkC-gMuQ"
+        },
+        {
+          "title": "Take It Easy",
+          "artist": "Eagles",
+          "album": "Eagles",
+          "year": 1972,
+          "note": "Co-written by Jackson Browne and Glenn Frey. Standing on a corner in Winslow, Arizona — the canyon goes country.",
+          "videoId": "4v7MEB3iJIE"
+        },
+        {
+          "title": "Fire and Rain",
+          "artist": "James Taylor",
+          "album": "Sweet Baby James",
+          "year": 1970,
+          "note": "Taylor's breakthrough — loss, addiction, and hope distilled into three devastating verses.",
+          "videoId": "EbFKJsOqEBs"
+        },
+        {
+          "title": "California",
+          "artist": "Joni Mitchell",
+          "album": "Blue",
+          "year": 1971,
+          "note": "Written in a cave on Crete, homesick for Laurel Canyon. 'Oh will you take me as I am?'",
+          "videoId": "Lm39YkGrHp8"
+        },
+        {
+          "title": "Peaceful Easy Feeling",
+          "artist": "Eagles",
+          "album": "Eagles",
+          "year": 1972,
+          "note": "Jack Tempchin wrote it sleeping on a friend's floor. The Eagles turned it into country-rock perfection.",
+          "videoId": "NjofshOBV5s"
+        },
+        {
+          "title": "These Days",
+          "artist": "Jackson Browne",
+          "album": "For Everyman",
+          "year": 1973,
+          "note": "Written when Browne was sixteen. Nico recorded it first, but his own version carries decades of lived meaning.",
+          "videoId": "Xvp2Z0Cgqx8"
+        },
+        {
+          "title": "You've Got a Friend",
+          "artist": "James Taylor",
+          "album": "Mud Slide Slim and the Blue Horizon",
+          "year": 1971,
+          "note": "Carole King wrote it, but Taylor's version is the definitive one. Canyon community in a song.",
+          "videoId": "xEkIou3WFnM"
+        },
+        {
+          "title": "Carey",
+          "artist": "Joni Mitchell",
+          "album": "Blue",
+          "year": 1971,
+          "note": "Joni's freewheeling ode to a red-headed cook she met in Crete. Joyous and wild.",
+          "videoId": "jZCmMaIi6Gc"
+        },
+        {
+          "title": "Desperado",
+          "artist": "Eagles",
+          "album": "Desperado",
+          "year": 1973,
+          "note": "Henley and Frey's outlaw ballad. The piano arrangement is pure Americana heartbreak.",
+          "videoId": "iDNtqy0zjJA"
+        }
+      ]
+    },
+    {
+      "title": "Deep Canyon",
+      "description": "The deeper cuts and album tracks — for when you've heard the hits and want to keep going.",
+      "flow": "Longer, more exploratory tracks that reward patience. The canyon at midnight.",
+      "songs": [
+        {
+          "title": "Déjà Vu",
+          "artist": "Crosby, Stills, Nash & Young",
+          "album": "Déjà Vu",
+          "year": 1970,
+          "note": "Crosby's mystical meditation on reincarnation. That doubled vocal is otherworldly.",
+          "videoId": "dojsyoFSv_o"
+        },
+        {
+          "title": "Almost Cut My Hair",
+          "artist": "Crosby, Stills, Nash & Young",
+          "album": "Déjà Vu",
+          "year": 1970,
+          "note": "Crosby's freak-flag anthem. Raw, ragged, and completely unhinged in the best way.",
+          "videoId": "4Lk2AMxhjgQ"
+        },
+        {
+          "title": "Sandman",
+          "artist": "America",
+          "album": "Hat Trick",
+          "year": 1973,
+          "note": "Darker and more complex than their hits. George Martin's production adds orchestral depth.",
+          "videoId": "V0O0nzkEVfY"
+        },
+        {
+          "title": "Late for the Sky",
+          "artist": "Jackson Browne",
+          "album": "Late for the Sky",
+          "year": 1974,
+          "note": "Browne's masterpiece — the title track is a seven-minute meditation on endings and what comes after.",
+          "videoId": "R55RIOqR2ps"
+        },
+        {
+          "title": "River",
+          "artist": "Joni Mitchell",
+          "album": "Blue",
+          "year": 1971,
+          "note": "Built on a fragment of Jingle Bells, Joni turns Christmas into the loneliest season.",
+          "videoId": "nAK9Pj5-MWk"
+        },
+        {
+          "title": "Ohio",
+          "artist": "Crosby, Stills, Nash & Young",
+          "album": "Single",
+          "year": 1970,
+          "note": "Neil Young wrote it the day he saw the Kent State photos. Recorded and released within weeks — rage in real time.",
+          "videoId": "TRE9vMBBe10"
+        },
+        {
+          "title": "Daisy Jane",
+          "artist": "America",
+          "album": "Hearts",
+          "year": 1975,
+          "note": "Beckley's lush ballad with George Martin's strings. Underrated and gorgeous.",
+          "videoId": "fXxlDOkCfxs"
+        },
+        {
+          "title": "Guinnevere",
+          "artist": "Crosby, Stills & Nash",
+          "album": "Crosby, Stills & Nash",
+          "year": 1969,
+          "note": "Crosby's jazz-folk portrait in waltz time. Three harmonizing voices painting an impressionist canvas.",
+          "videoId": "v6d9PJleMxo"
+        },
+        {
+          "title": "Fountain of Sorrow",
+          "artist": "Jackson Browne",
+          "album": "Late for the Sky",
+          "year": 1974,
+          "note": "Finding an old photograph and unraveling a whole relationship. Browne's most emotionally precise writing.",
+          "videoId": "8FBiRBBzKEY"
+        },
+        {
+          "title": "Southern Cross",
+          "artist": "Crosby, Stills & Nash",
+          "album": "Daylight Again",
+          "year": 1982,
+          "note": "Stills reworked a song by the Curtis Brothers into a sailing epic. The harmonies soar like trade winds.",
+          "videoId": "Bw9gLjEGJrw"
+        }
+      ]
+    }
+  ]
+}

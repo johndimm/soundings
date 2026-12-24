@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 const NAV_LINKS = [
   { href: '/player', label: 'Player' },
+  { href: '/browse', label: 'Browse' },
   { href: '/channels', label: 'Channels' },
   { href: '/ratings', label: 'History' },
   { href: '/settings', label: 'Settings' },

@@ -1197,10 +1197,7 @@ export default function PlayerClient({
   /** When true, Spotify/YouTube may advance when the track reaches the end. Default off — user clicks Next. */
   const [autoNextAtEnd, setAutoNextAtEnd] = useState(false)
   const autoNextAtEndRef = useRef(false)
-  const [displayMode, setDisplayMode] = useState<'tracks' | 'covers'>(() => {
-    if (typeof window === 'undefined') return 'tracks'
-    try { return localStorage.getItem('earprint-display-mode') === 'covers' ? 'covers' : 'tracks' } catch { return 'tracks' }
-  })
+  const [displayMode] = useState<'tracks' | 'covers'>('tracks')
   const displayModeRef = useRef(displayMode)
   displayModeRef.current = displayMode
 
@@ -3074,6 +3071,37 @@ export default function PlayerClient({
 
     finalizeChannelHydration(chs, activeId, false)
     setMounted(true)
+
+    // Migrate factory channel names: if a builtin-* channel was renamed in the
+    // factory defaults, update the user's localStorage copy so set-list lookups
+    // (which match by name) keep working without a manual clear.
+    void (async () => {
+      try {
+        const factorySrc = youtubeOnly ? 'youtube' : readSettingsSource()
+        const r = await fetch(`/api/factory-defaults?source=${factorySrc}`, { credentials: 'same-origin', cache: 'no-store' })
+        const data = r.ok ? await r.json() : null
+        if (!data?.ok || !Array.isArray(data.channels)) return
+        const factoryById = new Map<string, string>()
+        for (const fc of data.channels as Channel[]) {
+          if (fc.id.startsWith('builtin-')) factoryById.set(fc.id, fc.name)
+        }
+        const current = channelsRef.current
+        let changed = false
+        const patched = current.map(ch => {
+          const factoryName = factoryById.get(ch.id)
+          if (factoryName && ch.name !== factoryName) {
+            changed = true
+            return { ...ch, name: factoryName }
+          }
+          return ch
+        })
+        if (changed) {
+          const sorted = saveChannels(patched)
+          setChannels(sorted)
+          channelsRef.current = sorted
+        }
+      } catch {}
+    })()
   }, [dedupeHistory, isGuideDemo, youtubeOnly])
 
   // Persistent shell: returning from Channels / Settings must re-read localStorage (initial load only runs once).
@@ -3110,9 +3138,38 @@ export default function PlayerClient({
     activeChannelIdRef.current = activeId
     if (skipChannelReloadOnPlayerEnterRef.current) {
       skipChannelReloadOnPlayerEnterRef.current = false
-      return
+    } else {
+      loadChannelIntoState(active)
     }
-    loadChannelIntoState(active)
+
+    // Browse-play handoff: a song was selected on the Browse page.
+    try {
+      const raw = sessionStorage.getItem('earprint-browse-play')
+      if (raw) {
+        sessionStorage.removeItem('earprint-browse-play')
+        const song = JSON.parse(raw) as { videoId?: string; title?: string; artist?: string; album?: string; note?: string }
+        if (song.videoId) {
+          const card: CardState = {
+            track: {
+              id: song.videoId,
+              videoId: song.videoId,
+              source: 'youtube' as const,
+              name: song.title ?? '',
+              artist: song.artist ?? '',
+              album: song.album ?? '',
+              albumArt: `https://img.youtube.com/vi/${song.videoId}/hqdefault.jpg`,
+              durationMs: 0,
+            },
+            reason: song.note ?? '',
+          }
+          setCurrentCard(card)
+          currentCardRef.current = card
+          setSongConfirmed(false)
+          setPlayGeneration(g => g + 1)
+          lastPlayedUriRef.current = null
+        }
+      }
+    } catch {}
   }, [pathname, historyReady, isGuideDemo, loadChannelIntoState])
 
   // ── Persist active channel data on change (same snapshot as channel switch — includes DJ settings) ──
@@ -3643,15 +3700,15 @@ export default function PlayerClient({
       })
       return
     }
-    // YouTube tracks are controlled by the iframe; route directly to the YouTube handle.
     if (ytTrack) {
       const yt = youtubePlayerRef.current
       if (!yt) {
         console.warn('[play] togglePlayback: youtubePlayerRef not ready')
         return
       }
-      if (isPausedRef.current) yt.play()
-      else yt.pause()
+      const state = yt.getPlayerState()
+      if (state === 1 || state === 3) { yt.pause(); isPausedRef.current = true }
+      else { yt.play(); isPausedRef.current = false }
       return
     }
     if (playbackState?.paused) playerRef.current?.resume()
@@ -5907,7 +5964,7 @@ export default function PlayerClient({
     return (
       <div
         data-guide="track-info"
-        className={`${wrapperClass} transition-opacity duration-300 ${songConfirmed ? 'opacity-100' : 'opacity-0'}`}
+        className={`${wrapperClass} ${layout === 'overlay' ? `transition-opacity duration-300 ${songConfirmed ? 'opacity-100' : 'opacity-0'}` : ''}`}
         onClick={e => e.stopPropagation()}
       >
         {layout === 'overlay' && (
@@ -6148,6 +6205,7 @@ export default function PlayerClient({
                 onSelectChannel={(id, addToShuffle) => {
                   exitCareerMode()
                   if (addToShuffle) {
+                    setListRef.current?.suppressNextAutoPlay()
                     setShuffleChannelIds(prev => {
                       const next = new Set(prev)
                       if (next.has(id)) next.delete(id)
@@ -6276,8 +6334,8 @@ export default function PlayerClient({
           className={`relative rounded-2xl overflow-hidden w-full bg-zinc-900 ${
             isYoutubeCard ? 'aspect-video' : 'aspect-[4/3]'
           }`}
-          style={{ cursor: currentCard && ((currentCard.track.source as string) !== 'youtube' || displayMode === 'covers') ? 'pointer' : 'default' }}
-          onClick={currentCard && ((currentCard.track.source as string) !== 'youtube' || displayMode === 'covers') ? togglePlayback : undefined}
+          style={{ cursor: currentCard ? 'pointer' : 'default' }}
+          onClick={currentCard ? togglePlayback : undefined}
         >
           {/* YouTube player — only mounted in tracks mode; covers mode shows album art only */}
           {currentCard && (currentCard.track.source as string) === 'youtube' && displayMode === 'tracks' && (
@@ -6535,45 +6593,10 @@ export default function PlayerClient({
 
         {currentCard && isYoutubeCard && renderAlbumTrackMeta('stacked')}
 
-        {/* Stars + Prev/Next below the panel */}
+        {/* Prev/Next below the panel */}
         {currentCard && (
           <div className="flex flex-col gap-2 px-1 w-full max-w-[800px]">
-            <div className="flex justify-center">
-            <StarRating
-              value={currentStars}
-              onChange={v => { setCurrentStars(v); currentStarsRef.current = v }}
-              size="lg"
-              progress={(() => {
-                const dur = (currentCard.track.source as string) === 'youtube' ? youtubeDuration : duration
-                return dur > 0 ? Math.min(1, sliderPosition / dur) : 0
-              })()}
-            />
-            </div>
             <div className="flex items-stretch gap-2">
-            {/* Covers / Tracks toggle */}
-            <div className="flex rounded-2xl overflow-hidden border border-zinc-700 shrink-0">
-              {(['covers', 'tracks'] as const).map(mode => (
-                <button
-                  key={mode}
-                  type="button"
-                  onClick={() => {
-                    setDisplayMode(mode)
-                    try { localStorage.setItem('earprint-display-mode', mode) } catch {}
-                    if (mode === 'tracks' && currentCardRef.current) {
-                      lastPlayedUriRef.current = null
-                      setPlayGeneration(g => g + 1)
-                    }
-                  }}
-                  className={`px-3 py-2 text-xs font-semibold capitalize transition-colors ${
-                    displayMode === mode
-                      ? 'bg-zinc-200 text-zinc-900'
-                      : 'bg-transparent text-zinc-500 hover:text-zinc-200'
-                  }`}
-                >
-                  {mode}
-                </button>
-              ))}
-            </div>
             <button
               type="button"
               onClick={() => void goToPreviousCard()}
@@ -6657,6 +6680,7 @@ export default function PlayerClient({
           <SessionPanel
             queue={queue}
             loadingNext={loadingQueue}
+            hideQueue={Boolean(setListRef.current?.hasSet())}
             profile={profile}
             onProfileChange={v => {
               setProfile(v)
@@ -6737,24 +6761,7 @@ export default function PlayerClient({
           />
         </div>
 
-        <div className="flex items-center gap-3 w-full px-4 py-2">
-          {activeChannelId !== ALL_CHANNEL_ID && (
-            <Link
-              href="/channels"
-              className="flex-1 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-sm font-medium transition-colors text-center"
-            >
-              Edit channel
-            </Link>
-          )}
-          <Link
-            href={`/ratings?channel=${activeChannelId}`}
-            className="flex-1 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-sm font-medium transition-colors text-center"
-          >
-            Channel History
-          </Link>
-        </div>
-
-        {/* Set song list — browse and play on demand */}
+        {/* Set song list — hidden, used for autoplay logic */}
         <SetList
           ref={setListRef}
           channelNames={[
@@ -6779,6 +6786,7 @@ export default function PlayerClient({
             setPlayGeneration(g => g + 1)
             lastPlayedUriRef.current = null
           }}
+          hidden
         />
 
         {/* Constellations graph — below queue/up next */}
