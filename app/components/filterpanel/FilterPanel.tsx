@@ -1,0 +1,144 @@
+'use client'
+
+import React, { useState, useEffect, createRef, useRef, useMemo } from 'react'
+import FeatureFilter, { type FeatureFilterHandle } from './FeatureFilter'
+import SearchFilter from './SearchFilter'
+import GlobalStyles from './GlobalStyles'
+
+interface FilterField {
+  title: string
+  field: string
+  order?: string
+  isList?: boolean
+}
+
+interface FilterPanelProps {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  originalArray: any[]
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  callback: (filtered: any[]) => void
+  query: string
+  filterFields: FilterField[]
+  searchFields: string[]
+  debug?: boolean
+}
+
+const FilterPanel = ({ originalArray, callback, query, filterFields, searchFields, debug }: FilterPanelProps) => {
+  const numFilters = filterFields.length + 1
+  const allIn = useMemo(() => originalArray.map(() => true), [originalArray])
+
+  const refs = useMemo(
+    () => Array(filterFields.length).fill(null).map(() => createRef<FeatureFilterHandle>()),
+    [filterFields.length],
+  )
+
+  const outputMasksRef = useRef<boolean[][]>([])
+  if (outputMasksRef.current.length !== numFilters) {
+    const masks: boolean[][] = []
+    for (let i = 0; i < numFilters; i++) masks.push(allIn)
+    outputMasksRef.current = masks
+  }
+
+  const [inputMasks, setInputMasks] = useState<boolean[][]>(() => {
+    const masks: boolean[][] = []
+    for (let i = 0; i < numFilters; i++) masks.push(allIn)
+    return masks
+  })
+
+  useEffect(() => {
+    const masks: boolean[][] = []
+    for (let i = 0; i < numFilters; i++) masks.push(allIn)
+    outputMasksRef.current = masks
+    setInputMasks(masks)
+  }, [originalArray, numFilters, allIn])
+
+  const aggregateMasks = (sourceIdx: number, outputMask: boolean[]) => {
+    const om = outputMasksRef.current
+    if (!om.length || om.length !== numFilters) return
+
+    om[sourceIdx] = outputMask
+
+    const newInputMasks = om.map((_mask, filterIdx) => {
+      return originalArray.map((_val, idx) => {
+        for (let i = 0; i < om.length; i++) {
+          if (i !== filterIdx && !om[i][idx]) return false
+        }
+        return true
+      })
+    })
+    setInputMasks(newInputMasks)
+
+    const filteredData = originalArray.filter((_val, idx) => {
+      for (let i = 0; i < om.length; i++) {
+        if (!om[i][idx]) return false
+      }
+      return true
+    })
+    callback(filteredData)
+  }
+
+  const clearInterface = (e: React.MouseEvent) => {
+    e.preventDefault()
+    const masks: boolean[][] = []
+    for (let i = 0; i < numFilters; i++) masks.push(allIn)
+    outputMasksRef.current = masks
+    setInputMasks(masks)
+    refs.forEach((ref) => ref.current?.clear())
+  }
+
+  const filters = filterFields.map((val, idx) => {
+    const sortOrder = val.order ?? 'frequency'
+
+    const debugMasks =
+      idx < inputMasks.length && debug ? (
+        <div className="fp_debug">
+          in: {JSON.stringify(inputMasks[idx]).replace(/true/g, '1').replace(/false/g, '0')}
+          <br />
+          out: {JSON.stringify(outputMasksRef.current[idx]).replace(/true/g, '1').replace(/false/g, '0')}
+        </div>
+      ) : null
+
+    return (
+      <div key={idx}>
+        <FeatureFilter
+          title={val.title}
+          ref={refs[idx]}
+          originalArray={originalArray}
+          field={val.field}
+          order={sortOrder}
+          callback={(data) => aggregateMasks(idx, data)}
+          inputMasks={inputMasks[idx]}
+          isList={val.isList}
+        />
+        {debugMasks}
+      </div>
+    )
+  })
+
+  const searchIdx = filterFields.length
+
+  return (
+    <div className="fp_filter_panel">
+      <GlobalStyles />
+      <div className="fp_buttons">
+        <div className="fp_home_button" onClick={() => (window.location.href = '/')}>
+          home
+        </div>
+        <div className="fp_clear_button" onClick={clearInterface}>
+          clear
+        </div>
+      </div>
+
+      <SearchFilter
+        title="Search"
+        originalArray={originalArray}
+        callback={(data) => aggregateMasks(searchIdx, data)}
+        query={query}
+        searchFields={searchFields}
+      />
+      {filters}
+    </div>
+  )
+}
+
+export default FilterPanel

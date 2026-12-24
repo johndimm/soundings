@@ -1,10 +1,8 @@
 'use client'
 
-import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import AppHeader from '@/app/components/AppHeader'
-
-const FilterPanel = dynamic(() => import('filterpanel'), { ssr: false })
+import FilterPanel from '@/app/components/filterpanel/FilterPanel'
 
 type FlatSong = {
   title: string
