@@ -94,6 +94,10 @@ async function searchYouTube(query) {
   const res = await fetch(`${YOUTUBE_API_BASE}/search?${params}`)
 
   if (!res.ok) {
+    if (res.status === 429) {
+      quotaError = true
+      return { videoId: null, reason: 'http_429' }
+    }
     if (res.status === 403) {
       const body = await res.json().catch(() => null)
       const reason = body?.error?.errors?.[0]?.reason
@@ -203,6 +207,9 @@ for (const file of files) {
           const rate = ((found / searched) * 100).toFixed(1)
           console.log(`  ... ${searched} searched, ${found} found (${rate}%), ${notFound} not found`)
         }
+      } else if (result.reason !== 'no_embeddable_result') {
+        // The search itself failed, which says nothing about the song. Leave it for the next run.
+        console.log(`  ? ${query.slice(0, 70)} — ${result.reason}`)
       } else {
         song._removeFailed = true
         fileModified = true
