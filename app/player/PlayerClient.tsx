@@ -791,6 +791,91 @@ function trySpotifyRedirect(
   window.location.href = '/api/auth/login'
 }
 
+const ChannelButton = memo(function ChannelButton({
+  ch, isActive, deletable, editingChannelId, editingChannelName,
+  onEditingChannelNameChange, onRenameChannel, onFinishRename, onCancelRename,
+  onSelectChannel, shuffleChannelIds, onStartRename, onDeleteChannel, activeTabRef,
+}: {
+  ch: Channel; isActive: boolean; deletable: boolean
+  editingChannelId: string | null; editingChannelName: string
+  onEditingChannelNameChange: (name: string) => void
+  onRenameChannel: (id: string, name: string) => void
+  onFinishRename: () => void; onCancelRename: () => void
+  onSelectChannel: (id: string, addToShuffle?: boolean) => void
+  shuffleChannelIds: Set<string>
+  onStartRename: (id: string, name: string) => void
+  onDeleteChannel: (id: string) => void
+  activeTabRef: RefObject<HTMLDivElement | null>
+}) {
+  return (
+    <div
+      ref={isActive ? activeTabRef : undefined}
+      className="group relative shrink-0 lg:w-full lg:min-w-0"
+    >
+      {editingChannelId === ch.id ? (
+        <input
+          className="w-full max-w-[240px] rounded-full border border-zinc-600 bg-zinc-900 px-3.5 py-1.5 text-sm text-white outline-none focus:ring-2 focus:ring-indigo-500/50 lg:max-w-none lg:rounded-xl lg:py-2"
+          value={editingChannelName}
+          onChange={e => onEditingChannelNameChange(e.target.value)}
+          onBlur={() => {
+            onRenameChannel(ch.id, editingChannelName)
+            onFinishRename()
+          }}
+          onKeyDown={e => {
+            if (e.key === 'Enter') { onRenameChannel(ch.id, editingChannelName); onFinishRename() }
+            if (e.key === 'Escape') onCancelRename()
+          }}
+          autoFocus
+        />
+      ) : (
+        <div className="flex items-center gap-1 lg:w-full">
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); onSelectChannel(ch.id, true) }}
+            aria-label={`${shuffleChannelIds.has(ch.id) ? 'Remove' : 'Add'} ${ch.name} ${shuffleChannelIds.has(ch.id) ? 'from' : 'to'} mix`}
+            className={`flex-none flex items-center justify-center w-4 h-4 sm:w-5 sm:h-5 rounded border transition-colors ${
+              shuffleChannelIds.has(ch.id) || isActive
+                ? 'border-indigo-400 bg-indigo-600 text-white'
+                : 'border-zinc-600 bg-zinc-800 text-transparent hover:border-zinc-400'
+            }`}
+          >
+            <span className="text-xs leading-none">✓</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => { if (isActive) onStartRename(ch.id, ch.name); else onSelectChannel(ch.id, false) }}
+            aria-pressed={isActive}
+            aria-current={isActive ? 'true' : undefined}
+            className={`min-w-0 flex-1 rounded-full py-1 pl-2 text-left text-xs font-semibold transition-colors sm:py-1.5 sm:pl-2.5 sm:text-sm lg:flex lg:items-center lg:rounded-xl lg:py-2 lg:pl-2.5 ${
+              deletable ? 'pr-7 sm:pr-9' : 'pr-2.5 sm:pr-3.5'
+            } ${
+              isActive || shuffleChannelIds.has(ch.id)
+                ? 'bg-indigo-600 text-white shadow-md'
+                : 'border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800'
+            }`}
+          >
+            <span className="block truncate">{ch.name}</span>
+          </button>
+        </div>
+      )}
+      {deletable && (
+        <button
+          type="button"
+          onClick={e => { e.preventDefault(); e.stopPropagation(); onDeleteChannel(ch.id) }}
+          className={`absolute right-1 top-1/2 z-10 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-sm leading-none opacity-100 transition-opacity sm:pointer-events-none sm:opacity-0 sm:group-hover:pointer-events-auto sm:group-hover:opacity-100 lg:pointer-events-auto lg:opacity-100 ${
+            isActive
+              ? 'text-zinc-300 hover:bg-white/10 hover:text-red-300'
+              : 'text-zinc-500 hover:bg-red-900/30 hover:text-red-400'
+          }`}
+          aria-label={`Delete channel ${ch.name}`}
+        >
+          ×
+        </button>
+      )}
+    </div>
+  )
+})
+
 const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
   channels,
   activeChannelId,
@@ -832,130 +917,153 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
   onLoadStartupChannels: () => void
   starterChannelsTitle: string
 }) {
+  const [channelGroups, setChannelGroups] = useState<Record<string, string[]>>({})
+  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set())
+
+  useEffect(() => {
+    fetch('/api/channel-groups').then(r => r.json()).then(setChannelGroups).catch(() => {})
+  }, [])
+
+  // Auto-expand the group containing the active channel
+  useEffect(() => {
+    if (!Object.keys(channelGroups).length) return
+    const activeCh = channels.find(c => c.id === activeChannelId)
+    if (!activeCh) return
+    for (const [group, names] of Object.entries(channelGroups)) {
+      if (names.includes(activeCh.name)) {
+        setExpandedGroups(prev => {
+          if (prev.has(group)) return prev
+          const next = new Set(prev)
+          next.add(group)
+          return next
+        })
+        break
+      }
+    }
+  }, [activeChannelId, channelGroups, channels])
+
+  const toggleGroup = (group: string) => {
+    setExpandedGroups(prev => {
+      const next = new Set(prev)
+      if (next.has(group)) next.delete(group)
+      else next.add(group)
+      return next
+    })
+  }
+
+  const channelButtonProps = {
+    editingChannelId, editingChannelName, onEditingChannelNameChange,
+    onRenameChannel, onFinishRename, onCancelRename, onSelectChannel,
+    shuffleChannelIds, onStartRename, onDeleteChannel, activeTabRef,
+    deletable: channels.length > 1,
+  }
+
+  // Build grouped mobile view
+  const nameToGroup: Record<string, string> = {}
+  for (const [group, names] of Object.entries(channelGroups)) {
+    for (const name of names) nameToGroup[name] = group
+  }
+
+  const grouped: Record<string, Channel[]> = {}
+  const ungrouped: Channel[] = []
+  for (const ch of channels) {
+    const g = nameToGroup[ch.name]
+    if (g) {
+      if (!grouped[g]) grouped[g] = []
+      grouped[g].push(ch)
+    } else {
+      ungrouped.push(ch)
+    }
+  }
+
+  const groupOrder = Object.keys(channelGroups)
+  const hasGroups = groupOrder.length > 0
+
   return (
-    <div
-      data-guide="channels"
-      className="flex flex-wrap items-center gap-1.5 overflow-y-auto max-h-[30vh] pb-1 [scrollbar-width:thin] sm:flex-nowrap sm:flex-row sm:overflow-x-auto sm:overflow-y-visible sm:max-h-none sm:overscroll-x-contain sm:gap-2 sm:[-webkit-overflow-scrolling:touch] sm:[scrollbar-color:rgba(63,63,70,0.65)_transparent] lg:flex-col lg:flex-wrap-reverse lg:items-stretch lg:overflow-y-auto lg:overflow-x-visible lg:pb-0 lg:[scrollbar-width:auto] lg:max-h-[min(72vh,560px)]"
-      role="toolbar"
-      aria-label="Channels"
-    >
-      {showLoadStarterChannelsPill && (
-        <button
-          type="button"
-          onClick={onLoadStartupChannels}
-          disabled={loadingStartupChannels}
-          title={starterChannelsTitle}
-          className="shrink-0 rounded-full border border-indigo-400/70 bg-indigo-950/60 px-4 py-2 text-sm font-semibold text-indigo-100 shadow-sm transition-colors hover:border-indigo-300 hover:bg-indigo-900/70 disabled:cursor-wait disabled:opacity-60 lg:w-full lg:rounded-xl lg:py-2.5 lg:text-left"
-        >
-          {loadingStartupChannels ? 'Loading…' : 'Load starter channels'}
-        </button>
-      )}
-      {channels.map(ch => {
-        const isActive = ch.id === activeChannelId
-        const deletable = channels.length > 1
-        return (
-          <div
-            key={ch.id}
-            ref={isActive ? activeTabRef : undefined}
-            className="group relative shrink-0 lg:w-full lg:min-w-0"
-          >
-            {editingChannelId === ch.id ? (
-              <input
-                className="w-full max-w-[240px] rounded-full border border-zinc-600 bg-zinc-900 px-3.5 py-1.5 text-sm text-white outline-none focus:ring-2 focus:ring-indigo-500/50 lg:max-w-none lg:rounded-xl lg:py-2"
-                value={editingChannelName}
-                onChange={e => onEditingChannelNameChange(e.target.value)}
-                onBlur={() => {
-                  onRenameChannel(ch.id, editingChannelName)
-                  onFinishRename()
-                }}
-                onKeyDown={e => {
-                  if (e.key === 'Enter') {
-                    onRenameChannel(ch.id, editingChannelName)
-                    onFinishRename()
-                  }
-                  if (e.key === 'Escape') onCancelRename()
-                }}
-                autoFocus
-              />
-            ) : (
-              <div className="flex items-center gap-1 lg:w-full">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    onSelectChannel(ch.id, true)
-                  }}
-                  aria-label={`${shuffleChannelIds.has(ch.id) ? 'Remove' : 'Add'} ${ch.name} ${shuffleChannelIds.has(ch.id) ? 'from' : 'to'} mix`}
-                  className={`flex-none flex items-center justify-center w-4 h-4 sm:w-5 sm:h-5 rounded border transition-colors ${
-                    shuffleChannelIds.has(ch.id) || isActive
-                      ? 'border-indigo-400 bg-indigo-600 text-white'
-                      : 'border-zinc-600 bg-zinc-800 text-transparent hover:border-zinc-400'
-                  }`}
-                >
-                  <span className="text-xs leading-none">✓</span>
+    <>
+      {/* Mobile: grouped view */}
+      {hasGroups && (
+        <div className="sm:hidden overflow-y-auto max-h-[35vh] pb-1 [scrollbar-width:thin]" role="toolbar" aria-label="Channels">
+          {showLoadStarterChannelsPill && (
+            <button type="button" onClick={onLoadStartupChannels} disabled={loadingStartupChannels}
+              className="w-full rounded-lg border border-indigo-400/70 bg-indigo-950/60 px-3 py-1.5 text-xs font-semibold text-indigo-100 mb-1">
+              {loadingStartupChannels ? 'Loading…' : 'Load starter channels'}
+            </button>
+          )}
+          {groupOrder.filter(g => grouped[g]?.length).map(group => {
+            const isExpanded = expandedGroups.has(group)
+            const groupChannels = grouped[group]
+            const hasActive = groupChannels.some(c => c.id === activeChannelId)
+            return (
+              <div key={group} className="mb-0.5">
+                <button type="button" onClick={() => toggleGroup(group)}
+                  className={`w-full flex items-center justify-between px-2 py-1 text-xs font-semibold rounded transition-colors ${
+                    hasActive ? 'text-indigo-300 bg-indigo-950/50' : 'text-zinc-400 hover:bg-zinc-800'
+                  }`}>
+                  <span>{group} ({groupChannels.length})</span>
+                  <span className="text-[10px]">{isExpanded ? '▲' : '▼'}</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (isActive) onStartRename(ch.id, ch.name)
-                    else onSelectChannel(ch.id, false)
-                  }}
-                  aria-pressed={isActive}
-                  aria-current={isActive ? 'true' : undefined}
-                  className={`min-w-0 flex-1 rounded-full py-1 pl-2 text-left text-xs font-semibold transition-colors sm:py-1.5 sm:pl-2.5 sm:text-sm lg:flex lg:items-center lg:rounded-xl lg:py-2 lg:pl-2.5 ${
-                    deletable ? 'pr-7 sm:pr-9' : 'pr-2.5 sm:pr-3.5'
-                  } ${
-                    isActive || shuffleChannelIds.has(ch.id)
-                      ? 'bg-indigo-600 text-white shadow-md'
-                      : 'border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800'
-                  }`}
-                >
-                  <span className="block truncate">
-                    {ch.name}
-                  </span>
-                </button>
+                {isExpanded && (
+                  <div className="flex flex-wrap gap-1 px-1 py-1">
+                    {groupChannels.map(ch => (
+                      <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} {...channelButtonProps} />
+                    ))}
+                  </div>
+                )}
               </div>
-            )}
-            {deletable && (
-              <button
-                type="button"
-                onClick={e => {
-                  e.preventDefault()
-                  e.stopPropagation()
-                  onDeleteChannel(ch.id)
-                }}
-                className={`absolute right-1 top-1/2 z-10 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-sm leading-none opacity-100 transition-opacity sm:pointer-events-none sm:opacity-0 sm:group-hover:pointer-events-auto sm:group-hover:opacity-100 lg:pointer-events-auto lg:opacity-100 ${
-                  isActive
-                    ? 'text-zinc-300 hover:bg-white/10 hover:text-red-300'
-                    : 'text-zinc-500 hover:bg-red-900/30 hover:text-red-400'
-                }`}
-                aria-label={`Delete channel ${ch.name}`}
-              >
-                ×
-              </button>
-            )}
-          </div>
-        )
-      })}
-      {customChannelCount > 0 && onDeleteAllCustomChannels && (
-        <button
-          type="button"
-          onClick={onDeleteAllCustomChannels}
-          className="shrink-0 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-400 transition-colors hover:border-red-800 hover:bg-red-950/40 hover:text-red-300 lg:w-full lg:rounded-xl lg:py-2 lg:text-left"
-          title={`Delete all ${customChannelCount} custom channels`}
-        >
-          Clear all ({customChannelCount})
-        </button>
+            )
+          })}
+          {ungrouped.length > 0 && (
+            <div className="flex flex-wrap gap-1 px-1 py-1">
+              {ungrouped.map(ch => (
+                <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} {...channelButtonProps} />
+              ))}
+            </div>
+          )}
+        </div>
       )}
-      <Link
-        href="/channels?new=1"
-        className="flex size-8 shrink-0 items-center justify-center rounded-full border border-dashed border-zinc-700 bg-zinc-900 text-lg font-light leading-none text-zinc-400 transition-colors hover:border-indigo-500 hover:bg-indigo-950 hover:text-indigo-400 lg:size-9 lg:shrink-0 lg:self-center"
-        title="Create a new channel"
-        aria-label="Create a new channel"
+
+      {/* Desktop/tablet: flat list */}
+      <div
+        data-guide="channels"
+        className={`${hasGroups ? 'hidden sm:flex' : 'flex'} flex-wrap items-center gap-1.5 overflow-y-auto max-h-[30vh] pb-1 [scrollbar-width:thin] sm:flex-nowrap sm:flex-row sm:overflow-x-auto sm:overflow-y-visible sm:max-h-none sm:overscroll-x-contain sm:gap-2 sm:[-webkit-overflow-scrolling:touch] sm:[scrollbar-color:rgba(63,63,70,0.65)_transparent] lg:flex-col lg:flex-wrap-reverse lg:items-stretch lg:overflow-y-auto lg:overflow-x-visible lg:pb-0 lg:[scrollbar-width:auto] lg:max-h-[min(72vh,560px)]`}
+        role="toolbar"
+        aria-label="Channels"
       >
-        +
-      </Link>
-    </div>
+        {showLoadStarterChannelsPill && (
+          <button
+            type="button"
+            onClick={onLoadStartupChannels}
+            disabled={loadingStartupChannels}
+            title={starterChannelsTitle}
+            className="shrink-0 rounded-full border border-indigo-400/70 bg-indigo-950/60 px-4 py-2 text-sm font-semibold text-indigo-100 shadow-sm transition-colors hover:border-indigo-300 hover:bg-indigo-900/70 disabled:cursor-wait disabled:opacity-60 lg:w-full lg:rounded-xl lg:py-2.5 lg:text-left"
+          >
+            {loadingStartupChannels ? 'Loading…' : 'Load starter channels'}
+          </button>
+        )}
+        {channels.map(ch => (
+          <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} {...channelButtonProps} />
+        ))}
+        {customChannelCount > 0 && onDeleteAllCustomChannels && (
+          <button
+            type="button"
+            onClick={onDeleteAllCustomChannels}
+            className="shrink-0 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-400 transition-colors hover:border-red-800 hover:bg-red-950/40 hover:text-red-300 lg:w-full lg:rounded-xl lg:py-2 lg:text-left"
+            title={`Delete all ${customChannelCount} custom channels`}
+          >
+            Clear all ({customChannelCount})
+          </button>
+        )}
+        <Link
+          href="/channels?new=1"
+          className="flex size-8 shrink-0 items-center justify-center rounded-full border border-dashed border-zinc-700 bg-zinc-900 text-lg font-light leading-none text-zinc-400 transition-colors hover:border-indigo-500 hover:bg-indigo-950 hover:text-indigo-400 lg:size-9 lg:shrink-0 lg:self-center"
+          title="Create a new channel"
+          aria-label="Create a new channel"
+        >
+          +
+        </Link>
+      </div>
+    </>
   )
 })
 
