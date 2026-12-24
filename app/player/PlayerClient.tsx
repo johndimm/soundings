@@ -3208,6 +3208,17 @@ export default function PlayerClient({
           setChannels(sorted)
           channelsRef.current = sorted
         }
+
+        // Auto-merge: add any factory channels missing from localStorage
+        const existing = new Set(channelsRef.current.map(c => c.id))
+        const missing = (data.channels as Channel[]).filter(fc => fc.id.startsWith('builtin-') && !existing.has(fc.id))
+        if (missing.length > 0) {
+          const tagged = missing.map(ch => ({ ...ch, userCreated: false }))
+          const merged = [...channelsRef.current, ...tagged]
+          const sorted = saveChannels(merged)
+          setChannels(sorted)
+          channelsRef.current = sorted
+        }
       } catch {}
     })()
   }, [dedupeHistory, isGuideDemo, youtubeOnly])
