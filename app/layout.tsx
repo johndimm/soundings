@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import "./globals.css";
 import PersistentPlayerHost from "./(earprint)/PersistentPlayerHost";
 import PinchTextSize from "./components/PinchTextSize";
+import SiteFooter from "./components/SiteFooter";
 import { isYoutubeResolveTestServerEnabled } from "@/app/lib/youtubeResolveTestEnv";
 import { YOUTUBE_MODE_COOKIE } from "@/app/api/auth/youtube/route";
 
@@ -68,9 +69,7 @@ export default async function RootLayout({
         >
           {children}
         </PersistentPlayerHost>
-        <footer className="w-full border-t border-zinc-800 py-4 text-center text-xs text-zinc-500">
-          <a href="https://johndimm.org" style={{ color: 'inherit', textDecoration: 'none' }}>© 2026 John Dimm</a>
-        </footer>
+        <SiteFooter />
       </body>
     </html>
   );
