@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useImperativeHandle, forwardRef, useRef, useState, useMemo } from 'react'
+import { useCallback, useEffect, useImperativeHandle, forwardRef, useState, useMemo } from 'react'
 
 type SetSong = {
   title: string
@@ -30,7 +30,14 @@ export type SetListHandle = {
   hasSet: () => boolean
   markHeardByVideoId: (videoId: string) => void
   markFailed: (videoId: string) => void
-  suppressNextAutoPlay: () => void
+}
+
+/** Every channel in the mix gets an equal turn, however many songs it has. */
+function pickFrom<T extends { channelSlug: string }>(songs: T[]): T | undefined {
+  const slugs = [...new Set(songs.map(s => s.channelSlug))]
+  const slug = slugs[Math.floor(Math.random() * slugs.length)]
+  const own = songs.filter(s => s.channelSlug === slug)
+  return own[Math.floor(Math.random() * own.length)]
 }
 
 function heardKey(slug: string) {
@@ -77,7 +84,6 @@ export const SetList = forwardRef<SetListHandle, {
   const [heardSet, setHeardSet] = useState<Set<string>>(new Set())
   const [sessionSkips, setSessionSkips] = useState<Set<string>>(new Set())
   const [currentVideoId, setCurrentVideoId] = useState<string | null>(null)
-  const suppressAutoPlayRef = useRef(false)
 
   const allPlayable = useMemo(() =>
     channels.flatMap(ch => ch.allPlayable).filter(s => !sessionSkips.has(s.videoId)),
@@ -116,12 +122,12 @@ export const SetList = forwardRef<SetListHandle, {
       const heard = getHeardMulti(allSlugs)
       setHeardSet(heard)
 
-      if (onAutoPlay && loaded.length > 0 && !suppressAutoPlayRef.current && (shouldAutoPlay?.() ?? true)) {
+      if (onAutoPlay && loaded.length > 0 && (shouldAutoPlay?.() ?? true)) {
         const pool = loaded.flatMap(ch => ch.allPlayable)
         const unheard = pool.filter(s => !heard.has(s.videoId))
         const candidates = unheard.length > 0 ? unheard : pool
-        if (candidates.length > 0) {
-          const pick = candidates[Math.floor(Math.random() * candidates.length)]
+        const pick = pickFrom(candidates)
+        if (pick) {
           markHeard(pick.channelSlug, pick.videoId)
           setHeardSet(prev => new Set([...prev, pick.videoId]))
           setCurrentVideoId(pick.videoId)
@@ -129,7 +135,6 @@ export const SetList = forwardRef<SetListHandle, {
           onAutoPlay({ artist: pick.artist, title: pick.title, videoId: pick.videoId, note: pick.note })
         }
       }
-      suppressAutoPlayRef.current = false
     }).finally(() => { if (!stale) setLoading(false) })
 
     return () => { stale = true }
@@ -155,14 +160,14 @@ export const SetList = forwardRef<SetListHandle, {
       for (const slug of slugs) localStorage.removeItem(heardKey(slug))
       setHeardSet(new Set())
       console.info('[SET] all songs heard, resetting deck for', slugs.join(', '))
-      const pick = allPlayable[Math.floor(Math.random() * allPlayable.length)]
+      const pick = pickFrom(allPlayable)
       if (!pick) return null
       markHeard(pick.channelSlug, pick.videoId)
       setHeardSet(new Set([pick.videoId]))
       setCurrentVideoId(pick.videoId)
       return { artist: pick.artist, title: pick.title, videoId: pick.videoId, note: pick.note }
     }
-    const pick = unheard[Math.floor(Math.random() * unheard.length)]
+    const pick = pickFrom(unheard)!
     markHeard(pick.channelSlug, pick.videoId)
     setHeardSet(prev => new Set([...prev, pick.videoId]))
     setCurrentVideoId(pick.videoId)
@@ -185,7 +190,6 @@ export const SetList = forwardRef<SetListHandle, {
     hasSet: () => channels.length > 0 && allPlayable.length > 0,
     markHeardByVideoId,
     markFailed: markFailedCb,
-    suppressNextAutoPlay: () => { suppressAutoPlayRef.current = true },
   }), [pickNextUnheard, channels, allPlayable, markHeardByVideoId, markFailedCb])
 
   if (hidden) return null

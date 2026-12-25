@@ -834,7 +834,7 @@ const ChannelButton = memo(function ChannelButton({
             type="button"
             onClick={(e) => { e.stopPropagation(); onSelectChannel(ch.id, true) }}
             aria-label={`${shuffleChannelIds.has(ch.id) ? 'Remove' : 'Add'} ${ch.name} ${shuffleChannelIds.has(ch.id) ? 'from' : 'to'} mix`}
-            className={`flex-none flex items-center justify-center w-4 h-4 sm:w-5 sm:h-5 rounded border transition-colors ${
+            className={`flex-none flex items-center justify-center w-[24px] h-[24px] lg:w-5 lg:h-5 rounded border transition-colors ${
               shuffleChannelIds.has(ch.id) || isActive
                 ? 'border-indigo-400 bg-indigo-600 text-white'
                 : 'border-zinc-600 bg-zinc-800 text-transparent hover:border-zinc-400'
@@ -844,12 +844,18 @@ const ChannelButton = memo(function ChannelButton({
           </button>
           <button
             type="button"
-            onClick={() => { if (isActive) onStartRename(ch.id, ch.name); else onSelectChannel(ch.id, false) }}
+            onClick={() => {
+              // On a phone a second tap must not open the rename box and its keyboard.
+              if (isActive && window.matchMedia('(min-width: 1024px)').matches) onStartRename(ch.id, ch.name)
+              else onSelectChannel(ch.id, false)
+            }}
             aria-pressed={isActive}
             aria-current={isActive ? 'true' : undefined}
-            className={`min-w-0 flex-1 rounded-full py-1 pl-2 text-left text-xs font-semibold transition-colors sm:py-1.5 sm:pl-2.5 sm:text-sm lg:rounded-md lg:py-0.5 lg:pl-1.5 lg:text-[13px] lg:leading-5 pr-2.5 sm:pr-3.5 lg:pr-1.5 ${
-              isActive || shuffleChannelIds.has(ch.id)
+            className={`min-w-0 min-h-[36px] flex-1 lg:min-h-0 rounded-full py-1 pl-2 text-left text-xs font-semibold transition-colors sm:py-1.5 sm:pl-2.5 sm:text-sm lg:rounded-md lg:py-0.5 lg:pl-1.5 lg:text-[13px] lg:leading-5 pr-2.5 sm:pr-3.5 lg:pr-1.5 ${
+              isActive
                 ? 'bg-indigo-600 text-white shadow-md'
+                : shuffleChannelIds.has(ch.id)
+                ? 'border border-indigo-400 bg-indigo-950/60 text-indigo-200' /* in the mix, but not the chosen channel */
                 : 'border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800'
             }`}
           >
@@ -898,6 +904,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
 }) {
   const [channelGroups, setChannelGroups] = useState<Record<string, string[]>>({})
   const [selectedGroup, setSelectedGroup] = useState<string | null>(null)
+  const groupChannelsRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     fetch('/api/channel-groups').then(r => r.json()).then(setChannelGroups).catch(() => {})
@@ -959,8 +966,14 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
               const isSelected = selectedGroup === group
               const hasActive = grouped[group].some(c => c.id === activeChannelId)
               return (
-                <button key={group} type="button" onClick={() => setSelectedGroup(isSelected ? null : group)}
-                  className={`rounded-full px-2 py-0.5 text-[10px] font-semibold transition-colors ${
+                <button key={group} type="button" onClick={() => {
+                    const only = grouped[group].length === 1 ? grouped[group][0] : null
+                    if (only && only.id !== activeChannelId) { onSelectChannel(only.id, false); return }
+                    setSelectedGroup(isSelected ? null : group)
+                    // Held sideways, the channels open below the edge of the screen.
+                    if (!isSelected) setTimeout(() => groupChannelsRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50)
+                  }}
+                  className={`min-h-[32px] rounded-full px-2 py-0.5 text-[10px] font-semibold transition-colors ${
                     isSelected
                       ? 'bg-indigo-600 text-white'
                       : hasActive
@@ -973,7 +986,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
             })}
           </div>
           {selectedGroup && grouped[selectedGroup] && (
-            <div className="flex flex-wrap gap-1 px-1 py-1 max-h-[20vh] short:max-h-none overflow-y-auto [scrollbar-width:thin]">
+            <div ref={groupChannelsRef} className="flex scroll-mb-[8px] flex-wrap gap-1 px-1 py-1 max-h-[30vh] short:max-h-none overflow-y-auto [scrollbar-width:thin]">
               {grouped[selectedGroup].map(ch => (
                 <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} {...channelButtonProps} />
               ))}
@@ -6063,7 +6076,7 @@ export default function PlayerClient({
                 shuffleChannelIds={shuffleChannelIds}
                 onSelectChannel={(id, addToShuffle) => {
                   if (addToShuffle) {
-                    setListRef.current?.suppressNextAutoPlay()
+                    channelPickedRef.current = false // the song that is playing carries on
                     setShuffleChannelIds(prev => {
                       const next = new Set(prev)
                       if (next.has(id)) next.delete(id)
