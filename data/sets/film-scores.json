@@ -974,6 +974,141 @@
           "videoId": "BboMpayJomw"
         }
       ]
+    },
+    {
+      "title": "John Barry's Bond Scores",
+      "description": "The background music from the films themselves, by the composer who gave 007 his sound.",
+      "flow": "All eleven Bond films John Barry scored, in order, from From Russia with Love to The Living Daylights.",
+      "songs": [
+        {
+          "title": "From Russia with Love (Opening Titles)",
+          "artist": "John Barry",
+          "album": "From Russia with Love OST",
+          "year": 1963,
+          "note": "Barry's first full Bond score opens here, brassy and dangerous.",
+          "videoId": "N0kHFFCJqdE"
+        },
+        {
+          "title": "Into Miami",
+          "artist": "John Barry",
+          "album": "Goldfinger OST",
+          "year": 1964,
+          "note": "Under a minute of swaggering big-band brass as Bond arrives in Miami.",
+          "videoId": "fpkghbT9660"
+        },
+        {
+          "title": "Oddjob's Pressing Engagement",
+          "artist": "John Barry",
+          "album": "Goldfinger OST",
+          "year": 1964,
+          "note": "A slow, menacing vamp for the drive to the car crusher.",
+          "videoId": "-ex5l-4Cszw"
+        },
+        {
+          "title": "Dawn Raid on Fort Knox",
+          "artist": "John Barry",
+          "album": "Goldfinger OST",
+          "year": 1964,
+          "note": "A relentless military build as Goldfinger's men close in on the gold.",
+          "videoId": "nnW-8YpQpgQ"
+        },
+        {
+          "title": "Chateau Flight",
+          "artist": "John Barry",
+          "album": "Thunderball OST",
+          "year": 1965,
+          "note": "The Bond theme in full cry for the jet-pack escape.",
+          "videoId": "XMgn-JdF6go"
+        },
+        {
+          "title": "Search for Vulcan",
+          "artist": "John Barry",
+          "album": "Thunderball OST",
+          "year": 1965,
+          "note": "Murky, suspenseful underwater music for the hunt for the missing bomber.",
+          "videoId": "Dc6SG5TeMpU"
+        },
+        {
+          "title": "Capsule in Space",
+          "artist": "John Barry",
+          "album": "You Only Live Twice OST",
+          "year": 1967,
+          "note": "The space march: a slow, ominous figure that keeps climbing.",
+          "videoId": "_M0IFdGqovY"
+        },
+        {
+          "title": "On Her Majesty's Secret Service",
+          "artist": "John Barry",
+          "album": "On Her Majesty's Secret Service OST",
+          "year": 1969,
+          "note": "An instrumental main title, driven by brass and a Moog synthesizer bass line.",
+          "videoId": "WYRf_S9DLfk"
+        },
+        {
+          "title": "Ski Chase",
+          "artist": "John Barry",
+          "album": "On Her Majesty's Secret Service OST",
+          "year": 1969,
+          "note": "The main theme at full speed down the Alps.",
+          "videoId": "2m7qcHImtZE"
+        },
+        {
+          "title": "Bond Meets Bambi and Thumper",
+          "artist": "John Barry",
+          "album": "Diamonds Are Forever OST",
+          "year": 1971,
+          "note": "Bond takes on two acrobatic bodyguards, and the Bond theme joins in.",
+          "videoId": "xVaI8uf4gjU"
+        },
+        {
+          "title": "Hip's Trip",
+          "artist": "John Barry",
+          "album": "The Man with the Golden Gun OST",
+          "year": 1974,
+          "note": "Barry's title tune reworked as sly 1970s action music.",
+          "videoId": "IUK2e1ycaXE"
+        },
+        {
+          "title": "Bond Lured to Pyramid",
+          "artist": "John Barry",
+          "album": "Moonraker OST",
+          "year": 1979,
+          "note": "Dreamlike strings and voices draw Bond through the jungle.",
+          "videoId": "a5_zdcTEeao"
+        },
+        {
+          "title": "Flight into Space",
+          "artist": "John Barry",
+          "album": "Moonraker OST",
+          "year": 1979,
+          "note": "Six majestic minutes of strings, brass and choir as the shuttles leave Earth.",
+          "videoId": "wS1ksHh3P88"
+        },
+        {
+          "title": "Bond Look-Alike",
+          "artist": "John Barry",
+          "album": "Octopussy OST",
+          "year": 1983,
+          "note": "The Bond theme returns for Bond in disguise before the titles.",
+          "videoId": "i8lnN8hyyAc"
+        },
+        {
+          "title": "Snow Job",
+          "artist": "John Barry",
+          "album": "A View to a Kill OST",
+          "year": 1985,
+          "note": "Electric guitar over orchestra for the opening ski chase.",
+          "videoId": "zzdYJxYvxE0"
+        },
+        {
+          "title": "Ice Chase",
+          "artist": "John Barry",
+          "album": "The Living Daylights OST",
+          "year": 1987,
+          "note": "Barry's last Bond score adds electronic drums to the orchestra.",
+          "videoId": "ARR51SFcm5Y"
+        }
+      ]
     }
   ]
 }
