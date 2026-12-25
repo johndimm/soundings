@@ -188,13 +188,12 @@ export const SetList = forwardRef<SetListHandle, {
     suppressNextAutoPlay: () => { suppressAutoPlayRef.current = true },
   }), [pickNextUnheard, channels, allPlayable, markHeardByVideoId, markFailedCb])
 
+  if (hidden) return null
   if (loading) return <p className="text-xs text-zinc-500 px-2 py-4">Loading set list…</p>
   if (channels.length === 0) return null
 
   const totalPlayable = allPlayable.length
   const heardCount = heardSet.size
-
-  if (hidden) return null
 
   return (
     <div className="mt-4">

@@ -69,7 +69,7 @@ export default async function RootLayout({
           {children}
         </PersistentPlayerHost>
         <footer className="w-full border-t border-zinc-800 py-4 text-center text-xs text-zinc-500">
-          <a href="https://johndimm.org" style={{ color: 'inherit', textDecoration: 'none' }}>© 2027 John Dimm</a>
+          <a href="https://johndimm.org" style={{ color: 'inherit', textDecoration: 'none' }}>© 2026 John Dimm</a>
         </footer>
       </body>
     </html>

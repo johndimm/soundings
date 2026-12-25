@@ -973,7 +973,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
             })}
           </div>
           {selectedGroup && grouped[selectedGroup] && (
-            <div className="flex flex-wrap gap-1 px-1 py-1 max-h-[20vh] overflow-y-auto [scrollbar-width:thin]">
+            <div className="flex flex-wrap gap-1 px-1 py-1 max-h-[20vh] short:max-h-none overflow-y-auto [scrollbar-width:thin]">
               {grouped[selectedGroup].map(ch => (
                 <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} {...channelButtonProps} />
               ))}
@@ -6036,15 +6036,17 @@ export default function PlayerClient({
       {/* Side padding here is in px so the video and the map keep their size when the text size changes;
           resizing them on every step of a pinch stalls the page. */}
       <div className="flex flex-1 flex-col min-h-0 px-[12px] py-3 sm:px-[16px] sm:py-4 lg:px-8 lg:py-6 short:py-[8px]">
+        {/* Phone held sideways: video on the left sized to fit under the header, song and buttons beside it,
+            then channels and map at full width. The wrappers inside become `contents` so all of these share one grid. */}
         <div
-          className={`mx-auto flex w-full flex-1 flex-col gap-4 min-h-0 ${
+          className={`mx-auto flex w-full flex-1 flex-col gap-4 min-h-0 short:grid short:max-w-none short:grid-cols-[min(60%,calc((100dvh-72px)*16/9))_minmax(0,1fr)] short:grid-rows-[auto_auto_auto_1fr] short:gap-[8px] ${
             showChannelPanel
               ? 'max-w-[min(100%,90rem)] lg:grid lg:grid-cols-[minmax(12rem,18rem)_minmax(0,1fr)] lg:items-start lg:gap-x-4 lg:gap-y-0 xl:grid-cols-[26rem_minmax(0,1fr)] xl:gap-x-5'
               : 'max-w-[800px]'
           }`}
         >
           {showChannelPanel && (
-            <aside className="flex min-w-0 flex-col gap-2 short:order-last sm:gap-3 lg:sticky lg:top-11 lg:z-10 lg:max-h-[calc(100dvh-3.5rem)] lg:self-start lg:pr-1">
+            <aside className="flex min-w-0 flex-col gap-2 short:col-span-2 short:row-start-5 sm:gap-3 lg:sticky lg:top-11 lg:z-10 lg:max-h-[calc(100dvh-3.5rem)] lg:self-start lg:pr-1">
               <p className="hidden text-[11px] font-semibold uppercase tracking-wide text-zinc-500 lg:block">
                 Channels
               </p>
@@ -6084,7 +6086,7 @@ export default function PlayerClient({
               />
             </aside>
           )}
-          <div className="flex min-w-0 flex-col flex-1 min-h-0">
+          <div className="flex min-w-0 flex-col flex-1 min-h-0 short:contents">
 
       {startupChannelsError && showLoadStarterChannelsPill && (
         <div className="px-6 py-2 text-xs text-red-400 text-center border-b border-zinc-900">
@@ -6136,11 +6138,10 @@ export default function PlayerClient({
       )}
 
       {/* Body */}
-      <div className="flex flex-1 flex-col items-stretch gap-3 overflow-y-auto px-[16px] py-4 short:p-0">
+      <div className="flex flex-1 flex-col items-stretch gap-3 overflow-y-auto px-[16px] py-4 short:contents">
 
         {/* Single column — player panel + stars/next + session panel */}
-        {/* Phone held sideways: the video on the left, sized to fit under the header; the rest beside it */}
-        <div className="flex w-full max-w-[800px] flex-col gap-3 short:grid short:max-w-none short:grid-cols-[min(60%,calc((100dvh-72px)*16/9))_minmax(0,1fr)] short:grid-rows-[auto_auto_auto_1fr] short:gap-[8px]">
+        <div className="flex w-full max-w-[800px] flex-col gap-3 short:contents">
 
         {/* YouTube throttle banner */}
         {ytThrottled && (
@@ -6404,8 +6405,8 @@ export default function PlayerClient({
           </div>
         )}
 
-        {/* Session panel */}
-        <div data-guide="sidebar" className="w-full px-[16px] py-4 border border-zinc-800 rounded-2xl bg-zinc-950">
+        {/* Session panel — nothing to show for a set channel without a profile */}
+        <div data-guide="sidebar" className="has-[>div:empty]:hidden w-full px-[16px] py-4 border border-zinc-800 rounded-2xl bg-zinc-950">
           <SessionPanel
             queue={queue}
             loadingNext={loadingQueue}
@@ -6516,6 +6517,7 @@ export default function PlayerClient({
         />
 
         {/* Constellations graph — below queue/up next */}
+        <div className="short:col-span-2 short:row-start-6">
         <PlayerConstellationsEmbed
           onNewChannelFromNode={(node: GraphNode) => {
             queueNewChannelFromGraphNode(node, path => {
@@ -6523,12 +6525,13 @@ export default function PlayerClient({
             })
           }}
         />
+        </div>
 
         </div>{/* end single column */}
       </div>
 
       {/* Footer */}
-      <div className="flex w-full max-w-[800px] justify-center border-t border-zinc-900 py-3">
+      <div className="flex w-full max-w-[800px] justify-center border-t border-zinc-900 py-3 short:col-span-2 short:row-start-7 short:max-w-none">
         <a href="/status" className="text-xs text-zinc-700 hover:text-zinc-400 transition-colors px-2">Status</a>
       </div>
 

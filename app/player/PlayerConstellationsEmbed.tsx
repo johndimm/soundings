@@ -45,7 +45,7 @@ function PlayerConstellationsInner({
   }
 
   return (
-    <div className="h-[min(75vh,900px)] w-full min-h-[480px] relative overflow-hidden">
+    <div className="h-[min(75vh,900px)] w-full min-h-[480px] short:h-[calc(100dvh-72px)] short:min-h-0 relative overflow-hidden">
       <ConstellationsApp
         embedded
         hideHeader
@@ -76,7 +76,7 @@ export default function PlayerConstellationsEmbed({
 }) {
   return (
     <div id="soundings-constellations" className="w-full shrink-0">
-      <div className="mx-auto w-full max-w-[800px] px-[16px] pb-4">
+      <div className="mx-auto w-full max-w-[800px] pb-4 short:max-w-none">
         <Suspense
           fallback={
             <div className="h-[min(75vh,900px)] min-h-[320px] bg-slate-950 flex items-center justify-center text-slate-400 text-sm">
