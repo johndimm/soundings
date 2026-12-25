@@ -967,19 +967,15 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
               const hasActive = grouped[group].some(c => c.id === activeChannelId)
               return (
                 <button key={group} type="button" onClick={() => {
-                    const only = grouped[group].length === 1 ? grouped[group][0] : null
-                    if (only && only.id !== activeChannelId) { onSelectChannel(only.id, false); return }
                     setSelectedGroup(isSelected ? null : group)
                     // Held sideways, the channels open below the edge of the screen.
                     if (!isSelected) setTimeout(() => groupChannelsRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50)
                   }}
-                  className={`min-h-[32px] rounded-full px-2 py-0.5 text-[10px] font-semibold transition-colors ${
-                    isSelected
-                      ? 'bg-indigo-600 text-white'
-                      : hasActive
-                        ? 'bg-indigo-950/60 text-indigo-300 border border-indigo-500/50'
-                        : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
+                  className={`relative min-h-[32px] rounded-full px-2 py-0.5 text-[10px] font-semibold transition-colors ${
+                    // Purple is only for channels: an open group is not a playing one.
+                    isSelected ? 'bg-zinc-300 text-zinc-900' : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
                   }`}>
+                  {hasActive && <span aria-hidden className="absolute right-0 top-0 h-[9px] w-[9px] rounded-full border border-black bg-indigo-500" />}
                   {group}
                 </button>
               )
