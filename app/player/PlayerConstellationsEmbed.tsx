@@ -38,14 +38,14 @@ function PlayerConstellationsInner({
 
   if (!ready) {
     return (
-      <div className="w-full h-[min(75vh,900px)] min-h-[320px] bg-slate-950 flex items-center justify-center text-slate-400 text-sm">
+      <div className="h-full bg-slate-950 flex items-center justify-center text-slate-400 text-sm">
         Loading graph…
       </div>
     )
   }
 
   return (
-    <div className="h-[min(75vh,900px)] w-full min-h-[480px] short:h-[calc(100dvh-72px)] short:min-h-0 relative overflow-hidden">
+    <div className="h-full w-full relative overflow-hidden">
       <ConstellationsApp
         embedded
         hideHeader
@@ -77,15 +77,22 @@ export default function PlayerConstellationsEmbed({
   return (
     <div id="soundings-constellations" className="w-full shrink-0">
       <div className="mx-auto w-full max-w-[800px] pb-4 short:max-w-none">
-        <Suspense
-          fallback={
-            <div className="h-[min(75vh,900px)] min-h-[320px] bg-slate-950 flex items-center justify-center text-slate-400 text-sm">
-              Loading graph…
-            </div>
-          }
-        >
-          <PlayerConstellationsInner onNewChannelFromNode={onNewChannelFromNode} />
-        </Suspense>
+        {/* As tall as the player above it: a 16:9 video plus the song and buttons (about 205px), or, on a phone
+            held sideways, just the video beside them. Padding percentages are of the width. In px so that
+            pinching the text does not resize the map. */}
+        <div className="relative pt-[calc(56.25%+205px)] short:pt-[min(33.75%,calc(100dvh-72px))]">
+          <div className="absolute inset-0">
+            <Suspense
+              fallback={
+                <div className="h-full bg-slate-950 flex items-center justify-center text-slate-400 text-sm">
+                  Loading graph…
+                </div>
+              }
+            >
+              <PlayerConstellationsInner onNewChannelFromNode={onNewChannelFromNode} />
+            </Suspense>
+          </div>
+        </div>
       </div>
     </div>
   )
