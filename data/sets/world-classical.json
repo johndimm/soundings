@@ -1,0 +1,555 @@
+{
+  "category": "World Classical",
+  "slug": "world-classical",
+  "sets": [
+    {
+      "title": "Ustad Mohammad Omar: Seattle, 1974",
+      "description": "The complete concert with Zakir Hussain at the University of Washington, November 18, 1974.",
+      "flow": "In the album's order. Each long piece opens with the rubab alone, in free rhythm, before the tabla comes in.",
+      "songs": [
+        {
+          "title": "Shakal and Naghma in Emen (Yeman)",
+          "artist": "Ustad Mohammad Omar & Zakir Hussain",
+          "album": "Virtuoso from Afghanistan",
+          "year": 1974,
+          "note": "The longest piece of the evening, in a 16-beat cycle. Mohammad Omar, also spelled Mohammed Omar, on rubab.",
+          "videoId": "XEAIEPkXAgg"
+        },
+        {
+          "title": "Shakal and Naghma in Bopali (Bhupali)",
+          "artist": "Ustad Mohammad Omar & Zakir Hussain",
+          "album": "Virtuoso from Afghanistan",
+          "year": 1974,
+          "note": "In the 10-beat cycle, jhaptal.",
+          "videoId": "5xTZvAq386Q"
+        },
+        {
+          "title": "Tabla Solo in Jhaptal",
+          "artist": "Ustad Mohammad Omar & Zakir Hussain",
+          "album": "Virtuoso from Afghanistan",
+          "year": 1974,
+          "note": "Zakir Hussain's turn, in a 10-beat cycle.",
+          "videoId": "oaxmlVUg5ZI"
+        },
+        {
+          "title": "Shakal and Naghma in Pelo (Pilu)",
+          "artist": "Ustad Mohammad Omar & Zakir Hussain",
+          "album": "Virtuoso from Afghanistan",
+          "year": 1974,
+          "note": "Sixteen minutes, in a 16-beat cycle.",
+          "videoId": "4TBNW4BXALs"
+        },
+        {
+          "title": "Keliwali in Kastori",
+          "artist": "Ustad Mohammad Omar & Zakir Hussain",
+          "album": "Virtuoso from Afghanistan",
+          "year": 1974,
+          "note": "The closing piece.",
+          "videoId": "qrtknjlAk6k"
+        }
+      ]
+    },
+    {
+      "title": "Ustad Mohammad Omar: The Soul of Sound",
+      "description": "Short pieces for rubab: ragas, folk songs and a ghazal.",
+      "flow": "Moves between classical compositions and folk melodies, and ends with the percussion.",
+      "songs": [
+        {
+          "title": "Rag Bhairawi",
+          "artist": "Ustad Mohammad Omar",
+          "album": "Robab – The Soul of Sound",
+          "note": "The raga that several pieces on this album share.",
+          "videoId": "tKX1nl_bIjk"
+        },
+        {
+          "title": "Classical Composition in Raag Sohni",
+          "artist": "Ustad Mohammad Omar",
+          "album": "Robab – The Soul of Sound",
+          "note": "Under three minutes, the length of a radio piece.",
+          "videoId": "Aow50Cjx3uw"
+        },
+        {
+          "title": "Folk Song in Raag Pahari",
+          "artist": "Ustad Mohammad Omar",
+          "album": "Robab – The Soul of Sound",
+          "note": "A folk melody, unhurried.",
+          "videoId": "63DxEUO6xs0"
+        },
+        {
+          "title": "Qataghani, Folk Song in Raag Bhairavi",
+          "artist": "Ustad Mohammad Omar",
+          "album": "Robab – The Soul of Sound",
+          "note": "Qataghani is a dance rhythm from the north of Afghanistan.",
+          "videoId": "dbpXOZtEGvQ"
+        },
+        {
+          "title": "Zama Khkulee Janana",
+          "artist": "Ustad Mohammad Omar",
+          "album": "Robab – The Soul of Sound",
+          "note": "A Pashto folk song.",
+          "videoId": "-5btvZZftzc"
+        },
+        {
+          "title": "Farkhar, Folk Song from Badakhshan",
+          "artist": "Ustad Mohammad Omar",
+          "album": "Robab – The Soul of Sound",
+          "note": "From the mountains of the northeast, in Raag Bhairo.",
+          "videoId": "ZH4RCV3AOd4"
+        },
+        {
+          "title": "Ayesha",
+          "artist": "Ustad Mohammad Omar",
+          "album": "Robab – The Soul of Sound",
+          "note": "A folk song in the mood of Raag Khamaj.",
+          "videoId": "Vt8CG81NG1Q"
+        },
+        {
+          "title": "Folk Song in the Mood of Raag Kafi",
+          "artist": "Ustad Mohammad Omar",
+          "album": "Robab – The Soul of Sound",
+          "note": "Folk melody and raga in one.",
+          "videoId": "Pa8PerYAcV0"
+        },
+        {
+          "title": "Na Bar Sahra Nazar Daram, Ghazal in Raag Bhairavi",
+          "artist": "Ustad Mohammad Omar",
+          "album": "Robab – The Soul of Sound",
+          "note": "A sung poem, played on the rubab.",
+          "videoId": "vmRGJ6VZFGI"
+        },
+        {
+          "title": "Keliwali in Raag Kesturi",
+          "artist": "Ustad Mohammad Omar",
+          "album": "Robab – The Soul of Sound",
+          "note": "A short version of the piece that closed the Seattle concert.",
+          "videoId": "olr8NItbAF0"
+        },
+        {
+          "title": "Folkmelodie",
+          "artist": "Ustad Mohammad Omar",
+          "album": "Robab – The Soul of Sound",
+          "note": "A folk melody.",
+          "videoId": "2WD32ajpfjk"
+        },
+        {
+          "title": "Percussion Solo with Naghma in Raag Talang",
+          "artist": "Ustad Mohammad Omar",
+          "album": "Robab – The Soul of Sound",
+          "note": "The rubab repeats the tune while the percussion takes the lead.",
+          "videoId": "vdqmdrkncrI"
+        }
+      ]
+    },
+    {
+      "title": "Ustad Mohammad Omar: Rare Recordings",
+      "description": "Radio broadcasts and private recordings shared by collectors.",
+      "flow": "Rougher sound, and worth it. Titles are as given by the people who shared them.",
+      "songs": [
+        {
+          "title": "Raag Madkauns",
+          "artist": "Ustad Mohammad Omar",
+          "album": "Radio recording",
+          "year": 1978,
+          "note": "Recorded off a radio set in 1978.",
+          "videoId": "mrPTlYsQ4ls"
+        },
+        {
+          "title": "Raag Bihag",
+          "artist": "Ustad Mohammad Omar",
+          "album": "Archive recording",
+          "note": "His own composition, according to the uploader.",
+          "videoId": "ASDOKgKeCGs"
+        },
+        {
+          "title": "Raag Yaman",
+          "artist": "Ustad Mohammad Omar",
+          "album": "Archive recording",
+          "note": "The raga that opened the Seattle concert, on another occasion.",
+          "videoId": "N9Zg_82GzZU"
+        },
+        {
+          "title": "Rubab and Dhol",
+          "artist": "Ustad Mohammad Omar",
+          "album": "Archive recording",
+          "year": 1972,
+          "note": "A duet with the dhol, a barrel drum.",
+          "videoId": "L4yZ86LpEBI"
+        },
+        {
+          "title": "Pashto Naghma",
+          "artist": "Ustad Mohammad Omar",
+          "album": "Archive recording",
+          "note": "An instrumental on a Pashto tune.",
+          "videoId": "UlPM_-1MEBU"
+        }
+      ]
+    },
+    {
+      "title": "Masters of the Rubab",
+      "description": "Ustad Rahim Khushnawaz of Herat, and Homayoun Sakhi, from Kabul.",
+      "flow": "Two traditions of one instrument: Herat first, then Kabul.",
+      "songs": [
+        {
+          "title": "Naghmeh-e Kashâl (Râga Yemen)",
+          "artist": "Ustad Rahim Khushnawaz",
+          "album": "Afghanistan – Rubâb & Dutâr: Musique de Hérat et Kaboul",
+          "note": "With Gada Mohammad on the dutar.",
+          "videoId": "hrn93TZ1owk"
+        },
+        {
+          "title": "Naghmeh-e Kashâl (Râga Bhimpalasi)",
+          "artist": "Ustad Rahim Khushnawaz",
+          "album": "Afghanistan – Rubâb & Dutâr: Musique de Hérat et Kaboul",
+          "note": "With Gada Mohammad on the dutar.",
+          "videoId": "uXyaa529Z9w"
+        },
+        {
+          "title": "Naghmeh-e Kashâl (Râga Pilu)",
+          "artist": "Ustad Rahim Khushnawaz",
+          "album": "Afghanistan – Rubâb & Dutâr: Musique de Hérat et Kaboul",
+          "note": "The raga Mohammad Omar called Pelo.",
+          "videoId": "XKVtKRlA4kM"
+        },
+        {
+          "title": "Rag Talang",
+          "artist": "Ustad Rahim Khushnawaz",
+          "album": "Afghan Rubab with Songbirds",
+          "year": 1994,
+          "note": "Recorded in Herat in 1994, with Azim Hassanpur.",
+          "videoId": "AX-bmC0FmpA"
+        },
+        {
+          "title": "Raag Pilu",
+          "artist": "Ustad Rahim Khushnawaz",
+          "album": "Ustad Rahim (film by John Baily)",
+          "year": 1994,
+          "note": "From John Baily's film about him.",
+          "videoId": "ZvODkgGg51w"
+        },
+        {
+          "title": "Rubab",
+          "artist": "Homayoun Sakhi",
+          "album": "Rubab",
+          "note": "Homayoun Sakhi on his own instrument.",
+          "videoId": "gTa_-aytwrY"
+        },
+        {
+          "title": "Tuti Gala",
+          "artist": "Homayoun Sakhi",
+          "album": "Live",
+          "note": "A duet with Salar Nader on tabla.",
+          "videoId": "juEWfWWYrVg"
+        },
+        {
+          "title": "Rubab Tabla Phenomenon",
+          "artist": "Homayoun Sakhi",
+          "album": "Live at The Music Room",
+          "year": 2026,
+          "note": "His first meeting with tabla player Sanju Sahai.",
+          "videoId": "3aa6cmkUx8k"
+        }
+      ]
+    },
+    {
+      "title": "Hamza El Din: Music of Nubia",
+      "description": "His first two albums, from 1964 and 1965, bringing Nubian song to the oud.",
+      "flow": "Voice, oud and tar, the frame drum of the upper Nile. The first seven are from Music of Nubia, the rest from Al Oud.",
+      "songs": [
+        {
+          "title": "Hoi To Irkil Fagiu (Message Bearer)",
+          "artist": "Hamza El Din",
+          "album": "Music of Nubia",
+          "year": 1964,
+          "note": "Its English title is Message Bearer.",
+          "videoId": "rTJjzgeD-kk"
+        },
+        {
+          "title": "Desse Barama (Peace)",
+          "artist": "Hamza El Din",
+          "album": "Music of Nubia",
+          "year": 1964,
+          "note": "A song for peace.",
+          "videoId": "bTwKrgWET9A"
+        },
+        {
+          "title": "Fegir Nedan (Call to Worship)",
+          "artist": "Hamza El Din",
+          "album": "Music of Nubia",
+          "year": 1964,
+          "note": "A call to worship.",
+          "videoId": "zpZdi38EwD0"
+        },
+        {
+          "title": "Shahadag Og (Believe)",
+          "artist": "Hamza El Din",
+          "album": "Music of Nubia",
+          "year": 1964,
+          "note": "Believe, in Nubian.",
+          "videoId": "GrDWuR8SCG4"
+        },
+        {
+          "title": "Kuto Fa Pattaroni (Children's Songs)",
+          "artist": "Hamza El Din",
+          "album": "Music of Nubia",
+          "year": 1964,
+          "note": "Children's songs.",
+          "videoId": "7Mrnk93X4yY"
+        },
+        {
+          "title": "Nubala (Nubiana)",
+          "artist": "Hamza El Din",
+          "album": "Music of Nubia",
+          "year": 1964,
+          "note": "A song of home.",
+          "videoId": "mry-B0bUzJM"
+        },
+        {
+          "title": "Nabra (Raw Gold)",
+          "artist": "Hamza El Din",
+          "album": "Music of Nubia",
+          "year": 1964,
+          "note": "Nabra means raw gold.",
+          "videoId": "IZxgyOWTlcw"
+        },
+        {
+          "title": "Childhood",
+          "artist": "Hamza El Din",
+          "album": "Al Oud",
+          "year": 1965,
+          "note": "Also known by its Nubian name, Assaramessuga.",
+          "videoId": "AQCziIfyUrQ"
+        },
+        {
+          "title": "The Fortune Teller",
+          "artist": "Hamza El Din",
+          "album": "Al Oud",
+          "year": 1965,
+          "note": "Seven minutes of voice and oud.",
+          "videoId": "i9JFQhgYo2g"
+        },
+        {
+          "title": "Call for Unity",
+          "artist": "Hamza El Din",
+          "album": "Al Oud",
+          "year": 1965,
+          "note": "Four minutes, from his second album.",
+          "videoId": "JzVcsrsJInI"
+        },
+        {
+          "title": "The Spirits",
+          "artist": "Hamza El Din",
+          "album": "Al Oud",
+          "year": 1965,
+          "note": "From his second album.",
+          "videoId": "7sf6ICPgHxo"
+        },
+        {
+          "title": "Greeting Card",
+          "artist": "Hamza El Din",
+          "album": "Al Oud",
+          "year": 1965,
+          "note": "The shortest piece here.",
+          "videoId": "t0azvQ3BLHs"
+        },
+        {
+          "title": "Grandfathers' Stories",
+          "artist": "Hamza El Din",
+          "album": "Al Oud",
+          "year": 1965,
+          "note": "Nearly twelve minutes, told slowly.",
+          "videoId": "W-nvA_rXQO8"
+        }
+      ]
+    },
+    {
+      "title": "Hamza El Din: The Water Wheel",
+      "description": "The long pieces: Escalay, Eclipse and A Wish.",
+      "flow": "Opens with the turning wheel and stays patient. Closes with the Kronos Quartet playing the same piece, with Hamza El Din on tar.",
+      "songs": [
+        {
+          "title": "Escalay (The Water Wheel)",
+          "artist": "Hamza El Din",
+          "album": "Escalay: The Water Wheel",
+          "year": 1971,
+          "note": "Twenty-one minutes that turn like the wheel that waters the fields.",
+          "videoId": "tzy6XfRCBYw"
+        },
+        {
+          "title": "I Remember",
+          "artist": "Hamza El Din",
+          "album": "Escalay: The Water Wheel",
+          "year": 1971,
+          "note": "A long, inward song with oud.",
+          "videoId": "bFSMZVtELBY"
+        },
+        {
+          "title": "Helalisa",
+          "artist": "Hamza El Din",
+          "album": "Eclipse",
+          "year": 1978,
+          "note": "A Nubian song. Mickey Hart of the Grateful Dead produced the album.",
+          "videoId": "xuBe8Xjud6E"
+        },
+        {
+          "title": "The Visitors",
+          "artist": "Hamza El Din",
+          "album": "Eclipse",
+          "year": 1978,
+          "note": "A shorter version is on the album for the film Babel.",
+          "videoId": "C01afGxMJsQ"
+        },
+        {
+          "title": "Ollin Arageed",
+          "artist": "Hamza El Din",
+          "album": "Eclipse",
+          "year": 1978,
+          "note": "He also performed it with the Grateful Dead.",
+          "videoId": "pmlJ1345PVs"
+        },
+        {
+          "title": "Mwashah",
+          "artist": "Hamza El Din",
+          "album": "Eclipse",
+          "year": 1978,
+          "note": "A muwashshah, the old Arabic song form.",
+          "videoId": "DoBcG-fSgDo"
+        },
+        {
+          "title": "Your Love Is Ever Young",
+          "artist": "Hamza El Din",
+          "album": "Eclipse",
+          "year": 1978,
+          "note": "Eighteen minutes, the longest piece on the album.",
+          "videoId": "OkpYvORwA8Y"
+        },
+        {
+          "title": "A Wish",
+          "artist": "Hamza El Din",
+          "album": "A Wish",
+          "year": 1999,
+          "note": "The title song of his 1999 album.",
+          "videoId": "ctALOQDZGcM"
+        },
+        {
+          "title": "Nagrishad",
+          "artist": "Hamza El Din",
+          "album": "A Wish",
+          "year": 1999,
+          "note": "From the same album.",
+          "videoId": "iMneakfIFb4"
+        },
+        {
+          "title": "Greetings",
+          "artist": "Hamza El Din",
+          "album": "A Wish",
+          "year": 1999,
+          "note": "A greeting, nearly eight minutes long.",
+          "videoId": "TG-kZxfXwho"
+        },
+        {
+          "title": "Escalay (Water Wheel)",
+          "artist": "Kronos Quartet & Hamza El Din",
+          "album": "Pieces of Africa",
+          "year": 1992,
+          "note": "The same piece for string quartet, with Hamza El Din on tar.",
+          "videoId": "glC37ei6zA0"
+        }
+      ]
+    },
+    {
+      "title": "Diga to Planet Drum",
+      "description": "Mickey Hart and Zakir Hussain's percussion bands: the Diga Rhythm Band in 1976, Planet Drum in 1991.",
+      "flow": "The whole Diga album, in its original order, then six from Planet Drum.",
+      "songs": [
+        {
+          "title": "Razooli",
+          "artist": "Diga Rhythm Band",
+          "album": "Diga",
+          "year": 1976,
+          "note": "With Jerry Garcia on guitar.",
+          "videoId": "iC8TlqodPzY"
+        },
+        {
+          "title": "Happiness Is Drumming",
+          "artist": "Diga Rhythm Band",
+          "album": "Diga",
+          "year": 1976,
+          "note": "With Jerry Garcia. The Grateful Dead turned it into Fire on the Mountain.",
+          "videoId": "rcXzVWyOGO0"
+        },
+        {
+          "title": "Tal Mala",
+          "artist": "Diga Rhythm Band",
+          "album": "Diga",
+          "year": 1976,
+          "note": "Built on Indian rhythm cycles. Zakir's father, Ustad Alla Rakha, shares the credit on the LP.",
+          "videoId": "59QDeYp_Sfo"
+        },
+        {
+          "title": "Sweet Sixteen",
+          "artist": "Diga Rhythm Band",
+          "album": "Diga",
+          "year": 1976,
+          "note": "Tabla, marimba, vibes and drums.",
+          "videoId": "Nrrj7wy7hBM"
+        },
+        {
+          "title": "Magnificent Sevens",
+          "artist": "Diga Rhythm Band",
+          "album": "Diga",
+          "year": 1976,
+          "note": "Thirteen minutes for a whole room of drummers.",
+          "videoId": "QGQ159iwBzc"
+        },
+        {
+          "title": "Udu Chant",
+          "artist": "Mickey Hart & Planet Drum",
+          "album": "Planet Drum",
+          "year": 1991,
+          "note": "With Sikiru Adepoju, Zakir Hussain and Airto Moreira.",
+          "videoId": "AM8I9mu8fm0"
+        },
+        {
+          "title": "Island Groove",
+          "artist": "Mickey Hart & Planet Drum",
+          "album": "Planet Drum",
+          "year": 1991,
+          "note": "With Babatunde Olatunji among the drummers.",
+          "videoId": "b3bUIQRIGqo"
+        },
+        {
+          "title": "The Hunt",
+          "artist": "Mickey Hart & Planet Drum",
+          "album": "Planet Drum",
+          "year": 1991,
+          "note": "With T.H. Vinayakram, master of the ghatam.",
+          "videoId": "6yp0P7zZiOA"
+        },
+        {
+          "title": "Temple Caves",
+          "artist": "Mickey Hart & Planet Drum",
+          "album": "Planet Drum",
+          "year": 1991,
+          "note": "With Zakir Hussain, Olatunji, Adepoju and Airto Moreira.",
+          "videoId": "UlEkO3neS98"
+        },
+        {
+          "title": "Bones",
+          "artist": "Mickey Hart & Planet Drum",
+          "album": "Planet Drum",
+          "year": 1991,
+          "note": "With Giovanni Hidalgo and Flora Purim.",
+          "videoId": "qRheYdpoHV4"
+        },
+        {
+          "title": "Evening Samba",
+          "artist": "Mickey Hart & Planet Drum",
+          "album": "Planet Drum",
+          "year": 1991,
+          "note": "With Airto Moreira, from Brazil.",
+          "videoId": "lMkritNxDH4"
+        }
+      ]
+    }
+  ]
+}
