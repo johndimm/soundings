@@ -871,6 +871,153 @@
           "videoId": "Am9gu4wkY9E"
         }
       ]
+    },
+    {
+      "title": "After the Beatles",
+      "description": "John, Paul, George and Ringo on their own.",
+      "flow": "In order, from the breakup in 1970 to John's last album in 1980. Four voices going four ways, and still turning up on each other's records.",
+      "songs": [
+        {
+          "title": "Instant Karma!",
+          "artist": "John Lennon",
+          "album": "Shaved Fish",
+          "year": 1970,
+          "note": "Written, recorded and mixed in a day, with Phil Spector producing."
+        },
+        {
+          "title": "Maybe I'm Amazed",
+          "artist": "Paul McCartney",
+          "album": "McCartney",
+          "year": 1970,
+          "note": "A love song to Linda, with Paul playing every instrument himself."
+        },
+        {
+          "title": "My Sweet Lord",
+          "artist": "George Harrison",
+          "album": "All Things Must Pass",
+          "year": 1970,
+          "note": "Slide guitar, Hallelujah and Hare Krishna. The first solo Beatle number one."
+        },
+        {
+          "title": "What Is Life",
+          "artist": "George Harrison",
+          "album": "All Things Must Pass",
+          "year": 1970,
+          "note": "A fuzz riff and a wall of horns."
+        },
+        {
+          "title": "All Things Must Pass",
+          "artist": "George Harrison",
+          "album": "All Things Must Pass",
+          "year": 1970,
+          "note": "The Beatles rehearsed it and passed. It became his title track."
+        },
+        {
+          "title": "Mother",
+          "artist": "John Lennon",
+          "album": "John Lennon/Plastic Ono Band",
+          "year": 1970,
+          "note": "Funeral bells, then a voice with nothing to hide behind."
+        },
+        {
+          "title": "Another Day",
+          "artist": "Paul McCartney",
+          "album": "Wings Greatest",
+          "year": 1971,
+          "note": "His first solo single: a small, sad portrait of an office worker."
+        },
+        {
+          "title": "It Don't Come Easy",
+          "artist": "Ringo Starr",
+          "album": "Blast from Your Past",
+          "year": 1971,
+          "note": "George produced it and played the guitar. Ringo's first big solo hit."
+        },
+        {
+          "title": "Uncle Albert/Admiral Halsey",
+          "artist": "Paul McCartney",
+          "album": "Ram",
+          "year": 1971,
+          "note": "Several unfinished songs stitched into one, rain and all."
+        },
+        {
+          "title": "Jealous Guy",
+          "artist": "John Lennon",
+          "album": "Imagine",
+          "year": 1971,
+          "note": "The tune began as Child of Nature, written around the trip to India."
+        },
+        {
+          "title": "Back Off Boogaloo",
+          "artist": "Ringo Starr",
+          "album": "Blast from Your Past",
+          "year": 1972,
+          "note": "A stomping glam beat, with George on slide."
+        },
+        {
+          "title": "Give Me Love (Give Me Peace on Earth)",
+          "artist": "George Harrison",
+          "album": "Living in the Material World",
+          "year": 1973,
+          "note": "A prayer carried by two slide guitars."
+        },
+        {
+          "title": "Photograph",
+          "artist": "Ringo Starr",
+          "album": "Ringo",
+          "year": 1973,
+          "note": "Written by Ringo and George together."
+        },
+        {
+          "title": "Mind Games",
+          "artist": "John Lennon",
+          "album": "Mind Games",
+          "year": 1973,
+          "note": "It started out as a song called Make Love, Not War."
+        },
+        {
+          "title": "Jet",
+          "artist": "Paul McCartney & Wings",
+          "album": "Band on the Run",
+          "year": 1973,
+          "note": "Big brass, big chorus, and a name borrowed from a family pet."
+        },
+        {
+          "title": "Band on the Run",
+          "artist": "Paul McCartney & Wings",
+          "album": "Band on the Run",
+          "year": 1973,
+          "note": "Three songs in one, ending in a jailbreak."
+        },
+        {
+          "title": "#9 Dream",
+          "artist": "John Lennon",
+          "album": "Walls and Bridges",
+          "year": 1974,
+          "note": "The chorus words came to him in a dream."
+        },
+        {
+          "title": "Silly Love Songs",
+          "artist": "Paul McCartney & Wings",
+          "album": "Wings at the Speed of Sound",
+          "year": 1976,
+          "note": "His answer to the critics, on top of a wonderful bass line."
+        },
+        {
+          "title": "Let 'Em In",
+          "artist": "Paul McCartney & Wings",
+          "album": "Wings at the Speed of Sound",
+          "year": 1976,
+          "note": "A doorbell, a march, and a guest list of friends and family."
+        },
+        {
+          "title": "Watching the Wheels",
+          "artist": "John Lennon",
+          "album": "Double Fantasy",
+          "year": 1980,
+          "note": "On stepping off the merry-go-round to raise his son."
+        }
+      ]
     }
   ]
 }
