@@ -98,6 +98,18 @@ const FilterPanel = ({ originalArray, callback, query, filterFields, searchField
     callback(filteredData)
   }
 
+  /** Filters go from broad to narrow: what was ticked under a value goes when the value does,
+      unless it also belongs to another value that is still ticked. */
+  const unselectBelow = (sourceIdx: number, removed: string[], kept: string[]) => {
+    const source = filterFields[sourceIdx].field
+    filterFields.slice(sourceIdx + 1).forEach(({ field }, i) => {
+      const under = (values: string[]) =>
+        new Set<string>(originalArray.filter(r => values.includes(r[source])).map(r => r[field]))
+      const stillUnder = under(kept)
+      refs[sourceIdx + 1 + i].current?.unselect(new Set([...under(removed)].filter(v => !stillUnder.has(v))))
+    })
+  }
+
   const clearInterface = (e: React.MouseEvent) => {
     e.preventDefault()
     const masks: boolean[][] = []
@@ -131,6 +143,7 @@ const FilterPanel = ({ originalArray, callback, query, filterFields, searchField
           inputMasks={inputMasks[idx]}
           isList={val.isList}
           initialValue={initialSelections?.[val.field]}
+          onUnselect={(removed, kept) => unselectBelow(idx, removed, kept)}
         />
         {debugMasks}
       </div>

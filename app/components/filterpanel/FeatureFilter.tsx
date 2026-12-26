@@ -15,15 +15,18 @@ interface FeatureFilterProps {
   order: string
   isList?: boolean
   initialValue?: string
+  /** The user took these values off; `kept` are still ticked. */
+  onUnselect?: (removed: string[], kept: string[]) => void
 }
 
 export interface FeatureFilterHandle {
   clear: () => void
   select: (value: string) => void
+  unselect: (values: Set<string>) => void
 }
 
 const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
-  ({ title, originalArray, field, callback, inputMasks, order, isList, initialValue }, ref) => {
+  ({ title, originalArray, field, callback, inputMasks, order, isList, initialValue, onUnselect }, ref) => {
     const [checkedBoxes, setCheckedBoxes] = useState<Record<string, boolean>>(
       () => (initialValue ? { [initialValue]: true } : {}),
     )
@@ -36,6 +39,9 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
       },
       select(value: string) {
         setCheckedBoxes({ [value]: true })
+      },
+      unselect(values: Set<string>) {
+        setCheckedBoxes(prev => Object.fromEntries(Object.entries(prev).filter(([v]) => !values.has(v))))
       },
     }))
 
@@ -76,15 +82,18 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
       return c
     }
 
+    const change = (next: Record<string, boolean>) => {
+      setCheckedBoxes(next)
+      const removed = Object.keys(checkedBoxes).filter(v => checkedBoxes[v] && !next[v])
+      if (removed.length > 0) onUnselect?.(removed, Object.keys(next).filter(v => next[v]))
+    }
+
     const checkboxClicked = (e: React.ChangeEvent<HTMLInputElement>) => {
-      setCheckedBoxes({
-        ...checkedBoxes,
-        [e.currentTarget.name]: e.currentTarget.checked,
-      })
+      change({ ...checkedBoxes, [e.currentTarget.name]: e.currentTarget.checked })
     }
 
     const selectOnly = (val: string) => {
-      setCheckedBoxes({ [val]: true })
+      change({ [val]: true })
     }
 
     const sortCategories = (ord: string, a: string, b: string, countsa: number, countsb: number) => {
