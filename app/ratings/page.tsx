@@ -72,7 +72,7 @@ export default function RatingsPage() {
   const [mounted, setMounted] = useState(false)
   const [page, setPage] = useState(1)
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
-  const [sortBy, setSortBy] = useState<'date' | 'title' | 'listened' | 'channel'>('date')
+  const [sortBy, setSortBy] = useState<'date' | 'title' | 'channel'>('date')
   const [sortAsc, setSortAsc] = useState(false)
 
   useEffect(() => {
@@ -119,7 +119,6 @@ export default function RatingsPage() {
   ).sort((a, b) => {
     let cmp = 0
     if (sortBy === 'title') cmp = (a.entry.track ?? '').localeCompare(b.entry.track ?? '')
-    else if (sortBy === 'listened') cmp = ((b.entry.listenFrac as number | undefined) ?? -1) - ((a.entry.listenFrac as number | undefined) ?? -1)
     else if (sortBy === 'channel') {
       // Primary: channel name alphabetical. Secondary: newest first within a channel,
       // so grouping stays sensible even when the user toggles ascending.
@@ -314,7 +313,6 @@ export default function RatingsPage() {
             {([
               ['date',     'Time'],
               ['title',    'Title'],
-              ['listened', 'Listened'],
               ['channel',  'Channel'],
             ] as const).filter(([s]) => s !== 'channel' || !isChannelView).map(([s, label]) => (
               <button key={s}
@@ -388,12 +386,6 @@ export default function RatingsPage() {
                     {channelName}
                   </span>
                 )}
-                <span
-                  className="text-xs text-zinc-400 flex-shrink-0 tabular-nums w-[30px] text-right"
-                  title="Percent of track listened to"
-                >
-                  {entry.listenFrac != null ? `${Math.round((entry.listenFrac as number) * 100)}%` : ''}
-                </span>
               </div>
             )
           })}

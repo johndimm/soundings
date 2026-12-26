@@ -116,7 +116,7 @@ export default function GuidePage() {
             items={[
               ['Click a picture', 'Plays that song, then continues down the list.'],
               ['Tick songs', 'Then choose Play to hear just those, or Delete to remove them.'],
-              ['Sort', 'By time, title, how much you listened to, or channel. Click again to reverse the order.'],
+              ['Sort', 'By time, title or channel. Click again to reverse the order.'],
             ]}
           />
         </Section>
