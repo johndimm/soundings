@@ -63,47 +63,6 @@ interface FlatEntry {
   globalIndex: number
 }
 
-function StarRating({
-  value,
-  onChange,
-}: {
-  value: number | null
-  onChange: (v: number | null) => void
-}) {
-  const [hovered, setHovered] = useState<number | null>(null)
-  const display = hovered ?? value ?? 0
-
-  return (
-    <div className="flex" onMouseLeave={() => setHovered(null)} style={{ gap: '0.1rem' }}>
-      {[1, 2, 3, 4, 5].map(star => {
-        const isFull = display >= star
-        const isHalf = !isFull && display >= star - 0.5
-        return (
-          <div key={star} className="relative select-none cursor-pointer" style={{ fontSize: '1.0rem', lineHeight: 1 }}>
-            <span className="text-zinc-300">★</span>
-            {(isFull || isHalf) && (
-              <span
-                className="absolute inset-0 text-amber-400 overflow-hidden"
-                style={isHalf ? { clipPath: 'inset(0 50% 0 0)' } : {}}
-              >★</span>
-            )}
-            <span
-              className="absolute inset-y-0 left-0 w-1/2"
-              onMouseEnter={() => setHovered(star - 0.5)}
-              onClick={() => onChange(value === star - 0.5 ? null : star - 0.5)}
-            />
-            <span
-              className="absolute inset-y-0 right-0 w-1/2"
-              onMouseEnter={() => setHovered(star)}
-              onClick={() => onChange(value === star ? null : star)}
-            />
-          </div>
-        )
-      })}
-    </div>
-  )
-}
-
 export default function RatingsPage() {
   const searchParams = useSearchParams()
   const router = useRouter()
@@ -113,7 +72,7 @@ export default function RatingsPage() {
   const [mounted, setMounted] = useState(false)
   const [page, setPage] = useState(1)
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
-  const [sortBy, setSortBy] = useState<'date' | 'title' | 'stars' | 'listened' | 'channel'>('date')
+  const [sortBy, setSortBy] = useState<'date' | 'title' | 'listened' | 'channel'>('date')
   const [sortAsc, setSortAsc] = useState(false)
 
   useEffect(() => {
@@ -160,7 +119,6 @@ export default function RatingsPage() {
   ).sort((a, b) => {
     let cmp = 0
     if (sortBy === 'title') cmp = (a.entry.track ?? '').localeCompare(b.entry.track ?? '')
-    else if (sortBy === 'stars') cmp = (b.entry.stars ?? -1) - (a.entry.stars ?? -1)
     else if (sortBy === 'listened') cmp = ((b.entry.listenFrac as number | undefined) ?? -1) - ((a.entry.listenFrac as number | undefined) ?? -1)
     else if (sortBy === 'channel') {
       // Primary: channel name alphabetical. Secondary: newest first within a channel,
@@ -178,16 +136,6 @@ export default function RatingsPage() {
 
   const totalPages = Math.max(1, Math.ceil(allEntries.length / PAGE_SIZE))
   const pageEntries = allEntries.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
-
-  const handleRate = (channelId: string, index: number, stars: number | null) => {
-    const updated = channels.map(c => {
-      if (c.id !== channelId) return c
-      const newHistory = [...c.cardHistory]
-      newHistory[index] = { ...newHistory[index], stars }
-      return { ...c, cardHistory: newHistory }
-    })
-    saveChannels(updated)
-  }
 
   const toggleSelect = (channelId: string, index: number) => {
     const key = encodeSelectionKey(channelId, index)
@@ -366,7 +314,6 @@ export default function RatingsPage() {
             {([
               ['date',     'Time'],
               ['title',    'Title'],
-              ['stars',    'Stars'],
               ['listened', 'Listened'],
               ['channel',  'Channel'],
             ] as const).filter(([s]) => s !== 'channel' || !isChannelView).map(([s, label]) => (
@@ -447,12 +394,6 @@ export default function RatingsPage() {
                 >
                   {entry.listenFrac != null ? `${Math.round((entry.listenFrac as number) * 100)}%` : ''}
                 </span>
-                <div className="flex-shrink-0">
-                  <StarRating
-                    value={entry.stars ?? null}
-                    onChange={stars => handleRate(channelId, globalIndex, stars)}
-                  />
-                </div>
               </div>
             )
           })}

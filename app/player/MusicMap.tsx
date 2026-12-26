@@ -509,11 +509,10 @@ export default function MusicMap({
                   {entry.track} — {entry.artist}
                 </div>
                 {isLive ? (
-                  <div className="text-amber-400">Now playing · rate to save</div>
+                  <div className="text-amber-400">Now playing</div>
                 ) : (
                   <div style={{ color: dotColor(entry) }}>
-                    {entry.stars !== null && entry.stars !== undefined ? `★${entry.stars}` : '(skipped)'}
-                    {estimated ? ' · est. pos' : ` · (${Math.round(x)}, ${Math.round(y)})`}
+                    {estimated ? 'est. pos' : `(${Math.round(x)}, ${Math.round(y)})`}
                   </div>
                 )}
                 {entry.category && <div className="text-zinc-500 text-[10px]">{entry.category}</div>}

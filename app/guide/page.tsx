@@ -116,8 +116,7 @@ export default function GuidePage() {
             items={[
               ['Click a picture', 'Plays that song, then continues down the list.'],
               ['Tick songs', 'Then choose Play to hear just those, or Delete to remove them.'],
-              ['Stars', 'Rate a song from half a star to five. Click the same rating again to clear it.'],
-              ['Sort', 'By time, title, stars, how much you listened to, or channel. Click again to reverse the order.'],
+              ['Sort', 'By time, title, how much you listened to, or channel. Click again to reverse the order.'],
             ]}
           />
         </Section>
@@ -145,7 +144,7 @@ export default function GuidePage() {
 
         <Section id="data">
           <p>
-            Your channels, history and ratings are kept in this browser, so your phone and computer each have their own.
+            Your channels and history are kept in this browser, so your phone and computer each have their own.
             Clearing the browser’s data for this site erases them.
           </p>
           <p>
