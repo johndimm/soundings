@@ -1,6 +1,6 @@
 #!/bin/bash
 # Daily YouTube video ID resolver, started at 9:00 by ~/Library/LaunchAgents/org.johndimm.soundings-daily.plist
-# Clears links to videos that are gone, runs resolve-youtube.mjs, commits and pushes any new resolutions.
+# Clears links to videos that are gone, runs build-requests.mjs and resolve-youtube.mjs, commits and pushes any new resolutions.
 
 cd "$(dirname "$0")/.."
 
@@ -18,6 +18,8 @@ for _ in $(seq 1 30); do
 done
 
 node scripts/check-embeds.mjs --fix
+# What people asked for comes first, with a share of the day's YouTube searches.
+node scripts/build-requests.mjs 2>&1
 node scripts/resolve-youtube.mjs --limit 1000 2>&1
 
 # Commit and push if any sets changed

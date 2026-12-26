@@ -1,3 +1,7 @@
+import { loadMyRequests } from '@/app/lib/musicRequests'
+
+export const MY_SETS = 'My Sets'
+
 export type FlatSong = {
   title: string
   artist: string
@@ -29,6 +33,23 @@ function withArtistNames(songs: Omit<FlatSong, 'artistName'>[]): FlatSong[] {
   return songs.map(s => ({ ...s, artistName: chosen.get(artistKey(s.artist))! }))
 }
 
+/** Sets this person asked for that aren't in the collection (yet). They are listed like any other channel. */
+async function loadMySongs(): Promise<Omit<FlatSong, 'artistName'>[]> {
+  const requests = await loadMyRequests().catch(() => [])
+  return requests.flatMap(({ status, set }) =>
+    status === 'ready' && set
+      ? set.songs.map(s => ({
+          ...s,
+          year: s.year ? String(s.year) : '',
+          set: set.title,
+          channel: MY_SETS,
+          channelSlug: 'my-sets',
+          channelGroup: MY_SETS,
+        }))
+      : [],
+  )
+}
+
 let cached: FlatSong[] | null = null
 let pending: Promise<FlatSong[]> | null = null
 
@@ -37,15 +58,23 @@ export function getCachedBrowseCatalog(): FlatSong[] | null {
 }
 
 export function loadBrowseCatalog(): Promise<FlatSong[]> {
-  pending ??= fetch('/api/browse-catalog')
-    .then(r => {
+  pending ??= Promise.all([
+    fetch('/api/browse-catalog').then(r => {
       if (!r.ok) throw new Error(`browse-catalog ${r.status}`)
-      return r.json()
-    })
-    .then((data: Omit<FlatSong, 'artistName'>[]) => (cached = withArtistNames(data)))
+      return r.json() as Promise<Omit<FlatSong, 'artistName'>[]>
+    }),
+    loadMySongs(),
+  ])
+    .then(([collection, mine]) => (cached = withArtistNames([...mine, ...collection])))
     .catch(e => {
       pending = null
       throw e
     })
   return pending
+}
+
+/** Fetches everything again, for a set that was finished after the page was opened. */
+export function refreshBrowseCatalog(): Promise<FlatSong[]> {
+  pending = null
+  return loadBrowseCatalog()
 }

@@ -36,7 +36,7 @@ export function noteEmbedLoad() {
   } catch {}
 }
 
-function deviceId(): string {
+export function deviceId(): string {
   try {
     const existing = localStorage.getItem(DEVICE_KEY)
     if (existing) return existing

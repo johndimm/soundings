@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import AppHeader from '@/app/components/AppHeader'
 import FilterPanel from '@/app/components/filterpanel/FilterPanel'
-import { artistKey, getCachedBrowseCatalog, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
+import { MY_SETS, artistKey, getCachedBrowseCatalog, loadBrowseCatalog, refreshBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
+import AskForMusic from './AskForMusic'
 
 const CHANNELS_STORAGE_KEY = 'earprint-channels'
 const ACTIVE_CHANNEL_KEY = 'earprint-active-channel'
@@ -79,6 +80,9 @@ export default function BrowsePage() {
   })
   const [initialSelections, setInitialSelections] = useState(() => selectionsFor(allSongs, nowPlayingId, artistParam))
   const [filteredSongs, setFilteredSongs] = useState<FlatSong[]>(() => matching(allSongs, initialSelections))
+  /** Counts up to rebuild the filters around a selection made outside them. */
+  const [filtersVersion, setFiltersVersion] = useState(0)
+  const [asking, setAsking] = useState(false)
   const [filtersOpen, setFiltersOpen] = useState(true)
   const [sidebarWidth, setSidebarWidth] = useState<number | null>(() => {
     try { return parseInt(localStorage.getItem(SIDEBAR_WIDTH_KEY) || '') || null } catch { return null }
@@ -118,10 +122,22 @@ export default function BrowsePage() {
     setFilteredSongs(filtered)
   }, [])
 
+  const show = useCallback(async (sel: Partial<FlatSong>) => {
+    let songs = allSongs
+    if (!matching(songs, sel).length) {
+      songs = await refreshBrowseCatalog().catch(() => allSongs)
+      setAllSongs(songs)
+    }
+    setInitialSelections(sel)
+    setFilteredSongs(matching(songs, sel))
+    setFiltersVersion(v => v + 1)
+  }, [allSongs])
+
   const playSong = useCallback(
     (song: FlatSong) => {
       if (!song.videoId) return
-      const channelId = ensureChannelExists(song.channel)
+      // My Sets isn't a channel the player can carry on with, so whichever one is on stays.
+      const channelId = song.channel === MY_SETS ? '' : ensureChannelExists(song.channel)
       if (channelId) switchToChannel(channelId)
 
       const playable = filteredSongs.filter(s => s.videoId)
@@ -197,6 +213,7 @@ export default function BrowsePage() {
           <div className={`${filtersOpen ? 'max-h-[35dvh]' : 'max-h-0'} sm:max-h-none overflow-y-auto overflow-x-hidden transition-[max-height] duration-200 p-2 text-sm`}>
             {allSongs.length > 0 && (
               <FilterPanel
+                key={filtersVersion}
                 originalArray={allSongs}
                 callback={handleFilterChange}
                 query=""
@@ -229,10 +246,30 @@ export default function BrowsePage() {
         {/* Song list */}
         <div className="flex-1 min-h-0 overflow-y-auto">
           <div className="px-2 sm:px-4 py-1.5 sm:py-3 border-b border-zinc-200 bg-white sticky top-0 z-10">
-            <span className="text-[0.625rem] sm:text-xs text-zinc-400">
-              {readyCount} ready / {totalCount} total tracks
-            </span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[0.625rem] sm:text-xs text-zinc-400">
+                {readyCount} ready / {totalCount} total tracks
+              </span>
+              <button
+                type="button"
+                aria-expanded={asking}
+                onClick={() => setAsking(a => !a)}
+                className="shrink-0 rounded-full border border-indigo-300 px-3 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-50"
+              >
+                {asking ? 'Close' : 'Ask for music'}
+              </button>
+            </div>
+            {asking && <AskForMusic songs={allSongs} onShow={show} />}
           </div>
+          {totalCount === 0 && !asking && (
+            <p className="px-4 py-6 text-sm text-zinc-600">
+              Nothing here matches.{' '}
+              <button type="button" onClick={() => setAsking(true)} className="font-medium text-indigo-700 underline">
+                Ask for it
+              </button>{' '}
+              and we’ll look for it.
+            </p>
+          )}
           <div className="divide-y divide-zinc-100">
             {filteredSongs.map((song, i) => {
               const available = Boolean(song.videoId)

@@ -10,7 +10,7 @@ export default function PrivacyPolicy() {
         <a href="/" className="text-zinc-500 hover:text-zinc-300 text-xs transition-colors">← Home</a>
 
         <h1 className="text-3xl font-bold mt-6 mb-2">Privacy Policy</h1>
-        <p className="text-zinc-400 text-sm mb-10">Last updated: May 6, 2026</p>
+        <p className="text-zinc-400 text-sm mb-10">Last updated: December 26, 2026</p>
 
         <section id="overview" className="mb-10">
           <h2 className="text-lg font-semibold mb-3 text-zinc-100 border-b border-zinc-800 pb-2">Overview</h2>
@@ -23,7 +23,8 @@ export default function PrivacyPolicy() {
             <strong className="text-white">The short version:</strong> your ratings, listening
             history, and preferences are stored in your browser's localStorage. Our server keeps a
             playback log of which videos played or failed, labelled with a random code for your
-            browser. We have no user accounts, and the log does not contain your name or email.
+            browser. It also keeps any music requests you send. We have no user accounts, and neither
+            contains your name or email unless you type it in a request.
           </p>
         </section>
 
@@ -142,6 +143,13 @@ export default function PrivacyPolicy() {
               day, and a random code for your browser. We use it to find broken videos. Reading it
               requires a password.
             </li>
+            <li>
+              <strong className="text-white">Music requests:</strong> When you ask for music, we save
+              your words, the time, the random code for your browser, and the set we make. The words
+              are sent to a language model and to YouTube to find the music. Sets may be added to the
+              collection for everyone, without your code or your words. To limit the number of
+              requests, we keep a scrambled form of your internet address for up to two days.
+            </li>
           </ul>
           <p className="text-sm font-medium text-zinc-400 mb-2">Sent to our backend (not stored)</p>
           <ul className="list-disc list-inside text-zinc-300 space-y-2 ml-2">
@@ -217,7 +225,8 @@ export default function PrivacyPolicy() {
           <p className="text-zinc-300 leading-relaxed">
             Your personal data (history, ratings, preferences) persists in your browser's localStorage
             until you clear it or use the in-app delete option. The playback log on our server
-            keeps the newest 5,000 entries from all visitors; older ones are deleted. Server-side
+            keeps the newest 5,000 entries from all visitors; older ones are deleted. Music requests are
+            kept until we remove them. Server-side
             technical logs are retained briefly for debugging and then deleted. Spotify session cookies
             expire when the token expires or you log out.
           </p>

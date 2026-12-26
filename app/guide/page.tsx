@@ -104,6 +104,7 @@ export default function GuidePage() {
               ['Play', 'Click a song. The songs after it follow in the order shown.'],
               ['Narrow the list', 'Tick any groups, channels, sets or artists. Click “more” to see the rest of a long list.'],
               ['Search', 'Looks in titles, artists, albums and the notes about each song.'],
+              ['Ask for music', 'Name an artist, a style or a moment in history. If we don’t have it, we look for it overnight, and the set appears under My Sets. Good ones may be added to the collection for everyone.'],
               ['Grey songs', 'These have no video yet, so they can’t be played.'],
               ['Resize', 'On a computer, drag the line between the filters and the songs. Double-click it to reset.'],
             ]}
@@ -138,7 +139,8 @@ export default function GuidePage() {
           </p>
           <p>
             The <Link href="/playback-log" className={linkClass}>failed tracks report</Link> lists each track that
-            failed, when it failed, and whether it had played before. It needs a password.
+            failed, when it failed, and whether it had played before. It needs a password, and so does
+            the <Link href="/requests" className={linkClass}>list of requests</Link>.
           </p>
         </Section>
 
@@ -152,6 +154,10 @@ export default function GuidePage() {
             video plays or fails, it saves the song, the time, the site address, how many videos you loaded recently,
             and a random code for your browser. It does not save your name or email. The failed tracks report is made
             from this log and needs a password to open.
+          </p>
+          <p>
+            When you ask for music, your words, the time and the same random code are saved on the server with the set
+            we make, so please leave out anything private. This browser remembers which sets are yours.
           </p>
           <p>
             <Link href="/privacy" className={linkClass}>Privacy</Link>

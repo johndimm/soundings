@@ -1,6 +1,6 @@
-import { createHash, timingSafeEqual } from 'node:crypto'
 import type { PlaybackLogEntry } from '@/app/lib/playbackLog'
 import { isVideoGone } from '@/app/lib/youtubeVideoGone'
+import { hasOwnerPassword } from '@/app/lib/ownerPassword'
 import { kvListPush, kvListRange } from '@/app/lib/kvStore'
 
 const LOG_KEY = 'earprint:playback-log:v1'
@@ -33,18 +33,8 @@ export async function POST(req: Request) {
   return Response.json({ ok: saved }, { status: saved ? 200 : 503 })
 }
 
-const sha256 = (s: string) => createHash('sha256').update(s).digest()
-
-/** Reading the log needs PLAYBACK_LOG_PASSWORD. With none configured, nobody can read it. */
-function mayRead(req: Request): boolean {
-  const password = process.env.PLAYBACK_LOG_PASSWORD
-  if (!password) return false
-  const given = req.headers.get('authorization') ?? ''
-  return timingSafeEqual(sha256(given), sha256(`Bearer ${encodeURIComponent(password)}`))
-}
-
 export async function GET(req: Request) {
-  if (!mayRead(req)) {
+  if (!hasOwnerPassword(req)) {
     return Response.json({ error: 'password required' }, { status: 401, headers: { 'Cache-Control': 'no-store' } })
   }
   const entries = await kvListRange<PlaybackLogEntry>(LOG_KEY, MAX_ENTRIES)

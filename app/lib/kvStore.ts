@@ -175,3 +175,52 @@ export async function kvListRange<T>(key: string, maxEntries: number): Promise<T
     : (memLists.get(key) ?? [])
   return raw ? raw.map(s => JSON.parse(s) as T) : null
 }
+
+const memHashes: Map<string, Map<string, string>> = new Map()
+
+function memHash(key: string) {
+  if (!memHashes.has(key)) memHashes.set(key, new Map())
+  return memHashes.get(key)!
+}
+
+/** Set one field of a hash. With `onlyIfNew`, false means the field was already there (or the store can't be reached). */
+export async function kvHashSet(key: string, field: string, value: unknown, onlyIfNew = false): Promise<boolean> {
+  const serialized = JSON.stringify(value)
+  if (!isKvConfigured()) {
+    if (onlyIfNew && memHash(key).has(field)) return false
+    memHash(key).set(field, serialized)
+    return true
+  }
+  const r = await kvPipeline([[onlyIfNew ? 'HSETNX' : 'HSET', key, field, serialized]])
+  return r !== null && (!onlyIfNew || r[0]?.result === 1)
+}
+
+/** The given fields of a hash, null for each one missing. Null as a whole when the store can't be reached. */
+export async function kvHashGet<T>(key: string, fields: string[]): Promise<(T | null)[] | null> {
+  if (!fields.length) return []
+  const raw = isKvConfigured()
+    ? ((await kvPipeline([['HMGET', key, ...fields]]))?.[0]?.result as (string | null)[] | undefined)
+    : fields.map(f => memHash(key).get(f) ?? null)
+  return raw ? raw.map(s => (s == null ? null : (JSON.parse(s) as T))) : null
+}
+
+/** Every value in a hash, or null when the store can't be reached. */
+export async function kvHashValues<T>(key: string): Promise<T[] | null> {
+  const raw = isKvConfigured()
+    ? ((await kvPipeline([['HVALS', key]]))?.[0]?.result as string[] | undefined)
+    : [...memHash(key).values()]
+  return raw ? raw.map(s => JSON.parse(s) as T) : null
+}
+
+/** Add one to each counter and return the new counts, or null when the store can't be reached. */
+export async function kvCount(keys: string[], ttlSeconds: number): Promise<number[] | null> {
+  if (!isKvConfigured()) {
+    return keys.map(k => {
+      const n = Number(memGet(k) ?? 0) + 1
+      memSet(k, String(n), ttlSeconds)
+      return n
+    })
+  }
+  const r = await kvPipeline(keys.flatMap(k => [['INCR', k], ['EXPIRE', k, ttlSeconds]]))
+  return r ? keys.map((_, i) => Number(r[i * 2]?.result)) : null
+}
