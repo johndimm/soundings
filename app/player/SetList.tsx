@@ -67,36 +67,44 @@ export function markHeard(slug: string, videoId: string) {
 }
 
 
-type ChannelData = SetListData & {
-  allPlayable: (SetSong & { videoId: string; channelSlug: string })[]
+const SKIPPED_SETS_KEY = 'earprint-skipped-sets'
+
+/** Titles of the sets the user has turned off, by channel slug. */
+type SkippedSets = Record<string, string[]>
+
+function readSkippedSets(): SkippedSets {
+  try { return JSON.parse(localStorage.getItem(SKIPPED_SETS_KEY) ?? '{}') ?? {} } catch { return {} }
 }
 
+type PoolSong = SetSong & { videoId: string; channelSlug: string; setTitle: string }
+type ChannelData = SetListData & { allPlayable: PoolSong[] }
+
+/** Songs in the sets that are on. With every set off there would be silence, so then all of them count. */
+function inChosenSets(songs: PoolSong[], skipped: SkippedSets): PoolSong[] {
+  const chosen = songs.filter(s => !skipped[s.channelSlug]?.includes(s.setTitle))
+  return chosen.length > 0 ? chosen : songs
+}
+
+/** Picks the songs of the chosen channels, and shows a folded list of their sets to turn on and off. */
 export const SetList = forwardRef<SetListHandle, {
   channelNames: string[]
-  onPlaySong: (song: PlayableSong) => void
-  onAutoPlay?: (song: PlayableSong) => void
-  shouldAutoPlay?: () => boolean
-  hidden?: boolean
-}>(function SetList({ channelNames, onPlaySong, onAutoPlay, shouldAutoPlay, hidden }, ref) {
+  onAutoPlay: (song: PlayableSong) => void
+  shouldAutoPlay: () => boolean
+}>(function SetList({ channelNames, onAutoPlay, shouldAutoPlay }, ref) {
   const [channels, setChannels] = useState<ChannelData[]>([])
-  const [loading, setLoading] = useState(false)
-  const [expandedSet, setExpandedSet] = useState<number | null>(0)
-  const [heardSet, setHeardSet] = useState<Set<string>>(new Set())
   const [sessionSkips, setSessionSkips] = useState<Set<string>>(new Set())
-  const [currentVideoId, setCurrentVideoId] = useState<string | null>(null)
+  const [skippedSets, setSkippedSets] = useState<SkippedSets>(readSkippedSets)
+  const [open, setOpen] = useState(false)
 
   const allPlayable = useMemo(() =>
     channels.flatMap(ch => ch.allPlayable).filter(s => !sessionSkips.has(s.videoId)),
   [channels, sessionSkips])
-
-  const slugs = useMemo(() => channels.map(ch => ch.slug), [channels])
 
   const channelNamesKey = channelNames.slice().sort().join('\0')
 
   useEffect(() => {
     if (channelNames.length === 0) { setChannels([]); return }
     let stale = false
-    setLoading(true)
 
     Promise.all(
       channelNames.map(name =>
@@ -107,162 +115,123 @@ export const SetList = forwardRef<SetListHandle, {
     ).then(results => {
       if (stale) return
       const loaded: ChannelData[] = []
-      for (const d of results) {
+      for (const d of results as (SetListData | null)[]) {
         if (!d?.slug) continue
-        const playable = (d.sets as SetDef[]).flatMap((s: SetDef) =>
-          s.songs
-            .filter((song: SetSong) => song.videoId)
-            .map(song => ({ ...song, videoId: song.videoId!, channelSlug: d.slug }))
+        const allPlayable = d.sets.flatMap(set =>
+          set.songs
+            .filter(song => song.videoId)
+            .map(song => ({ ...song, videoId: song.videoId!, channelSlug: d.slug, setTitle: set.title }))
         )
-        loaded.push({ ...d, allPlayable: playable })
+        loaded.push({ ...d, allPlayable })
       }
       setChannels(loaded)
-      setExpandedSet(0)
-      const allSlugs = loaded.map(ch => ch.slug)
-      const heard = getHeardMulti(allSlugs)
-      setHeardSet(heard)
 
-      if (onAutoPlay && loaded.length > 0 && (shouldAutoPlay?.() ?? true)) {
-        const pool = loaded.flatMap(ch => ch.allPlayable)
+      if (loaded.length > 0 && shouldAutoPlay()) {
+        const heard = getHeardMulti(loaded.map(ch => ch.slug))
+        const pool = inChosenSets(loaded.flatMap(ch => ch.allPlayable), readSkippedSets())
         const unheard = pool.filter(s => !heard.has(s.videoId))
-        const candidates = unheard.length > 0 ? unheard : pool
-        const pick = pickFrom(candidates)
+        const pick = pickFrom(unheard.length > 0 ? unheard : pool)
         if (pick) {
           markHeard(pick.channelSlug, pick.videoId)
-          setHeardSet(prev => new Set([...prev, pick.videoId]))
-          setCurrentVideoId(pick.videoId)
           console.info('[SET] auto-play:', pick.artist, '—', pick.title)
           onAutoPlay({ artist: pick.artist, title: pick.title, videoId: pick.videoId, note: pick.note })
         }
       }
-    }).finally(() => { if (!stale) setLoading(false) })
+    })
 
     return () => { stale = true }
   }, [channelNamesKey])
 
-  const playSong = useCallback((song: SetSong & { channelSlug?: string }) => {
-    if (!song.videoId) return
-    const slug = (song as { channelSlug?: string }).channelSlug || channels[0]?.slug
-    if (slug) {
-      markHeard(slug, song.videoId)
-      setHeardSet(prev => new Set([...prev, song.videoId!]))
-    }
-    setCurrentVideoId(song.videoId)
-    console.info('[SET] play:', song.artist, '—', song.title, 'videoId:', song.videoId)
-    onPlaySong({ artist: song.artist, title: song.title, videoId: song.videoId, note: song.note })
-  }, [onPlaySong, channels])
-
   const pickNextUnheard = useCallback((): PlayableSong | null => {
-    if (channels.length === 0) return null
+    const pool = inChosenSets(allPlayable, skippedSets)
+    const slugs = [...new Set(pool.map(s => s.channelSlug))]
     const heard = getHeardMulti(slugs)
-    const unheard = allPlayable.filter(s => !heard.has(s.videoId))
-    if (unheard.length === 0) {
+    let candidates = pool.filter(s => !heard.has(s.videoId))
+    if (candidates.length === 0) {
       for (const slug of slugs) localStorage.removeItem(heardKey(slug))
-      setHeardSet(new Set())
       console.info('[SET] all songs heard, resetting deck for', slugs.join(', '))
-      const pick = pickFrom(allPlayable)
-      if (!pick) return null
-      markHeard(pick.channelSlug, pick.videoId)
-      setHeardSet(new Set([pick.videoId]))
-      setCurrentVideoId(pick.videoId)
-      return { artist: pick.artist, title: pick.title, videoId: pick.videoId, note: pick.note }
+      candidates = pool
     }
-    const pick = pickFrom(unheard)!
+    const pick = pickFrom(candidates)
+    if (!pick) return null
     markHeard(pick.channelSlug, pick.videoId)
-    setHeardSet(prev => new Set([...prev, pick.videoId]))
-    setCurrentVideoId(pick.videoId)
     return { artist: pick.artist, title: pick.title, videoId: pick.videoId, note: pick.note }
-  }, [channels, slugs, allPlayable])
+  }, [allPlayable, skippedSets])
 
   const markHeardByVideoId = useCallback((videoId: string) => {
     const song = allPlayable.find(s => s.videoId === videoId)
     if (song) markHeard(song.channelSlug, videoId)
-    setHeardSet(prev => new Set([...prev, videoId]))
   }, [allPlayable])
 
-  const markFailedCb = useCallback((videoId: string) => {
+  const markFailed = useCallback((videoId: string) => {
     setSessionSkips(prev => new Set([...prev, videoId]))
     console.info('[SET] skipping for this session:', videoId)
   }, [])
 
   useImperativeHandle(ref, () => ({
     pickNextUnheard,
-    hasSet: () => channels.length > 0 && allPlayable.length > 0,
+    hasSet: () => allPlayable.length > 0,
     markHeardByVideoId,
-    markFailed: markFailedCb,
-  }), [pickNextUnheard, channels, allPlayable, markHeardByVideoId, markFailedCb])
+    markFailed,
+  }), [pickNextUnheard, allPlayable, markHeardByVideoId, markFailed])
 
-  if (hidden) return null
-  if (loading) return <p className="text-xs text-zinc-500 px-2 py-4">Loading set list…</p>
-  if (channels.length === 0) return null
+  const setSkipped = (slug: string, titles: string[]) => {
+    const next = { ...skippedSets, [slug]: titles }
+    setSkippedSets(next)
+    try { localStorage.setItem(SKIPPED_SETS_KEY, JSON.stringify(next)) } catch {}
+  }
 
-  const totalPlayable = allPlayable.length
-  const heardCount = heardSet.size
+  const shown = channels.map(ch => ({
+    ...ch,
+    titles: [...new Set(ch.allPlayable.map(s => s.setTitle))],
+  })).filter(ch => ch.titles.length > 0)
+  const total = shown.reduce((n, ch) => n + ch.titles.length, 0)
+  if (total < 2) return null
+  const on = shown.reduce((n, ch) => n + ch.titles.filter(t => !skippedSets[ch.slug]?.includes(t)).length, 0)
 
   return (
-    <div className="mt-4">
-      {channels.map((ch, ci) => (
-        <div key={ch.slug} className={ci > 0 ? 'mt-3' : ''}>
-          <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2 px-1 flex items-center justify-between">
-            <span>{ch.category}</span>
-            <span className="text-zinc-500 normal-case tracking-normal">
-              {ch.allPlayable.filter(s => heardSet.has(s.videoId)).length} / {ch.allPlayable.length}
-            </span>
-          </h3>
-          {ch.sets.map((set, si) => {
-            const globalSetIdx = channels.slice(0, ci).reduce((n, c) => n + c.sets.length, 0) + si
-            const isOpen = expandedSet === globalSetIdx
-            const playable = set.songs.filter(s => s.videoId)
-            if (playable.length === 0) return null
-            const setHeardCount = playable.filter(s => heardSet.has(s.videoId!)).length
-            return (
-              <div key={si} className="mb-2">
-                <button
-                  type="button"
-                  onClick={() => setExpandedSet(isOpen ? null : globalSetIdx)}
-                  className="w-full text-left px-3 py-2 rounded-lg bg-zinc-800/60 hover:bg-zinc-700/60 transition-colors"
-                >
-                  <span className="text-sm font-medium text-zinc-200">{set.title}</span>
-                  <span className="text-xs text-zinc-500 ml-2">({setHeardCount}/{playable.length})</span>
-                  <p className="text-xs text-zinc-500 mt-0.5 line-clamp-1">{set.description}</p>
-                </button>
-                {isOpen && (
-                  <div className="mt-1 space-y-0.5">
-                    {playable.map((song, i) => {
-                      const isHeard = heardSet.has(song.videoId!)
-                      const isPlaying = currentVideoId === song.videoId
-                      return (
-                        <button
-                          key={i}
-                          type="button"
-                          onClick={() => playSong({ ...song, channelSlug: ch.slug } as SetSong & { channelSlug: string })}
-                          className={`w-full text-left px-3 py-1.5 rounded flex items-start gap-2 transition-colors cursor-pointer ${
-                            isPlaying ? 'bg-zinc-700/70' : 'hover:bg-zinc-700/50'
-                          }`}
-                        >
-                          <span className={`text-xs w-5 shrink-0 text-right mt-0.5 ${isHeard ? 'text-zinc-700' : 'text-zinc-500'}`}>
-                            {isPlaying ? '▶' : i + 1}
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            <span className={`text-sm ${isHeard ? 'text-zinc-500' : 'text-zinc-200'}`}>{song.artist}</span>
-                            <span className={`text-sm ${isHeard ? 'text-zinc-600' : 'text-zinc-400'}`}> — {song.title}</span>
-                            <p className="text-xs text-zinc-600 truncate">{song.note}</p>
-                          </div>
-                        </button>
-                      )
-                    })}
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-      ))}
-      {channels.length > 1 && (
-        <div className="mt-2 px-1 text-xs text-zinc-600">
-          {heardCount} / {totalPlayable} heard across {channels.length} channels
-        </div>
-      )}
+    <div data-guide="sets" className="rounded-2xl border border-zinc-800 bg-zinc-950 text-sm">
+      <button
+        type="button"
+        onClick={() => setOpen(o => !o)}
+        aria-expanded={open}
+        className="flex min-h-[36px] w-full items-center justify-between gap-2 px-[16px] py-1.5 text-left text-zinc-300"
+      >
+        <span>
+          <span className="font-semibold">Sets</span>{' '}
+          <span className="text-zinc-400">
+            {on === total ? `all ${total} playing` : on === 0 ? 'none ticked, so all are playing' : `${on} of ${total} playing`}
+          </span>
+        </span>
+        <span aria-hidden className="text-zinc-500">{open ? '▲' : '▼'}</span>
+      </button>
+      {open && shown.map(ch => {
+        const skipped = skippedSets[ch.slug] ?? []
+        return (
+          <div key={ch.slug} role="group" aria-label={`${ch.category} sets`} className="border-t border-zinc-800 px-[16px] py-2">
+            <div className="flex items-center justify-between gap-2 text-xs text-zinc-400">
+              <span className="font-semibold">{ch.category}</span>
+              <span className="flex shrink-0">
+                <button type="button" onClick={() => setSkipped(ch.slug, [])} className="min-h-[32px] px-2 hover:text-white">All</button>
+                <button type="button" onClick={() => setSkipped(ch.slug, ch.titles)} className="min-h-[32px] px-2 hover:text-white">None</button>
+              </span>
+            </div>
+            <div className="grid gap-x-4 sm:grid-cols-2">
+              {ch.titles.map(title => (
+                <label key={title} className="flex min-h-[32px] min-w-0 cursor-pointer items-center gap-2 text-zinc-200">
+                  <input
+                    type="checkbox"
+                    checked={!skipped.includes(title)}
+                    onChange={() => setSkipped(ch.slug, skipped.includes(title) ? skipped.filter(t => t !== title) : [...skipped, title])}
+                    className="h-[18px] w-[18px] shrink-0 accent-indigo-600"
+                  />
+                  <span className="min-w-0">{title}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        )
+      })}
     </div>
   )
 })

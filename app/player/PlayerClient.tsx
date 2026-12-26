@@ -967,6 +967,13 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
               const hasActive = grouped[group].some(c => c.id === activeChannelId)
               return (
                 <button key={group} type="button" onClick={() => {
+                    const only = grouped[group].length === 1 ? grouped[group][0] : null
+                    // A group's single channel needs no second tap.
+                    if (only && only.id !== activeChannelId && !shuffleChannelIds.has(only.id)) {
+                      setSelectedGroup(group)
+                      onSelectChannel(only.id, false)
+                      return
+                    }
                     setSelectedGroup(isSelected ? null : group)
                     // Held sideways, the channels open below the edge of the screen.
                     if (!isSelected) setTimeout(() => groupChannelsRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50)
@@ -6495,7 +6502,8 @@ export default function PlayerClient({
           />
         </div>
 
-        {/* Set song list — hidden, used for autoplay logic */}
+        {/* Picks the next song, and lets the user leave out sets */}
+        <div className="empty:hidden short:col-span-2 short:row-start-6">
         <SetList
           ref={setListRef}
           channelNames={[
@@ -6504,14 +6512,6 @@ export default function PlayerClient({
               .filter(id => id !== activeChannelId)
               .map(id => channels.find(c => c.id === id)?.name),
           ].filter((n): n is string => !!n)}
-          onPlaySong={(song) => {
-            const card = cardFromSetSong(song)
-            setCurrentCard(card)
-            currentCardRef.current = card
-            setSongConfirmed(false)
-            setPlayGeneration(g => g + 1)
-            lastPlayedUriRef.current = null
-          }}
           shouldAutoPlay={() => channelPickedRef.current || currentCardRef.current === null}
           onAutoPlay={(song) => {
             channelPickedRef.current = false
@@ -6522,11 +6522,11 @@ export default function PlayerClient({
             setPlayGeneration(g => g + 1)
             lastPlayedUriRef.current = null
           }}
-          hidden
         />
+        </div>
 
         {/* Constellations graph — below queue/up next */}
-        <div className="short:col-span-2 short:row-start-6">
+        <div className="short:col-span-2 short:row-start-7">
         <PlayerConstellationsEmbed
           onNewChannelFromNode={(node: GraphNode) => {
             queueNewChannelFromGraphNode(node, path => {
@@ -6540,7 +6540,7 @@ export default function PlayerClient({
       </div>
 
       {/* Footer */}
-      <div className="flex w-full max-w-[800px] justify-center border-t border-zinc-900 py-3 short:col-span-2 short:row-start-7 short:max-w-none">
+      <div className="flex w-full max-w-[800px] justify-center border-t border-zinc-900 py-3 short:col-span-2 short:row-start-8 short:max-w-none">
         <a href="/status" className="text-xs text-zinc-700 hover:text-zinc-400 transition-colors px-2">Status</a>
       </div>
 

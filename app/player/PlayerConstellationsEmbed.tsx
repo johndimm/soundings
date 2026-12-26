@@ -1,6 +1,6 @@
 'use client'
 
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import {
   takeEmbedHandoffForInitialState,
@@ -74,13 +74,31 @@ export default function PlayerConstellationsEmbed({
 }: {
   onNewChannelFromNode?: (node: GraphNode) => void
 }) {
+  const mapRef = useRef<HTMLDivElement>(null)
+  const [inView, setInView] = useState(true)
+
+  useEffect(() => {
+    const el = mapRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(entries => {
+      const e = entries[entries.length - 1]
+      const most = Math.min(e.boundingClientRect.height, e.rootBounds?.height ?? window.innerHeight)
+      setInView(e.intersectionRect.height >= most * 0.9)
+    }, {
+      rootMargin: '-44px 0px 0px 0px', // the header covers the top of the page
+      threshold: Array.from({ length: 41 }, (_, i) => i / 40),
+    })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <div id="soundings-constellations" className="w-full shrink-0">
       <div className="mx-auto w-full max-w-[800px] pb-4 short:max-w-none">
         {/* As tall as the player above it: a 16:9 video plus the song and buttons (about 205px), or, on a phone
             held sideways, just the video beside them. Padding percentages are of the width. In px so that
             pinching the text does not resize the map. */}
-        <div className="relative pt-[calc(56.25%+205px)] short:pt-[min(33.75%,calc(100dvh-72px))]">
+        <div ref={mapRef} className="relative scroll-mt-[52px] pt-[calc(56.25%+205px)] short:pt-[min(33.75%,calc(100dvh-72px))]">
           <div className="absolute inset-0">
             <Suspense
               fallback={
@@ -92,6 +110,16 @@ export default function PlayerConstellationsEmbed({
               <PlayerConstellationsInner onNewChannelFromNode={onNewChannelFromNode} />
             </Suspense>
           </div>
+          {/* The map takes every drag and wheel turn for itself. Until most of it is showing, this cover lets them
+              scroll the page, and a click brings the map into view. */}
+          {!inView && (
+            <button
+              type="button"
+              aria-label="Bring the map into view"
+              onClick={() => mapRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })}
+              className="absolute inset-0 z-50 cursor-pointer"
+            />
+          )}
         </div>
       </div>
     </div>
