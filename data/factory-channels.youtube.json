@@ -799,6 +799,27 @@
       "popularity": 50,
       "discovery": 50,
       "userCreated": false
+    },
+    {
+      "id": "builtin-musicians-strike",
+      "name": "The Musicians' Strike",
+      "isAutoNamed": false,
+      "cardHistory": [],
+      "sessionHistory": [],
+      "profile": "",
+      "currentCard": null,
+      "queue": [],
+      "createdAt": 0,
+      "genres": [],
+      "genreText": "",
+      "timePeriod": "",
+      "notes": "",
+      "regions": [],
+      "artists": [],
+      "artistText": "",
+      "popularity": 50,
+      "discovery": 50,
+      "userCreated": false
     }
   ]
 }

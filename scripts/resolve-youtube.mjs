@@ -105,7 +105,7 @@ function isTheSong(video, song) {
   const seconds = (Number(h) || 0) * 3600 + (Number(m) || 0) * 60 + (Number(sec) || 0)
   const region = video.contentDetails.regionRestriction
   const playsInUS = !region?.blocked?.includes('US') && (!region?.allowed || region.allowed.includes('US'))
-  const other = /\b(cover|karaoke|reaction|reacts|review|tutorial|lesson|first listen|full album|remix|slowed)\b/i
+  const other = /\b(cover|karaoke|reaction|reacts|review|tutorial|lesson|first listen|full album|remix|slowed|backing track|play[ -]?along|sheet music|tabs|accompaniment|musical analysis)\b/i
   return playsInUS && seconds >= 40 && seconds <= 25 * 60 &&
     (!other.test(title) || other.test(song.title)) &&
     overlap(song.title, title) >= 0.6 &&
