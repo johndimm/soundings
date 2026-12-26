@@ -19,8 +19,6 @@ import { writeNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
 import PlayerConstellationsEmbed from './PlayerConstellationsEmbed'
 import { SetList, markHeard, type SetListHandle, type PlayableSong } from './SetList'
 import { loadBrowseCatalog } from '@/app/lib/browseCatalog'
-import { queueNewChannelFromGraphNode } from '@/app/lib/queueNewChannelFromGraphNode'
-import type { GraphNode } from '@johndimm/constellations/types'
 import AppHeader from '@/app/components/AppHeader'
 import { recordFetch, readStats } from '@/app/lib/callTracker'
 import { YOUTUBE_LOW_CREDITS_THRESHOLD, YOUTUBE_LOW_SEARCHES_THRESHOLD } from '@/app/lib/youtubeQuota'
@@ -6527,13 +6525,7 @@ export default function PlayerClient({
 
         {/* Constellations graph — below queue/up next */}
         <div className="short:col-span-2 short:row-start-7">
-        <PlayerConstellationsEmbed
-          onNewChannelFromNode={(node: GraphNode) => {
-            queueNewChannelFromGraphNode(node, path => {
-              window.location.href = path
-            })
-          }}
-        />
+        <PlayerConstellationsEmbed />
         </div>
 
         </div>{/* end single column */}

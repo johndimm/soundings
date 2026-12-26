@@ -5,7 +5,6 @@ import { useSearchParams } from 'next/navigation'
 import {
   takeEmbedHandoffForInitialState,
 } from '@johndimm/constellations/sessionHandoff'
-import type { GraphNode } from '@johndimm/constellations/types'
 import { useFullPageConstellationsHost } from '@johndimm/constellations/host'
 import { readNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
 
@@ -13,11 +12,7 @@ const ConstellationsApp = lazy(() =>
   import('@johndimm/constellations/host').then((m) => ({ default: m.App }))
 )
 
-function PlayerConstellationsInner({
-  onNewChannelFromNode,
-}: {
-  onNewChannelFromNode?: (node: GraphNode) => void
-}) {
+function PlayerConstellationsInner() {
   const sp = useSearchParams()
   const qParam = (sp.get('q') ?? '').trim()
   const expandParam = (sp.get('expand') ?? '').trim()
@@ -63,17 +58,12 @@ function PlayerConstellationsInner({
         autoExpandMatchTitles={autoExpandTitles}
         nowPlayingKey={nowPlayingKey}
         initialSession={embedReturnHandoff}
-        onNewChannelFromNode={onNewChannelFromNode}
       />
     </div>
   )
 }
 
-export default function PlayerConstellationsEmbed({
-  onNewChannelFromNode,
-}: {
-  onNewChannelFromNode?: (node: GraphNode) => void
-}) {
+export default function PlayerConstellationsEmbed() {
   const mapRef = useRef<HTMLDivElement>(null)
   const [inView, setInView] = useState(true)
 
@@ -107,7 +97,7 @@ export default function PlayerConstellationsEmbed({
                 </div>
               }
             >
-              <PlayerConstellationsInner onNewChannelFromNode={onNewChannelFromNode} />
+              <PlayerConstellationsInner />
             </Suspense>
           </div>
           {/* The map takes every drag and wheel turn for itself. Until most of it is showing, this cover lets them
