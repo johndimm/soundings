@@ -62,7 +62,7 @@ export default function TermsOfUse() {
         <section className="mb-10">
           <h2 className="text-lg font-semibold mb-3 text-zinc-100 border-b border-zinc-800 pb-2">Permitted Use</h2>
           <p className="text-zinc-300 leading-relaxed mb-3">
-            Soundings is provided for personal, non-commercial music discovery. You may not:
+            Soundings is provided for personal, non-commercial listening. You may not:
           </p>
           <ul className="list-disc list-inside text-zinc-300 space-y-2 ml-2">
             <li>Use Soundings to download, record, or redistribute copyrighted content.</li>

@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Soundings",
     short_name: "Soundings",
-    description: "Music discovery that learns your taste",
+    description: "A collection of music videos",
     id: "/",
     start_url: "/player",
     display: "standalone",

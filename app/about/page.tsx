@@ -5,7 +5,7 @@ const GITHUB_URL = 'https://github.com/johndimm/soundings';
 
 export const metadata = {
   title: 'About · Soundings',
-  description: 'Music discovery that learns your taste',
+  description: 'A collection of music videos',
 };
 
 const wrap: React.CSSProperties = { minHeight: '100vh', background: '#000', color: '#e5e5e5', fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' };
@@ -25,15 +25,15 @@ export default function About() {
       </div>
       <main style={main}>
         <h1 style={{ fontSize: 34, fontWeight: 700, color: '#fff', margin: 0 }}>Soundings</h1>
-        <p style={{ fontSize: 18, color: '#a1a1aa', marginTop: 10 }}>Music discovery that learns your taste</p>
+        <p style={{ fontSize: 18, color: '#a1a1aa', marginTop: 10 }}>A collection of music videos</p>
         <div style={{ marginTop: 28, fontSize: 15.5, lineHeight: 1.6, color: '#d4d4d8', display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <p>Soundings picks a song, plays it for you, and watches your reaction to learn the boundary between your likes and dislikes. Instead of asking you to rate a long list up front, it feels its way toward your taste one track at a time, taking soundings the way a ship measures the depth of unfamiliar water.</p>
-          <p>It plays through Spotify for signed-in Spotify users and falls back to YouTube for everyone else, so you can start listening without an account. A language model proposes the next song based on what you have kept and skipped, gradually mapping the coastline between the music you want and the music you don&apos;t.</p>
+          <p>Soundings is a collection of thousands of music videos, sorted into channels and sets: rock, jazz, classical, soul, hip-hop, electronic, country, field recordings and music from around the world. Pick a channel and it plays. Play a set or an album from start to finish, or leave it on and see what comes up.</p>
+          <p>Browse lists every song, by channel, set, artist and year. While something plays, a map shows how the artist connects to others, and you can follow it from one to the next. The videos play from YouTube, and you don&apos;t need an account.</p>
         </div>
         <div style={{ marginTop: 30 }}>
           <h2 style={{ fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#71717a' }}>Built with</h2>
           <div style={{ marginTop: 12, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {['React / Next.js', 'Spotify', 'YouTube', 'LLM'].map((t) => (<span key={t} style={tag}>{t}</span>))}
+            {['React / Next.js', 'YouTube', 'LLM'].map((t) => (<span key={t} style={tag}>{t}</span>))}
           </div>
         </div>
         <div style={{ marginTop: 36, paddingTop: 22, borderTop: '1px solid #202024', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 20, fontSize: 14 }}>

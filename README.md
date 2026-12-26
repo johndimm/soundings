@@ -2,5 +2,5 @@
 
 **Live app:** [soundings.johndimm.org](https://soundings.johndimm.org/)
 
-Music discovery that learns your taste. Soundings picks a song, plays it, and watches your reaction to learn the boundary between your likes and dislikes.
+A collection of music videos, sorted into channels and sets. Pick a channel and it plays, or browse every song by channel, set, artist and year.
 

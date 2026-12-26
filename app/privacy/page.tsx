@@ -15,8 +15,8 @@ export default function PrivacyPolicy() {
         <section id="overview" className="mb-10">
           <h2 className="text-lg font-semibold mb-3 text-zinc-100 border-b border-zinc-800 pb-2">Overview</h2>
           <p className="text-zinc-300 leading-relaxed mb-3">
-            Soundings (formerly Earprint) ("we", "us", "our") is a music discovery application that
-            learns your taste from your listening and rating history. This policy explains what
+            Soundings (formerly Earprint) ("we", "us", "our") is a collection of music videos,
+            played from YouTube. This policy explains what
             information is collected, where it lives, how it is used, and your rights over it.
           </p>
           <p className="text-zinc-300 leading-relaxed">
