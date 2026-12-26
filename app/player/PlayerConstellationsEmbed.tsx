@@ -33,16 +33,15 @@ function PlayerConstellationsInner() {
     nowPlayingBumperEvent: 'soundings-now-playing',
   })
 
-  // The clicked node, when it is an artist or a song we have.
+  // A node can lead back to an artist or a song we have.
   const router = useRouter()
-  const [match, setMatch] = useState<{ artist: string; songs: number } | { song: FlatSong } | null>(null)
-  const clickedRef = useRef<GraphNode | null>(null)
-  const onNodeNavigate = async (node: GraphNode) => {
-    clickedRef.current = node
-    setMatch(null)
-    const catalog = (await loadBrowseCatalog().catch(() => [])).filter(s => s.videoId)
-    if (clickedRef.current !== node) return
+  const [catalog, setCatalog] = useState<FlatSong[]>([])
+  const [clicked, setClicked] = useState<GraphNode | null>(null)
+  useEffect(() => {
+    if (ready) loadBrowseCatalog().then(songs => setCatalog(songs.filter(s => s.videoId))).catch(() => {})
+  }, [ready])
 
+  const getNodeAction = (node: GraphNode): { label: string; run: () => void } | null => {
     // Titles can say more: "Queen (band)", "Sympathy for the Devil (the Rolling Stones)".
     const [, name, extra = ''] = node.title.match(/^(.*?)(?: \(([^()]*)\))?$/) ?? [, node.title]
     const plain = (t: string) => ` ${artistKey(t).replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `
@@ -51,26 +50,33 @@ function PlayerConstellationsInner() {
     const song = catalog.find(s =>
       [artistKey(node.title), artistKey(name)].includes(artistKey(s.title)) && about.includes(plain(s.artist)))
     if (song) {
+      const { videoId, title, artist, album, note, channel } = song
       // Nothing to offer for the song that is already on.
-      if (song.videoId !== localStorage.getItem('earprint-now-playing-id')) setMatch({ song })
-      return
+      if (videoId === localStorage.getItem('earprint-now-playing-id')) return null
+      return {
+        label: `▶ Play ${title}`,
+        run: () => window.dispatchEvent(new CustomEvent('earprint-browse-play', {
+          detail: { playlist: [{ videoId, title, artist, album, note, channel }], startIndex: 0 },
+        })),
+      }
     }
+    // "Song (Someone)" that we don't have is not the artist of that name.
+    if (catalog.some(s => artistKey(s.artist) === artistKey(extra))) return null
 
-    const byArtist = catalog.filter(s => artistKey(s.artist) === artistKey(name))
-    if (byArtist.length > 0 && !catalog.some(s => artistKey(s.artist) === artistKey(extra))) {
-      setMatch({ artist: byArtist[0].artistName, songs: byArtist.length })
+    const wanted = artistKey(name)
+    const songs = catalog.filter(s => artistKey(s.artist) === wanted)
+    // Otherwise someone we only have together with others: "Bill Haley and the Comets".
+    // Full names only, or "Fire" would lead to Earth, Wind & Fire.
+    const first = songs[0] ?? catalog.find(s => wanted.includes(' ') &&
+      artistKey(s.artist).split(/,? and |, | ft\.? | feat\.? | with /).some(part => artistKey(part) === wanted))
+    if (!first) return null
+    const count = catalog.filter(s => s.artistName === first.artistName).length
+    return {
+      label: `${first.artistName}: ${count === 1 ? '1 song' : `${count} songs`} in Browse ›`,
+      run: () => router.push(`/browse?artist=${encodeURIComponent(first.artistName)}`),
     }
   }
-
-  const openMatch = () => {
-    if (!match) return
-    if ('artist' in match) return router.push(`/browse?artist=${encodeURIComponent(match.artist)}`)
-    const { videoId, title, artist, album, note, channel } = match.song
-    window.dispatchEvent(new CustomEvent('earprint-browse-play', {
-      detail: { playlist: [{ videoId, title, artist, album, note, channel }], startIndex: 0 },
-    }))
-    setMatch(null)
-  }
+  const clickedAction = clicked && getNodeAction(clicked)
 
   if (!ready) {
     return (
@@ -99,18 +105,21 @@ function PlayerConstellationsInner() {
         autoExpandMatchTitles={autoExpandTitles}
         nowPlayingKey={nowPlayingKey}
         initialSession={embedReturnHandoff}
-        onNodeNavigate={onNodeNavigate}
+        onNodeNavigate={setClicked}
+        getNodeAction={getNodeAction}
+        hideFindBetterPhoto
       />
       {/* z-index: above the sheet that the map's node menu lays over everything (999998). */}
-      {match && (
+      {clickedAction && (
         <button
           type="button"
-          onClick={openMatch}
+          onClick={() => {
+            clickedAction.run()
+            setClicked(null)
+          }}
           className="absolute bottom-[12px] left-1/2 z-[1000000] min-h-[40px] max-w-[90%] -translate-x-1/2 truncate rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-lg hover:bg-indigo-500"
         >
-          {'song' in match
-            ? `▶ Play ${match.song.title}`
-            : `${match.artist}: ${match.songs === 1 ? '1 song' : `${match.songs} songs`} in Browse ›`}
+          {clickedAction.label}
         </button>
       )}
     </div>

@@ -1,3 +1,195 @@
+diff --git a/node_modules/@johndimm/constellations/App.tsx b/node_modules/@johndimm/constellations/App.tsx
+index d60636c..bf13667 100644
+--- a/node_modules/@johndimm/constellations/App.tsx
++++ b/node_modules/@johndimm/constellations/App.tsx
+@@ -103,6 +103,10 @@ type AppProps = {
+     homeHref?: string;
+     /** Soundings: create a new DJ channel seeded from the right-clicked graph node. */
+     onNewChannelFromNode?: (node: GraphNode) => void;
++    /** Leave "Find Better Photo" out of a node's menu. */
++    hideFindBetterPhoto?: boolean;
++    /** The host's own entry at the top of a node's menu, or null when it has nothing to offer for that node. */
++    getNodeAction?: (node: GraphNode) => { label: string; run: () => void } | null;
+     /**
+      * Restored graph from player embed (session handoff) — avoids re-running searches.
+      * Only used on full-screen mount; not for embedded mode.
+@@ -229,6 +233,8 @@ const App: React.FC<AppProps> = ({
+     closeHref,
+     homeHref,
+     onNewChannelFromNode,
++    getNodeAction,
++    hideFindBetterPhoto,
+     initialSession: initialSessionProp = null,
+     hostNavOffsetPx = 0,
+     useViewportForPanels = false,
+@@ -789,8 +795,9 @@ const App: React.FC<AppProps> = ({
+                         y={contextMenu.y}
+                         onExpandLeaves={handleExpandLeaves}
+                         onAddMore={handleExpandMore}
+-                        onFindBetterPhoto={handleFindBetterImage}
++                        onFindBetterPhoto={hideFindBetterPhoto ? undefined : handleFindBetterImage}
+                         onNewChannelFromNode={onNewChannelFromNode}
++                        hostAction={getNodeAction?.(contextMenuNodeLive) ?? null}
+                         onDelete={handleSmartDelete}
+                         onClose={() => setContextMenu(null)}
+                         isProcessing={isProcessing}
+diff --git a/node_modules/@johndimm/constellations/components/NodeContextMenu.tsx b/node_modules/@johndimm/constellations/components/NodeContextMenu.tsx
+index efd05c0..d740072 100644
+--- a/node_modules/@johndimm/constellations/components/NodeContextMenu.tsx
++++ b/node_modules/@johndimm/constellations/components/NodeContextMenu.tsx
+@@ -9,9 +9,11 @@ interface NodeContextMenuProps {
+     y: number;
+     onExpandLeaves: (node: GraphNode) => void;
+     onAddMore: (node: GraphNode) => void;
+-    onFindBetterPhoto: (nodeId: number | string) => void;
++    onFindBetterPhoto?: (nodeId: number | string) => void;
+     /** When set (e.g. Soundings player), create a new channel seeded from this node. */
+     onNewChannelFromNode?: (node: GraphNode) => void;
++    /** The host app's own entry for this node, shown first. */
++    hostAction?: { label: string; run: () => void } | null;
+     onDelete: (node: GraphNode) => void;
+     onClose: () => void;
+     isProcessing?: boolean;
+@@ -25,6 +27,7 @@ const NodeContextMenu: React.FC<NodeContextMenuProps> = ({
+     onAddMore,
+     onFindBetterPhoto,
+     onNewChannelFromNode,
++    hostAction,
+     onDelete,
+     onClose,
+     isProcessing
+@@ -45,11 +48,11 @@ const NodeContextMenu: React.FC<NodeContextMenuProps> = ({
+ 
+     // Calculate position to keep menu on screen
+     const menuWidth = 220;
+-    const menuHeight = expansionInProgress
++    const menuHeight = (hostAction ? 44 : 0) + (expansionInProgress
+         ? (onNewChannelFromNode ? 150 : 100)
+         : onNewChannelFromNode
+             ? 230
+-            : 180;
++            : 180);
+     const adjustedX = Math.min(x, window.innerWidth - menuWidth - 20);
+     const adjustedY = Math.min(y, window.innerHeight - menuHeight - 20);
+ 
+@@ -83,7 +86,7 @@ const NodeContextMenu: React.FC<NodeContextMenuProps> = ({
+                             display: 'flex',
+                             alignItems: 'flex-start',
+                             gap: '8px',
+-                            marginBottom: onNewChannelFromNode ? 10 : 0,
++                            marginBottom: onNewChannelFromNode || hostAction ? 10 : 0,
+                             fontSize: '12px',
+                             lineHeight: 1.35,
+                             color: '#94a3b8'
+@@ -122,7 +125,28 @@ const NodeContextMenu: React.FC<NodeContextMenuProps> = ({
+                             <span>New channel from this node</span>
+                         </button>
+                     )}
+-                    {!onNewChannelFromNode && (
++                    {hostAction && (
++                        <button
++                            type="button"
++                            onClick={() => handleAction(hostAction.run)}
++                            style={{
++                                width: '100%',
++                                minHeight: '40px',
++                                padding: '8px 12px',
++                                textAlign: 'left',
++                                fontSize: '13px',
++                                fontWeight: 600,
++                                color: '#fff',
++                                background: '#4f46e5',
++                                border: 'none',
++                                borderRadius: '8px',
++                                cursor: 'pointer'
++                            }}
++                        >
++                            {hostAction.label}
++                        </button>
++                    )}
++                    {!onNewChannelFromNode && !hostAction && (
+                         <p style={{ fontSize: '11px', color: '#64748b', margin: 0, lineHeight: 1.4 }}>
+                             Open the menu again after expansion for more actions.
+                         </p>
+@@ -161,6 +185,27 @@ const NodeContextMenu: React.FC<NodeContextMenuProps> = ({
+                     color: '#f8fafc'
+                 }}
+             >
++                {hostAction && (
++                    <button
++                        type="button"
++                        onClick={() => handleAction(hostAction.run)}
++                        style={{
++                            width: '100%',
++                            minHeight: '40px',
++                            padding: '8px 12px',
++                            textAlign: 'left',
++                            fontSize: '13px',
++                            fontWeight: 600,
++                            color: '#fff',
++                            background: '#4f46e5',
++                            border: 'none',
++                            borderRadius: '8px',
++                            cursor: 'pointer'
++                        }}
++                    >
++                        {hostAction.label}
++                    </button>
++                )}
+                 <button
+                     onClick={() => handleAction(() => onExpandLeaves(node))}
+                     disabled={isProcessing || !node.expanded}
+@@ -205,27 +250,29 @@ const NodeContextMenu: React.FC<NodeContextMenuProps> = ({
+                     <span>Expand More</span>
+                 </button>
+ 
+-                <button
+-                    onClick={() => handleAction(() => onFindBetterPhoto(node.id))}
+-                    disabled={isProcessing}
+-                    className="disabled:opacity-50 disabled:cursor-not-allowed"
+-                    style={{
+-                        width: '100%',
+-                        padding: '8px 12px',
+-                        textAlign: 'left',
+-                        fontSize: '13px',
+-                        color: 'inherit',
+-                        background: 'transparent',
+-                        border: 'none',
+-                        display: 'flex',
+-                        alignItems: 'center',
+-                        gap: '10px',
+-                        cursor: isProcessing ? 'not-allowed' : 'pointer'
+-                    }}
+-                >
+-                    <Sparkles size={16} className="text-amber-300" />
+-                    <span>Find Better Photo</span>
+-                </button>
++                {onFindBetterPhoto && (
++                    <button
++                        onClick={() => handleAction(() => onFindBetterPhoto(node.id))}
++                        disabled={isProcessing}
++                        className="disabled:opacity-50 disabled:cursor-not-allowed"
++                        style={{
++                            width: '100%',
++                            padding: '8px 12px',
++                            textAlign: 'left',
++                            fontSize: '13px',
++                            color: 'inherit',
++                            background: 'transparent',
++                            border: 'none',
++                            display: 'flex',
++                            alignItems: 'center',
++                            gap: '10px',
++                            cursor: isProcessing ? 'not-allowed' : 'pointer'
++                        }}
++                    >
++                        <Sparkles size={16} className="text-amber-300" />
++                        <span>Find Better Photo</span>
++                    </button>
++                )}
+ 
+                 {onNewChannelFromNode && (
+                     <button
 diff --git a/node_modules/@johndimm/constellations/hooks/useExpansion.ts b/node_modules/@johndimm/constellations/hooks/useExpansion.ts
 index dda86a9..1628a76 100644
 --- a/node_modules/@johndimm/constellations/hooks/useExpansion.ts
