@@ -265,17 +265,18 @@ export default function BrowsePage() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline gap-1.5 min-w-0">
                       {isPlaying && <span className="text-indigo-600 text-xs font-bold shrink-0">▶</span>}
-                      <span className={`text-xs sm:text-sm truncate ${isPlaying ? 'font-bold text-indigo-900' : available ? 'font-medium text-zinc-900' : 'text-zinc-500'}`}>
-                        {song.artist}
-                      </span>
-                      <span className={`text-xs sm:text-sm truncate ${isPlaying ? 'text-indigo-600' : available ? 'text-zinc-500' : 'text-zinc-400'}`}>
+                      {/* Long titles wrap: the movement or variation is at the end. */}
+                      <p className={`min-w-0 break-words text-xs sm:text-sm ${isPlaying ? 'text-indigo-600' : available ? 'text-zinc-500' : 'text-zinc-400'}`}>
+                        <span className={isPlaying ? 'font-bold text-indigo-900' : available ? 'font-medium text-zinc-900' : 'text-zinc-500'}>
+                          {song.artist}
+                        </span>{' '}
                         — {song.title}
-                      </span>
+                      </p>
                       <span className="text-[0.625rem] text-zinc-300 shrink-0 ml-auto tabular-nums hidden sm:inline">
                         {song.year}
                       </span>
                     </div>
-                    <p className={`text-[0.625rem] sm:text-[0.6875rem] leading-snug truncate ${isPlaying ? 'text-indigo-500' : available ? 'text-zinc-400' : 'text-zinc-300'}`}>
+                    <p className={`text-[0.625rem] sm:text-[0.6875rem] leading-snug break-words ${isPlaying ? 'text-indigo-500' : available ? 'text-zinc-400' : 'text-zinc-300'}`}>
                       {song.channel} · {song.set}
                     </p>
                   </div>

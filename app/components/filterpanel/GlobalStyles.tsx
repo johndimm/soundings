@@ -104,6 +104,22 @@ const GlobalStyles = () => {
   }
 }
 
+/* No room and no hover text on a phone: long names wrap instead of being cut off. */
+@media (max-width: 639px), (hover: none) {
+  .fp_feature_row {
+    align-items: flex-start;
+    margin-bottom: 3px;
+  }
+  .fp_feature_row > input {
+    margin-top: 3px;
+  }
+  .fp_feature_filter .fp_feature_row > .fp_feature_name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+  }
+}
+
 .fp_feature_count {
   font-size: 0.75rem;
   color: gray;
