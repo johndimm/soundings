@@ -124,7 +124,7 @@ export default function GuidePage() {
 
         <Section id="phone">
           <ul className="list-disc space-y-1 pl-5">
-            <li>On Player, tap a group such as Jazz to see its channels. A group with just one channel starts playing it.</li>
+            <li>On Player, the channels are below the song. Tap a group such as Jazz to see its channels. A group with just one channel starts playing it.</li>
             <li>In Browse, tap Filters to open or close the filters.</li>
             <li>Tap A− or A+ at the top to change the text size. The page adjusts to fit the screen.</li>
             <li>After a reload, your phone may wait for you to tap play before it allows sound.</li>
