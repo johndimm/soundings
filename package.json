@@ -9,6 +9,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "postinstall": "patch-package",
     "guide:screenshots": "node scripts/generate-guide-screenshots.mjs"
   },
   "dependencies": {
@@ -29,6 +30,7 @@
     "dotenv": "^17.3.1",
     "eslint": "^9",
     "eslint-config-next": "16.2.1",
+    "patch-package": "^8.0.1",
     "puppeteer": "^24.40.0",
     "tailwindcss": "^4",
     "typescript": "^5"

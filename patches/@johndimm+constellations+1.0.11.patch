@@ -1,0 +1,66 @@
+diff --git a/node_modules/@johndimm/constellations/hooks/useExpansion.ts b/node_modules/@johndimm/constellations/hooks/useExpansion.ts
+index dda86a9..1628a76 100644
+--- a/node_modules/@johndimm/constellations/hooks/useExpansion.ts
++++ b/node_modules/@johndimm/constellations/hooks/useExpansion.ts
+@@ -622,6 +622,8 @@ export function useExpansion(options: UseExpansionOptions) {
+                 if (isStale()) return;
+                 setGraphData(prev => {
+                     const nodeMap = new Map<string, GraphNode>(prev.nodes.map(n => [String(n.id), n]));
++                    // Without its root every new link would be dropped, leaving unconnected nodes.
++                    if (!nodeMap.has(String(node.id))) nodeMap.set(String(node.id), node);
+                     const expectedChildIsAtomic = !currentIsAtomic;
+                     processedNodes.forEach(cn => {
+                         const meta = cn.meta || {};
+diff --git a/node_modules/@johndimm/constellations/hooks/useSearchHandlers.ts b/node_modules/@johndimm/constellations/hooks/useSearchHandlers.ts
+index c2c323b..d2fb4d2 100644
+--- a/node_modules/@johndimm/constellations/hooks/useSearchHandlers.ts
++++ b/node_modules/@johndimm/constellations/hooks/useSearchHandlers.ts
+@@ -106,6 +106,8 @@ export function useSearchHandlers(options: UseSearchHandlersOptions) {
+         setError(null);
+         const nextSearchId = searchIdRef.current + 1;
+         searchIdRef.current = nextSearchId;
++        // A newer search has started: this one must not touch the graph any more.
++        const isStale = () => searchIdRef.current !== nextSearchId;
+         setSearchId(nextSearchId);
+         setPathNodeIds([]);
+         setSelectedLink(null);
+@@ -127,6 +129,7 @@ export function useSearchHandlers(options: UseSearchHandlersOptions) {
+ 
+         try {
+             const startC = await classifyStartPair(term);
++            if (isStale()) return;
+             const chosenPair: LockedPair = { atomicType: startC.atomicType, compositeType: startC.compositeType };
+             setLockedPair(chosenPair);
+             let { type, description, isAtomic, reasoning } = startC;
+@@ -141,6 +144,7 @@ export function useSearchHandlers(options: UseSearchHandlersOptions) {
+             ].filter(Boolean).join(" ") || undefined;
+ 
+             const wiki = await fetchWikipediaSummary(term, wikiContext);
++            if (isStale()) return;
+             let canonicalTitle = (wiki.title || term).trim();
+             const userFilmYear = term.match(/\((\d{4})\s*(?:film|movie|tv)/i)?.[1];
+             const wikiFilmYear = canonicalTitle.match(/\((\d{4})\s*(?:film|movie|tv)/i)?.[1];
+@@ -156,6 +160,7 @@ export function useSearchHandlers(options: UseSearchHandlersOptions) {
+             setExploreTerm(term);
+ 
+             const nodeData = await upsertNodeLocal(canonicalTitle, type, description || '', wiki);
++            if (isStale()) return;
+ 
+             const dim = dimensionsRef.current;
+             const startNode: GraphNode = {
+@@ -183,12 +188,13 @@ export function useSearchHandlers(options: UseSearchHandlersOptions) {
+             loadNodeImage(startNode.id, startNode.title);
+             await fetchAndExpandNode(startNode, true, false, [startNode], []);
+ 
++            if (isStale()) return;
+             if (recursiveDepth > 0) setPendingAutoExpandId(startNode.id);
+         } catch (e) {
+             console.error("Search error:", e);
+-            setError("Search failed.");
++            if (!isStale()) setError("Search failed.");
+         } finally {
+-            setIsProcessing(false);
++            if (!isStale()) setIsProcessing(false);
+         }
+     }, [cacheEnabled, cacheBaseUrl, setGraphData, setIsProcessing, setError, setSearchId, searchIdRef, setLockedPair, loadNodeImage, fetchAndExpandNode, setSelectedNode, setSelectedLink, setPathNodeIds, setPendingAutoExpandId, showControlPanel, selectedKioskDomain, upsertNodeLocal]);
+ 
