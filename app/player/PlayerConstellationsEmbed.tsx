@@ -1,12 +1,14 @@
 'use client'
 
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { useSearchParams } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import {
   takeEmbedHandoffForInitialState,
 } from '@johndimm/constellations/sessionHandoff'
+import type { GraphNode } from '@johndimm/constellations/types'
 import { useFullPageConstellationsHost } from '@johndimm/constellations/host'
 import { readNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
+import { artistKey, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 
 const ConstellationsApp = lazy(() =>
   import('@johndimm/constellations/host').then((m) => ({ default: m.App }))
@@ -31,6 +33,45 @@ function PlayerConstellationsInner() {
     nowPlayingBumperEvent: 'soundings-now-playing',
   })
 
+  // The clicked node, when it is an artist or a song we have.
+  const router = useRouter()
+  const [match, setMatch] = useState<{ artist: string; songs: number } | { song: FlatSong } | null>(null)
+  const clickedRef = useRef<GraphNode | null>(null)
+  const onNodeNavigate = async (node: GraphNode) => {
+    clickedRef.current = node
+    setMatch(null)
+    const catalog = (await loadBrowseCatalog().catch(() => [])).filter(s => s.videoId)
+    if (clickedRef.current !== node) return
+
+    // Titles can say more: "Queen (band)", "Sympathy for the Devil (the Rolling Stones)".
+    const [, name, extra = ''] = node.title.match(/^(.*?)(?: \(([^()]*)\))?$/) ?? [, node.title]
+    const plain = (t: string) => ` ${artistKey(t).replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `
+    const about = plain(`${extra} ${node.description ?? ''}`)
+    // A title alone is not enough: many songs share one.
+    const song = catalog.find(s =>
+      [artistKey(node.title), artistKey(name)].includes(artistKey(s.title)) && about.includes(plain(s.artist)))
+    if (song) {
+      // Nothing to offer for the song that is already on.
+      if (song.videoId !== localStorage.getItem('earprint-now-playing-id')) setMatch({ song })
+      return
+    }
+
+    const byArtist = catalog.filter(s => artistKey(s.artist) === artistKey(name))
+    if (byArtist.length > 0 && !catalog.some(s => artistKey(s.artist) === artistKey(extra))) {
+      setMatch({ artist: byArtist[0].artistName, songs: byArtist.length })
+    }
+  }
+
+  const openMatch = () => {
+    if (!match) return
+    if ('artist' in match) return router.push(`/browse?artist=${encodeURIComponent(match.artist)}`)
+    const { videoId, title, artist, album, note, channel } = match.song
+    window.dispatchEvent(new CustomEvent('earprint-browse-play', {
+      detail: { playlist: [{ videoId, title, artist, album, note, channel }], startIndex: 0 },
+    }))
+    setMatch(null)
+  }
+
   if (!ready) {
     return (
       <div className="h-full bg-slate-950 flex items-center justify-center text-slate-400 text-sm">
@@ -40,7 +81,7 @@ function PlayerConstellationsInner() {
   }
 
   return (
-    <div className="h-full w-full relative overflow-hidden">
+    <div className="isolate h-full w-full relative overflow-hidden">
       <ConstellationsApp
         embedded
         hideHeader
@@ -58,7 +99,20 @@ function PlayerConstellationsInner() {
         autoExpandMatchTitles={autoExpandTitles}
         nowPlayingKey={nowPlayingKey}
         initialSession={embedReturnHandoff}
+        onNodeNavigate={onNodeNavigate}
       />
+      {/* z-index: above the sheet that the map's node menu lays over everything (999998). */}
+      {match && (
+        <button
+          type="button"
+          onClick={openMatch}
+          className="absolute bottom-[12px] left-1/2 z-[1000000] min-h-[40px] max-w-[90%] -translate-x-1/2 truncate rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white shadow-lg hover:bg-indigo-500"
+        >
+          {'song' in match
+            ? `▶ Play ${match.song.title}`
+            : `${match.artist}: ${match.songs === 1 ? '1 song' : `${match.songs} songs`} in Browse ›`}
+        </button>
+      )}
     </div>
   )
 }

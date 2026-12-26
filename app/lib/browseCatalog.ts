@@ -14,7 +14,7 @@ export type FlatSong = {
 }
 
 export const artistKey = (name: string) =>
-  name.toLowerCase().replace(/^the /, '').replace(/&/g, 'and').trim()
+  name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^the /, '').replace(/&/g, 'and').replace(/’/g, "'").trim()
 
 function withArtistNames(songs: Omit<FlatSong, 'artistName'>[]): FlatSong[] {
   const spellings = new Map<string, Map<string, number>>()
