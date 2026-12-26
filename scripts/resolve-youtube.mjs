@@ -81,14 +81,37 @@ async function checkOembed(videoId) {
   }
 }
 
+const words = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’]/g, '')
+  .split(/[^a-z0-9]+/).filter(w => w.length > 2 && w !== 'the' && w !== 'and')
+/** Share of the words in `wanted` that appear in `text`. */
+function overlap(wanted, text) {
+  const w = words(wanted)
+  const t = words(text).join(' ')
+  return w.length ? w.filter(x => t.includes(x)).length / w.length : 1
+}
+
+/** Is this video the song itself, and not a cover, a lesson, a reaction, a whole album or something unrelated? */
+function isTheSong(video, song) {
+  const { title, channelTitle, description } = video.snippet
+  const [, h, m, sec] = video.contentDetails.duration.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/) ?? []
+  const seconds = (Number(h) || 0) * 3600 + (Number(m) || 0) * 60 + (Number(sec) || 0)
+  const region = video.contentDetails.regionRestriction
+  const playsInUS = !region?.blocked?.includes('US') && (!region?.allowed || region.allowed.includes('US'))
+  const other = /\b(cover|karaoke|reaction|reacts|review|tutorial|lesson|first listen|full album|remix|slowed)\b/i
+  return playsInUS && seconds >= 40 && seconds <= 25 * 60 &&
+    (!other.test(title) || other.test(song.title)) &&
+    overlap(song.title, title) >= 0.6 &&
+    overlap(song.artist, `${title} ${channelTitle} ${description}`) >= 0.5
+}
+
 /** Search YouTube for a song. Returns videoId or null. */
-async function searchYouTube(query) {
+async function searchYouTube(query, song) {
   const params = new URLSearchParams({
     part: 'snippet',
     q: query,
     type: 'video',
     videoEmbeddable: 'true',
-    maxResults: '5',
+    maxResults: '10',
     key: API_KEY,
   })
 
@@ -113,12 +136,20 @@ async function searchYouTube(query) {
 
   const data = await res.json()
   const items = data.items ?? []
+  if (items.length === 0) return { videoId: null, reason: 'search_empty' }
+
+  const details = await fetch(`${YOUTUBE_API_BASE}/videos?${new URLSearchParams({
+    part: 'snippet,contentDetails', id: items.map(i => i.id?.videoId).filter(Boolean).join(','), key: API_KEY,
+  })}`)
+  if (!details.ok) return { videoId: null, reason: `details_http_${details.status}` }
+  const matching = new Set(((await details.json()).items ?? []).filter(v => isTheSong(v, song)).map(v => v.id))
+  if (matching.size === 0) return { videoId: null, reason: 'no_match' }
 
   // Try each result, verify with oEmbed
   let unclear = false
   for (const item of items) {
     const videoId = item.id?.videoId
-    if (!videoId) continue
+    if (!videoId || !matching.has(videoId)) continue
 
     const embeddable = await checkOembed(videoId)
     if (embeddable) {
@@ -194,9 +225,15 @@ for (const file of files) {
       }
 
       const query = `${song.artist} - ${song.title}`
-      searched++
-
-      const result = await searchYouTube(query)
+      // YouTube sometimes answers "no results" for one wording of a song it does have.
+      let result
+      for (const q of [query, `${song.title} by ${song.artist}`, `${song.artist} ${song.title} original recording`]) {
+        if (searched >= SEARCH_LIMIT) break
+        searched++
+        result = await searchYouTube(q, song)
+        if (quotaError || !['search_empty', 'no_match'].includes(result.reason)) break
+        await sleep(500)
+      }
 
       if (quotaError) {
         console.log(`\n⚠ Quota exceeded after ${searched} searches. Saving progress...`)
@@ -214,7 +251,7 @@ for (const file of files) {
           console.log(`  ... ${searched} searched, ${found} found (${rate}%), ${notFound} not found`)
         }
       } else if (result.reason !== 'no_embeddable_result') {
-        // The search itself failed, which says nothing about the song. Leave it for the next run.
+        // The search failed or didn't turn the song up, which says nothing about the song. Leave it for the next run.
         console.log(`  ? ${query.slice(0, 70)} — ${result.reason}`)
       } else {
         song._removeFailed = true

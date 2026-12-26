@@ -78,6 +78,14 @@
           "year": 1956,
           "note": "One chord, one riff, one of the most powerful voices in music. Wolf is elemental.",
           "videoId": "VMUt8KdDtTY"
+        },
+        {
+          "title": "Hoochie Coochie Man",
+          "artist": "Muddy Waters",
+          "album": "Single",
+          "year": 1954,
+          "note": "Willie Dixon's songwriting meets Muddy's swagger. The stop-time riff became a blues standard.",
+          "videoId": "TIxFr2HMx6Y"
         }
       ]
     },
@@ -133,6 +141,14 @@
           "year": 1960,
           "note": "Koko Taylor later made it her own, but Wolf's original has an irresistible momentum.",
           "videoId": "y4b-vwuzjBM"
+        },
+        {
+          "title": "I'm Your Hoochie Coochie Man",
+          "artist": "Muddy Waters",
+          "album": "Single",
+          "year": 1954,
+          "note": "Willie Dixon wrote the template for blues bravado. Muddy delivers it with absolute authority.",
+          "videoId": "sSnxwnPkgas"
         },
         {
           "title": "Messin' with the Kid",
@@ -831,12 +847,28 @@
           "videoId": "pgufTUefVB8"
         },
         {
+          "title": "Blow Wind Blow",
+          "artist": "Muddy Waters",
+          "album": "Hard Again",
+          "year": 1977,
+          "note": "James Cotton plays harp. The whole Hard Again album is a late-career masterpiece.",
+          "videoId": "Id7F7fpZJz0"
+        },
+        {
           "title": "Red Rooster",
           "artist": "Howlin' Wolf",
           "album": "Single",
           "year": 1961,
           "note": "Wolf's slide guitar mimics a rooster. The Stones covered it; Wolf's version is primal.",
           "videoId": "6Vr-DR5HdKw"
+        },
+        {
+          "title": "Sugar Mama",
+          "artist": "John Lee Hooker",
+          "album": "Burnin'",
+          "year": 1962,
+          "note": "Hooker's one-man-band approach — stomping foot, droning guitar, and that voice from the deep.",
+          "videoId": "lMZBWEn_DbY"
         }
       ]
     }
