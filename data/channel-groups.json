@@ -36,10 +36,12 @@
     "Bossa Nova",
     "Latin & Salsa",
     "Reggae",
-    "World Classical"
+    "World Classical",
+    "Field Recordings"
   ],
   "Electronic": [
     "Ambient & Electronic",
+    "House",
     "Deep House",
     "Synthwave",
     "Trip-Hop"
@@ -48,7 +50,10 @@
     "Classic Country"
   ],
   "Hip-Hop": [
-    "Golden Age Hip-Hop"
+    "Old School Hip-Hop",
+    "Golden Age Hip-Hop",
+    "Modern Hip-Hop",
+    "Hip-Hop Albums"
   ],
   "Soundtracks": [
     "Film Scores"
