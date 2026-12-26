@@ -871,6 +871,101 @@
           "videoId": "HzjE33U_gy8"
         }
       ]
+    },
+    {
+      "title": "Mongo Santamaria: Up from the Roots",
+      "description": "The complete 1972 album: African roots on one side, Latin soul on the other.",
+      "flow": "Starts with drums and voices from Afro-Cuban tradition, then turns to funky Latin jazz.",
+      "songs": [
+        {
+          "title": "Ebora (Yeza)",
+          "artist": "Mongo Santamaria",
+          "album": "Up from the Roots",
+          "year": 1972,
+          "note": "A short opening on percussion.",
+          "videoId": "5Q67XsifI-U"
+        },
+        {
+          "title": "En la Habana (Guaguanco)",
+          "artist": "Mongo Santamaria",
+          "album": "Up from the Roots",
+          "year": 1972,
+          "note": "A rumba guaguancó.",
+          "videoId": "5wuylU-uxnU"
+        },
+        {
+          "title": "Conga, Bata y Chequere / Me Buele la Muela",
+          "artist": "Mongo Santamaria",
+          "album": "Up from the Roots",
+          "year": 1972,
+          "note": "Three kinds of percussion in the title, then a carnival conga.",
+          "videoId": "ODFVZ2KmYVo"
+        },
+        {
+          "title": "Eco (Bembe) / Abacua",
+          "artist": "Mongo Santamaria",
+          "album": "Up from the Roots",
+          "year": 1972,
+          "note": "Two Afro-Cuban sacred traditions, back to back.",
+          "videoId": "3SQYtLrI-84"
+        },
+        {
+          "title": "Pan de Maiz (Congo)",
+          "artist": "Mongo Santamaria",
+          "album": "Up from the Roots",
+          "year": 1972,
+          "note": "A congo, under a minute and a half.",
+          "videoId": "AfxqyIU9Kiw"
+        },
+        {
+          "title": "Para Ti",
+          "artist": "Mongo Santamaria",
+          "album": "Up from the Roots",
+          "year": 1972,
+          "note": "Closes the album's first side.",
+          "videoId": "f2IQP33NIwA"
+        },
+        {
+          "title": "Sofrito",
+          "artist": "Mongo Santamaria",
+          "album": "Up from the Roots",
+          "year": 1972,
+          "note": "Pianist Neal Creque's tune, and one of Mongo's best known.",
+          "videoId": "x2nXG1FY4HY"
+        },
+        {
+          "title": "Little Angel",
+          "artist": "Mongo Santamaria",
+          "album": "Up from the Roots",
+          "year": 1972,
+          "note": "Written by pianist Eddy Martinez.",
+          "videoId": "M3qhH_VItf4"
+        },
+        {
+          "title": "Virtue",
+          "artist": "Mongo Santamaria",
+          "album": "Up from the Roots",
+          "year": 1972,
+          "note": "Written by drummer Alphonse Mouzon.",
+          "videoId": "UjdlnMBqH5I"
+        },
+        {
+          "title": "Jose Outside",
+          "artist": "Mongo Santamaria",
+          "album": "Up from the Roots",
+          "year": 1972,
+          "note": "From the funkier second side.",
+          "videoId": "XupENs-D19g"
+        },
+        {
+          "title": "Forked Tongue",
+          "artist": "Mongo Santamaria",
+          "album": "Up from the Roots",
+          "year": 1972,
+          "note": "Written by Marty Sheller.",
+          "videoId": "pcRVpdogjr0"
+        }
+      ]
     }
   ]
 }

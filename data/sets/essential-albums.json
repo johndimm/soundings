@@ -895,6 +895,53 @@
           "videoId": "TvnYmWpD_T8"
         }
       ]
+    },
+    {
+      "title": "Red Clay — Freddie Hubbard (1970)",
+      "description": "Hard bop meets funk, with Joe Henderson, Herbie Hancock, Ron Carter and Lenny White.",
+      "flow": "The original LP in order, then a bonus track.",
+      "songs": [
+        {
+          "title": "Red Clay",
+          "artist": "Freddie Hubbard",
+          "album": "Red Clay",
+          "year": 1970,
+          "note": "Twelve minutes on one of the great jazz grooves. Ron Carter's bass line does the persuading.",
+          "videoId": "yFwg2s4jpWI"
+        },
+        {
+          "title": "Delphia",
+          "artist": "Freddie Hubbard",
+          "album": "Red Clay",
+          "year": 1970,
+          "note": "A slow opening, with Joe Henderson on flute and Herbie Hancock on organ.",
+          "videoId": "8ha6omVqX0U"
+        },
+        {
+          "title": "Suite Sioux",
+          "artist": "Freddie Hubbard",
+          "album": "Red Clay",
+          "year": 1970,
+          "note": "Trumpet and tenor trade over Lenny White's drums.",
+          "videoId": "3wvzMRIF2YY"
+        },
+        {
+          "title": "The Intrepid Fox",
+          "artist": "Freddie Hubbard",
+          "album": "Red Clay",
+          "year": 1970,
+          "note": "The fast one, and the original album's closer.",
+          "videoId": "FLYID6kXAQ0"
+        },
+        {
+          "title": "Cold Turkey",
+          "artist": "Freddie Hubbard",
+          "album": "Red Clay",
+          "year": 1970,
+          "note": "John Lennon's song, from the same sessions. Left off the LP and added later.",
+          "videoId": "4XC7ySOW5Ro"
+        }
+      ]
     }
   ]
 }
