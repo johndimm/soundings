@@ -47,6 +47,14 @@ const SEARCH_LIMIT = limitFlag !== -1 ? parseInt(args[limitFlag + 1], 10) : 1100
 
 const REMOVED_LOG = path.join(__dirname, '..', 'data', 'removed-tracks.jsonl')
 
+// Songs whose video is the wrong one (a cover, a lesson, another song). Each is searched for once more;
+// the current video stays unless a better one turns up.
+const WRONG_FILE = path.join(__dirname, '..', 'data', 'wrong-videos.json')
+let wrongVideos = fs.existsSync(WRONG_FILE) ? JSON.parse(fs.readFileSync(WRONG_FILE, 'utf8')) : []
+const wrongEntry = (file, song) => song.videoId &&
+  wrongVideos.find(w => w.file === file && w.videoId === song.videoId && w.song === `${song.artist} - ${song.title}`)
+let replaced = 0
+
 // Stats
 let searched = 0
 let found = 0
@@ -214,7 +222,8 @@ for (const file of files) {
 
   for (const set of data.sets) {
     for (const song of set.songs) {
-      if (song.videoId) {
+      const wrong = wrongEntry(file, song)
+      if (song.videoId && !wrong) {
         alreadyResolved++
         fileSkipped++
         continue
@@ -238,6 +247,20 @@ for (const file of files) {
       if (quotaError) {
         console.log(`\n⚠ Quota exceeded after ${searched} searches. Saving progress...`)
         break
+      }
+
+      if (wrong) {
+        // Ask again another day only if the search itself failed.
+        if (!result.videoId && !['search_empty', 'no_match', 'no_embeddable_result'].includes(result.reason)) { console.log(`  ? ${query.slice(0, 70)} — ${result.reason}`); continue }
+        wrongVideos = wrongVideos.filter(w => w !== wrong)
+        if (result.videoId) {
+          song.videoId = result.videoId
+          fileModified = true
+          replaced++
+        }
+        console.log(`  ${result.videoId ? '↻ replaced' : '= no better video for'} ${query.slice(0, 70)}`)
+        await sleep(500)
+        continue
       }
 
       if (result.videoId) {
@@ -285,6 +308,8 @@ for (const file of files) {
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + '\n')
   }
 
+  fs.writeFileSync(WRONG_FILE, JSON.stringify(wrongVideos, null, 1) + '\n')
+
   const total = fileFound + fileNotFound + fileSkipped
   if (fileFound > 0 || fileNotFound > 0) {
     console.log(`${file}: ${fileFound} found, ${fileNotFound} not found, ${fileSkipped} skipped (${total} total)`)
@@ -298,6 +323,7 @@ console.log(`\n=== Summary ===`)
 console.log(`Searches used: ${searched}`)
 console.log(`Found: ${found}`)
 console.log(`Not found: ${notFound}`)
+console.log(`Wrong videos replaced: ${replaced}, still to try: ${wrongVideos.length}`)
 console.log(`oEmbed rejections: ${oembedFailed}`)
 console.log(`Already resolved: ${alreadyResolved}`)
 const hitRate = searched > 0 ? ((found / searched) * 100).toFixed(1) : 'n/a'

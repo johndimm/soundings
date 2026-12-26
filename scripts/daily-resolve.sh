@@ -1,20 +1,31 @@
 #!/bin/bash
-# Daily YouTube video ID resolver
+# Daily YouTube video ID resolver, started at 9:00 by ~/Library/LaunchAgents/org.johndimm.soundings-daily.plist
 # Clears links to videos that are gone, runs resolve-youtube.mjs, commits and pushes any new resolutions.
 
 cd "$(dirname "$0")/.."
 
+# Only one copy at a time.
+LOCK=/tmp/soundings-resolve.lock
+shlock -f "$LOCK" -p $$ || { echo "$(date): Already running."; exit 0; }
+trap 'rm -f "$LOCK"' EXIT
+
 echo "$(date): Starting daily resolve..."
 
+# Just after the Mac wakes, the network can take a while.
+for _ in $(seq 1 30); do
+  curl -s -o /dev/null --max-time 5 https://www.youtube.com && break
+  sleep 10
+done
+
 node scripts/check-embeds.mjs --fix
-node scripts/resolve-youtube.mjs --limit 1000 2>&1 | tee /tmp/soundings-resolve.log
+node scripts/resolve-youtube.mjs --limit 1000 2>&1
 
 # Commit and push if any sets changed
-if git diff --quiet data/sets/; then
+if [ -z "$(git status --porcelain data/)" ]; then
   echo "$(date): No new resolutions."
 else
-  count=$(git diff --numstat data/sets/ | awk '{s+=$1+$2} END {print s}')
-  git add data/sets/
+  count=$(git diff --numstat data/ | awk '{s+=$1+$2} END {print s}')
+  git add data/
   git commit -m "Resolve YouTube videoIds (automated daily batch)"
   git push
   echo "$(date): Committed and pushed changes."
