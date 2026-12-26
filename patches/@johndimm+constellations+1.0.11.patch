@@ -34,7 +34,7 @@ index d60636c..bf13667 100644
                          onClose={() => setContextMenu(null)}
                          isProcessing={isProcessing}
 diff --git a/node_modules/@johndimm/constellations/components/NodeContextMenu.tsx b/node_modules/@johndimm/constellations/components/NodeContextMenu.tsx
-index efd05c0..d740072 100644
+index efd05c0..a7d11e1 100644
 --- a/node_modules/@johndimm/constellations/components/NodeContextMenu.tsx
 +++ b/node_modules/@johndimm/constellations/components/NodeContextMenu.tsx
 @@ -9,9 +9,11 @@ interface NodeContextMenuProps {
@@ -139,7 +139,24 @@ index efd05c0..d740072 100644
                  <button
                      onClick={() => handleAction(() => onExpandLeaves(node))}
                      disabled={isProcessing || !node.expanded}
-@@ -205,27 +250,29 @@ const NodeContextMenu: React.FC<NodeContextMenuProps> = ({
+@@ -185,7 +230,7 @@ const NodeContextMenu: React.FC<NodeContextMenuProps> = ({
+ 
+                 <button
+                     onClick={() => handleAction(() => onAddMore(node))}
+-                    disabled={isProcessing || !node.expanded}
++                    disabled={isProcessing}
+                     className="disabled:opacity-50 disabled:cursor-not-allowed"
+                     style={{
+                         width: '100%',
+@@ -198,34 +243,36 @@ const NodeContextMenu: React.FC<NodeContextMenuProps> = ({
+                         display: 'flex',
+                         alignItems: 'center',
+                         gap: '10px',
+-                        cursor: (isProcessing || !node.expanded) ? 'not-allowed' : 'pointer'
++                        cursor: isProcessing ? 'not-allowed' : 'pointer'
+                     }}
+                 >
+                     <Plus size={16} className="text-indigo-400" />
                      <span>Expand More</span>
                  </button>
  
