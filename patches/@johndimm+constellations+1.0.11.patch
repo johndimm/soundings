@@ -191,10 +191,41 @@ index efd05c0..d740072 100644
                  {onNewChannelFromNode && (
                      <button
 diff --git a/node_modules/@johndimm/constellations/hooks/useExpansion.ts b/node_modules/@johndimm/constellations/hooks/useExpansion.ts
-index dda86a9..1628a76 100644
+index dda86a9..3ec3609 100644
 --- a/node_modules/@johndimm/constellations/hooks/useExpansion.ts
 +++ b/node_modules/@johndimm/constellations/hooks/useExpansion.ts
-@@ -622,6 +622,8 @@ export function useExpansion(options: UseExpansionOptions) {
+@@ -127,11 +127,29 @@ export function useExpansion(options: UseExpansionOptions) {
+             }));
+         }, 0);
+ 
++        // Merging duplicates can leave this node under another id, so look for it by page and title too.
++        const nodeUpdates = new Map<string | number, Partial<GraphNode>>();
++        const stopSpinner = () => {
++            if (isStale()) return;
++            const wikiId = String(nodeUpdates.get(node.id)?.wikipedia_id || node.wikipedia_id || '');
++            const key = baseDedupeKey(node as any);
++            const isThisNode = (n: GraphNode) => String(n.id) === String(node.id)
++                || (!!wikiId && String(n.wikipedia_id || '') === wikiId)
++                || baseDedupeKey(n as any) === key;
++            setGraphData(prev => prev.nodes.some(n => n.isLoading && isThisNode(n))
++                ? { ...prev, nodes: prev.nodes.map(n => n.isLoading && isThisNode(n) ? { ...n, isLoading: false } : n) }
++                : prev);
++        };
++        // A lookup that never answers must not spin forever; Expand More in the node menu tries again.
++        const spinnerLimit = setTimeout(() => {
++            stopSpinner();
++            if (!isStale()) setIsProcessing(false);
++        }, 75000);
++
+         setIsProcessing(true);
+         setError(null);
+ 
+         try {
+-            const nodeUpdates = new Map<string | number, Partial<GraphNode>>();
+             const maybeAutoExpandMore = (neighborCount: number) => {
+                 if (forceMore) return;
+                 if (neighborCount > 3) return;
+@@ -622,6 +640,8 @@ export function useExpansion(options: UseExpansionOptions) {
                  if (isStale()) return;
                  setGraphData(prev => {
                      const nodeMap = new Map<string, GraphNode>(prev.nodes.map(n => [String(n.id), n]));
@@ -203,8 +234,26 @@ index dda86a9..1628a76 100644
                      const expectedChildIsAtomic = !currentIsAtomic;
                      processedNodes.forEach(cn => {
                          const meta = cn.meta || {};
+@@ -642,7 +662,7 @@ export function useExpansion(options: UseExpansionOptions) {
+                             expanded: existing?.expanded || false, isLoading: false
+                         });
+                     });
+-                    if (nodeMap.has(String(node.id))) nodeMap.set(String(node.id), { ...nodeMap.get(String(node.id))!, expanded: true, isLoading: true, ...nodeUpdates.get(node.id) });
++                    if (nodeMap.has(String(node.id))) nodeMap.set(String(node.id), { ...nodeMap.get(String(node.id))!, expanded: true, isLoading: false, ...nodeUpdates.get(node.id) });
+ 
+                     const getLinkId = (thing: any) => String(typeof thing === 'object' ? thing?.id : thing);
+                     const linkMap = new Map<string, GraphLink>(prev.links.map(l => [`${getLinkId(l.source)}↔${getLinkId(l.target)}`, l]));
+@@ -736,6 +756,8 @@ export function useExpansion(options: UseExpansionOptions) {
+             setSelectedNode(null); setSelectedLink(null); setExpandingNodeId(null); setNewChildNodeIds(new Set());
+         } finally {
+             clearTimeout(loadingGuard);
++            clearTimeout(spinnerLimit);
++            stopSpinner();
+             if (!isStale()) setIsProcessing(false);
+         }
+     }, [loadNodeImage, cacheEnabled, fetchCacheExpansion, saveCacheExpansion, cacheBaseUrl, saveCacheNodeMeta, setGraphData, setIsProcessing, setError, searchIdRef, lockedPairRef, nodesRef, selectedNodeRef, autoExpandMoreDoneRef, ENABLE_ACADEMIC_CORPORA, ENABLE_WEB_SEARCH, setNewlyExpandedNodeIds, setExpandingNodeId, setNewChildNodeIds, setSelectedNode, setSelectedLink, exploreTerm, isTextOnly, graphRef]);
 diff --git a/node_modules/@johndimm/constellations/hooks/useSearchHandlers.ts b/node_modules/@johndimm/constellations/hooks/useSearchHandlers.ts
-index c2c323b..d2fb4d2 100644
+index c2c323b..d79d0b4 100644
 --- a/node_modules/@johndimm/constellations/hooks/useSearchHandlers.ts
 +++ b/node_modules/@johndimm/constellations/hooks/useSearchHandlers.ts
 @@ -106,6 +106,8 @@ export function useSearchHandlers(options: UseSearchHandlersOptions) {
@@ -240,7 +289,7 @@ index c2c323b..d2fb4d2 100644
  
              const dim = dimensionsRef.current;
              const startNode: GraphNode = {
-@@ -183,12 +188,13 @@ export function useSearchHandlers(options: UseSearchHandlersOptions) {
+@@ -183,12 +188,17 @@ export function useSearchHandlers(options: UseSearchHandlersOptions) {
              loadNodeImage(startNode.id, startNode.title);
              await fetchAndExpandNode(startNode, true, false, [startNode], []);
  
@@ -249,7 +298,11 @@ index c2c323b..d2fb4d2 100644
          } catch (e) {
              console.error("Search error:", e);
 -            setError("Search failed.");
-+            if (!isStale()) setError("Search failed.");
++            if (!isStale()) {
++                setError("Search failed.");
++                // The previous graph stays up, but its own lookups were dropped.
++                setGraphData(prev => ({ ...prev, nodes: prev.nodes.map(n => n.isLoading ? { ...n, isLoading: false } : n) }));
++            }
          } finally {
 -            setIsProcessing(false);
 +            if (!isStale()) setIsProcessing(false);
