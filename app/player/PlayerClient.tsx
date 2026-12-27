@@ -18,7 +18,7 @@ import SessionPanel, { HistoryEntry } from './SessionPanel'
 import { writeNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
 import PlayerConstellationsEmbed from './PlayerConstellationsEmbed'
 import { SetList, markHeard, type SetListHandle, type PlayableSong } from './SetList'
-import { loadBrowseCatalog } from '@/app/lib/browseCatalog'
+import { loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import AppHeader from '@/app/components/AppHeader'
 import { recordFetch, readStats } from '@/app/lib/callTracker'
 import { getGuideDemoState } from '@/app/lib/guideDemo'
@@ -103,7 +103,7 @@ function newHistoryEntry(card: CardState, playedAt: number): HistoryEntry {
   }
 }
 
-type BrowseSong = { videoId: string; title: string; artist: string; album: string; note: string; channel: string }
+type BrowseSong = { videoId: string; title: string; artist: string; album: string; note: string; channel: string; set?: string }
 const CHANNELS_EXPORT_VERSION = 1
 
 /** Must match `new Spotify.Player({ name })` — used to resolve a fresh `device_id` after play 404. */
@@ -2996,6 +2996,7 @@ export default function PlayerClient({
         durationMs: 0,
       },
       reason: song.note,
+      from: song.set ? { channel: song.channel, set: song.set } : undefined,
     }
     setYoutubeStartAtMs(0)
     setCurrentCard(card)
@@ -5444,17 +5445,14 @@ export default function PlayerClient({
     fillFromHeardWhenRateLimited,
   ])
 
-  /** Year by video, for the line under the title. Looked up, so songs saved before cards had years show one too. */
-  const [songYears, setSongYears] = useState<Map<string, number>>(() => new Map())
+  /** The collection by video, for the line under the title. Looked up, so songs saved before cards had these show them too. */
+  const [songsByVideo, setSongsByVideo] = useState<Map<string, FlatSong[]>>(() => new Map())
   useEffect(() => {
     loadBrowseCatalog()
       .then(songs => {
-        const years = new Map<string, number>()
-        // The earliest, when sets disagree: the later one is usually a reissue.
-        for (const { videoId, year } of songs) {
-          if (videoId && Number(year)) years.set(videoId, Math.min(Number(year), years.get(videoId) ?? Infinity))
-        }
-        setSongYears(years)
+        const byVideo = new Map<string, FlatSong[]>()
+        for (const s of songs) if (s.videoId) byVideo.set(s.videoId, [...(byVideo.get(s.videoId) ?? []), s])
+        setSongsByVideo(byVideo)
       })
       .catch(() => {})
   }, [])
@@ -5471,6 +5469,7 @@ export default function PlayerClient({
       durationMs: 0,
     },
     reason: song.note,
+    from: { channel: song.channel, set: song.setTitle },
   }), [])
 
   // ── Advance to next song: record stars, then move on ──
@@ -5891,6 +5890,17 @@ export default function PlayerClient({
   const renderAlbumTrackMeta = (layout: 'overlay' | 'stacked') => {
     if (!currentCard) return null
     const isYt = (currentCard.track.source as string) === 'youtube'
+    const listings = songsByVideo.get(currentCard.track.id) ?? []
+    // The earliest, when sets disagree: the later one is usually a reissue.
+    const songYear = listings.reduce<number | undefined>((y, s) => (Number(s.year) ? Math.min(Number(s.year), y ?? Infinity) : y), undefined)
+    const { from } = currentCard
+    const activeName = channels.find(c => c.id === activeChannelId)?.name
+    const listing =
+      listings.find(s => s.channel === from?.channel && s.set === from?.set) ??
+      listings.find(s => s.channel === activeName) ?? listings[0]
+    // With one channel on, its name is already highlighted.
+    const isMix = shuffleChannelIds.size > 1 || listing?.channel !== activeName
+    const place = listing && [...new Set(isMix ? [listing.channelGroup, listing.channel, listing.set] : [listing.set])].filter(Boolean)
     const ytTracks = isYt && displayMode === 'tracks'
     const wrapperClass =
       layout === 'overlay'
@@ -5949,7 +5959,7 @@ export default function PlayerClient({
               </button>
             )}
           </div>
-          <p className="flex text-zinc-300 text-sm">
+          <p className="flex flex-wrap text-zinc-300 text-sm">
             <button
               type="button"
               onClick={() => router.push(`/browse?artist=${encodeURIComponent(currentCard.track.artist)}`)}
@@ -5959,7 +5969,7 @@ export default function PlayerClient({
               {currentCard.track.artist}
             </button>
             {(() => {
-              const ry = currentCard.track.releaseYear ?? songYears.get(currentCard.track.id)
+              const ry = currentCard.track.releaseYear ?? songYear
               const year =
                 ry && ry > 1990 ? ry : (currentCard.composed ?? ry)
               return year ? (
@@ -5970,6 +5980,17 @@ export default function PlayerClient({
                 </span>
               ) : null
             })()}
+            {listing && place && (
+              <button
+                type="button"
+                onClick={() => router.push(`/browse?channel=${encodeURIComponent(listing.channel)}&set=${encodeURIComponent(listing.set)}`)}
+                className="ml-2 min-w-0 text-left text-zinc-400 hover:text-indigo-300 transition-colors"
+                title="See this set in Browse"
+                data-guide="song-place"
+              >
+                · {place.join(' › ')}
+              </button>
+            )}
           </p>
           {currentCard.performer && (
             <p className="text-zinc-300 text-xs truncate mt-0.5">

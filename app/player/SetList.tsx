@@ -24,7 +24,7 @@ type SetListData = {
   sets: SetDef[]
 }
 
-export type PlayableSong = { artist: string; title: string; videoId: string; note: string }
+export type PlayableSong = { artist: string; title: string; videoId: string; note: string; channel: string; setTitle: string }
 
 export type SetListHandle = {
   pickNextUnheard: () => PlayableSong | null
@@ -78,7 +78,7 @@ function readSkippedSets(): SkippedSets {
   try { return JSON.parse(localStorage.getItem(SKIPPED_SETS_KEY) ?? '{}') ?? {} } catch { return {} }
 }
 
-type PoolSong = SetSong & { videoId: string; channelSlug: string; setTitle: string }
+type PoolSong = SetSong & { videoId: string; channelSlug: string; channel: string; setTitle: string }
 type ChannelData = SetListData & { allPlayable: PoolSong[] }
 
 /** The channel that plays from every other one. */
@@ -91,7 +91,7 @@ async function loadChannel(name: string): Promise<ChannelData | null> {
   const allPlayable = d.sets.flatMap(set =>
     set.songs
       .filter(song => song.videoId)
-      .map(song => ({ ...song, videoId: song.videoId!, channelSlug: d.slug, setTitle: set.title }))
+      .map(song => ({ ...song, videoId: song.videoId!, channelSlug: d.slug, channel: d.category, setTitle: set.title }))
   )
   return { ...d, allPlayable }
 }
@@ -146,7 +146,7 @@ export const SetList = forwardRef<SetListHandle, {
         if (pick) {
           markHeard(pick.channelSlug, pick.videoId)
           console.info('[SET] auto-play:', pick.artist, '—', pick.title)
-          onAutoPlay({ artist: pick.artist, title: pick.title, videoId: pick.videoId, note: pick.note })
+          onAutoPlay({ artist: pick.artist, title: pick.title, videoId: pick.videoId, note: pick.note, channel: pick.channel, setTitle: pick.setTitle })
         }
       }
     })
@@ -167,7 +167,7 @@ export const SetList = forwardRef<SetListHandle, {
     const pick = pickFrom(candidates)
     if (!pick) return null
     markHeard(pick.channelSlug, pick.videoId)
-    return { artist: pick.artist, title: pick.title, videoId: pick.videoId, note: pick.note }
+    return { artist: pick.artist, title: pick.title, videoId: pick.videoId, note: pick.note, channel: pick.channel, setTitle: pick.setTitle }
   }, [allPlayable, skippedSets])
 
   const markHeardByVideoId = useCallback((videoId: string) => {

@@ -153,6 +153,7 @@ export default function BrowsePage() {
         album: s.album,
         note: s.note,
         channel: s.channel,
+        set: s.set,
       }))
       const startIndex = playable.indexOf(song)
 

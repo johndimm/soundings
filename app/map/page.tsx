@@ -285,7 +285,7 @@ export default function MapPage() {
   }
 
   const playSet = (p: Place) => {
-    const playlist = p.songs.map(({ videoId, title, artist, album, note, channel }) => ({ videoId, title, artist, album, note, channel }))
+    const playlist = p.songs.map(({ videoId, title, artist, album, note, channel, set }) => ({ videoId, title, artist, album, note, channel, set }))
     window.dispatchEvent(new CustomEvent('earprint-browse-play', { detail: { playlist, startIndex: 0 } }))
   }
 

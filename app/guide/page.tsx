@@ -73,6 +73,7 @@ export default function GuidePage() {
               ['Pause', 'Click the video. Click again to carry on.'],
               ['Red slider', 'Drag it to move within the song.'],
               ['Artist name', 'Click it to see that artist’s songs in Browse.'],
+              ['After the year', 'The set the song is from. When you play All or several channels, its group and channel come first. Click it to see the set in Browse.'],
               ['YouTube ↗', 'Opens the video on YouTube.'],
               ['Full screen button', 'The four corners under the video. Makes the video fill the screen and keeps Prev and Next beside it. Exit or the Esc key brings the page back. On an iPhone, use YouTube’s own button in the video.'],
               ['Share button', 'Makes a link to the current channel and song.'],

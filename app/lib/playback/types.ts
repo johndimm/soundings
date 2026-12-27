@@ -102,4 +102,6 @@ export interface CardState {
   coords?: { x: number; y: number }
   composed?: number
   performer?: string
+  /** The set it was picked from: a song can be in several. */
+  from?: { channel: string; set: string }
 }
