@@ -52,11 +52,8 @@ export default function AppHeader({ ytSearchesRemaining }: AppHeaderProps) {
         isPlayer ? 'border-zinc-800 bg-black/95' : 'border-zinc-200 bg-white/95'
       }`}
     >
-      <div
-        className={`mx-auto flex h-11 min-w-0 items-stretch px-3 sm:px-4 lg:px-8 ${
-          isPlayer ? 'max-w-[min(100%,90rem)]' : 'max-w-[800px]'
-        }`}
-      >
+      {/* Full width on every page, so the menu stays put when you go from one to another. */}
+      <div className="flex h-11 min-w-0 items-stretch px-3 sm:px-4 lg:px-8">
         <div
           className={`sticky left-0 z-20 flex shrink-0 items-center gap-1.5 self-center border-r py-1 pr-2 sm:pr-3 ${
             isPlayer
@@ -95,6 +92,14 @@ export default function AppHeader({ ytSearchesRemaining }: AppHeaderProps) {
               : 'border-zinc-200 bg-white/95 shadow-[-6px_0_12px_rgba(0,0,0,0.06)]'
           }`}
         >
+          {isPlayer && typeof ytSearchesRemaining === 'number' && (
+            <div className="flex items-center gap-1 text-xs sm:text-sm">
+              <span className={ytSearchesRemaining <= 100 ? 'text-amber-400 font-semibold' : 'text-zinc-400'}>
+                {Math.max(0, 714 - ytSearchesRemaining).toLocaleString()}
+              </span>
+              <span className="text-zinc-500">/714</span>
+            </div>
+          )}
           <div className="flex items-center gap-0.5">
             <button type="button" onClick={() => changeSize(-1)} disabled={textSize <= TEXT_SIZES[0]}
               className={`px-1.5 py-0.5 text-xs font-bold rounded transition-colors ${
@@ -105,14 +110,6 @@ export default function AppHeader({ ytSearchesRemaining }: AppHeaderProps) {
                 isPlayer ? 'text-zinc-400 hover:text-white disabled:text-zinc-700' : 'text-zinc-400 hover:text-zinc-900 disabled:text-zinc-200'
               }`} aria-label="Increase text size">A+</button>
           </div>
-          {isPlayer && typeof ytSearchesRemaining === 'number' && (
-            <div className="flex items-center gap-1 text-xs sm:text-sm">
-              <span className={ytSearchesRemaining <= 100 ? 'text-amber-400 font-semibold' : 'text-zinc-400'}>
-                {Math.max(0, 714 - ytSearchesRemaining).toLocaleString()}
-              </span>
-              <span className="text-zinc-500">/714</span>
-            </div>
-          )}
         </div>
       </div>
     </header>
