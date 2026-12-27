@@ -6444,18 +6444,12 @@ export default function PlayerClient({
           </div>
         )}
 
-        {/* Session panel — nothing to show for a set channel without a profile */}
+        {/* Session panel — nothing to show for a set channel */}
         <div data-guide="sidebar" className="has-[>div:empty]:hidden w-full px-[16px] py-4 border border-zinc-800 rounded-2xl bg-zinc-950">
           <SessionPanel
             queue={queue}
             loadingNext={loadingQueue}
             hideQueue={Boolean(setListRef.current?.hasSet())}
-            profile={profile}
-            onProfileChange={v => {
-              setProfile(v)
-              setPriorProfile(v)
-              priorProfileRef.current = v
-            }}
             pendingSuggestions={suggestionBuffer}
             promotingDjPending={promotingDjPending}
             pendingQueueBlocked={

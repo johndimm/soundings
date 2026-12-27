@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import { ListenEvent } from '@/app/lib/llm'
 import { type CardState, type PlaybackSource } from '@/app/lib/playback/types'
 
@@ -17,68 +16,9 @@ export interface HistoryEntry extends ListenEvent {
   // coords is inherited from ListenEvent (coords?: {x,y})
 }
 
-const SECTION_STYLES: Record<string, { label: string; labelColor: string; textColor: string; border: string }> = {
-  LIKED:    { label: 'Likes',     labelColor: 'text-green-400', textColor: 'text-green-200',  border: 'border-green-900' },
-  DISLIKED: { label: 'Dislikes',  labelColor: 'text-red-400',   textColor: 'text-red-200',    border: 'border-red-900' },
-  EXPLORED: { label: 'Explored',  labelColor: 'text-blue-400',  textColor: 'text-blue-200',   border: 'border-blue-900' },
-  NEXT:     { label: 'Next move', labelColor: 'text-amber-400', textColor: 'text-amber-200',  border: 'border-amber-900' },
-}
-
-function ProfileView({ profile, onEdit }: { profile: string; onEdit: (v: string) => void }) {
-  const [editing, setEditing] = useState(false)
-  const parts = profile.split(/\s*\|\s*|\n/).map(s => s.trim()).filter(Boolean)
-  const sections = parts.map(part => {
-    const colon = part.indexOf(':')
-    if (colon === -1) return { key: '', value: part }
-    return { key: part.slice(0, colon).trim().toUpperCase(), value: part.slice(colon + 1).trim() }
-  })
-  const hasKnownKeys = sections.some(s => s.key in SECTION_STYLES)
-
-  return (
-    <div className="flex flex-col gap-1">
-      <div className="flex items-center justify-between">
-        <label className="text-xs text-zinc-500 uppercase tracking-wide">What I know about you</label>
-        <button
-          onClick={() => setEditing(e => !e)}
-          className="text-xs text-zinc-600 hover:text-zinc-400 transition-colors"
-        >
-          {editing ? 'done' : 'edit'}
-        </button>
-      </div>
-      {editing ? (
-        <textarea
-          value={profile}
-          onChange={e => onEdit(e.target.value)}
-          rows={5}
-          className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-xs text-zinc-300 placeholder-zinc-600 resize-none focus:outline-none focus:border-zinc-500 leading-relaxed"
-        />
-      ) : hasKnownKeys ? (
-        <div className="flex flex-col gap-1.5">
-          {sections.map((s, i) => {
-            const style = SECTION_STYLES[s.key]
-            if (!style) return null
-            return (
-              <div key={i} className={`rounded-lg border ${style.border} bg-black/30 px-3 py-2`}>
-                <span className={`text-[10px] font-semibold uppercase tracking-widest ${style.labelColor} mr-2`}>
-                  {style.label}
-                </span>
-                <span className={`text-xs ${style.textColor} leading-relaxed`}>{s.value}</span>
-              </div>
-            )
-          })}
-        </div>
-      ) : (
-        <p className="text-xs text-zinc-300 leading-relaxed">{profile}</p>
-      )}
-    </div>
-  )
-}
-
 interface Props {
   queue: CardState[]
   loadingNext: boolean
-  profile: string
-  onProfileChange: (v: string) => void
   onPlayQueueItem: (index: number) => void
   onRemoveQueueItem: (index: number) => void
   pendingSuggestions: { search: string; reason: string; spotifyId?: string }[]
@@ -93,8 +33,6 @@ interface Props {
 export default function SessionPanel({
   queue,
   loadingNext,
-  profile,
-  onProfileChange,
   onPlayQueueItem,
   onRemoveQueueItem,
   pendingSuggestions,
@@ -106,9 +44,6 @@ export default function SessionPanel({
   const pendingCount = pendingSuggestions.length
   return (
     <div className="flex flex-col gap-4 text-white w-full">
-
-      {/* Taste profile */}
-      {profile && <ProfileView profile={profile} onEdit={onProfileChange} />}
 
       {hideQueue ? null : (
         <div data-guide="up-next" className="flex flex-col gap-1">
