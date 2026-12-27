@@ -1,6 +1,6 @@
 'use client'
 
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { SpotifyTrack } from '@/app/lib/spotify'
@@ -817,7 +817,7 @@ function trySpotifyRedirect(
 const ChannelButton = memo(function ChannelButton({
   ch, isActive, editingChannelId, editingChannelName,
   onEditingChannelNameChange, onRenameChannel, onFinishRename, onCancelRename,
-  onSelectChannel, shuffleChannelIds, onStartRename, activeTabRef,
+  onSelectChannel, shuffleChannelIds, onStartRename,
 }: {
   ch: Channel; isActive: boolean
   editingChannelId: string | null; editingChannelName: string
@@ -827,11 +827,9 @@ const ChannelButton = memo(function ChannelButton({
   onSelectChannel: (id: string, addToShuffle?: boolean) => void
   shuffleChannelIds: Set<string>
   onStartRename: (id: string, name: string) => void
-  activeTabRef: RefObject<HTMLDivElement | null>
 }) {
   return (
     <div
-      ref={isActive ? activeTabRef : undefined}
       className="group relative shrink-0 lg:w-full lg:min-w-0"
     >
       {editingChannelId === ch.id ? (
@@ -892,7 +890,6 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
   channels,
   activeChannelId,
   shuffleChannelIds,
-  activeTabRef,
   editingChannelId,
   editingChannelName,
   onEditingChannelNameChange,
@@ -908,7 +905,6 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
 }: {
   channels: Channel[]
   activeChannelId: string
-  activeTabRef: RefObject<HTMLDivElement | null>
   editingChannelId: string | null
   editingChannelName: string
   onEditingChannelNameChange: (name: string) => void
@@ -947,7 +943,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
   const channelButtonProps = {
     editingChannelId, editingChannelName, onEditingChannelNameChange,
     onRenameChannel, onFinishRename, onCancelRename, onSelectChannel,
-    shuffleChannelIds, onStartRename, activeTabRef,
+    shuffleChannelIds, onStartRename,
   }
 
   // Build grouped mobile view
@@ -1029,7 +1025,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
       {/* Desktop: every channel under its group, in two columns when there is room */}
       <div
         data-guide="channels"
-        className={`${hasGroups ? 'hidden lg:block' : ''} max-h-[30vh] overflow-y-auto [scrollbar-width:thin] lg:max-h-[calc(100dvh-6rem)]`}
+        className={`${hasGroups ? 'hidden lg:block' : ''} max-h-[30vh] overflow-y-auto [scrollbar-width:thin] lg:max-h-none lg:overflow-visible`}
         role="toolbar"
         aria-label="Channels"
       >
@@ -1210,7 +1206,6 @@ export default function PlayerClient({
   const [editingChannelId, setEditingChannelId] = useState<string | null>(null)
   const [editingChannelName, setEditingChannelName] = useState('')
   const [channelSearchText, setChannelSearchText] = useState('')
-  const activeTabRef = useRef<HTMLDivElement | null>(null)
   const resolveOneSuggestionRef = useRef<((s: SongSuggestion) => Promise<CardState | null>) | null>(null)
   const [settingsDirty, setSettingsDirty] = useState(false)
   const settingsInitRef = useRef(false)
@@ -1807,12 +1802,6 @@ export default function PlayerClient({
       channelSwitchingRef.current = false
     }
   }, [snapshotCurrentChannel, loadChannelIntoState, isGuideDemo, fadeOutCurrentPlayback])
-
-  useEffect(() => {
-    // Only the desktop column scrolls by itself; on a phone this would move the page off the video.
-    if (!window.matchMedia('(min-width: 1024px)').matches) return
-    activeTabRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' })
-  }, [activeChannelId])
 
   const pushNavBack = useCallback((leaving: CardState | null) => {
     if (suppressNavPushRef.current || !leaving) return
@@ -6086,14 +6075,13 @@ export default function PlayerClient({
           }`}
         >
           {showChannelPanel && (
-            <aside className="flex min-w-0 flex-col gap-2 max-lg:order-1 short:col-span-2 short:row-start-5 sm:gap-3 lg:sticky lg:top-11 lg:z-10 lg:max-h-[calc(100dvh-3.5rem)] lg:self-start lg:pr-1">
+            <aside className="flex min-w-0 flex-col gap-2 max-lg:order-1 short:col-span-2 short:row-start-5 sm:gap-3 lg:self-start lg:pr-1">
               <p className="hidden text-[11px] font-semibold uppercase tracking-wide text-zinc-500 lg:block">
                 Channels
               </p>
               <PlayerChannelsToolbar
                 channels={channels}
                 activeChannelId={activeChannelId}
-                activeTabRef={activeTabRef}
                 editingChannelId={editingChannelId}
                 editingChannelName={editingChannelName}
                 onEditingChannelNameChange={setEditingChannelName}
