@@ -978,6 +978,10 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
             </button>
           )}
           <div className="flex flex-wrap gap-1 px-1 pb-1">
+            {/* All, which belongs to no group */}
+            {ungrouped.map(ch => (
+              <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} {...channelButtonProps} />
+            ))}
             {groupOrder.filter(g => grouped[g]?.length).map(group => {
               const isSelected = selectedGroup === group
               const hasActive = grouped[group].some(c => c.id === activeChannelId)
@@ -1007,13 +1011,6 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
           {selectedGroup && grouped[selectedGroup] && (
             <div ref={groupChannelsRef} className="flex scroll-mb-[8px] flex-wrap gap-1 px-1 py-1 ">
               {grouped[selectedGroup].map(ch => (
-                <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} {...channelButtonProps} />
-              ))}
-            </div>
-          )}
-          {ungrouped.length > 0 && !selectedGroup && (
-            <div className="flex flex-wrap gap-1 px-1 py-1">
-              {ungrouped.map(ch => (
                 <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} {...channelButtonProps} />
               ))}
             </div>

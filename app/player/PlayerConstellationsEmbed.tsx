@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import {
   takeEmbedHandoffForInitialState,
 } from '@johndimm/constellations/sessionHandoff'
-import type { GraphNode } from '@johndimm/constellations/types'
+import type { GraphLink, GraphNode } from '@johndimm/constellations/types'
 import { useFullPageConstellationsHost } from '@johndimm/constellations/host'
 import { readNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
 import { artistKey, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
@@ -13,6 +13,37 @@ import { artistKey, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCat
 const ConstellationsApp = lazy(() =>
   import('@johndimm/constellations/host').then((m) => ({ default: m.App }))
 )
+
+/** Why two things on the map are connected. Stays until closed, unlike the text that follows the mouse. */
+function ConnectionCard({ link, onClose }: { link: GraphLink; onClose: () => void }) {
+  const title = (end: GraphLink['source']) => (typeof end === 'object' ? end.title : '')
+  const [from, to] = [title(link.source), title(link.target)]
+  const { snippet, url, kind } = link.evidence ?? {}
+  const why = [link.label, snippet].filter((t, i, all) => t?.trim() && all.indexOf(t) === i)
+  return (
+    <div
+      role="status"
+      className="absolute inset-x-[12px] top-[12px] z-[1000] mx-auto max-h-[60%] max-w-[480px] overflow-y-auto rounded-xl border border-slate-500 bg-slate-900 p-3 pr-12 text-sm text-slate-100 shadow-lg"
+    >
+      <button
+        type="button"
+        aria-label="Close"
+        onClick={onClose}
+        className="absolute right-1 top-1 flex size-[40px] items-center justify-center text-lg text-slate-300 hover:text-white"
+      >
+        ×
+      </button>
+      {from && to && <p className="font-semibold">{from} — {to}</p>}
+      {why.map(t => <p key={t} className="mt-1 leading-snug">{t}</p>)}
+      {!why.length && <p className="mt-1 text-slate-300">No explanation was found for this connection.</p>}
+      {url && kind !== 'none' && (
+        <a href={url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-xs text-indigo-300 underline">
+          Source
+        </a>
+      )}
+    </div>
+  )
+}
 
 function PlayerConstellationsInner() {
   const sp = useSearchParams()
@@ -115,6 +146,7 @@ function PlayerConstellationsInner() {
         onNodeNavigate={setClicked}
         getNodeAction={getNodeAction}
         hideFindBetterPhoto
+        renderEvidencePopup={(link, onClose) => link && <ConnectionCard link={link} onClose={onClose} />}
       />
       {/* z-index: above the sheet that the map's node menu lays over everything (999998). */}
       {clickedAction && (

@@ -77,6 +77,7 @@ export default function GuidePage() {
               ['Full screen button', 'The four corners under the video. Makes the video fill the screen and keeps Prev and Next beside it. Exit or the Esc key brings the page back. On an iPhone, use YouTube’s own button in the video.'],
               ['Share button', 'Makes a link to the current channel and song.'],
               ['Back to what you were hearing', 'Appears after you start something from Browse or History. Click it to return to the earlier song. Otherwise that song comes back when your list ends.'],
+              ['Lines on the map below', 'Click one to see how the two things it joins are connected.'],
               ['The map below', 'Shows the people and works connected to the song that is playing. Click or long-press an artist we have music by, then the purple button, to see their songs in Browse. If you click a song we have, the button plays it.'],
             ]}
           />

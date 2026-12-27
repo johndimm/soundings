@@ -33,6 +33,38 @@ index d60636c..bf13667 100644
                          onDelete={handleSmartDelete}
                          onClose={() => setContextMenu(null)}
                          isProcessing={isProcessing}
+diff --git a/node_modules/@johndimm/constellations/components/Graph.tsx b/node_modules/@johndimm/constellations/components/Graph.tsx
+index 3d61b37..d9b65bd 100644
+--- a/node_modules/@johndimm/constellations/components/Graph.tsx
++++ b/node_modules/@johndimm/constellations/components/Graph.tsx
+@@ -806,7 +806,9 @@ const Graph = forwardRef<GraphHandle, GraphProps>((props, ref) => {
+             .attr("fill", "none")
+             .attr("stroke", "transparent")
+             .attr("stroke-opacity", 0)
+-            .attr("stroke-width", 14)
++            // Screen pixels at any zoom; a finger needs more room than a mouse.
++            .attr("stroke-width", window.matchMedia("(pointer: coarse)").matches ? 40 : 26)
++            .attr("vector-effect", "non-scaling-stroke")
+             .attr("stroke-linecap", "round")
+             .style("pointer-events", "stroke");
+ 
+@@ -865,6 +867,7 @@ const Graph = forwardRef<GraphHandle, GraphProps>((props, ref) => {
+         if (onLinkClick) {
+             const clickHandler = (event: any, d: GraphLink) => {
+                 event.stopPropagation();
++                setLinkTip(null);
+                 onLinkClick(d);
+             };
+             linkMerged
+@@ -1105,7 +1108,7 @@ const Graph = forwardRef<GraphHandle, GraphProps>((props, ref) => {
+                 return `M${sx},${sy} Q${midX},${midY} ${tx},${ty}`;
+             };
+ 
+-            container.selectAll<SVGPathElement, GraphLink>(".link").attr("d", linkPath);
++            container.selectAll<SVGPathElement, GraphLink>(".link, .link-hit").attr("d", linkPath);
+ 
+             container.selectAll<SVGGElement, GraphNode>(".node").attr("transform", d => {
+                 const fixed = timelinePositionsRef.current.get(d.id);
 diff --git a/node_modules/@johndimm/constellations/components/NodeContextMenu.tsx b/node_modules/@johndimm/constellations/components/NodeContextMenu.tsx
 index efd05c0..a7d11e1 100644
 --- a/node_modules/@johndimm/constellations/components/NodeContextMenu.tsx
