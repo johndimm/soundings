@@ -1,0 +1,789 @@
+{
+  "category": "Psychedelic Underground",
+  "slug": "psychedelic-underground",
+  "sets": [
+    {
+      "title": "Texas: The Elevators and After",
+      "description": "Austin and Houston got there before San Francisco did.",
+      "flow": "Starts with an electric jug and ends with a hit nobody could explain.",
+      "songs": [
+        {
+          "title": "You're Gonna Miss Me",
+          "artist": "The 13th Floor Elevators",
+          "album": "The Psychedelic Sounds of the 13th Floor Elevators",
+          "year": 1966,
+          "note": "Roky Erickson's scream over Tommy Hall's electric jug.",
+          "videoId": "StU6KlCYtcI"
+        },
+        {
+          "title": "Roller Coaster",
+          "artist": "The 13th Floor Elevators",
+          "album": "The Psychedelic Sounds of the 13th Floor Elevators",
+          "year": 1966,
+          "note": "A slow climb that keeps speeding up.",
+          "videoId": "MU33gsdjHgo"
+        },
+        {
+          "title": "Reverberation (Doubt)",
+          "artist": "The 13th Floor Elevators",
+          "album": "The Psychedelic Sounds of the 13th Floor Elevators",
+          "year": 1966,
+          "note": "The word describes the sound.",
+          "videoId": "2J6DHgdLp8U"
+        },
+        {
+          "title": "Slip Inside This House",
+          "artist": "The 13th Floor Elevators",
+          "album": "Easter Everywhere",
+          "year": 1967,
+          "note": "Eight minutes of mysticism on one riff.",
+          "videoId": "nwSA0Tckwbk"
+        },
+        {
+          "title": "Hurricane Fighter Plane",
+          "artist": "The Red Krayola",
+          "album": "The Parable of Arable Land",
+          "year": 1967,
+          "note": "Houston art students, with a crowd of friends making noise between the songs.",
+          "videoId": "-jh2ph3avdM"
+        },
+        {
+          "title": "War Sucks",
+          "artist": "The Red Krayola",
+          "album": "The Parable of Arable Land",
+          "year": 1967,
+          "note": "As direct as the title.",
+          "videoId": "97QAXARHdt0"
+        },
+        {
+          "title": "Starvation",
+          "artist": "The Golden Dawn",
+          "album": "Power Plant",
+          "year": 1968,
+          "note": "The Elevators' Austin friends and labelmates.",
+          "videoId": "TgEk4A-t1k8"
+        },
+        {
+          "title": "99th Floor",
+          "artist": "The Moving Sidewalks",
+          "album": "Flash",
+          "year": 1967,
+          "note": "Billy Gibbons before ZZ Top.",
+          "videoId": "Ctt16zqgDpU"
+        },
+        {
+          "title": "Hot Smoke & Sasafrass",
+          "artist": "Bubble Puppy",
+          "album": "A Gathering of Promises",
+          "year": 1968,
+          "note": "A national hit on the tiny International Artists label.",
+          "videoId": "3Xgl8gSbbv8"
+        }
+      ]
+    },
+    {
+      "title": "San Francisco: Lower on the Poster",
+      "description": "The ballroom bands under the headliners.",
+      "flow": "From long raga jams to sheer volume.",
+      "songs": [
+        {
+          "title": "Section 43",
+          "artist": "Country Joe & The Fish",
+          "album": "Electric Music for the Mind and Body",
+          "year": 1967,
+          "note": "An instrumental in several scenes, organ and guitar drifting.",
+          "videoId": "41q4p0UyZAA"
+        },
+        {
+          "title": "Not So Sweet Martha Lorraine",
+          "artist": "Country Joe & The Fish",
+          "album": "Electric Music for the Mind and Body",
+          "year": 1967,
+          "note": "A carnival organ and a sinister portrait.",
+          "videoId": "QBUOKnLdJpc"
+        },
+        {
+          "title": "Omaha",
+          "artist": "Moby Grape",
+          "album": "Moby Grape",
+          "year": 1967,
+          "note": "Three guitars at full gallop in under three minutes.",
+          "videoId": "c_FlNwQlBmU"
+        },
+        {
+          "title": "Hey Grandma",
+          "artist": "Moby Grape",
+          "album": "Moby Grape",
+          "year": 1967,
+          "note": "The opening track of a debut with no weak songs.",
+          "videoId": "jdI7uqCBKd0"
+        },
+        {
+          "title": "Pride of Man",
+          "artist": "Quicksilver Messenger Service",
+          "album": "Quicksilver Messenger Service",
+          "year": 1968,
+          "note": "Hamilton Camp's folk warning, electrified.",
+          "videoId": "vtnGgCmU7IQ"
+        },
+        {
+          "title": "The Fool",
+          "artist": "Quicksilver Messenger Service",
+          "album": "Quicksilver Messenger Service",
+          "year": 1968,
+          "note": "Twelve minutes of John Cipollina's trembling guitar.",
+          "videoId": "ONXEnfPMRnE"
+        },
+        {
+          "title": "Someone to Love",
+          "artist": "The Great Society",
+          "album": "Someone to Love",
+          "year": 1966,
+          "note": "Grace Slick's first band, with the song she took to Jefferson Airplane.",
+          "videoId": "qwFO_ybOSIE"
+        },
+        {
+          "title": "Amphetamine Gazelle",
+          "artist": "Mad River",
+          "album": "Mad River",
+          "year": 1968,
+          "note": "Nervous, fast and over quickly.",
+          "videoId": "6Qs_7YfjONY"
+        },
+        {
+          "title": "White Bird",
+          "artist": "It's a Beautiful Day",
+          "album": "It's a Beautiful Day",
+          "year": 1969,
+          "note": "David LaFlamme's violin and a caged bird.",
+          "videoId": "q918fs4RAto"
+        },
+        {
+          "title": "Summertime Blues",
+          "artist": "Blue Cheer",
+          "album": "Vincebus Eruptum",
+          "year": 1968,
+          "note": "Eddie Cochran's song, crushed under amplifiers.",
+          "videoId": "as1NcX31szs"
+        }
+      ]
+    },
+    {
+      "title": "Los Angeles After Dark",
+      "description": "Sunset Strip, with fuzz.",
+      "flow": "Snarling singles first, then stranger rooms.",
+      "songs": [
+        {
+          "title": "7 and 7 Is",
+          "artist": "Love",
+          "album": "Da Capo",
+          "year": 1966,
+          "note": "Two minutes of fury that end in an explosion.",
+          "videoId": "Hd93aQPKqqc"
+        },
+        {
+          "title": "Pushin' Too Hard",
+          "artist": "The Seeds",
+          "album": "The Seeds",
+          "year": 1966,
+          "note": "Two chords and Sky Saxon's sneer.",
+          "videoId": "IReb27tFqMg"
+        },
+        {
+          "title": "Talk Talk",
+          "artist": "The Music Machine",
+          "album": "(Turn On) The Music Machine",
+          "year": 1966,
+          "note": "Dressed in black, each with one black glove.",
+          "videoId": "4OhY4ipNbPY"
+        },
+        {
+          "title": "I Had Too Much to Dream (Last Night)",
+          "artist": "The Electric Prunes",
+          "album": "The Electric Prunes",
+          "year": 1966,
+          "note": "That opening buzz is a guitar played backwards.",
+          "videoId": "amQtlkdQSfQ"
+        },
+        {
+          "title": "Get Me to the World on Time",
+          "artist": "The Electric Prunes",
+          "album": "The Electric Prunes",
+          "year": 1967,
+          "note": "Heartbeat drums and a wild oscillating finish.",
+          "videoId": "FC8DJdCf6uA"
+        },
+        {
+          "title": "Incense and Peppermints",
+          "artist": "Strawberry Alarm Clock",
+          "album": "Incense and Peppermints",
+          "year": 1967,
+          "note": "The rare underground sound that reached number one.",
+          "videoId": "4rw1_FNdy-Y"
+        },
+        {
+          "title": "I Won't Hurt You",
+          "artist": "The West Coast Pop Art Experimental Band",
+          "album": "Part One",
+          "year": 1967,
+          "note": "A heartbeat, a whisper, and not much else.",
+          "videoId": "KRW97QbuZ6A"
+        },
+        {
+          "title": "Egyptian Gardens",
+          "artist": "Kaleidoscope",
+          "album": "Side Trips",
+          "year": 1967,
+          "note": "David Lindley's band, with oud, saz and fiddle.",
+          "videoId": "tBqP33iEaWw"
+        },
+        {
+          "title": "Taxim",
+          "artist": "Kaleidoscope",
+          "album": "A Beacon from Mars",
+          "year": 1968,
+          "note": "A Turkish improvisation by Los Angeles folk players.",
+          "videoId": "uBaYJr_ux4g"
+        },
+        {
+          "title": "Fresh-Garbage",
+          "artist": "Spirit",
+          "album": "Spirit",
+          "year": 1968,
+          "note": "Rock with a jazz drummer and a jazz break.",
+          "videoId": "k7MQ5rxUZsc"
+        },
+        {
+          "title": "The American Metaphysical Circus",
+          "artist": "The United States of America",
+          "album": "The United States of America",
+          "year": 1968,
+          "note": "Calliopes, marching bands and early electronics, led by Joseph Byrd.",
+          "videoId": "YYAkR2hrOnk"
+        },
+        {
+          "title": "The Red Telephone",
+          "artist": "Love",
+          "album": "Forever Changes",
+          "year": 1967,
+          "note": "Arthur Lee counting out paranoia over strings.",
+          "videoId": "m_j0qicK9mc"
+        }
+      ]
+    },
+    {
+      "title": "Garage Bands See Colors",
+      "description": "Local bands, one strange single each. Many came back on the 1972 collection Nuggets.",
+      "flow": "Short, loud and getting weirder.",
+      "songs": [
+        {
+          "title": "Psychotic Reaction",
+          "artist": "Count Five",
+          "album": "Psychotic Reaction",
+          "year": 1966,
+          "note": "San Jose teenagers and a Yardbirds-style rave-up.",
+          "videoId": "lrsGz6mQuN4"
+        },
+        {
+          "title": "(We Ain't Got) Nothin' Yet",
+          "artist": "Blues Magoos",
+          "album": "Psychedelic Lollipop",
+          "year": 1966,
+          "note": "A top five hit from the Bronx.",
+          "videoId": "6jNXRr2aINw"
+        },
+        {
+          "title": "Journey to the Center of the Mind",
+          "artist": "The Amboy Dukes",
+          "album": "Journey to the Center of the Mind",
+          "year": 1968,
+          "note": "Ted Nugent on guitar.",
+          "videoId": "mrUH9pGk90w"
+        },
+        {
+          "title": "Let's Talk About Girls",
+          "artist": "The Chocolate Watchband",
+          "album": "No Way Out",
+          "year": 1967,
+          "note": "The snarl of the South Bay.",
+          "videoId": "-qiHMUuRx8c"
+        },
+        {
+          "title": "Are You Gonna Be There (At the Love-In)",
+          "artist": "The Chocolate Watchband",
+          "album": "The Inner Mystique",
+          "year": 1967,
+          "note": "Flower power with its lip curled.",
+          "videoId": "BWVvGMJ5bqU"
+        },
+        {
+          "title": "A Question of Temperature",
+          "artist": "The Balloon Farm",
+          "album": "A Question of Temperature",
+          "year": 1967,
+          "note": "A fuzz riff with a synthesizer-like wobble.",
+          "videoId": "_QGoHvgwxnw"
+        },
+        {
+          "title": "Run, Run, Run",
+          "artist": "The Third Rail",
+          "album": "Id Music",
+          "year": 1967,
+          "note": "A studio group's satire of the rat race.",
+          "videoId": "S2ocDH5bMd4"
+        },
+        {
+          "title": "No Time Like the Right Time",
+          "artist": "The Blues Project",
+          "album": "No Time Like the Right Time",
+          "year": 1967,
+          "note": "Al Kooper and New York's best jam band.",
+          "videoId": "CjE0zaDpSuU"
+        },
+        {
+          "title": "Open My Eyes",
+          "artist": "Nazz",
+          "album": "Nazz",
+          "year": 1968,
+          "note": "Todd Rundgren at twenty.",
+          "videoId": "JD8t1DWwnRk"
+        },
+        {
+          "title": "My World Fell Down",
+          "artist": "Sagittarius",
+          "album": "Present Tense",
+          "year": 1967,
+          "note": "Gary Usher's studio project, with Glen Campbell singing lead.",
+          "videoId": "81skBnAAdcQ"
+        }
+      ]
+    },
+    {
+      "title": "East Coast Oddities",
+      "description": "New York, Boston and Chicago went about it differently.",
+      "flow": "From oscillators to ghost ships.",
+      "songs": [
+        {
+          "title": "Oscillations",
+          "artist": "Silver Apples",
+          "album": "Silver Apples",
+          "year": 1968,
+          "note": "A drummer and a bank of homemade oscillators.",
+          "videoId": "t1xOZyBc2Ck"
+        },
+        {
+          "title": "Program",
+          "artist": "Silver Apples",
+          "album": "Silver Apples",
+          "year": 1968,
+          "note": "Snatches of live radio let into the song.",
+          "videoId": "aeU8peWXSZM"
+        },
+        {
+          "title": "Machines",
+          "artist": "Lothar and the Hand People",
+          "album": "Presenting... Lothar and the Hand People",
+          "year": 1968,
+          "note": "Lothar was the theremin.",
+          "videoId": "TDUFaRiUwsk"
+        },
+        {
+          "title": "Another Time",
+          "artist": "Pearls Before Swine",
+          "album": "One Nation Underground",
+          "year": 1967,
+          "note": "Tom Rapp's quiet song after a car crash.",
+          "videoId": "3wPIsXO9utw"
+        },
+        {
+          "title": "Translucent Carriages",
+          "artist": "Pearls Before Swine",
+          "album": "Balaklava",
+          "year": 1968,
+          "note": "Two voices, one of them whispering.",
+          "videoId": "tUyqlO0775w"
+        },
+        {
+          "title": "(Ballad of the) Hip Death Goddess",
+          "artist": "Ultimate Spinach",
+          "album": "Ultimate Spinach",
+          "year": 1968,
+          "note": "Boston gothic, eight minutes long.",
+          "videoId": "YD0I_PnfWmE"
+        },
+        {
+          "title": "The White Ship",
+          "artist": "H.P. Lovecraft",
+          "album": "H.P. Lovecraft",
+          "year": 1967,
+          "note": "The Chicago band sets a story by the writer it was named for.",
+          "videoId": "Qhs7L9ldsvE"
+        },
+        {
+          "title": "At the Mountains of Madness",
+          "artist": "H.P. Lovecraft",
+          "album": "H.P. Lovecraft II",
+          "year": 1968,
+          "note": "Voices whirling around each other.",
+          "videoId": "lb4xFFYJGN8"
+        },
+        {
+          "title": "Crystal Liaison",
+          "artist": "The Fugs",
+          "album": "It Crawled into My Hand, Honest",
+          "year": 1968,
+          "note": "The Lower East Side poets with a real studio budget.",
+          "videoId": "n8LqaD6tfHk"
+        }
+      ]
+    },
+    {
+      "title": "London: The UFO Club Crowd",
+      "description": "The bands that shared the all-night bills in 1967.",
+      "flow": "Mod power chords dissolve into dreams.",
+      "songs": [
+        {
+          "title": "Making Time",
+          "artist": "The Creation",
+          "album": "Making Time",
+          "year": 1966,
+          "note": "Eddie Phillips plays guitar with a violin bow.",
+          "videoId": "Gf1xyO6qABs"
+        },
+        {
+          "title": "How Does It Feel to Feel",
+          "artist": "The Creation",
+          "album": "How Does It Feel to Feel",
+          "year": 1967,
+          "note": "Feedback as a hook.",
+          "videoId": "jY9LWa803gs"
+        },
+        {
+          "title": "My White Bicycle",
+          "artist": "Tomorrow",
+          "album": "Tomorrow",
+          "year": 1967,
+          "note": "Steve Howe before Yes, with backwards cymbals.",
+          "videoId": "7JhZqWCqKs8"
+        },
+        {
+          "title": "Revolution",
+          "artist": "Tomorrow",
+          "album": "Tomorrow",
+          "year": 1967,
+          "note": "Out a year before the Beatles' song of that name.",
+          "videoId": "Wj0OyFaFODM"
+        },
+        {
+          "title": "Granny Takes a Trip",
+          "artist": "The Purple Gang",
+          "album": "The Purple Gang Strikes",
+          "year": 1967,
+          "note": "Jug-band music named for a King's Road boutique.",
+          "videoId": "hqh_bh77hK0"
+        },
+        {
+          "title": "Madman Running Through the Fields",
+          "artist": "Dantalian's Chariot",
+          "album": "Madman Running Through the Fields",
+          "year": 1967,
+          "note": "Zoot Money's soul band changes clothes. Andy Summers plays guitar.",
+          "videoId": "QY-LXqkKyhk"
+        },
+        {
+          "title": "Defecting Grey",
+          "artist": "The Pretty Things",
+          "album": "Defecting Grey",
+          "year": 1967,
+          "note": "Several songs cut together, waltz to noise and back.",
+          "videoId": "lZLoZz-PZaI"
+        },
+        {
+          "title": "S.F. Sorrow Is Born",
+          "artist": "The Pretty Things",
+          "album": "S.F. Sorrow",
+          "year": 1968,
+          "note": "The start of one of the first rock operas.",
+          "videoId": "JgwnC-pEw3k"
+        },
+        {
+          "title": "Desdemona",
+          "artist": "John's Children",
+          "album": "Desdemona",
+          "year": 1967,
+          "note": "Marc Bolan's brief stay in a very loud group.",
+          "videoId": "VGtgacHMIec"
+        },
+        {
+          "title": "Hope for Happiness",
+          "artist": "The Soft Machine",
+          "album": "The Soft Machine",
+          "year": 1968,
+          "note": "Robert Wyatt's drums and voice, before the band turned to jazz.",
+          "videoId": "7xlhGlaAH4Q"
+        },
+        {
+          "title": "Devil's Grip",
+          "artist": "The Crazy World of Arthur Brown",
+          "album": "Devil's Grip",
+          "year": 1967,
+          "note": "The single before Fire.",
+          "videoId": "IiwpRB1cAys"
+        }
+      ]
+    },
+    {
+      "title": "English Toy Shop",
+      "description": "Tea, childhood and Mellotrons.",
+      "flow": "Gentle on top, a little unsettling underneath.",
+      "songs": [
+        {
+          "title": "Flight from Ashiya",
+          "artist": "Kaleidoscope",
+          "album": "Tangerine Dream",
+          "year": 1967,
+          "note": "The London Kaleidoscope, not the Californian one, on a doomed plane.",
+          "videoId": "bHTE8U3vrEI"
+        },
+        {
+          "title": "Dive into Yesterday",
+          "artist": "Kaleidoscope",
+          "album": "Tangerine Dream",
+          "year": 1967,
+          "note": "A storybook that keeps turning its own pages.",
+          "videoId": "XRAf_qeAcAI"
+        },
+        {
+          "title": "Rainbow Chaser",
+          "artist": "Nirvana",
+          "album": "All of Us",
+          "year": 1968,
+          "note": "The first Nirvana, awash in phasing.",
+          "videoId": "hbfGapnfEe0"
+        },
+        {
+          "title": "Tiny Goddess",
+          "artist": "Nirvana",
+          "album": "The Story of Simon Simopath",
+          "year": 1967,
+          "note": "Chamber pop from the same London duo.",
+          "videoId": "HezXBcTM1Bw"
+        },
+        {
+          "title": "Dandelion Seeds",
+          "artist": "July",
+          "album": "July",
+          "year": 1968,
+          "note": "Tom Newman later recorded Tubular Bells.",
+          "videoId": "x2gjklarPDg"
+        },
+        {
+          "title": "My Friend Jack",
+          "artist": "The Smoke",
+          "album": "It's Smoke Time",
+          "year": 1967,
+          "note": "Jack eats sugar lumps. The BBC noticed.",
+          "videoId": "t1-rmH-bvSA"
+        },
+        {
+          "title": "Look at Me I'm You",
+          "artist": "Blossom Toes",
+          "album": "We Are Ever So Clean",
+          "year": 1967,
+          "note": "Voices and tapes going in every direction.",
+          "videoId": "laB7is6TWCM"
+        },
+        {
+          "title": "Imposters of Life's Magazine",
+          "artist": "The Idle Race",
+          "album": "Imposters of Life's Magazine",
+          "year": 1967,
+          "note": "Jeff Lynne's first group, in Birmingham.",
+          "videoId": "HIQ-9YnkbWs"
+        },
+        {
+          "title": "Shades of Orange",
+          "artist": "The End",
+          "album": "Introspection",
+          "year": 1968,
+          "note": "Produced by Bill Wyman.",
+          "videoId": "dN2DNjf8nrc"
+        },
+        {
+          "title": "Would You Believe",
+          "artist": "Billy Nicholls",
+          "album": "Would You Believe",
+          "year": 1968,
+          "note": "Backed by the Small Faces; the album was barely released.",
+          "videoId": "j8YDLJz9h8A"
+        }
+      ]
+    },
+    {
+      "title": "Acid Folk",
+      "description": "The quiet side of the underground.",
+      "flow": "Bring a rug and sit down.",
+      "songs": [
+        {
+          "title": "The Hedgehog's Song",
+          "artist": "The Incredible String Band",
+          "album": "The 5000 Spirits or the Layers of the Onion",
+          "year": 1967,
+          "note": "A hedgehog gives advice about love.",
+          "videoId": "n9AbjxbpVlk"
+        },
+        {
+          "title": "A Very Cellular Song",
+          "artist": "The Incredible String Band",
+          "album": "The Hangman's Beautiful Daughter",
+          "year": 1968,
+          "note": "Thirteen minutes, including a Bahamian hymn and an amoeba's point of view.",
+          "videoId": "jmeGpov2P5k"
+        },
+        {
+          "title": "Debora",
+          "artist": "Tyrannosaurus Rex",
+          "album": "Debora",
+          "year": 1968,
+          "note": "Marc Bolan and bongos.",
+          "videoId": "28Gj5Bfj90Y"
+        },
+        {
+          "title": "Bird Song",
+          "artist": "The Holy Modal Rounders",
+          "album": "The Moray Eels Eat the Holy Modal Rounders",
+          "year": 1968,
+          "note": "You may know it from Easy Rider.",
+          "videoId": "v2dvw_SZW_k"
+        },
+        {
+          "title": "Little Hands",
+          "artist": "Skip Spence",
+          "album": "Oar",
+          "year": 1969,
+          "note": "He played every instrument, in Nashville, after months in hospital.",
+          "videoId": "MoyOopPpbGI"
+        },
+        {
+          "title": "War in Peace",
+          "artist": "Skip Spence",
+          "album": "Oar",
+          "year": 1969,
+          "note": "A song that seems to be evaporating.",
+          "videoId": "l-yAB7Etk6A"
+        },
+        {
+          "title": "Parallelograms",
+          "artist": "Linda Perhacs",
+          "album": "Parallelograms",
+          "year": 1970,
+          "note": "A dental hygienist from Topanga Canyon paints with her voice.",
+          "videoId": "jpkFXDXgQ9Y"
+        }
+      ]
+    },
+    {
+      "title": "Meanwhile, Around the World",
+      "description": "São Paulo, Istanbul, Tokyo, Munich, Lima.",
+      "flow": "Local music and imported fuzz.",
+      "songs": [
+        {
+          "title": "A Minha Menina",
+          "artist": "Os Mutantes",
+          "album": "Os Mutantes",
+          "year": 1968,
+          "note": "A Jorge Ben song with a homemade fuzz guitar.",
+          "videoId": "XIbJylD_c84"
+        },
+        {
+          "title": "Panis et Circenses",
+          "artist": "Os Mutantes",
+          "album": "Os Mutantes",
+          "year": 1968,
+          "note": "The record seems to stop, then the family sits down to dinner.",
+          "videoId": "ETqMNQw-a9M"
+        },
+        {
+          "title": "Bat Macumba",
+          "artist": "Os Mutantes",
+          "album": "Os Mutantes",
+          "year": 1968,
+          "note": "The words shrink and grow like a picture of a bat's wings.",
+          "videoId": "Y9U09VJLqBQ"
+        },
+        {
+          "title": "Anma Arkadaş",
+          "artist": "Erkin Koray",
+          "album": "Anma Arkadaş",
+          "year": 1967,
+          "note": "Early fuzz from Istanbul.",
+          "videoId": "pQ1EYHkGtwU"
+        },
+        {
+          "title": "Vacant World",
+          "artist": "Jacks",
+          "album": "Vacant World",
+          "year": 1968,
+          "note": "Tokyo's dark poets.",
+          "videoId": "MnHL5njYT2s"
+        },
+        {
+          "title": "Asamade Matenai",
+          "artist": "The Mops",
+          "album": "Psychedelic Sounds in Japan",
+          "year": 1967,
+          "note": "Their first single.",
+          "videoId": "KASjQSKbiE8"
+        },
+        {
+          "title": "Touch",
+          "artist": "The Outsiders",
+          "album": "Touch",
+          "year": 1966,
+          "note": "Amsterdam's wildest group.",
+          "videoId": "AvtnXx9JCBg"
+        },
+        {
+          "title": "Mother No-Head",
+          "artist": "Group 1850",
+          "album": "Mother No-Head",
+          "year": 1967,
+          "note": "From The Hague, and stranger than most of London.",
+          "videoId": "Bt0weD1jrH0"
+        },
+        {
+          "title": "Meshkalina",
+          "artist": "Traffic Sound",
+          "album": "Virgin",
+          "year": 1969,
+          "note": "Lima's best-known contribution.",
+          "videoId": "IwCgb-DFbJE"
+        },
+        {
+          "title": "Living in a Child's Dream",
+          "artist": "The Masters Apprentices",
+          "album": "The Masters Apprentices",
+          "year": 1967,
+          "note": "Adelaide goes dreamy.",
+          "videoId": "To5jBkaigYQ"
+        },
+        {
+          "title": "Kanaan",
+          "artist": "Amon Düül II",
+          "album": "Phallus Dei",
+          "year": 1969,
+          "note": "Out of a Munich commune, the start of German rock.",
+          "videoId": "TpdDAQDlrr0"
+        },
+        {
+          "title": "Father Cannot Yell",
+          "artist": "Can",
+          "album": "Monster Movie",
+          "year": 1969,
+          "note": "Malcolm Mooney talks and the band locks in.",
+          "videoId": "-xh6hECCots"
+        }
+      ]
+    }
+  ]
+}
