@@ -21,6 +21,8 @@ node scripts/check-embeds.mjs --fix
 # What people asked for comes first, with a share of the day's YouTube searches.
 node scripts/build-requests.mjs 2>&1
 node scripts/resolve-youtube.mjs --limit 1000 2>&1
+# New sets get a place on the Map page.
+node scripts/build-set-map.mjs 2>&1
 
 # Commit and push if any sets changed
 if [ -z "$(git status --porcelain data/)" ]; then

@@ -59,10 +59,14 @@ function switchToChannel(channelId: string) {
   } catch {}
 }
 
-/** What to tick on arrival: the artist asked for, otherwise the playing song's set. */
-function selectionsFor(songs: FlatSong[], videoId: string | null, artist: string | null): Partial<FlatSong> | undefined {
+type Asked = { artist: string | null; channel: string | null; set: string | null }
+
+/** What to tick on arrival: the artist or set asked for, otherwise the playing song's set. */
+function selectionsFor(songs: FlatSong[], videoId: string | null, { artist, channel, set }: Asked): Partial<FlatSong> | undefined {
   const byArtist = artist && songs.find(s => artistKey(s.artist) === artistKey(artist))
   if (byArtist) return { artistName: byArtist.artistName }
+  const inSet = set && songs.find(s => s.channel === channel && s.set === set)
+  if (inSet) return { channelGroup: inSet.channelGroup, channel: inSet.channel, set: inSet.set }
   const playing = videoId ? songs.find(s => s.videoId === videoId) : undefined
   return playing && { channelGroup: playing.channelGroup, channel: playing.channel, set: playing.set }
 }
@@ -72,13 +76,14 @@ function matching(songs: FlatSong[], sel: Partial<FlatSong> | undefined) {
 }
 
 export default function BrowsePage() {
-  const artistParam = useSearchParams().get('artist')
+  const params = useSearchParams()
+  const asked = { artist: params.get('artist'), channel: params.get('channel'), set: params.get('set') }
   const [allSongs, setAllSongs] = useState<FlatSong[]>(() => getCachedBrowseCatalog() ?? [])
   const [loading, setLoading] = useState(() => !getCachedBrowseCatalog())
   const [nowPlayingId, setNowPlayingId] = useState<string | null>(() => {
     try { return localStorage.getItem('earprint-now-playing-id') } catch { return null }
   })
-  const [initialSelections, setInitialSelections] = useState(() => selectionsFor(allSongs, nowPlayingId, artistParam))
+  const [initialSelections, setInitialSelections] = useState(() => selectionsFor(allSongs, nowPlayingId, asked))
   const [filteredSongs, setFilteredSongs] = useState<FlatSong[]>(() => matching(allSongs, initialSelections))
   /** Counts up to rebuild the filters around a selection made outside them. */
   const [filtersVersion, setFiltersVersion] = useState(0)
@@ -97,7 +102,7 @@ export default function BrowsePage() {
     loadBrowseCatalog()
       .then(data => {
         setAllSongs(data)
-        const sel = selectionsFor(data, nowPlayingId, artistParam)
+        const sel = selectionsFor(data, nowPlayingId, asked)
         setFilteredSongs(matching(data, sel))
         setInitialSelections(sel)
       })

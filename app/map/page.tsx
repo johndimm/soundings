@@ -1,75 +1,400 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { GUIDE_DEMO_MAP_HISTORY } from '@/app/lib/guideDemo'
-import MusicMap from '@/app/player/MusicMap'
-import type { HistoryEntry } from '@/app/player/SessionPanel'
+import Link from 'next/link'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import AppHeader from '@/app/components/AppHeader'
+import { loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
+
+/** One set: where it is, in picture widths, and what is in it. */
+type Place = { key: string; x: number; y: number; near: string[]; title: string; channel: string; songs: FlatSong[]; picture: string }
+type View = { x: number; y: number; scale: number }
+
+const PLAYING = '#f59e0b'
+const SELECTED = '#4f46e5'
+const MAX_SCALE = 260
+/** Pictures this wide have room for a title below. */
+const TITLES_FROM = 64
+
+const setKey = (s: FlatSong) => `${s.channelSlug}/${s.set}`
+
+async function loadPlaces(): Promise<Place[]> {
+  const [songs, spots] = await Promise.all([
+    loadBrowseCatalog(),
+    fetch('/api/set-map').then(r => r.json()) as Promise<Pick<Place, 'key' | 'x' | 'y' | 'near'>[]>,
+  ])
+  const bySet = new Map<string, FlatSong[]>()
+  for (const s of songs) if (s.videoId) bySet.set(setKey(s), [...(bySet.get(setKey(s)) ?? []), s])
+  return spots.flatMap(spot => {
+    const own = bySet.get(spot.key)
+    return own ? [{ ...spot, title: own[0].set, channel: own[0].channel, songs: own, picture: own[0].videoId! }] : []
+  })
+}
+
+/** Breaks a title over at most two lines of the given width. */
+function twoLines(ctx: CanvasRenderingContext2D, text: string, width: number): string[] {
+  const lines = ['']
+  for (const word of text.split(' ')) {
+    const longer = `${lines.at(-1)} ${word}`.trim()
+    if (ctx.measureText(longer).width <= width || !lines.at(-1)) lines[lines.length - 1] = longer
+    else lines.push(word)
+  }
+  if (lines.length > 2) lines[1] += '…'
+  return lines.slice(0, 2).map(line => {
+    if (ctx.measureText(line).width <= width) return line
+    while (line && ctx.measureText(`${line}…`).width > width) line = line.slice(0, -1).replace(/…$/, '')
+    return `${line}…`
+  })
+}
 
 export default function MapPage() {
-  const [guideDemo, setGuideDemo] = useState(false)
-  const [history, setHistory] = useState<HistoryEntry[]>([])
+  const [places, setPlaces] = useState<Place[]>([])
+  const [failed, setFailed] = useState(false)
+  const [selected, setSelected] = useState<Place | null>(null)
+  const [hovered, setHovered] = useState<Place | null>(null)
+  const [playingId, setPlayingId] = useState<string | null>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const view = useRef<View | null>(null)
+  const pictures = useRef(new Map<string, HTMLImageElement>())
+  const fingers = useRef(new Map<number, { x: number; y: number }>())
+  const moved = useRef(false)
+  const frame = useRef(0)
+  const flight = useRef(0)
+
+  const byKey = useMemo(() => new Map(places.map(p => [p.key, p])), [places])
+  const playing = useMemo(() => {
+    const has = (p: Place) => p.songs.some(s => s.videoId === playingId)
+    return playingId ? (selected && has(selected) ? selected : places.find(has)) ?? null : null
+  }, [places, playingId, selected])
+  /** The middle of each channel's sets, for its name. */
+  const channels = useMemo(() => {
+    const own = new Map<string, Place[]>()
+    for (const p of places) own.set(p.channel, [...(own.get(p.channel) ?? []), p])
+    const middle = (v: number[]) => v.sort((a, b) => a - b)[Math.floor(v.length / 2)]
+    return [...own].sort((a, b) => b[1].length - a[1].length)
+      .map(([name, sets]) => ({ name, x: middle(sets.map(p => p.x)), y: middle(sets.map(p => p.y)) }))
+  }, [places])
+
+  /** The view that shows everything. */
+  const fitted = useCallback((): View => {
+    const canvas = canvasRef.current!
+    const [xs, ys] = [places.map(p => p.x), places.map(p => p.y)]
+    const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
+    return {
+      x: (x0 + x1) / 2, y: (y0 + y1) / 2,
+      scale: Math.min(canvas.clientWidth / (x1 - x0 + 2), canvas.clientHeight / (y1 - y0 + 2)),
+    }
+  }, [places])
+
+  const draw = useCallback(() => {
+    const canvas = canvasRef.current
+    const ctx = canvas?.getContext('2d')
+    if (!canvas || !ctx || !places.length || !canvas.clientWidth) return
+    const [w, h] = [canvas.clientWidth, canvas.clientHeight]
+    view.current ??= w < 640 ? { x: (playing ?? fitted()).x, y: (playing ?? fitted()).y, scale: 56 } : fitted()
+    const { x, y, scale } = view.current
+    const dpr = window.devicePixelRatio || 1
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr)
+      canvas.height = Math.round(h * dpr)
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    ctx.clearRect(0, 0, w, h)
+    const at = (p: { x: number; y: number }) => ({ sx: (p.x - x) * scale + w / 2, sy: (p.y - y) * scale + h / 2 })
+
+    const near = new Set(selected?.near)
+    if (selected) {
+      const from = at(selected)
+      ctx.strokeStyle = SELECTED
+      ctx.lineWidth = 2
+      for (const key of near) {
+        const other = byKey.get(key)
+        if (!other) continue
+        const to = at(other)
+        ctx.beginPath()
+        ctx.moveTo(from.sx, from.sy)
+        ctx.lineTo(to.sx, to.sy)
+        ctx.stroke()
+      }
+    }
+
+    const redraw = () => {
+      cancelAnimationFrame(frame.current)
+      frame.current = requestAnimationFrame(() => drawRef.current())
+    }
+    const picture = (name: string) => {
+      const url = `https://i.ytimg.com/vi/${name}.jpg`
+      let img = pictures.current.get(url)
+      if (!img) {
+        img = new Image()
+        img.onload = redraw
+        img.src = url
+        pictures.current.set(url, img)
+      }
+      return img.complete && img.naturalWidth ? img : null
+    }
+
+    const side = Math.max(4, scale * (scale < TITLES_FROM ? 0.96 : 0.94))
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'top'
+    const size = Math.max(10, Math.min(14, scale / 9))
+    const titleFont = `${size}px Arial, Helvetica, sans-serif`
+    for (const p of places) {
+      const { sx, sy } = at(p)
+      if (sx < -scale || sx > w + scale || sy < -scale || sy > h + scale) continue
+      ctx.globalAlpha = selected && p !== selected && !near.has(p.key) ? 0.35 : 1
+      const small = picture(`${p.picture}/default`)
+      const img = (side * dpr > 90 && picture(`${p.picture}/hqdefault`)) || small
+      if (img) {
+        // The middle square: the whole cover when the video shows one.
+        const cut = img.naturalHeight * 0.74
+        ctx.drawImage(img, (img.naturalWidth - cut) / 2, (img.naturalHeight - cut) / 2, cut, cut, sx - side / 2, sy - side / 2, side, side)
+      } else {
+        ctx.fillStyle = '#e4e4e7'
+        ctx.fillRect(sx - side / 2, sy - side / 2, side, side)
+      }
+      const ring = p === selected ? SELECTED : p === playing ? PLAYING : p === hovered ? '#18181b' : null
+      if (ring) {
+        ctx.globalAlpha = 1
+        ctx.strokeStyle = ring
+        ctx.lineWidth = Math.max(3, Math.min(5, scale / 22))
+        ctx.strokeRect(sx - side / 2, sy - side / 2, side, side)
+      }
+      if (scale >= TITLES_FROM) {
+        ctx.font = titleFont
+        ctx.fillStyle = '#27272a'
+        twoLines(ctx, p.title, scale * 1.06).forEach((line, i) => ctx.fillText(line, sx, sy + side / 2 + 3 + i * size * 1.1))
+      }
+    }
+    ctx.globalAlpha = 1
+
+    // Channel names, biggest channels first, leaving out any that would cover another.
+    if (scale < TITLES_FROM) {
+      ctx.font = `bold ${w < 640 ? 11 : 13}px Arial, Helvetica, sans-serif`
+      ctx.textBaseline = 'middle'
+      const taken: [number, number, number][] = []
+      for (const c of channels) {
+        const { sx, sy } = at(c)
+        const half = ctx.measureText(c.name).width / 2 + 7
+        if (taken.some(([tx, ty, th]) => Math.abs(tx - sx) < th + half + 4 && Math.abs(ty - sy) < 26)) continue
+        taken.push([sx, sy, half])
+        ctx.fillStyle = 'rgba(24,24,27,0.82)'
+        ctx.beginPath()
+        ctx.roundRect(sx - half, sy - 11, half * 2, 22, 11)
+        ctx.fill()
+        ctx.fillStyle = '#ffffff'
+        ctx.fillText(c.name, sx, sy + 1)
+      }
+    }
+  }, [places, byKey, channels, selected, hovered, playing, fitted])
+
+  const drawRef = useRef(draw)
+  useEffect(() => {
+    drawRef.current = draw
+    draw()
+  }, [draw])
+
+  const redraw = () => {
+    cancelAnimationFrame(frame.current)
+    frame.current = requestAnimationFrame(() => drawRef.current())
+  }
+
+  /** Zooms so that what is at (sx, sy) stays there. */
+  const zoom = useCallback((factor: number, sx?: number, sy?: number) => {
+    const canvas = canvasRef.current
+    const v = view.current
+    if (!canvas || !v) return
+    cancelAnimationFrame(flight.current)
+    const [dx, dy] = [(sx ?? canvas.clientWidth / 2) - canvas.clientWidth / 2, (sy ?? canvas.clientHeight / 2) - canvas.clientHeight / 2]
+    const scale = Math.max(Math.min(fitted().scale, 20) * 0.8, Math.min(MAX_SCALE, v.scale * factor))
+    view.current = { x: v.x + dx / v.scale - dx / scale, y: v.y + dy / v.scale - dy / scale, scale }
+    cancelAnimationFrame(frame.current)
+    frame.current = requestAnimationFrame(() => drawRef.current())
+  }, [fitted])
 
   useEffect(() => {
-    if (typeof window === 'undefined') return
-    setGuideDemo(new URLSearchParams(window.location.search).get('guide-demo') === '1')
+    loadPlaces().then(setPlaces).catch(() => setFailed(true))
+    const update = () => setPlayingId(localStorage.getItem('earprint-now-playing-id'))
+    update()
+    window.addEventListener('earprint-now-playing', update)
+    return () => window.removeEventListener('earprint-now-playing', update)
   }, [])
 
   useEffect(() => {
-    if (guideDemo) {
-      setHistory(GUIDE_DEMO_MAP_HISTORY as HistoryEntry[])
-      return
+    const canvas = canvasRef.current!
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault()
+      const box = canvas.getBoundingClientRect()
+      const lines = e.deltaMode === 1 ? 16 : 1
+      zoom(Math.exp(-e.deltaY * lines * (e.ctrlKey ? 0.01 : 0.0018)), e.clientX - box.left, e.clientY - box.top)
     }
-    function load() {
-      try {
-        // Channels system: history lives inside each channel in earprint-channels
-        const rawChannels = localStorage.getItem('earprint-channels')
-        if (rawChannels) {
-          const channels = JSON.parse(rawChannels) as { cardHistory?: HistoryEntry[] }[]
-          const combined = channels.flatMap(ch => ch.cardHistory ?? [])
-          setHistory(combined)
-          return
-        }
-        // Legacy fallback
-        const raw = localStorage.getItem('earprint-history')
-        if (!raw) { setHistory([]); return }
-        setHistory(JSON.parse(raw) as HistoryEntry[])
-      } catch {
-        /* ignore */
-      }
+    // A pinch here zooms the map, not the text.
+    const keep = (e: TouchEvent) => e.stopPropagation()
+    canvas.addEventListener('wheel', onWheel, { passive: false })
+    canvas.addEventListener('touchstart', keep, { passive: true })
+    const observer = new ResizeObserver(() => drawRef.current())
+    observer.observe(canvas)
+    return () => {
+      canvas.removeEventListener('wheel', onWheel)
+      canvas.removeEventListener('touchstart', keep)
+      observer.disconnect()
     }
-    load()
-    const id = setInterval(load, 2000)
-    return () => clearInterval(id)
-  }, [guideDemo])
+  }, [zoom])
 
-  const estimatedCount = history.filter(e => !e.coords).length
+  const flyTo = (to: View) => {
+    const from = view.current
+    if (!from) return
+    cancelAnimationFrame(flight.current)
+    const start = performance.now()
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / 450)
+      const e = 1 - (1 - t) ** 3
+      view.current = {
+        x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, scale: from.scale * (to.scale / from.scale) ** e,
+      }
+      drawRef.current()
+      if (t < 1) flight.current = requestAnimationFrame(step)
+    }
+    flight.current = requestAnimationFrame(step)
+  }
+
+  const goTo = (p: Place) => {
+    setSelected(p)
+    flyTo({ x: p.x, y: p.y, scale: Math.max(view.current?.scale ?? 0, 90) })
+  }
+
+  const point = (e: React.PointerEvent) => {
+    const box = canvasRef.current!.getBoundingClientRect()
+    return { x: e.clientX - box.left, y: e.clientY - box.top }
+  }
+
+  const placeAt = ({ x, y }: { x: number; y: number }) => {
+    const canvas = canvasRef.current!
+    const v = view.current
+    if (!v) return null
+    const [mx, my] = [(x - canvas.clientWidth / 2) / v.scale + v.x, (y - canvas.clientHeight / 2) / v.scale + v.y]
+    return places.find(p => Math.abs(p.x - mx) <= 0.55 && my >= p.y - 0.5 && my <= p.y + 0.75) ?? null
+  }
+
+  const playSet = (p: Place) => {
+    const playlist = p.songs.map(({ videoId, title, artist, album, note, channel }) => ({ videoId, title, artist, album, note, channel }))
+    window.dispatchEvent(new CustomEvent('earprint-browse-play', { detail: { playlist, startIndex: 0 } }))
+  }
+
+  const performers = (p: Place) => {
+    const names = [...new Set(p.songs.map(s => s.artistName))]
+    return names.length > 4 ? `${names.slice(0, 4).join(', ')} and ${names.length - 4} more` : names.join(', ')
+  }
+
+  const control = 'flex h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-zinc-300 bg-white px-2 text-sm font-semibold text-zinc-700 shadow-sm hover:bg-zinc-100'
 
   return (
-    <div className="min-h-screen bg-white text-black font-mono">
-    <div className="p-6 max-w-[800px] mx-auto">
-      <div className="flex items-center gap-4 mb-4 flex-wrap">
-        <button
-          type="button"
-          onClick={() => {
-            if (window.opener) window.close()
-            else window.location.href = '/player'
+    <div className="flex h-dvh flex-col bg-white text-black">
+      <AppHeader />
+      <div className="relative min-h-0 flex-1 overflow-hidden">
+        <canvas
+          ref={canvasRef}
+          role="img"
+          aria-label="Every set in the collection, with similar sets near each other. Browse has the same sets as a list."
+          className={`block h-full w-full touch-none ${hovered ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing'}`}
+          onPointerDown={e => {
+            e.currentTarget.setPointerCapture(e.pointerId)
+            cancelAnimationFrame(flight.current)
+            if (fingers.current.size === 0) moved.current = false
+            fingers.current.set(e.pointerId, point(e))
           }}
-          className="text-zinc-400 hover:text-black text-xs transition-colors"
-        >
-          ← Player
-        </button>
-        <h1 className="text-base font-bold">Music Map</h1>
-        <span className="text-zinc-600 text-xs">{history.length} songs heard</span>
-        {estimatedCount > 0 && (
-          <span className="text-zinc-700 text-xs">{estimatedCount} with estimated position</span>
+          onPointerMove={e => {
+            const now = point(e)
+            const before = fingers.current.get(e.pointerId)
+            const v = view.current
+            if (!before) {
+              if (e.pointerType === 'mouse') setHovered(placeAt(now))
+              return
+            }
+            if (!v) return
+            const other = [...fingers.current].find(([id]) => id !== e.pointerId)?.[1]
+            if (!other && !moved.current && Math.hypot(now.x - before.x, now.y - before.y) < 5) return
+            moved.current = true
+            fingers.current.set(e.pointerId, now)
+            // With two fingers each one moves the map by half, and spreading them zooms around the point between.
+            const part = other ? 0.5 : 1
+            view.current = { ...v, x: v.x - ((now.x - before.x) * part) / v.scale, y: v.y - ((now.y - before.y) * part) / v.scale }
+            if (other) {
+              const spread = (p: { x: number; y: number }) => Math.max(1, Math.hypot(p.x - other.x, p.y - other.y))
+              zoom(spread(now) / spread(before), (now.x + other.x) / 2, (now.y + other.y) / 2)
+            }
+            redraw()
+          }}
+          onPointerUp={e => {
+            fingers.current.delete(e.pointerId)
+            if (!moved.current && fingers.current.size === 0) setSelected(placeAt(point(e)))
+          }}
+          onPointerCancel={e => { fingers.current.delete(e.pointerId) }}
+          onPointerLeave={() => setHovered(null)}
+        />
+
+        {!places.length && (
+          <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-zinc-500">
+            {failed ? 'The map could not be loaded. Reload the page to try again.' : 'Loading the map…'}
+          </p>
         )}
-        <span className="text-zinc-700 text-xs ml-auto">drag to rotate</span>
+
+        <div className="absolute right-3 top-3 flex flex-col gap-1.5">
+          <button type="button" aria-label="Zoom in" onClick={() => zoom(1.5)} className={control}>+</button>
+          <button type="button" aria-label="Zoom out" onClick={() => zoom(1 / 1.5)} className={control}>−</button>
+          <button type="button" onClick={() => flyTo(fitted())} className={control}>Fit</button>
+          {playing && (
+            <button type="button" aria-label="Go to the set that is playing" title="Go to the set that is playing" onClick={() => goTo(playing)} className={control}>
+              <span aria-hidden className="h-4 w-4 border-[3px]" style={{ borderColor: PLAYING }} />
+            </button>
+          )}
+        </div>
+
+        {hovered && hovered !== selected && (
+          <div className="pointer-events-none absolute left-3 top-3 max-w-[60%] rounded-lg bg-zinc-900 px-3 py-1.5 text-white">
+            <p className="text-sm font-semibold">{hovered.title}</p>
+            <p className="text-xs text-zinc-300">{hovered.channel}</p>
+          </div>
+        )}
+
+        {selected && (
+          <section
+            aria-label="Selected set"
+            className="absolute inset-x-0 bottom-0 max-h-[45%] overflow-y-auto border-t border-zinc-200 bg-white p-3 shadow-[0_-4px_16px_rgba(0,0,0,0.12)] sm:inset-x-auto sm:bottom-3 sm:left-3 sm:max-h-[70%] sm:w-[360px] sm:rounded-xl sm:border"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <h1 className="font-semibold leading-snug">{selected.title}</h1>
+                <p className="text-xs text-zinc-500">
+                  {selected.channel} · {selected.songs.length === 1 ? '1 song' : `${selected.songs.length} songs`}
+                </p>
+              </div>
+              <button type="button" aria-label="Close" onClick={() => setSelected(null)} className="-mr-1 -mt-1 h-[36px] w-[36px] shrink-0 rounded-lg text-zinc-500 hover:bg-zinc-100">✕</button>
+            </div>
+            <p className="mt-1 text-xs text-zinc-700">{performers(selected)}</p>
+            <div className="mt-2 flex items-center gap-3">
+              <button type="button" onClick={() => playSet(selected)} className="min-h-[40px] rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-500">
+                ▶ Play set
+              </button>
+              <Link
+                href={`/browse?channel=${encodeURIComponent(selected.channel)}&set=${encodeURIComponent(selected.title)}`}
+                className="flex min-h-[40px] items-center text-sm font-medium text-indigo-700 hover:underline"
+              >
+                See the songs
+              </Link>
+            </div>
+            <h2 className="mt-3 text-xs font-semibold text-zinc-500">Most like it</h2>
+            <ul className="mt-1">
+              {selected.near.flatMap(key => byKey.get(key) ?? []).map(p => (
+                <li key={p.key}>
+                  <button type="button" onClick={() => goTo(p)} className="min-h-[32px] w-full rounded px-1 py-1 text-left text-sm hover:bg-zinc-100">
+                    {p.title} <span className="text-xs text-zinc-500">{p.channel}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
-
-      <MusicMap history={history} width={800} height={520} embedded={false} />
-
-      <p className="text-zinc-700 text-xs mt-3 text-right">History updates every 2s from this tab (same storage as the player).</p>
-    </div>
     </div>
   )
 }

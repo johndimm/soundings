@@ -7,6 +7,7 @@ const SECTIONS = [
   { id: 'listen', title: 'Listening' },
   { id: 'channels', title: 'Channels' },
   { id: 'browse', title: 'Browse' },
+  { id: 'map', title: 'Map' },
   { id: 'history', title: 'History' },
   { id: 'phone', title: 'On a phone' },
   { id: 'trouble', title: 'If a song won’t play' },
@@ -108,6 +109,21 @@ export default function GuidePage() {
               ['Ask for music', 'Name an artist, a style or a moment in history. If we don’t have it, we look for it overnight, and the set appears under My Sets. Good ones may be added to the collection for everyone.'],
               ['Grey songs', 'These have no video yet, so they can’t be played.'],
               ['Resize', 'On a computer, drag the line between the filters and the songs. Double-click it to reset.'],
+            ]}
+          />
+        </Section>
+
+        <Section id="map">
+          <p>
+            Every set in the collection, arranged so that sets that sound alike are near each other. A language model
+            rated how each set sounds, from its performers and songs.
+          </p>
+          <Terms
+            items={[
+              ['Move around', 'Drag to move. Turn the mouse wheel, pinch, or use + and − to zoom. Fit shows everything.'],
+              ['Click a picture', 'Shows what is in the set, with lines to the sets most like it. The song that is playing carries on.'],
+              ['Play set', 'Plays its songs in order.'],
+              ['Orange frame', 'The set the current song is from.'],
             ]}
           />
         </Section>

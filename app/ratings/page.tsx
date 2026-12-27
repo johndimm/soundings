@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import AppHeader from '@/app/components/AppHeader'
-import MusicMap from '@/app/player/MusicMap'
 import { normalizeSpotifyTrackId } from '@/app/lib/spotifyTrackId'
 import type { HistoryEntry } from '@/app/player/SessionPanel'
 import type { CardState, PlaybackSource, Track } from '@/app/lib/playback/types'
@@ -242,10 +241,6 @@ export default function RatingsPage() {
   const activeChannelName = isChannelView ? (channels.find(c => c.id === channelFilter)?.name ?? '') : ''
 
   // For map, collect history from visible channels
-  const mapHistory = visibleChannels.flatMap(ch =>
-    ch.cardHistory.map(e => ({ ...e, albumArt: e.albumArt ?? null, uri: e.uri ?? null, stars: e.stars ?? null }))
-  )
-
   if (!mounted) {
     return (
       <div className="min-h-screen bg-white text-black flex flex-col">
@@ -411,22 +406,6 @@ export default function RatingsPage() {
             >
               Next →
             </button>
-          </div>
-        )}
-
-        {/* Music map */}
-        {mapHistory.length > 0 && (
-          <div className="px-4 pb-6 pt-2 border-t border-zinc-100">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs text-zinc-500 uppercase tracking-wide">Music map</span>
-              <span className="text-xs text-zinc-600">{mapHistory.length} tracks</span>
-            </div>
-            <MusicMap
-              history={mapHistory}
-              width={560}
-              height={380}
-              embedded={false}
-            />
           </div>
         )}
       </div>

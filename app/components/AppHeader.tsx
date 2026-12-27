@@ -8,6 +8,7 @@ import { DEFAULT_TEXT_SIZE, TEXT_SIZES, TEXT_SIZE_EVENT, applyTextSize, readText
 const NAV_LINKS = [
   { href: '/player', label: 'Player' },
   { href: '/browse', label: 'Browse' },
+  { href: '/map', label: 'Map' },
   { href: '/ratings', label: 'History' },
   { href: '/guide', label: 'Help' },
 ]

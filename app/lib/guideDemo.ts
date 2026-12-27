@@ -203,7 +203,6 @@ const sessionHistory: ListenEvent[] = cardHistory.map(({ track, artist, stars, c
 
 const activeChannelId = 'guide-jazz-soul'
 
-export const GUIDE_DEMO_MAP_HISTORY = cardHistory
 
 export function getGuideDemoState(scene?: string | null): GuideDemoState {
   const currentCard: GuideDemoCardState = {
