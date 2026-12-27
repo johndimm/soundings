@@ -21,7 +21,6 @@ import { SetList, markHeard, type SetListHandle, type PlayableSong } from './Set
 import { loadBrowseCatalog } from '@/app/lib/browseCatalog'
 import AppHeader from '@/app/components/AppHeader'
 import { recordFetch, readStats } from '@/app/lib/callTracker'
-import { YOUTUBE_LOW_CREDITS_THRESHOLD, YOUTUBE_LOW_SEARCHES_THRESHOLD } from '@/app/lib/youtubeQuota'
 import { getGuideDemoState } from '@/app/lib/guideDemo'
 import { normalizeSpotifyTrackId } from '@/app/lib/spotifyTrackId'
 import { extractYoutubeVideoIdLoose } from '@/app/lib/youtubeVideoId'
@@ -878,7 +877,7 @@ const ChannelButton = memo(function ChannelButton({
                 : 'border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800'
             }`}
           >
-            <span className="block truncate">{ch.name}</span>
+            <span className="block break-words leading-tight">{ch.name}</span>
           </button>
         </div>
       )}
@@ -995,9 +994,9 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
                     // Held sideways, the channels open below the edge of the screen.
                     if (!isSelected) setTimeout(() => groupChannelsRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50)
                   }}
-                  className={`relative min-h-[32px] rounded-full px-2 py-0.5 text-[10px] font-semibold transition-colors ${
+                  className={`relative min-h-[32px] rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors ${
                     // Purple is only for channels: an open group is not a playing one.
-                    isSelected ? 'bg-zinc-300 text-zinc-900' : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
+                    isSelected ? 'bg-zinc-300 text-zinc-900' : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'
                   }`}>
                   {hasActive && <span aria-hidden className="absolute right-0 top-0 h-[9px] w-[9px] rounded-full border border-black bg-indigo-500" />}
                   {group}
@@ -1050,7 +1049,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
           )}
           {groupOrder.filter(g => grouped[g]?.length).map(group => (
             <div key={group} role="group" aria-label={group} className="mb-2 flex break-inside-avoid flex-col gap-0.5">
-              <p className="text-[11px] font-semibold text-zinc-500">{group}</p>
+              <p className="mt-1 text-sm font-bold text-zinc-400">{group}</p>
               {grouped[group].map(ch => (
                 <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} {...channelButtonProps} />
               ))}
@@ -1174,7 +1173,6 @@ export default function PlayerClient({
   const [discovery, setDiscovery] = useState(50)
   const [provider, setProvider] = useState<LLMProvider>('deepseek')
   const [source, setSource] = useState<PlaybackSource>(youtubeOnly ? 'youtube' : DEFAULT_PLAYBACK_SOURCE)
-  const [ytSearchesRemaining, setYtSearchesRemaining] = useState<number | null>(null)
   const [playbackState, setPlaybackState] = useState<SpotifyPlaybackState | null>(null)
   const [sliderPosition, setSliderPosition] = useState(0)
   const [youtubeDuration, setYoutubeDuration] = useState(0)
@@ -1279,6 +1277,25 @@ export default function PlayerClient({
   const [lastHeardCard, setLastHeardCard] = useState<CardState | null>(null)
   /** Album panel for `auto 100%` width vs intrinsic — skip `albumPan` when the art already fits horizontally. */
   const albumPanelRef = useRef<HTMLDivElement | null>(null)
+  const [isFullScreen, setIsFullScreen] = useState(false)
+  const [canFullScreen, setCanFullScreen] = useState(false)
+  useEffect(() => {
+    const onChange = () => {
+      setCanFullScreen(document.fullscreenEnabled)
+      setIsFullScreen(document.fullscreenElement !== null && document.fullscreenElement === albumPanelRef.current)
+    }
+    onChange()
+    document.addEventListener('fullscreenchange', onChange)
+    return () => document.removeEventListener('fullscreenchange', onChange)
+  }, [])
+  /** The video and the strip with Next. Our own, because YouTube's full screen shows only the video. */
+  const enterFullScreen = async () => {
+    try {
+      await albumPanelRef.current?.requestFullscreen()
+      // Phones turn sideways, as they do for YouTube's. Computers refuse, which is fine.
+      await (screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> }).lock?.('landscape')
+    } catch {}
+  }
   const albumArtIntrinsicRef = useRef<{ w: number; h: number } | null>(null)
   const [albumArtNeedsPan, setAlbumArtNeedsPan] = useState(true)
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
@@ -2333,34 +2350,6 @@ export default function PlayerClient({
       suggestionBufferRef.current = []
     }
   }, [source])
-
-  useEffect(() => {
-    if (isGuideDemo || source !== 'youtube') return
-    const syncYtQuota = async () => {
-      try {
-        const res = await fetch('/api/youtube/status')
-        if (!res.ok) return
-        const d = (await res.json()) as {
-          searchesRemaining?: number
-          quotaExceeded?: boolean
-          retryAfterMs?: number
-        }
-        if (typeof d.searchesRemaining === 'number') {
-          setYtSearchesRemaining(d.searchesRemaining)
-        }
-        if (d.quotaExceeded && typeof d.retryAfterMs === 'number' && d.retryAfterMs > 0) {
-          setBackoffFor('youtube', Date.now() + d.retryAfterMs)
-        } else if (!d.quotaExceeded) {
-          setBackoffFor('youtube', null)
-        }
-      } catch {
-        /* ignore */
-      }
-    }
-    void syncYtQuota()
-    const interval = setInterval(() => void syncYtQuota(), 15_000)
-    return () => clearInterval(interval)
-  }, [isGuideDemo, source])
 
   /**
    * When the active playback source changes (user flipped it in Settings, or a channel with a
@@ -4004,9 +3993,6 @@ export default function PlayerClient({
       }
 
       const data = await res.json()
-      if (typeof data.ytSearchesRemaining === 'number') {
-        setYtSearchesRemaining(data.ytSearchesRemaining)
-      }
       const songs = data.songs as
         | { track: SpotifyTrack; reason: string; category?: string; categoryPaths?: SongSuggestion['categoryPaths']; coords?: { x: number; y: number }; composed?: number; performer?: string }[]
         | undefined
@@ -4898,9 +4884,6 @@ export default function PlayerClient({
     }
 
     const data = await res.json()
-    if (typeof data.ytSearchesRemaining === 'number') {
-      setYtSearchesRemaining(data.ytSearchesRemaining)
-    }
     const songs = data.songs as
       | {
           track: SpotifyTrack
@@ -5464,6 +5447,21 @@ export default function PlayerClient({
     fillFromHeardWhenRateLimited,
   ])
 
+  /** Year by video, for the line under the title. Looked up, so songs saved before cards had years show one too. */
+  const [songYears, setSongYears] = useState<Map<string, number>>(() => new Map())
+  useEffect(() => {
+    loadBrowseCatalog()
+      .then(songs => {
+        const years = new Map<string, number>()
+        // The earliest, when sets disagree: the later one is usually a reissue.
+        for (const { videoId, year } of songs) {
+          if (videoId && Number(year)) years.set(videoId, Math.min(Number(year), years.get(videoId) ?? Infinity))
+        }
+        setSongYears(years)
+      })
+      .catch(() => {})
+  }, [])
+
   const cardFromSetSong = useCallback((song: PlayableSong): CardState => ({
     track: {
       id: song.videoId,
@@ -5805,23 +5803,6 @@ export default function PlayerClient({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const handleYoutubePingRetry = useCallback(async () => {
-    setSpotifyPingInFlight(true)
-    try {
-      const res = await fetch('/api/youtube/ping').then(r => r.json()).catch(() => null)
-      if (res?.ok) {
-        setBackoffFor('youtube', null)
-        setError(null)
-      } else if (res?.retryAfterMs) {
-        const until = Date.now() + res.retryAfterMs + 5_000
-        setBackoffFor('youtube', until)
-      }
-    } finally {
-      setSpotifyPingInFlight(false)
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
   const playUri = useCallback(async (uri: string | null, label: string): Promise<boolean> => {
     if (isGuideDemo) {
       setPlayResponse(`Guide demo mode: playback disabled for ${label}.`)
@@ -5895,17 +5876,11 @@ export default function PlayerClient({
   )
   const duration = playbackState?.duration ?? 0
 
-  // Banner reflects ONLY the active playback source's cooldown. Use `youtubeOnly` too:
-  // `youtubeLocked` flips true in an effect after `?youtube=1`, so the first paint can
-  // still have `source === 'spotify'` while Spotify backoff was hydrated from localStorage.
-  const rateLimitBannerIsYoutube = youtubeOnly || source === 'youtube'
-  const activeBackoffUntilForBanner = rateLimitBannerIsYoutube ? youtubeBackoffUntil : spotifyBackoffUntil
+  // Spotify only: YouTube's search limit doesn't matter here, where every video is already known.
   const spotifyStatusMessage =
-    activeBackoffUntilForBanner && activeBackoffUntilForBanner > Date.now()
-      ? `${rateLimitBannerIsYoutube ? 'YouTube' : 'Spotify'} rate-limited until ${new Date(activeBackoffUntilForBanner).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`
-      : rateLimitBannerIsYoutube && ytSearchesRemaining !== null && ytSearchesRemaining <= YOUTUBE_LOW_SEARCHES_THRESHOLD
-        ? `YouTube API searches: ${ytSearchesRemaining.toLocaleString()} left today (714/day limit, resets midnight Pacific)`
-        : null
+    !youtubeOnly && source === 'spotify' && spotifyBackoffUntil && spotifyBackoffUntil > Date.now()
+      ? `Spotify rate-limited until ${new Date(spotifyBackoffUntil).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`
+      : null
 
   const showLoadStarterChannelsPill =
     channels.length > 0 &&
@@ -5958,30 +5933,41 @@ export default function PlayerClient({
               onClick={() => {
                 openedSpotifyRef.current = true
               }}
-              className="flex-shrink-0 text-zinc-400 hover:text-green-400 text-sm px-1"
+              className="flex-shrink-0 text-zinc-400 hover:text-green-400 text-xs px-1"
               aria-label={isYt ? 'Open on YouTube' : 'Open in Spotify'}
             >
-              ↗
+              {isYt ? 'YouTube ↗' : '↗'}
             </a>
+            {canFullScreen && isYt && (
+              <button
+                type="button"
+                onClick={() => void enterFullScreen()}
+                title="Full screen"
+                aria-label="Full screen"
+                className="-mr-1 mt-1 flex size-[40px] shrink-0 items-center justify-center rounded-xl border border-zinc-600 text-zinc-100 hover:border-zinc-400 hover:bg-zinc-800"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="size-6" aria-hidden>
+                  <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
+                </svg>
+              </button>
+            )}
           </div>
-          <p
-            className="truncate text-zinc-300 text-sm"
-          >
+          <p className="flex text-zinc-300 text-sm">
             <button
               type="button"
               onClick={() => router.push(`/browse?artist=${encodeURIComponent(currentCard.track.artist)}`)}
-              className="hover:text-indigo-300 transition-colors"
+              className="min-w-0 truncate hover:text-indigo-300 transition-colors"
               title={`See ${currentCard.track.artist} in Browse`}
             >
               {currentCard.track.artist}
             </button>
             {(() => {
-              const ry = currentCard.track.releaseYear
+              const ry = currentCard.track.releaseYear ?? songYears.get(currentCard.track.id)
               const year =
                 ry && ry > 1990 ? ry : (currentCard.composed ?? ry)
               return year ? (
                 <span
-                  className="ml-2 text-zinc-500"
+                  className="ml-2 shrink-0 text-zinc-400"
                 >
                   {year}
                 </span>
@@ -6060,7 +6046,7 @@ export default function PlayerClient({
   return (
     <div data-guide="full-player" className="min-h-screen min-w-[min(100%,900px)] bg-black text-white flex flex-col overflow-x-hidden">
       {/* Global nav header */}
-      <AppHeader ytSearchesRemaining={source === 'youtube' ? ytSearchesRemaining : null} />
+      <AppHeader />
       {/* Side padding here is in px so the video and the map keep their size when the text size changes;
           resizing them on every step of a pinch stalls the page. */}
       <div className="flex flex-1 flex-col min-h-0 px-[12px] py-3 sm:px-[16px] sm:py-4 lg:px-8 lg:py-6 short:py-[8px]">
@@ -6135,7 +6121,7 @@ export default function PlayerClient({
               type="button"
               disabled={spotifyPingInFlight}
               className="underline text-yellow-200 hover:text-yellow-50 disabled:opacity-60 disabled:cursor-wait"
-              onClick={rateLimitBannerIsYoutube ? handleYoutubePingRetry : handleSpotifyPingRetry}
+              onClick={handleSpotifyPingRetry}
             >
               {spotifyPingInFlight ? 'Checking…' : 'Try now'}
             </button>
@@ -6195,7 +6181,7 @@ export default function PlayerClient({
         <div
           ref={albumPanelRef}
           data-guide="album-panel"
-          className={`relative rounded-2xl overflow-hidden w-full bg-zinc-900 short:col-start-1 short:row-start-1 short:row-span-4 short:self-start ${
+          className={`relative rounded-2xl fullscreen:rounded-none overflow-hidden w-full bg-zinc-900 short:col-start-1 short:row-start-1 short:row-span-4 short:self-start ${
             isYoutubeCard ? 'aspect-video' : 'aspect-[4/3] short:aspect-video'
           }`}
           style={{ cursor: currentCard ? 'pointer' : 'default' }}
@@ -6203,7 +6189,9 @@ export default function PlayerClient({
         >
           {/* YouTube player — only mounted in tracks mode; covers mode shows album art only */}
           {currentCard && (currentCard.track.source as string) === 'youtube' && displayMode === 'tracks' && (
-            <div className="absolute inset-0 transition-opacity duration-300">
+            <div className={`absolute transition-opacity duration-300 ${
+              isFullScreen ? 'inset-x-0 top-0 bottom-[60px] short:bottom-0 short:right-[104px]' : 'inset-0'
+            }`}>
             <YoutubePlayer
               ref={youtubePlayerRef}
               videoId={currentCard.track.id}
@@ -6350,6 +6338,29 @@ export default function PlayerClient({
           {/* Spotify: metadata overlays album art. YouTube: metadata below panel so the video stays fully visible. */}
           {currentCard && !isYoutubeCard && renderAlbumTrackMeta('overlay')}
 
+          {isFullScreen && currentCard && (
+            <div
+              data-guide="full-screen-strip"
+              onClick={e => e.stopPropagation()}
+              className="absolute inset-x-0 bottom-0 z-20 flex h-[60px] cursor-default items-center gap-2 bg-black px-3 short:inset-y-0 short:left-auto short:h-auto short:w-[104px] short:flex-col short:items-stretch short:justify-center short:px-2"
+            >
+              <p className="min-w-0 flex-1 truncate text-sm text-zinc-300 short:line-clamp-4 short:flex-none short:whitespace-normal short:text-center short:text-xs">
+                <span className="font-semibold text-white">{currentCard.track.name}</span> — {currentCard.track.artist}
+              </p>
+              <button type="button" onClick={() => void goToPreviousCard()} disabled={prevDisabled}
+                className="min-h-[44px] rounded-xl bg-indigo-900 px-5 text-sm font-bold text-white hover:bg-indigo-800 disabled:opacity-40 short:px-2">
+                Prev
+              </button>
+              <button type="button" onClick={() => advanceWithFade()}
+                className="min-h-[44px] rounded-xl bg-white px-8 text-sm font-bold text-black hover:bg-zinc-200 short:px-2">
+                Next
+              </button>
+              <button type="button" onClick={() => void document.exitFullscreen()}
+                className="min-h-[44px] rounded-xl border border-zinc-700 px-5 text-sm font-semibold text-zinc-200 hover:bg-zinc-900 short:px-2">
+                Exit
+              </button>
+            </div>
+          )}
 
         </div>
 

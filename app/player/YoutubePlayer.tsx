@@ -126,9 +126,11 @@ export type YoutubePlayerHandle = {
 function buildEmbedSrc(videoId: string, startSec = 0): string {
   const origin = typeof window !== 'undefined' ? window.location.origin : ''
   const start = Math.max(0, Math.floor(startSec))
+  // The player has its own full screen, with Next in it. An iPhone only allows YouTube's.
+  const fs = typeof document !== 'undefined' && document.fullscreenEnabled ? 0 : 1
   return (
     `https://www.youtube.com/embed/${encodeURIComponent(videoId)}` +
-    `?autoplay=1&playsinline=1&enablejsapi=1&start=${start}&origin=${encodeURIComponent(origin)}`
+    `?autoplay=1&playsinline=1&fs=${fs}&enablejsapi=1&start=${start}&origin=${encodeURIComponent(origin)}`
   )
 }
 

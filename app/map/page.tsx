@@ -15,18 +15,23 @@ const MAX_SCALE = 260
 /** Pictures this wide have room for a title below. */
 const TITLES_FROM = 64
 
+/** Near enough to see one set and its neighbours well. */
+const closeUp = (width: number) => Math.min(170, width / 3.4)
+
 const setKey = (s: FlatSong) => `${s.channelSlug}/${s.set}`
 
 async function loadPlaces(): Promise<Place[]> {
   const [songs, spots] = await Promise.all([
     loadBrowseCatalog(),
-    fetch('/api/set-map').then(r => r.json()) as Promise<Pick<Place, 'key' | 'x' | 'y' | 'near'>[]>,
+    fetch('/api/set-map').then(r => r.json()) as Promise<Pick<Place, 'key' | 'x' | 'y' | 'near' | 'picture'>[]>,
   ])
   const bySet = new Map<string, FlatSong[]>()
   for (const s of songs) if (s.videoId) bySet.set(setKey(s), [...(bySet.get(setKey(s)) ?? []), s])
   return spots.flatMap(spot => {
     const own = bySet.get(spot.key)
-    return own ? [{ ...spot, title: own[0].set, channel: own[0].channel, songs: own, picture: own[0].videoId! }] : []
+    if (!own) return []
+    const picture = own.some(s => s.videoId === spot.picture) ? spot.picture : own[0].videoId!
+    return [{ ...spot, title: own[0].set, channel: own[0].channel, songs: own, picture }]
   })
 }
 
@@ -62,8 +67,11 @@ export default function MapPage() {
 
   const byKey = useMemo(() => new Map(places.map(p => [p.key, p])), [places])
   const playing = useMemo(() => {
-    const has = (p: Place) => p.songs.some(s => s.videoId === playingId)
-    return playingId ? (selected && has(selected) ? selected : places.find(has)) ?? null : null
+    if (!playingId) return null
+    const having = places.filter(p => p.songs.some(s => s.videoId === playingId))
+    // A song can be in several sets: the selected one first, then one in the channel that is on.
+    const channel = localStorage.getItem('earprint-active-channel')
+    return having.find(p => p === selected) ?? having.find(p => channel === `builtin-${p.songs[0].channelSlug}`) ?? having[0] ?? null
   }, [places, playingId, selected])
   /** The middle of each channel's sets, for its name. */
   const channels = useMemo(() => {
@@ -90,7 +98,8 @@ export default function MapPage() {
     const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx || !places.length || !canvas.clientWidth) return
     const [w, h] = [canvas.clientWidth, canvas.clientHeight]
-    view.current ??= w < 640 ? { x: (playing ?? fitted()).x, y: (playing ?? fitted()).y, scale: 56 } : fitted()
+    // Opens on the set that is playing. With nothing playing, a phone is too small to start with everything.
+    view.current ??= playing ? { x: playing.x, y: playing.y, scale: closeUp(w) } : w < 640 ? { ...fitted(), scale: 56 } : fitted()
     const { x, y, scale } = view.current
     const dpr = window.devicePixelRatio || 1
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
@@ -259,7 +268,7 @@ export default function MapPage() {
 
   const goTo = (p: Place) => {
     setSelected(p)
-    flyTo({ x: p.x, y: p.y, scale: Math.max(view.current?.scale ?? 0, 90) })
+    flyTo({ x: p.x, y: p.y, scale: Math.max(view.current?.scale ?? 0, closeUp(canvasRef.current!.clientWidth)) })
   }
 
   const point = (e: React.PointerEvent) => {

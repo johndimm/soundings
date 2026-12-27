@@ -9,6 +9,7 @@
 
 import fs from 'fs'
 import path from 'path'
+import sharp from 'sharp'
 
 const ROOT = path.join(import.meta.dirname, '..')
 const DATA = process.env.SOUNDINGS_DATA_DIR || path.join(ROOT, 'data')
@@ -73,7 +74,7 @@ const sets = fs.readdirSync(path.join(DATA, 'sets')).filter(f => f.endsWith('.js
     const years = songs.map(s => s.year).filter(Boolean).sort((a, b) => a - b)
     const key = `${slug}/${title}`
     return {
-      key, slug,
+      key, slug, songs: songs.filter(s => s.videoId),
       about: { set: title, channel: category, description, recordings: sample.map(s => `${s.artist}: ${s.title}${s.year ? ` (${s.year})` : ''}`) },
       artists: new Set(songs.map(s => plain(s.artist))),
       year: years[Math.floor(years.length / 2)],
@@ -207,10 +208,58 @@ if (process.argv.includes('--layout') || placed.length < n * 0.8) {
   separate(points)
 }
 
+// ── A picture for each set ──────────────────────────────────────────────────
+
+/** A video's picture as 16 by 16 numbers to compare, or null if there is no picture to be had. */
+const looks = new Map()
+async function look(id) {
+  if (!looks.has(id)) looks.set(id, await (async () => {
+    const r = await fetch(`https://i.ytimg.com/vi/${id}/mqdefault.jpg`, { signal: AbortSignal.timeout(15_000) })
+    if (!r.ok) return null
+    const pixels = await sharp(Buffer.from(await r.arrayBuffer())).resize(16, 16, { fit: 'cover' }).toColourspace('srgb').removeAlpha().raw().toBuffer()
+    const mean = pixels.reduce((a, b) => a + b, 0) / pixels.length
+    const v = Array.from(pixels, p => p - mean)
+    const size = Math.hypot(...v) || 1
+    return v.map(p => p / size)
+  })().catch(() => null))
+  return looks.get(id)
+}
+const alike = (a, b) => a.reduce((sum, v, k) => sum + v * b[k], 0) > 0.94
+const album = s => plain(s.album ?? '').replace(/\(.*?\)|[^\p{L}\p{N}]/gu, '') || s.videoId
+
+/** The first song in each set whose picture no other set shows: another video, another album, and not a look-alike. */
+async function choosePictures() {
+  const covers = s => new Set(s.songs.map(album)).size
+  // Whole albums choose first, since they have only the one cover.
+  const order = rated.filter(s => s.songs.length).sort((a, b) => covers(a) - covers(b))
+  const firsts = order.map(s => s.songs[0].videoId)
+  await Promise.all(Array.from({ length: 12 }, async () => { for (let id; (id = firsts.pop());) await look(id) }))
+  const taken = new Set()
+  const shown = []
+  let repeats = 0
+  for (const s of order) {
+    let song
+    for (const c of s.songs) {
+      if (taken.has(c.videoId) || taken.has(album(c))) continue
+      const l = await look(c.videoId)
+      if (l && !shown.some(other => alike(l, other))) { song = c; break }
+    }
+    if (!song) repeats++
+    song ??= s.songs.find(c => !taken.has(c.videoId)) ?? s.songs[0]
+    taken.add(song.videoId).add(album(song))
+    const l = await look(song.videoId)
+    if (l) shown.push(l)
+    s.picture = song.videoId
+  }
+  console.log(`Set map: ${order.length - repeats} sets have a picture of their own, ${repeats} share one.`)
+}
+await choosePictures()
+
 const out = Object.fromEntries(rated.map((s, i) => [s.key, {
   x: Math.round(points[i][0] * 100) / 100,
   y: Math.round(points[i][1] * 100) / 100,
   near: Array.from(D[i], (d, j) => [d, j]).filter(([, j]) => j !== i).sort((a, b) => a[0] - b[0]).slice(0, 6).map(([, j]) => rated[j].key),
+  picture: s.picture,
   ratings: s.ratings,
 }]))
 fs.writeFileSync(FILE, `{"sets":{\n${Object.entries(out).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n')}\n}}\n`)

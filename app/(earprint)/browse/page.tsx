@@ -223,6 +223,7 @@ export default function BrowsePage() {
                 callback={handleFilterChange}
                 query=""
                 searchFields={['title', 'artist', 'album', 'note']}
+                rangeField={{ title: 'Year', field: 'year', from: 1920 }}
                 filterFields={[
                   { title: 'Group', field: 'channelGroup' },
                   { title: 'Channel', field: 'channel' },
@@ -314,7 +315,7 @@ export default function BrowsePage() {
                         </span>{' '}
                         — {song.title}
                       </p>
-                      <span className="text-[0.625rem] text-zinc-300 shrink-0 ml-auto tabular-nums hidden sm:inline">
+                      <span className="text-[0.625rem] sm:text-xs text-zinc-500 shrink-0 ml-auto tabular-nums">
                         {song.year}
                       </span>
                     </div>

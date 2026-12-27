@@ -120,6 +120,94 @@ const GlobalStyles = () => {
   }
 }
 
+.fp_range {
+  max-width: 24rem;
+  padding: 0 10px 4px;
+}
+
+.fp_range h3 {
+  margin: 6px -10px 2px;
+  font-size: 0.9167rem;
+}
+
+.fp_range_label {
+  margin-left: 4px;
+  color: #4f46e5;
+}
+
+.fp_range_bars {
+  display: block;
+  width: 100%;
+  height: 22px;
+}
+
+.fp_range_slider {
+  position: relative;
+  height: 22px;
+}
+
+.fp_range_track {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: #d4d4d8;
+}
+
+.fp_range_on {
+  background: #6366f1;
+}
+
+/* Two sliders on one track: only their handles take the pointer. */
+.fp_range_slider input {
+  position: absolute;
+  left: -9px;
+  width: calc(100% + 18px);
+  height: 22px;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.fp_range_slider input::-webkit-slider-runnable-track {
+  background: none;
+}
+
+.fp_range_slider input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #4f46e5;
+  box-shadow: 0 0 2px #0008;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+
+.fp_range_slider input::-moz-range-track {
+  background: none;
+}
+
+.fp_range_slider input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #4f46e5;
+  box-shadow: 0 0 2px #0008;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+
 .fp_feature_count {
   font-size: 0.75rem;
   color: gray;

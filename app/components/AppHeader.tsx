@@ -13,11 +13,7 @@ const NAV_LINKS = [
   { href: '/guide', label: 'Help' },
 ]
 
-interface AppHeaderProps {
-  ytSearchesRemaining?: number | null
-}
-
-export default function AppHeader({ ytSearchesRemaining }: AppHeaderProps) {
+export default function AppHeader() {
   const pathname = usePathname()
   const isPlayer = pathname.startsWith('/player')
   const [textSize, setTextSize] = useState(DEFAULT_TEXT_SIZE)
@@ -93,14 +89,6 @@ export default function AppHeader({ ytSearchesRemaining }: AppHeaderProps) {
               : 'border-zinc-200 bg-white/95 shadow-[-6px_0_12px_rgba(0,0,0,0.06)]'
           }`}
         >
-          {isPlayer && typeof ytSearchesRemaining === 'number' && (
-            <div className="flex items-center gap-1 text-xs sm:text-sm">
-              <span className={ytSearchesRemaining <= 100 ? 'text-amber-400 font-semibold' : 'text-zinc-400'}>
-                {Math.max(0, 714 - ytSearchesRemaining).toLocaleString()}
-              </span>
-              <span className="text-zinc-500">/714</span>
-            </div>
-          )}
           <div className="flex items-center gap-0.5">
             <button type="button" onClick={() => changeSize(-1)} disabled={textSize <= TEXT_SIZES[0]}
               className={`px-1.5 py-0.5 text-xs font-bold rounded transition-colors ${

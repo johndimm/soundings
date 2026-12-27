@@ -46,7 +46,7 @@ export default function GuidePage() {
           <img src="/soundings.png" alt="" className="h-auto w-full" />
           <h1 className="text-2xl font-semibold">Help</h1>
           <p>
-            Soundings plays hand-picked music from YouTube: about 3,000 songs in 30 channels, from A History of Rock
+            Soundings plays hand-picked music from YouTube: about 6,500 songs in 45 channels, from A History of Rock
             Music to Bebop, Bossa Nova and Romantic Piano. There is nothing to sign in to.
           </p>
           <p>
@@ -73,7 +73,8 @@ export default function GuidePage() {
               ['Pause', 'Click the video. Click again to carry on.'],
               ['Red slider', 'Drag it to move within the song.'],
               ['Artist name', 'Click it to see that artist’s songs in Browse.'],
-              ['↗', 'Opens the video on YouTube.'],
+              ['YouTube ↗', 'Opens the video on YouTube.'],
+              ['Full screen button', 'The four corners under the video. Makes the video fill the screen and keeps Prev and Next beside it. Exit or the Esc key brings the page back. On an iPhone, use YouTube’s own button in the video.'],
               ['Share button', 'Makes a link to the current channel and song.'],
               ['Back to what you were hearing', 'Appears after you start something from Browse or History. Click it to return to the earlier song. Otherwise that song comes back when your list ends.'],
               ['The map below', 'Shows the people and works connected to the song that is playing. Click or long-press an artist we have music by, then the purple button, to see their songs in Browse. If you click a song we have, the button plays it.'],
@@ -105,6 +106,7 @@ export default function GuidePage() {
             items={[
               ['Play', 'Click a song. The songs after it follow in the order shown.'],
               ['Narrow the list', 'Tick any groups, channels, sets or artists. Click “more” to see the rest of a long list.'],
+              ['Year', 'Drag either end to choose a range of years. The left end takes in everything before 1920. A few songs have no year, and only appear with all years.'],
               ['Search', 'Looks in titles, artists, albums and the notes about each song.'],
               ['Ask for music', 'Name an artist, a style or a moment in history. If we don’t have it, we look for it overnight, and the set appears under My Sets. Good ones may be added to the collection for everyone.'],
               ['Grey songs', 'These have no video yet, so they can’t be played.'],

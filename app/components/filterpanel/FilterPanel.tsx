@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, createRef, useRef, useMemo } from 'react'
 import FeatureFilter, { type FeatureFilterHandle } from './FeatureFilter'
+import RangeFilter, { type RangeFilterHandle } from './RangeFilter'
 import SearchFilter from './SearchFilter'
 import GlobalStyles from './GlobalStyles'
 
@@ -20,12 +21,15 @@ interface FilterPanelProps {
   query: string
   filterFields: FilterField[]
   searchFields: string[]
+  /** A slider for a number field; values under `from` share its first stop. */
+  rangeField?: { title: string; field: string; from: number }
   debug?: boolean
   initialSelections?: Record<string, string>
 }
 
-const FilterPanel = ({ originalArray, callback, query, filterFields, searchFields, debug, initialSelections }: FilterPanelProps) => {
-  const numFilters = filterFields.length + 1
+const FilterPanel = ({ originalArray, callback, query, filterFields, searchFields, rangeField, debug, initialSelections }: FilterPanelProps) => {
+  const numFilters = filterFields.length + 2
+  const rangeRef = useRef<RangeFilterHandle>(null)
   const allIn = useMemo(() => originalArray.map(() => true), [originalArray])
 
   const refs = useMemo(
@@ -117,6 +121,7 @@ const FilterPanel = ({ originalArray, callback, query, filterFields, searchField
     outputMasksRef.current = masks
     setInputMasks(masks)
     refs.forEach((ref) => ref.current?.clear())
+    rangeRef.current?.clear()
   }
 
   const filters = filterFields.map((val, idx) => {
@@ -151,6 +156,7 @@ const FilterPanel = ({ originalArray, callback, query, filterFields, searchField
   })
 
   const searchIdx = filterFields.length
+  const rangeIdx = searchIdx + 1
 
   return (
     <div className="fp_filter_panel">
@@ -167,6 +173,15 @@ const FilterPanel = ({ originalArray, callback, query, filterFields, searchField
           clear
         </div>
       </div>
+      {rangeField && (
+        <RangeFilter
+          ref={rangeRef}
+          {...rangeField}
+          originalArray={originalArray}
+          callback={(data) => aggregateMasks(rangeIdx, data)}
+          inputMasks={inputMasks[rangeIdx]}
+        />
+      )}
       {filters}
     </div>
   )
