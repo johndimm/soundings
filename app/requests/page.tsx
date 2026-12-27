@@ -146,7 +146,7 @@ export default function RequestsPage() {
 
   const sections: [string, MusicRequest[]][] = [
     ['For you to decide', requests?.filter(r => r.status === 'ready' && !r.decision) ?? []],
-    ['Waiting for tonight', requests?.filter(r => r.status === 'waiting') ?? []],
+    ['Waiting', requests?.filter(r => r.status === 'waiting') ?? []],
     ['Decided', requests?.filter(r => r.status === 'ready' && r.decision) ?? []],
     ['Added', requests?.filter(r => r.status === 'added') ?? []],
     ['Nothing found', requests?.filter(r => r.status === 'nothing') ?? []],

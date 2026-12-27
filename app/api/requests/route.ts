@@ -1,7 +1,15 @@
 import { createHash, randomUUID } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { after } from 'next/server'
 import { MAX_REQUEST_LENGTH, REQUEST_IDS_KEY, REQUESTS_KEY, type MusicRequest, type MyRequest } from '@/app/lib/musicRequests'
-import { kvCount, kvHashGet, kvHashSet, kvHashValues } from '@/app/lib/kvStore'
+import { isKvConfigured, kvCount, kvHashGet, kvHashSet, kvHashValues } from '@/app/lib/kvStore'
 import { hasOwnerPassword } from '@/app/lib/ownerPassword'
+import { workOn } from '@/app/lib/requestBuilder.mjs'
+import { getFullSetList, listSetSlugs } from '@/app/lib/sets'
+
+/** Seconds. Finding a set goes on after the answer is sent, and usually takes less than a minute. */
+export const maxDuration = 300
 
 const PER_DEVICE = 5
 const PER_ADDRESS = 15
@@ -11,7 +19,17 @@ const TWO_DAYS = 2 * 24 * 60 * 60
 const noStore = { 'Cache-Control': 'no-store' }
 const fail = (status: number, error: string) => Response.json({ error }, { status, headers: noStore })
 
-const mine = ({ id, text, status, message, set }: MusicRequest): MyRequest => ({ id, text, status, message, set })
+const mine = ({ id, text, t, status, later, message, set }: MusicRequest): MyRequest => ({
+  id, text, status, message, set,
+  looking: status === 'waiting' && !later && Date.now() - t < maxDuration * 1000,
+})
+
+/** Makes the set right away. If that doesn't work out, the request waits for the morning job. */
+async function findNow(id: string) {
+  const songs = listSetSlugs().flatMap(slug => getFullSetList(slug)?.sets.flatMap(s => s.songs) ?? [])
+  const groups = JSON.parse(readFileSync(join(process.cwd(), 'data', 'channel-groups.json'), 'utf8'))
+  await workOn(id, songs, groups)
+}
 
 /** Ask for music. The same words as an earlier request give that request back. */
 export async function POST(req: Request) {
@@ -41,9 +59,10 @@ export async function POST(req: Request) {
   if (counts[0] > PER_DEVICE || counts[1] > PER_ADDRESS) return fail(429, 'That’s all for today. You can ask for more tomorrow.')
   if (counts[2] > PER_DAY) return fail(429, 'We have a full day of requests already. Please ask again tomorrow.')
 
-  const request: MusicRequest = { id: randomUUID(), text, t: Date.now(), device, status: 'waiting' }
+  const request: MusicRequest = { id: randomUUID(), text, t: Date.now(), device, status: 'waiting', later: isKvConfigured() ? undefined : true }
   if (!(await kvHashSet(REQUESTS_KEY, request.id, request))) return fail(503, 'Requests can’t be saved right now. Please try again later.')
   await kvHashSet(REQUEST_IDS_KEY, words, request.id)
+  if (!request.later) after(() => findNow(request.id).catch(e => console.error('[requests]', request.id, e)))
   return Response.json(mine(request), { headers: noStore })
 }
 
@@ -61,7 +80,7 @@ export async function GET(req: Request) {
   return Response.json(all.sort((a, b) => b.t - a.t), { headers: noStore })
 }
 
-/** The owner's decision on a finished set. It can be changed until the overnight job adds the set. */
+/** The owner's decision on a finished set. It can be changed until the morning job adds the set. */
 export async function PATCH(req: Request) {
   if (!hasOwnerPassword(req)) return fail(401, 'password required')
   const b = (await req.json().catch(() => null)) as Record<string, unknown> | null

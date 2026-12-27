@@ -110,7 +110,7 @@ export default function GuidePage() {
               ['Narrow the list', 'Tick any groups, channels, sets or artists. Click “more” to see the rest of a long list.'],
               ['Year', 'Drag either end to choose a range of years. The slider covers the years of the groups, channels, sets or artists you ticked. A few songs have no year, and only appear when you haven’t chosen any.'],
               ['Search', 'Looks in titles, artists, albums and the notes about each song.'],
-              ['Ask for music', 'Name an artist, a style or a moment in history. If we don’t have it, we look for it overnight, and the set appears under My Sets. Good ones may be added to the collection for everyone.'],
+              ['Ask for music', 'Name an artist, a style or a moment in history. If we don’t have it, we look for it right away, and the set appears under My Sets, usually in less than a minute. On a busy day it can take until the next morning. Good ones may be added to the collection for everyone.'],
               ['Grey songs', 'These have no video yet, so they can’t be played.'],
               ['Resize', 'On a computer, drag the line between the filters and the songs. Double-click it to reset.'],
             ]}

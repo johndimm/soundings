@@ -1,6 +1,6 @@
 import type { SetSong } from '@/app/lib/sets'
 
-/** Also read and written by scripts/build-requests.mjs, which turns waiting requests into sets overnight. */
+/** Also read and written by requestBuilder.mjs, which turns requests into sets. */
 export const REQUESTS_KEY = 'earprint:requests:v1'
 /** Normalized request text → request id, so the same request is only built once. */
 export const REQUEST_IDS_KEY = 'earprint:request-ids:v1'
@@ -15,8 +15,10 @@ export type MusicRequest = {
   /** Epoch ms */
   t: number
   device: string
-  /** waiting: for the overnight job. nothing: no set could be made, see `message`. added: in the collection. */
+  /** waiting: being worked on, or for the morning job if `later`. nothing: no set could be made, see `message`. added: in the collection. */
   status: 'waiting' | 'ready' | 'nothing' | 'added'
+  /** It couldn't be finished right away, so the morning job tries again. */
+  later?: boolean
   message?: string
   set?: RequestedSet
   /** Where the set belongs: the model's suggestion until the owner decides. */
@@ -28,7 +30,10 @@ export type MusicRequest = {
 }
 
 /** What the person who asked gets to see. The owner's decision isn't part of it. */
-export type MyRequest = Pick<MusicRequest, 'id' | 'text' | 'status' | 'message' | 'set'>
+export type MyRequest = Pick<MusicRequest, 'id' | 'text' | 'status' | 'message' | 'set'> & {
+  /** Being worked on right now. */
+  looking: boolean
+}
 
 const MINE_KEY = 'earprint-my-requests'
 
