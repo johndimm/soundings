@@ -1,0 +1,661 @@
+{
+  "category": "Classical Guitar",
+  "slug": "classical-guitar",
+  "sets": [
+    {
+      "title": "Manuel Barrueco: Spain",
+      "description": "The guitarist from Santiago de Cuba plays Albéniz, then Rodrigo with Plácido Domingo conducting.",
+      "flow": "The suite, then the concerto.",
+      "songs": [
+        {
+          "title": "Albéniz: Suite Española - Granada",
+          "artist": "Manuel Barrueco",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Albéniz: Suite Española - Cataluña",
+          "artist": "Manuel Barrueco",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Albéniz: Suite Española - Sevilla",
+          "artist": "Manuel Barrueco",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Albéniz: Suite Española - Cádiz",
+          "artist": "Manuel Barrueco",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Albéniz: Suite Española - Asturias",
+          "artist": "Manuel Barrueco",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Albéniz: Suite Española - Aragón",
+          "artist": "Manuel Barrueco",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Albéniz: Suite Española - Castilla",
+          "artist": "Manuel Barrueco",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Albéniz: Suite Española - Cuba",
+          "artist": "Manuel Barrueco",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Rodrigo: Concierto de Aranjuez - I. Allegro con spirito",
+          "artist": "Manuel Barrueco",
+          "album": "Concierto de Aranjuez",
+          "year": 1997,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Rodrigo: Concierto de Aranjuez - II. Adagio",
+          "artist": "Manuel Barrueco",
+          "album": "Concierto de Aranjuez",
+          "year": 1997,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Rodrigo: Concierto de Aranjuez - III. Allegro gentile",
+          "artist": "Manuel Barrueco",
+          "album": "Concierto de Aranjuez",
+          "year": 1997,
+          "note": "",
+          "videoId": null
+        }
+      ]
+    },
+    {
+      "title": "Manuel Barrueco: Bach",
+      "description": "The first violin sonata, on guitar.",
+      "flow": "The four movements in order.",
+      "songs": [
+        {
+          "title": "Bach: Sonata No. 1, BWV 1001 - I. Adagio",
+          "artist": "Manuel Barrueco",
+          "album": "Bach Sonatas",
+          "year": 1997,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Bach: Sonata No. 1, BWV 1001 - II. Fuga",
+          "artist": "Manuel Barrueco",
+          "album": "Bach Sonatas",
+          "year": 1997,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Bach: Sonata No. 1, BWV 1001 - III. Siciliana",
+          "artist": "Manuel Barrueco",
+          "album": "Bach Sonatas",
+          "year": 1997,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Bach: Sonata No. 1, BWV 1001 - IV. Presto",
+          "artist": "Manuel Barrueco",
+          "album": "Bach Sonatas",
+          "year": 1997,
+          "note": "",
+          "videoId": null
+        }
+      ]
+    },
+    {
+      "title": "Manuel Barrueco: Tárrega, Piazzolla and the Beatles",
+      "description": "Encores from Valencia, Buenos Aires and Liverpool.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Tárrega: Recuerdos de la Alhambra",
+          "artist": "Manuel Barrueco",
+          "album": "¡Tárrega!",
+          "year": 2010,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Tárrega: Capricho Árabe",
+          "artist": "Manuel Barrueco",
+          "album": "¡Tárrega!",
+          "year": 2010,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Tárrega: Lágrima",
+          "artist": "Manuel Barrueco",
+          "album": "¡Tárrega!",
+          "year": 2010,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Tárrega: Adelita",
+          "artist": "Manuel Barrueco",
+          "album": "¡Tárrega!",
+          "year": 2010,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Piazzolla: Cinco Piezas - Campero",
+          "artist": "Manuel Barrueco",
+          "album": "Solo Piazzolla",
+          "year": 2007,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Piazzolla: Cinco Piezas - Romántico",
+          "artist": "Manuel Barrueco",
+          "album": "Solo Piazzolla",
+          "year": 2007,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Piazzolla: Cinco Piezas - Acentuado",
+          "artist": "Manuel Barrueco",
+          "album": "Solo Piazzolla",
+          "year": 2007,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Piazzolla: Cinco Piezas - Tristón",
+          "artist": "Manuel Barrueco",
+          "album": "Solo Piazzolla",
+          "year": 2007,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Piazzolla: Cinco Piezas - Compadre",
+          "artist": "Manuel Barrueco",
+          "album": "Solo Piazzolla",
+          "year": 2007,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Eleanor Rigby",
+          "artist": "Manuel Barrueco",
+          "album": "Manuel Barrueco Plays Lennon & McCartney",
+          "year": 1995,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Penny Lane",
+          "artist": "Manuel Barrueco",
+          "album": "Manuel Barrueco Plays Lennon & McCartney",
+          "year": 1995,
+          "note": "",
+          "videoId": null
+        }
+      ]
+    },
+    {
+      "title": "Julian Bream: Spain and Brazil",
+      "description": "Rodrigo with John Eliot Gardiner conducting, Albéniz and Granados, and the five Villa-Lobos preludes.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Rodrigo: Concierto de Aranjuez - I. Allegro con spirito",
+          "artist": "Julian Bream",
+          "album": "Concierto de Aranjuez",
+          "year": 1974,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Rodrigo: Concierto de Aranjuez - II. Adagio",
+          "artist": "Julian Bream",
+          "album": "Concierto de Aranjuez",
+          "year": 1974,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Rodrigo: Concierto de Aranjuez - III. Allegro gentile",
+          "artist": "Julian Bream",
+          "album": "Concierto de Aranjuez",
+          "year": 1974,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Villa-Lobos: Prelude No. 1",
+          "artist": "Julian Bream",
+          "album": "Villa-Lobos: Preludes",
+          "year": 1971,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Villa-Lobos: Prelude No. 2",
+          "artist": "Julian Bream",
+          "album": "Villa-Lobos: Preludes",
+          "year": 1971,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Villa-Lobos: Prelude No. 3",
+          "artist": "Julian Bream",
+          "album": "Villa-Lobos: Preludes",
+          "year": 1971,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Villa-Lobos: Prelude No. 4",
+          "artist": "Julian Bream",
+          "album": "Villa-Lobos: Preludes",
+          "year": 1971,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Villa-Lobos: Prelude No. 5",
+          "artist": "Julian Bream",
+          "album": "Villa-Lobos: Preludes",
+          "year": 1971,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Albéniz: Asturias",
+          "artist": "Julian Bream",
+          "album": "",
+          "year": 1982,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Albéniz: Córdoba",
+          "artist": "Julian Bream",
+          "album": "",
+          "year": 1982,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Granados: La Maja de Goya",
+          "artist": "Julian Bream",
+          "album": "",
+          "year": 1982,
+          "note": "",
+          "videoId": null
+        }
+      ]
+    },
+    {
+      "title": "Julian Bream: The Twentieth Century",
+      "description": "He asked the best composers he knew for guitar music, and they wrote it. Britten and Walton wrote these for him.",
+      "flow": "Play in order.",
+      "songs": [
+        {
+          "title": "Britten: Nocturnal after John Dowland",
+          "artist": "Julian Bream",
+          "album": "20th Century Guitar",
+          "year": 1967,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Brindle: El Polifemo de Oro",
+          "artist": "Julian Bream",
+          "album": "20th Century Guitar",
+          "year": 1967,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Frank Martin: Quatre Pièces Brèves",
+          "artist": "Julian Bream",
+          "album": "20th Century Guitar",
+          "year": 1967,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Walton: Five Bagatelles - No. 1",
+          "artist": "Julian Bream",
+          "album": "Julian Bream '70s",
+          "year": 1973,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Walton: Five Bagatelles - No. 2",
+          "artist": "Julian Bream",
+          "album": "Julian Bream '70s",
+          "year": 1973,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Walton: Five Bagatelles - No. 3",
+          "artist": "Julian Bream",
+          "album": "Julian Bream '70s",
+          "year": 1973,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Walton: Five Bagatelles - No. 4",
+          "artist": "Julian Bream",
+          "album": "Julian Bream '70s",
+          "year": 1973,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Walton: Five Bagatelles - No. 5",
+          "artist": "Julian Bream",
+          "album": "Julian Bream '70s",
+          "year": 1973,
+          "note": "",
+          "videoId": null
+        }
+      ]
+    },
+    {
+      "title": "Julian Bream: The Lute",
+      "description": "Bream brought the Elizabethan lute back to concert halls, and John Dowland with it.",
+      "flow": "Play in order.",
+      "songs": [
+        {
+          "title": "Dowland: Queen Elizabeth's Galliard",
+          "artist": "Julian Bream",
+          "album": "",
+          "year": 1961,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Dowland: Lachrimae Antiquae Pavan",
+          "artist": "Julian Bream",
+          "album": "",
+          "year": 1961,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Dowland: My Lord Willoughby's Welcome Home",
+          "artist": "Julian Bream",
+          "album": "",
+          "year": 1961,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Dowland: Melancholy Galliard",
+          "artist": "Julian Bream",
+          "album": "",
+          "year": 1961,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Dowland: Forlorn Hope Fancy",
+          "artist": "Julian Bream",
+          "album": "",
+          "year": 1961,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Dowland: The Frog Galliard",
+          "artist": "Julian Bream",
+          "album": "",
+          "year": 1961,
+          "note": "",
+          "videoId": null
+        }
+      ]
+    },
+    {
+      "title": "Julian Bream & John Williams: Together",
+      "description": "Two guitarists with very different sounds, side by side.",
+      "flow": "Play in order.",
+      "songs": [
+        {
+          "title": "Sor: L'encouragement",
+          "artist": "Julian Bream & John Williams",
+          "album": "Together",
+          "year": 1971,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Albéniz: Córdoba",
+          "artist": "Julian Bream & John Williams",
+          "album": "Together",
+          "year": 1971,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Granados: Goyescas - Intermezzo",
+          "artist": "Julian Bream & John Williams",
+          "album": "Together",
+          "year": 1971,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Falla: La vida breve - Spanish Dance No. 1",
+          "artist": "Julian Bream & John Williams",
+          "album": "Together",
+          "year": 1971,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Ravel: Pavane pour une infante défunte",
+          "artist": "Julian Bream & John Williams",
+          "album": "Together",
+          "year": 1971,
+          "note": "",
+          "videoId": null
+        }
+      ]
+    },
+    {
+      "title": "John Williams: Barrios",
+      "description": "The Australian guitarist, not the film composer, and the 1977 album that made Agustín Barrios of Paraguay famous.",
+      "flow": "La Catedral first, then in any order.",
+      "songs": [
+        {
+          "title": "Barrios: La Catedral",
+          "artist": "John Williams (guitar)",
+          "album": "Plays the Music of Agustín Barrios Mangoré",
+          "year": 1977,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Barrios: Vals, Op. 8 No. 3",
+          "artist": "John Williams (guitar)",
+          "album": "Plays the Music of Agustín Barrios Mangoré",
+          "year": 1977,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Barrios: Vals, Op. 8 No. 4",
+          "artist": "John Williams (guitar)",
+          "album": "Plays the Music of Agustín Barrios Mangoré",
+          "year": 1977,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Barrios: Julia Florida",
+          "artist": "John Williams (guitar)",
+          "album": "Plays the Music of Agustín Barrios Mangoré",
+          "year": 1977,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Barrios: Una limosna por el amor de Dios",
+          "artist": "John Williams (guitar)",
+          "album": "Plays the Music of Agustín Barrios Mangoré",
+          "year": 1977,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Barrios: Sueño en la Floresta",
+          "artist": "John Williams (guitar)",
+          "album": "Plays the Music of Agustín Barrios Mangoré",
+          "year": 1977,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Barrios: Mazurka Appassionata",
+          "artist": "John Williams (guitar)",
+          "album": "Plays the Music of Agustín Barrios Mangoré",
+          "year": 1977,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Barrios: Choro de Saudade",
+          "artist": "John Williams (guitar)",
+          "album": "Plays the Music of Agustín Barrios Mangoré",
+          "year": 1977,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Barrios: Danza Paraguaya",
+          "artist": "John Williams (guitar)",
+          "album": "Plays the Music of Agustín Barrios Mangoré",
+          "year": 1977,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Barrios: Maxixe",
+          "artist": "John Williams (guitar)",
+          "album": "Plays the Music of Agustín Barrios Mangoré",
+          "year": 1977,
+          "note": "",
+          "videoId": null
+        }
+      ]
+    },
+    {
+      "title": "John Williams: Bach, Rodrigo and Cavatina",
+      "description": "Bach written for lute, the Aranjuez concerto, and the tune everyone knows from The Deer Hunter.",
+      "flow": "Play in order.",
+      "songs": [
+        {
+          "title": "Bach: Lute Suite No. 4, BWV 1006a - Prelude",
+          "artist": "John Williams (guitar)",
+          "album": "The Complete Lute Music on Guitar",
+          "year": 1975,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Bach: Lute Suite No. 4, BWV 1006a - Gavotte en Rondeau",
+          "artist": "John Williams (guitar)",
+          "album": "The Complete Lute Music on Guitar",
+          "year": 1975,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Bach: Lute Suite No. 1, BWV 996 - Bourrée",
+          "artist": "John Williams (guitar)",
+          "album": "The Complete Lute Music on Guitar",
+          "year": 1975,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Bach: Prelude, Fugue and Allegro, BWV 998 - Prelude",
+          "artist": "John Williams (guitar)",
+          "album": "The Complete Lute Music on Guitar",
+          "year": 1975,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Rodrigo: Concierto de Aranjuez - I. Allegro con spirito",
+          "artist": "John Williams (guitar)",
+          "album": "Concierto de Aranjuez",
+          "year": 1965,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Rodrigo: Concierto de Aranjuez - II. Adagio",
+          "artist": "John Williams (guitar)",
+          "album": "Concierto de Aranjuez",
+          "year": 1965,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Rodrigo: Concierto de Aranjuez - III. Allegro gentile",
+          "artist": "John Williams (guitar)",
+          "album": "Concierto de Aranjuez",
+          "year": 1965,
+          "note": "",
+          "videoId": null
+        },
+        {
+          "title": "Myers: Cavatina",
+          "artist": "John Williams (guitar)",
+          "album": "Cavatina",
+          "year": 1970,
+          "note": "",
+          "videoId": null
+        }
+      ]
+    }
+  ]
+}

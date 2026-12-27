@@ -1,5 +1,6 @@
 'use client'
 
+import { loadBrowseCatalog } from '@/app/lib/browseCatalog'
 import { useCallback, useEffect, useImperativeHandle, forwardRef, useState, useMemo } from 'react'
 
 type SetSong = {
@@ -32,12 +33,13 @@ export type SetListHandle = {
   markFailed: (videoId: string) => void
 }
 
-/** Every channel in the mix gets an equal turn, however many songs it has. */
-function pickFrom<T extends { channelSlug: string }>(songs: T[]): T | undefined {
-  const slugs = [...new Set(songs.map(s => s.channelSlug))]
-  const slug = slugs[Math.floor(Math.random() * slugs.length)]
-  const own = songs.filter(s => s.channelSlug === slug)
-  return own[Math.floor(Math.random() * own.length)]
+/** Every channel in the mix gets an equal turn, and so does every set in it, however many songs they have. */
+function pickFrom<T extends { channelSlug: string; setTitle: string }>(songs: T[]): T | undefined {
+  const any = <V,>(list: V[]) => list[Math.floor(Math.random() * list.length)]
+  const slug = any([...new Set(songs.map(s => s.channelSlug))])
+  const channel = songs.filter(s => s.channelSlug === slug)
+  const set = any([...new Set(channel.map(s => s.setTitle))])
+  return any(channel.filter(s => s.setTitle === set))
 }
 
 function heardKey(slug: string) {
@@ -79,6 +81,28 @@ function readSkippedSets(): SkippedSets {
 type PoolSong = SetSong & { videoId: string; channelSlug: string; setTitle: string }
 type ChannelData = SetListData & { allPlayable: PoolSong[] }
 
+/** The channel that plays from every other one. */
+const ALL = 'All'
+
+async function loadChannel(name: string): Promise<ChannelData | null> {
+  const r = await fetch(`/api/set-list?channel=${encodeURIComponent(name)}`)
+  const d: SetListData | null = r.ok ? await r.json() : null
+  if (!d?.slug) return null
+  const allPlayable = d.sets.flatMap(set =>
+    set.songs
+      .filter(song => song.videoId)
+      .map(song => ({ ...song, videoId: song.videoId!, channelSlug: d.slug, setTitle: set.title }))
+  )
+  return { ...d, allPlayable }
+}
+
+async function loadEverything(): Promise<ChannelData[]> {
+  const songs = (await loadBrowseCatalog())
+    .filter(s => s.videoId)
+    .map(s => ({ ...s, videoId: s.videoId!, year: Number(s.year) || 0, setTitle: s.set }))
+  return [{ category: ALL, slug: 'all', sets: [], allPlayable: songs }]
+}
+
 /** Songs in the sets that are on. With every set off there would be silence, so then all of them count. */
 function inChosenSets(songs: PoolSong[], skipped: SkippedSets): PoolSong[] {
   const chosen = songs.filter(s => !skipped[s.channelSlug]?.includes(s.setTitle))
@@ -106,28 +130,16 @@ export const SetList = forwardRef<SetListHandle, {
     if (channelNames.length === 0) { setChannels([]); return }
     let stale = false
 
-    Promise.all(
-      channelNames.map(name =>
-        fetch(`/api/set-list?channel=${encodeURIComponent(name)}`)
-          .then(r => r.ok ? r.json() : null)
-          .catch(() => null)
-      )
-    ).then(results => {
+    const load = channelNames.includes(ALL)
+      ? loadEverything().catch(() => [])
+      : Promise.all(channelNames.map(name => loadChannel(name).catch(() => null)))
+    load.then(results => {
       if (stale) return
-      const loaded: ChannelData[] = []
-      for (const d of results as (SetListData | null)[]) {
-        if (!d?.slug) continue
-        const allPlayable = d.sets.flatMap(set =>
-          set.songs
-            .filter(song => song.videoId)
-            .map(song => ({ ...song, videoId: song.videoId!, channelSlug: d.slug, setTitle: set.title }))
-        )
-        loaded.push({ ...d, allPlayable })
-      }
+      const loaded = results.filter(d => d !== null)
       setChannels(loaded)
 
       if (loaded.length > 0 && shouldAutoPlay()) {
-        const heard = getHeardMulti(loaded.map(ch => ch.slug))
+        const heard = getHeardMulti([...new Set(loaded.flatMap(ch => ch.allPlayable.map(s => s.channelSlug)))])
         const pool = inChosenSets(loaded.flatMap(ch => ch.allPlayable), readSkippedSets())
         const unheard = pool.filter(s => !heard.has(s.videoId))
         const pick = pickFrom(unheard.length > 0 ? unheard : pool)
@@ -180,6 +192,9 @@ export const SetList = forwardRef<SetListHandle, {
     setSkippedSets(next)
     try { localStorage.setItem(SKIPPED_SETS_KEY, JSON.stringify(next)) } catch {}
   }
+
+  // Hundreds of sets are too many to list; the ones left out in their own channels stay out.
+  if (channelNames.includes(ALL)) return null
 
   const shown = channels.map(ch => ({
     ...ch,

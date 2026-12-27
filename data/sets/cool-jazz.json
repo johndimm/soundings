@@ -871,6 +871,171 @@
           "videoId": "yFnYHx4X9z0"
         }
       ]
+    },
+    {
+      "title": "Kind of Blue — Miles Davis (1959)",
+      "description": "The best-selling jazz album of all time. Modal jazz distilled to perfection.",
+      "flow": "Five tracks, each a first or second take. Nothing wasted.",
+      "songs": [
+        {
+          "title": "So What",
+          "artist": "Miles Davis",
+          "album": "Kind of Blue",
+          "year": 1959,
+          "note": "Two chords. Bill Evans's piano intro, then that bass figure. Jazz changed right here.",
+          "videoId": "zqNTltOGh5c"
+        },
+        {
+          "title": "Freddie Freeloader",
+          "artist": "Miles Davis",
+          "album": "Kind of Blue",
+          "year": 1959,
+          "note": "The one blues on the album. Wynton Kelly replaces Evans on piano — swings harder.",
+          "videoId": "ZZcuSBouhVA"
+        },
+        {
+          "title": "Blue in Green",
+          "artist": "Miles Davis",
+          "album": "Kind of Blue",
+          "year": 1959,
+          "note": "Evans and Davis both claimed authorship. Five minutes of heartbreak either way.",
+          "videoId": "TLDflhhdPCg"
+        },
+        {
+          "title": "All Blues",
+          "artist": "Miles Davis",
+          "album": "Kind of Blue",
+          "year": 1959,
+          "note": "A 6/8 blues with a waltz feel. The muted trumpet is Miles at his most intimate.",
+          "videoId": "-488UORrfJ0"
+        },
+        {
+          "title": "Flamenco Sketches",
+          "artist": "Miles Davis",
+          "album": "Kind of Blue",
+          "year": 1959,
+          "note": "Each soloist moves through five scales at their own pace. Pure listening music.",
+          "videoId": "nTwp1sgUJrM"
+        }
+      ]
+    },
+    {
+      "title": "Time Out — The Dave Brubeck Quartet (1959)",
+      "description": "Odd meters that people could hum.",
+      "flow": "The original album in order.",
+      "songs": [
+        {
+          "title": "Blue Rondo à la Turk",
+          "artist": "The Dave Brubeck Quartet",
+          "album": "Time Out",
+          "year": 1959,
+          "note": "In 9/8, after rhythms Brubeck heard on the street in Istanbul.",
+          "videoId": "FqPC-BkylxA"
+        },
+        {
+          "title": "Strange Meadow Lark",
+          "artist": "The Dave Brubeck Quartet",
+          "album": "Time Out",
+          "year": 1959,
+          "note": "",
+          "videoId": "XJ5FMEjWr5Q"
+        },
+        {
+          "title": "Take Five",
+          "artist": "The Dave Brubeck Quartet",
+          "album": "Time Out",
+          "year": 1959,
+          "note": "Written by saxophonist Paul Desmond, in 5/4.",
+          "videoId": "ryA6eHZNnXY"
+        },
+        {
+          "title": "Three to Get Ready",
+          "artist": "The Dave Brubeck Quartet",
+          "album": "Time Out",
+          "year": 1959,
+          "note": "",
+          "videoId": "EZLMHglUTaI"
+        },
+        {
+          "title": "Kathy's Waltz",
+          "artist": "The Dave Brubeck Quartet",
+          "album": "Time Out",
+          "year": 1959,
+          "note": "",
+          "videoId": "z8GLQycLjDg"
+        },
+        {
+          "title": "Everybody's Jumpin'",
+          "artist": "The Dave Brubeck Quartet",
+          "album": "Time Out",
+          "year": 1959,
+          "note": "",
+          "videoId": "zxGNx2hBqlc"
+        },
+        {
+          "title": "Pick up Sticks",
+          "artist": "The Dave Brubeck Quartet",
+          "album": "Time Out",
+          "year": 1959,
+          "note": "",
+          "videoId": "jDPu3PQtzUk"
+        }
+      ]
+    },
+    {
+      "title": "Waltz for Debby — Bill Evans Trio (1962)",
+      "description": "One Sunday at the Village Vanguard in 1961, eleven days before bassist Scott LaFaro's death.",
+      "flow": "The original album in order.",
+      "songs": [
+        {
+          "title": "My Foolish Heart",
+          "artist": "Bill Evans Trio",
+          "album": "Waltz for Debby",
+          "year": 1962,
+          "note": "",
+          "videoId": "3y0lb5OG69E"
+        },
+        {
+          "title": "Waltz for Debby",
+          "artist": "Bill Evans Trio",
+          "album": "Waltz for Debby",
+          "year": 1962,
+          "note": "",
+          "videoId": "Az4SnX521pI"
+        },
+        {
+          "title": "Detour Ahead",
+          "artist": "Bill Evans Trio",
+          "album": "Waltz for Debby",
+          "year": 1962,
+          "note": "",
+          "videoId": "HZ755-X_958"
+        },
+        {
+          "title": "My Romance",
+          "artist": "Bill Evans Trio",
+          "album": "Waltz for Debby",
+          "year": 1962,
+          "note": "",
+          "videoId": "Bf9X3sTdFkA"
+        },
+        {
+          "title": "Some Other Time",
+          "artist": "Bill Evans Trio",
+          "album": "Waltz for Debby",
+          "year": 1962,
+          "note": "",
+          "videoId": "q6EzEWHwDxM"
+        },
+        {
+          "title": "Milestones",
+          "artist": "Bill Evans Trio",
+          "album": "Waltz for Debby",
+          "year": 1962,
+          "note": "",
+          "videoId": "g7bdeSK2JYA"
+        }
+      ]
     }
   ]
 }

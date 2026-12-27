@@ -3,22 +3,24 @@
     "A History of Rock Music",
     "Classic Rock",
     "Heavy Metal",
-    "Punk & Post-Punk"
-  ],
-  "Albums": [
-    "Essential Albums",
-    "Boxed Sets"
+    "Punk & Post-Punk",
+    "Alternative Rock"
   ],
   "Jazz": [
     "Bebop",
     "Cool Jazz",
-    "The Musicians' Strike"
+    "The Musicians' Strike",
+    "Classic Jazz",
+    "Modern Jazz"
   ],
   "Classical": [
     "Baroque",
     "Chamber Music",
     "Orchestral Classical",
-    "Romantic Piano"
+    "Romantic Piano",
+    "Classical Guitar",
+    "Early Music",
+    "Opera & Song"
   ],
   "Soul / R&B": [
     "Blues",
@@ -48,7 +50,8 @@
     "Trip-Hop"
   ],
   "Country": [
-    "Classic Country"
+    "Classic Country",
+    "Old-Time & Folk"
   ],
   "Hip-Hop": [
     "Old School Hip-Hop",

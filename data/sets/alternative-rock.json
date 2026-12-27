@@ -1,0 +1,212 @@
+{
+  "category": "Alternative Rock",
+  "slug": "alternative-rock",
+  "sets": [
+    {
+      "title": "Nevermind — Nirvana (1991)",
+      "description": "Knocked Michael Jackson off #1 and ended the '80s overnight.",
+      "flow": "Punk energy with pop hooks. The quiet-loud-quiet formula that defined a decade.",
+      "songs": [
+        {
+          "title": "Smells Like Teen Spirit",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "Four chords that killed hair metal. Cobain said he was trying to rip off the Pixies.",
+          "videoId": "hTWKbfoikeg"
+        },
+        {
+          "title": "In Bloom",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "About the fans who sing along but don't know what it means. Cobain's self-awareness.",
+          "videoId": "PbgKEjNBHqM"
+        },
+        {
+          "title": "Come as You Are",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "That chorus-drenched riff borrowed from Killing Joke. Come as you are, as a friend.",
+          "videoId": "vabnZ9-ex7o"
+        },
+        {
+          "title": "Breed",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "Pure velocity. Grohl's drumming is a controlled demolition.",
+          "videoId": "J6EDW5WFb2M"
+        },
+        {
+          "title": "Lithium",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "Verse whisper, chorus scream. The bipolar structure IS the subject.",
+          "videoId": "pkcJEvMcnEg"
+        },
+        {
+          "title": "Polly",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "Acoustic and chilling. Based on a real kidnapping case. Cobain sings from the captor's view.",
+          "videoId": "DrlaVYKWeLU"
+        },
+        {
+          "title": "Territorial Pissings",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "Novoselic sings 'Get Together' before the band tears it apart. 2:22 of chaos.",
+          "videoId": "9yNPgx0swCM"
+        },
+        {
+          "title": "Drain You",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "Cobain's favorite Nirvana song. The noise break in the middle is baby toys.",
+          "videoId": "F0kbbtZIa08"
+        },
+        {
+          "title": "Lounge Act",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "Novoselic's best bass line. About Cobain's relationship with Tobi Vail.",
+          "videoId": "7xeasq05zxc"
+        },
+        {
+          "title": "Stay Away",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "Originally called 'Pay to Play.' Punk-speed fury.",
+          "videoId": "SxBrRHa5a58"
+        },
+        {
+          "title": "On a Plain",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "The most self-referential lyrics: 'I'll start this off without any words.'",
+          "videoId": "FlJxfOjeiFc"
+        },
+        {
+          "title": "Something in the Way",
+          "artist": "Nirvana",
+          "album": "Nevermind",
+          "year": 1991,
+          "note": "Cobain whispered it so quietly the band had to tiptoe around him. Cello and all.",
+          "videoId": "4VxdufqB9zg"
+        }
+      ]
+    },
+    {
+      "title": "OK Computer — Radiohead (1997)",
+      "description": "Predicted the anxieties of the internet age before most people were online.",
+      "flow": "Alienation, technology, capitalism — wrapped in some of the most beautiful guitar music ever recorded.",
+      "songs": [
+        {
+          "title": "Airbag",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "An amazingly lucky survival. DJ Shadow-inspired drums meet Jonny's guitar orchestra.",
+          "videoId": "jNY_wLukVW0"
+        },
+        {
+          "title": "Paranoid Android",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "Three songs bolted together like Bohemian Rhapsody for the anxiety age.",
+          "videoId": "fHiGbolFFGw"
+        },
+        {
+          "title": "Subterranean Homesick Alien",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "Watching humans from above. Rhodes piano shimmers like starlight.",
+          "videoId": "_fTWmUlTEqE"
+        },
+        {
+          "title": "Exit Music (For a Film)",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "Written for Romeo + Juliet. The choir and bass hit like a wall collapsing.",
+          "videoId": "Bf01riuiJWA"
+        },
+        {
+          "title": "Let Down",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "Transport, connections, being crushed like a bug. The most underrated track.",
+          "videoId": "ZVgHPSyEIqk"
+        },
+        {
+          "title": "Karma Police",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "This is what you get. Piano-driven menace that became an anthem despite itself.",
+          "videoId": "nbCOAPR33ME"
+        },
+        {
+          "title": "Fitter Happier",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "A computer voice reads self-help platitudes. The album's thesis statement.",
+          "videoId": "O4SzvsMFaek"
+        },
+        {
+          "title": "Electioneering",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "The most aggressive track. Riot shields and cattle prods — Radiohead go punk.",
+          "videoId": "3DtgWrFTtQk"
+        },
+        {
+          "title": "Climbing Up the Walls",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "Thom said it's the voice of the serial killer inside everyone. The strings scream.",
+          "videoId": "XX4EpkR-Sp4"
+        },
+        {
+          "title": "No Surprises",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "A beautiful melody about suicide. The glockenspiel is devastatingly gentle.",
+          "videoId": "u5CVsCnxyXg"
+        },
+        {
+          "title": "Lucky",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "Pull me out of the aircrash. Originally recorded live for a War Child compilation.",
+          "videoId": "RvHHLZg4bKA"
+        },
+        {
+          "title": "The Tourist",
+          "artist": "Radiohead",
+          "album": "OK Computer",
+          "year": 1997,
+          "note": "Jonny Greenwood's song. Slow down. The bell at the end closes the album perfectly.",
+          "videoId": "XWBsLZHvieU"
+        }
+      ]
+    }
+  ]
+}

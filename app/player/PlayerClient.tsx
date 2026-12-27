@@ -283,6 +283,29 @@ function withFixedDiscovery(c: Channel): Channel {
   }
 }
 
+/** Channels whose sets have moved to other channels. */
+const RETIRED_CHANNEL_IDS = ['builtin-essential-albums', 'builtin-boxed-sets']
+
+/** Drops retired channels. Their history, and whatever was playing in them, goes on in All. */
+function withoutRetiredChannels(channels: Channel[]): Channel[] {
+  const retired = channels.filter(c => RETIRED_CHANNEL_IDS.includes(c.id))
+  if (retired.length === 0) return channels
+  const resume = readResumePoint()
+  if (resume && RETIRED_CHANNEL_IDS.includes(resume.channelId)) {
+    localStorage.setItem(RESUME_KEY, JSON.stringify({ ...resume, channelId: ALL_CHANNEL_ID }))
+  }
+  if (RETIRED_CHANNEL_IDS.includes(localStorage.getItem(ACTIVE_CHANNEL_KEY) ?? '')) {
+    localStorage.setItem(ACTIVE_CHANNEL_KEY, ALL_CHANNEL_ID)
+  }
+  return saveChannels(
+    ensureAllChannel(channels.filter(c => !retired.includes(c))).map(c =>
+      c.id === ALL_CHANNEL_ID
+        ? { ...c, cardHistory: [...c.cardHistory, ...retired.flatMap(r => r.cardHistory)] }
+        : c,
+    ),
+  )
+}
+
 function loadChannels(): Channel[] {
   try {
     const raw = localStorage.getItem(CHANNELS_STORAGE_KEY)
@@ -293,7 +316,7 @@ function loadChannels(): Channel[] {
         .map(item => normalizeImportedChannel(item))
         .filter((c): c is Channel => c !== null)
         .map(withFixedDiscovery)
-      return ensureAllChannel(mapped)
+      return withoutRetiredChannels(ensureAllChannel(mapped))
     }
   } catch {}
   /** No stored list yet (first visit). System reset stores a single empty All row instead. */

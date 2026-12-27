@@ -1,0 +1,724 @@
+{
+  "category": "Early Music",
+  "slug": "early-music",
+  "sets": [
+    {
+      "title": "David Munrow: Music of the Gothic Era",
+      "description": "Notre Dame to the Ars Nova, roughly 1160 to 1400: the first great flowering of harmony in Europe. Munrow's last big project.",
+      "flow": "In historical order.",
+      "songs": [
+        {
+          "title": "Viderunt omnes",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "jbCxiFiPkk4"
+        },
+        {
+          "title": "Alleluya Pascha nostrum",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "YNTGyklmpkg"
+        },
+        {
+          "title": "Gaude Maria Virgo",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "-eckgyJl7wQ"
+        },
+        {
+          "title": "Locus iste",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "gEf0v9PdYLM"
+        },
+        {
+          "title": "Pérotin: Sederunt principes",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "oJGgTiXemz4"
+        },
+        {
+          "title": "Alle, psallite cum luya",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "fGNEKh6eV-s"
+        },
+        {
+          "title": "Amor potest",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "HJ6D0eUBlug"
+        },
+        {
+          "title": "S'on me regarde",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "XWBBZScrs9E"
+        },
+        {
+          "title": "In mari miserie",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "6LC8SSCIcfM"
+        },
+        {
+          "title": "On parole de batre",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "lFMTaEcLoPc"
+        },
+        {
+          "title": "En mai, quant rosier sont",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "JW4IL_aACTg"
+        },
+        {
+          "title": "Dominator Domine",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "O3rQl3qk3KY"
+        },
+        {
+          "title": "El mois de mai",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "MDUQN6Dtffg"
+        },
+        {
+          "title": "O mitissima",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "JFRlOCJ9hSI"
+        },
+        {
+          "title": "Hoquetus I-VII - Neuma / Virgo / In seculum…",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "6df0PuNjiXM"
+        },
+        {
+          "title": "Aucun ont trouvé",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "9fn8Wn2OVKU"
+        },
+        {
+          "title": "Adam de la Halle: De ma dame vient",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "K8NuAJomSkY"
+        },
+        {
+          "title": "Adam de la Halle: J'os bien a m'amie parler",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "zBQpKSDwr4A"
+        },
+        {
+          "title": "La mesnie fauveline",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "EDjQhmmytdY"
+        },
+        {
+          "title": "Zelus familie",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "m8SkTvIWjNA"
+        },
+        {
+          "title": "Quasi non ministerium",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "G5r14nFRrsc"
+        },
+        {
+          "title": "Vitry: Impudenter circumivi",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "ESb0SEFyLto"
+        },
+        {
+          "title": "Vitry: Cum statua",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "3LGAzsf92Ig"
+        },
+        {
+          "title": "Bernard de Cluny: Pantheon abluitur",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "h2tJfgeVO2g"
+        },
+        {
+          "title": "Clap, clap, par un matin",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "3-LKw3rK1Dc"
+        },
+        {
+          "title": "de Pusiex: Ida capillorum",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "y6FXfJp3FZQ"
+        },
+        {
+          "title": "de Pusiex: Rachel plorat filios",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "xNAsNo8VkB0"
+        },
+        {
+          "title": "Lés l'ormel a la turelle",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "5KJtToEMBfQ"
+        },
+        {
+          "title": "O Philippe, Franci qui generis",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "hyFph5SjyWU"
+        },
+        {
+          "title": "Febus mundo oriens",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "SCmtAefk_fs"
+        },
+        {
+          "title": "Machaut: Lasse! comment oublieray",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "n7XA24Tkj3A"
+        },
+        {
+          "title": "Machaut: Qui es promesses",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "fOLdcsE7L6s"
+        },
+        {
+          "title": "Machaut: Hoquetus David",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "zwxHVBrDrZs"
+        },
+        {
+          "title": "Machaut: Christe, qui lux es",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "2bBcyzFIXTE"
+        },
+        {
+          "title": "Degentis vita",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "p0uB2YdWYJ4"
+        },
+        {
+          "title": "Inter densas deserti",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "shDsaWHs3M8"
+        },
+        {
+          "title": "Royllart: Rex Karole, Johannis genite",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "Music of the Gothic Era",
+          "year": 1976,
+          "note": "",
+          "videoId": "o9n_Q75NQbI"
+        }
+      ]
+    },
+    {
+      "title": "David Munrow: The Art of Courtly Love",
+      "description": "French songs and dances from Machaut to Dufay, on instruments few people had heard.",
+      "flow": "In the order of the set.",
+      "songs": [
+        {
+          "title": "A vous, douce debonnaire (Rondeau)",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "Gzvxxy1jG-c"
+        },
+        {
+          "title": "Hareu! hareu! le feu / Helas! ou sera pris confors",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "8A70Q_9DYm8"
+        },
+        {
+          "title": "Amours me fait desirer",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "wjLZsNKw_v8"
+        },
+        {
+          "title": "Trop plus est belle / Blauté paree / Je ne suis mie certeins",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "Z0ZRXNLh-eg"
+        },
+        {
+          "title": "Amis tout dous vis",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "M2I4NX9QTU4"
+        },
+        {
+          "title": "Se ma dame m'a guerpy",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "pqbt_HnGklM"
+        },
+        {
+          "title": "Se je souspir",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "3od6LnADKlU"
+        },
+        {
+          "title": "Dame se vous m'estés lointeinne",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "nbmR68nGKYE"
+        },
+        {
+          "title": "Quant je sui mis au retour",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "U7dIbaCDt5M"
+        },
+        {
+          "title": "Mes esperis se combat",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "KxVqx6TFmwo"
+        },
+        {
+          "title": "Ma fin est mon commencement",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "Y9U-iWvEvXc"
+        },
+        {
+          "title": "Douce dame jolie",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "u65rzEfxbqA"
+        },
+        {
+          "title": "De Bon Espoir / Puis que le douce rousee",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "iVqQjEkfQgA"
+        },
+        {
+          "title": "De toutes flours",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "1da_4Ssabaw"
+        },
+        {
+          "title": "Quant Theseus / Ne quier veoir",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "-aDELtdykNE"
+        },
+        {
+          "title": "La Septime estampie Real",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "8T3wg1cyYHY"
+        },
+        {
+          "title": "Quant j'ay l'espart",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "9SHL-7ArOlQ"
+        },
+        {
+          "title": "Phyton, le mervilleus serpent",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "VoeZgR_8tPA"
+        },
+        {
+          "title": "Armes amours / O flour des flours",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "C_tTYTwWDUU"
+        },
+        {
+          "title": "A l'arme a l'arme",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "gnZLgzG8xuA"
+        },
+        {
+          "title": "Phiton Phiton",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "nV9GF_7gelI"
+        },
+        {
+          "title": "He, tres doulz roussignoi / Ma tredol roussignoi",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "0dkNz89hXWs"
+        },
+        {
+          "title": "Fumeux fume",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "3Akdhj0OYR4"
+        },
+        {
+          "title": "De home vray",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "ZScPu6spmuo"
+        },
+        {
+          "title": "Istampitta Tre fontane",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "nCJBsuxRWeQ"
+        },
+        {
+          "title": "Ma douce amour",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "U1JBJee_ao0"
+        },
+        {
+          "title": "Trés doulz amis / Ma dame / Cent mille fois",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "KPjwjCvG1fI"
+        },
+        {
+          "title": "Plasanche or tost",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "t6R7TfLaLco"
+        },
+        {
+          "title": "Amour m'a le cuer mis en tel martire",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "YCSJgL1kCwA"
+        },
+        {
+          "title": "Tribum quem",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "YYy5NK2hf3E"
+        },
+        {
+          "title": "Hélas! je voy mon cuer",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "uZ2Vuv9-2Mo"
+        },
+        {
+          "title": "Contre le temps",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "tYYD7M8Nv6I"
+        },
+        {
+          "title": "Andray soulet",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "d-A_QL5j5co"
+        },
+        {
+          "title": "La greygnour bien",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "XZt2hefgCZY"
+        },
+        {
+          "title": "Restoés restorés",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "uraS2yPWhfE"
+        },
+        {
+          "title": "Ce moys de may",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "AydVVIvFIj0"
+        },
+        {
+          "title": "La belle se siet",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "LYIUiW8xVTE"
+        },
+        {
+          "title": "Je ne fai tousjours que penser",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "ijMP8UU-a6Q"
+        },
+        {
+          "title": "Chansons: Filles a marier",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "3hr7qNRcddM"
+        },
+        {
+          "title": "Amoreux suy et me vient toute joye",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "W3090wEwZgg"
+        },
+        {
+          "title": "Je loe Amours et ma dame mercye",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "V26xcFU7KAU"
+        },
+        {
+          "title": "Navré je sui d'un dart penetraitif",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "138pL4hyRmM"
+        },
+        {
+          "title": "Lamentatio Sanctae Matris Ecclesiae Constantinopolitanae (O tres piteulx / Omnes amici)",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "bpKSnqtfd0A"
+        },
+        {
+          "title": "La Spagna (Variant I)",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "tw0xAeAt3lA"
+        },
+        {
+          "title": "Par droit je puis bien complaindre",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "Z_OJVrMRcKU"
+        },
+        {
+          "title": "Donnés l'assault",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "V1C9leQAd0A"
+        },
+        {
+          "title": "Vostre trés doulx regart",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "HnwLqemLBXc"
+        },
+        {
+          "title": "Helas, mon dueil",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "Vp15H0lD7kY"
+        },
+        {
+          "title": "Bien puist",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "H4QzBwGzVc4"
+        },
+        {
+          "title": "Vergine bella",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "rC1_JqMthWE"
+        },
+        {
+          "title": "Donna di dentro della tua casa",
+          "artist": "Early Music Consort of London & David Munrow",
+          "album": "The Art of Courtly Love",
+          "year": 1973,
+          "note": "",
+          "videoId": "vxdfKWJ6xfg"
+        }
+      ]
+    }
+  ]
+}

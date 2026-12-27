@@ -88,6 +88,7 @@ export default function GuidePage() {
           <Terms
             items={[
               ['Click a name', 'Switches to that channel.'],
+              ['All', 'Plays from the whole collection, giving every channel an equal turn, whatever its size.'],
               ['Tick a box', 'Mixes that channel in with the current one. The song that is playing carries on.'],
               ['Sets', 'Below the song. Open it and untick the sets you want left out. Your choice is remembered.'],
             ]}
