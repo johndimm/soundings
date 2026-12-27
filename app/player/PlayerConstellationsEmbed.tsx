@@ -37,6 +37,13 @@ function PlayerConstellationsInner() {
   const router = useRouter()
   const [catalog, setCatalog] = useState<FlatSong[]>([])
   const [clicked, setClicked] = useState<GraphNode | null>(null)
+  // The next song brings a new map, without the node that was clicked.
+  const mapId = externalSearch?.id
+  const [clickedMapId, setClickedMapId] = useState(mapId)
+  if (mapId !== clickedMapId) {
+    setClickedMapId(mapId)
+    setClicked(null)
+  }
   useEffect(() => {
     if (ready) loadBrowseCatalog().then(songs => setCatalog(songs.filter(s => s.videoId))).catch(() => {})
   }, [ready])
