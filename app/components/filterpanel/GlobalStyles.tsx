@@ -132,6 +132,10 @@ const GlobalStyles = () => {
 
 .fp_range_label {
   margin-left: 4px;
+  color: gray;
+}
+
+.fp_range_chosen {
   color: #4f46e5;
 }
 

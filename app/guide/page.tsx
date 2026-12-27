@@ -106,7 +106,7 @@ export default function GuidePage() {
             items={[
               ['Play', 'Click a song. The songs after it follow in the order shown.'],
               ['Narrow the list', 'Tick any groups, channels, sets or artists. Click “more” to see the rest of a long list.'],
-              ['Year', 'Drag either end to choose a range of years. The left end takes in everything before 1920. A few songs have no year, and only appear with all years.'],
+              ['Year', 'Drag either end to choose a range of years. The slider covers the years of the groups, channels, sets or artists you ticked. A few songs have no year, and only appear when you haven’t chosen any.'],
               ['Search', 'Looks in titles, artists, albums and the notes about each song.'],
               ['Ask for music', 'Name an artist, a style or a moment in history. If we don’t have it, we look for it overnight, and the set appears under My Sets. Good ones may be added to the collection for everyone.'],
               ['Grey songs', 'These have no video yet, so they can’t be played.'],
