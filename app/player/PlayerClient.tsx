@@ -305,6 +305,42 @@ function withoutRetiredChannels(channels: Channel[]): Channel[] {
   )
 }
 
+/**
+ * One channel per name. Early versions saved the built-in channels under other ids, and those then showed up twice.
+ * The built-in one stays, with the history of both.
+ */
+function withoutDoubles(channels: Channel[]): Channel[] {
+  const nameOf = (c: Channel) => c.name.trim().toLowerCase()
+  const kept = new Map<string, Channel>()
+  for (const c of channels) {
+    const k = kept.get(nameOf(c))
+    if (!k || (!k.id.startsWith('builtin-') && c.id.startsWith('builtin-'))) kept.set(nameOf(c), c)
+  }
+  const doubles = channels.filter(c => kept.get(nameOf(c)) !== c)
+  if (doubles.length === 0) return channels
+  const newId = (id: string | null | undefined) => {
+    const double = doubles.find(d => d.id === id)
+    return double && kept.get(nameOf(double))!.id
+  }
+  const resume = readResumePoint()
+  const resumeIn = newId(resume?.channelId)
+  if (resumeIn) localStorage.setItem(RESUME_KEY, JSON.stringify({ ...resume, channelId: resumeIn }))
+  const active = newId(localStorage.getItem(ACTIVE_CHANNEL_KEY))
+  if (active) localStorage.setItem(ACTIVE_CHANNEL_KEY, active)
+  return saveChannels(
+    [...kept.values()].map(k => {
+      const same = doubles.filter(d => nameOf(d) === nameOf(k))
+      return same.length === 0
+        ? k
+        : {
+            ...k,
+            cardHistory: [...same.flatMap(d => d.cardHistory), ...k.cardHistory],
+            sessionHistory: [...same.flatMap(d => d.sessionHistory), ...k.sessionHistory],
+          }
+    }),
+  )
+}
+
 function loadChannels(): Channel[] {
   try {
     const raw = localStorage.getItem(CHANNELS_STORAGE_KEY)
@@ -315,7 +351,7 @@ function loadChannels(): Channel[] {
         .map(item => normalizeImportedChannel(item))
         .filter((c): c is Channel => c !== null)
         .map(withFixedDiscovery)
-      return withoutRetiredChannels(ensureAllChannel(mapped))
+      return withoutDoubles(withoutRetiredChannels(ensureAllChannel(mapped)))
     }
   } catch {}
   /** No stored list yet (first visit). System reset stores a single empty All row instead. */
@@ -813,12 +849,17 @@ function trySpotifyRedirect(
   window.location.href = '/api/auth/login'
 }
 
+/** Marks the group and channel of the song that is on. */
+const PlayingMark = () => <span role="img" aria-label="Playing now:" className="mr-1 text-emerald-300">♪</span>
+
 const ChannelButton = memo(function ChannelButton({
-  ch, isActive, editingChannelId, editingChannelName,
+  ch, isActive, isPlaying, editingChannelId, editingChannelName,
   onEditingChannelNameChange, onRenameChannel, onFinishRename, onCancelRename,
   onSelectChannel, shuffleChannelIds, onStartRename,
 }: {
   ch: Channel; isActive: boolean
+  /** The song that is on comes from here. */
+  isPlaying: boolean
   editingChannelId: string | null; editingChannelName: string
   onEditingChannelNameChange: (name: string) => void
   onRenameChannel: (id: string, name: string) => void
@@ -864,7 +905,8 @@ const ChannelButton = memo(function ChannelButton({
             type="button"
             onClick={() => {
               // On a phone a second tap must not open the rename box and its keyboard.
-              if (isActive && window.matchMedia('(min-width: 1024px)').matches) onStartRename(ch.id, ch.name)
+              // In a mix, the first click leaves only this channel on.
+              if (isActive && shuffleChannelIds.size === 0 && window.matchMedia('(min-width: 1024px)').matches) onStartRename(ch.id, ch.name)
               else onSelectChannel(ch.id, false)
             }}
             aria-pressed={isActive}
@@ -874,10 +916,12 @@ const ChannelButton = memo(function ChannelButton({
                 ? 'bg-indigo-600 text-white shadow-md'
                 : shuffleChannelIds.has(ch.id)
                 ? 'border border-indigo-400 bg-indigo-950/60 text-indigo-200' /* in the mix, but not the chosen channel */
+                : isPlaying
+                ? 'border border-emerald-400 bg-zinc-900 text-emerald-300'
                 : 'border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800'
             }`}
           >
-            <span className="block break-words leading-tight">{ch.name}</span>
+            <span className="block break-words leading-tight">{isPlaying && <PlayingMark />}{ch.name}</span>
           </button>
         </div>
       )}
@@ -888,6 +932,8 @@ const ChannelButton = memo(function ChannelButton({
 const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
   channels,
   activeChannelId,
+  playingChannel,
+  onSelectGroup,
   shuffleChannelIds,
   editingChannelId,
   editingChannelName,
@@ -904,6 +950,10 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
 }: {
   channels: Channel[]
   activeChannelId: string
+  /** Name of the channel the song that is on comes from. */
+  playingChannel: string | undefined
+  /** Chooses these channels for the next song. */
+  onSelectGroup: (ids: string[]) => void
   editingChannelId: string | null
   editingChannelName: string
   onEditingChannelNameChange: (name: string) => void
@@ -931,6 +981,10 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
     if (!Object.keys(channelGroups).length) return
     const activeCh = channels.find(c => c.id === activeChannelId)
     if (!activeCh) return
+    if (activeCh.id === ALL_CHANNEL_ID) {
+      setSelectedGroup(null)
+      return
+    }
     for (const [group, names] of Object.entries(channelGroups)) {
       if (names.includes(activeCh.name)) {
         setSelectedGroup(group)
@@ -965,6 +1019,8 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
 
   const groupOrder = Object.keys(channelGroups)
   const hasGroups = groupOrder.length > 0
+  const playingGroup = playingChannel && nameToGroup[playingChannel]
+  const isChosen = (group: string) => grouped[group].every(c => c.id === activeChannelId || shuffleChannelIds.has(c.id))
 
   return (
     <>
@@ -980,30 +1036,28 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
           <div className="flex flex-wrap gap-1 px-1 pb-1">
             {/* All, which belongs to no group */}
             {ungrouped.map(ch => (
-              <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} {...channelButtonProps} />
+              <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} isPlaying={ch.name === playingChannel} {...channelButtonProps} />
             ))}
             {groupOrder.filter(g => grouped[g]?.length).map(group => {
               const isSelected = selectedGroup === group
               const hasActive = grouped[group].some(c => c.id === activeChannelId)
               return (
                 <button key={group} type="button" onClick={() => {
-                    const only = grouped[group].length === 1 ? grouped[group][0] : null
-                    // A group's single channel needs no second tap.
-                    if (only && only.id !== activeChannelId && !shuffleChannelIds.has(only.id)) {
-                      setSelectedGroup(group)
-                      onSelectChannel(only.id, false)
-                      return
-                    }
-                    setSelectedGroup(isSelected ? null : group)
+                    const opens = !isSelected || !isChosen(group)
+                    if (!isChosen(group)) onSelectGroup(grouped[group].map(c => c.id))
+                    setSelectedGroup(opens ? group : null)
                     // Held sideways, the channels open below the edge of the screen.
-                    if (!isSelected) setTimeout(() => groupChannelsRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50)
+                    if (opens) setTimeout(() => groupChannelsRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50)
                   }}
                   className={`relative min-h-[32px] rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors ${
-                    // Purple is only for channels: an open group is not a playing one.
-                    isSelected ? 'bg-zinc-300 text-zinc-900' : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'
+                    isChosen(group)
+                      ? 'bg-indigo-600 text-white'
+                      : group === playingGroup
+                      ? 'bg-zinc-800 text-emerald-300 ring-1 ring-inset ring-emerald-400'
+                      : isSelected ? 'bg-zinc-300 text-zinc-900' : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'
                   }`}>
-                  {hasActive && <span aria-hidden className="absolute right-0 top-0 h-[9px] w-[9px] rounded-full border border-black bg-indigo-500" />}
-                  {group}
+                  {hasActive && !isChosen(group) && <span aria-hidden className="absolute right-0 top-0 h-[9px] w-[9px] rounded-full border border-black bg-indigo-500" />}
+                  {group === playingGroup && <PlayingMark />}{group}
                 </button>
               )
             })}
@@ -1011,7 +1065,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
           {selectedGroup && grouped[selectedGroup] && (
             <div ref={groupChannelsRef} className="flex scroll-mb-[8px] flex-wrap gap-1 px-1 py-1 ">
               {grouped[selectedGroup].map(ch => (
-                <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} {...channelButtonProps} />
+                <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} isPlaying={ch.name === playingChannel} {...channelButtonProps} />
               ))}
             </div>
           )}
@@ -1040,15 +1094,24 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
           {ungrouped.length > 0 && (
             <div className="mb-2 flex break-inside-avoid flex-wrap gap-1 lg:flex-col lg:gap-0.5">
               {ungrouped.map(ch => (
-                <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} {...channelButtonProps} />
+                <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} isPlaying={ch.name === playingChannel} {...channelButtonProps} />
               ))}
             </div>
           )}
           {groupOrder.filter(g => grouped[g]?.length).map(group => (
             <div key={group} role="group" aria-label={group} className="mb-2 flex break-inside-avoid flex-col gap-0.5">
-              <p className="mt-1 text-sm font-bold text-zinc-400">{group}</p>
+              <button
+                type="button"
+                onClick={() => onSelectGroup(grouped[group].map(c => c.id))}
+                title={`Play from all of ${group} next`}
+                className={`mt-1 self-start text-left text-sm font-bold hover:text-white ${
+                  group === playingGroup ? 'text-emerald-300' : isChosen(group) ? 'text-indigo-300' : 'text-zinc-400'
+                }`}
+              >
+                {group === playingGroup && <PlayingMark />}{group}
+              </button>
               {grouped[group].map(ch => (
-                <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} {...channelButtonProps} />
+                <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} isPlaying={ch.name === playingChannel} {...channelButtonProps} />
               ))}
             </div>
           ))}
@@ -1716,6 +1779,28 @@ export default function PlayerClient({
     },
     [snapshotCurrentChannel, loadChannelIntoState, isGuideDemo, fadeOutCurrentPlayback]
   )
+
+  /** Chooses the channels the next song comes from. The song that is on carries on. */
+  const chooseForNext = useCallback((ids: string[], playingChannel?: string) => {
+    if (channelSwitchingRef.current) return
+    const chosen = channelsRef.current.filter(c => ids.includes(c.id))
+    const target =
+      chosen.find(c => c.name === playingChannel) ?? chosen.find(c => c.id === activeChannelIdRef.current) ?? chosen[0]
+    if (!target) return
+    setShuffleChannelIds(new Set(ids.filter(id => id !== target.id)))
+    // Next comes from here, not from a list started in Browse.
+    browsePlaylistRef.current = []
+    lastHeardRef.current = null
+    setLastHeardCard(null)
+    if (target.id === activeChannelIdRef.current) {
+      channelPickedRef.current = false
+      return
+    }
+    const saved = saveChannels(snapshotCurrentChannel())
+    setChannels(saved)
+    channelsRef.current = saved
+    loadChannelIntoState(saved.find(c => c.id === target.id) ?? target, { keepCurrentSong: currentCardRef.current !== null })
+  }, [snapshotCurrentChannel, loadChannelIntoState])
 
   const createChannel = useCallback(async () => {
     if (channelSwitchingRef.current) return
@@ -2902,8 +2987,8 @@ export default function PlayerClient({
 
         // Auto-merge: add any factory channels missing from localStorage
         const currentChannels = channelsRef.current
-        const existing = new Set(currentChannels.map(c => c.id))
-        const missing = (data.channels as Channel[]).filter(fc => fc.id.startsWith('builtin-') && !existing.has(fc.id))
+        const existing = new Set(currentChannels.flatMap(c => [c.id, c.name.toLowerCase()]))
+        const missing = (data.channels as Channel[]).filter(fc => fc.id.startsWith('builtin-') && !existing.has(fc.id) && !existing.has(fc.name.toLowerCase()))
         if (missing.length > 0) {
           const tagged = missing.map(ch => ({ ...ch, userCreated: false }))
           const merged = [...currentChannels, ...tagged]
@@ -5887,20 +5972,23 @@ export default function PlayerClient({
   const isYoutubeCard =
     Boolean(currentCard && (currentCard.track.source as string) === 'youtube')
 
+  /** Where the song that is on comes from. */
+  const activeName = channels.find(c => c.id === activeChannelId)?.name
+  const listings = (currentCard && songsByVideo.get(currentCard.track.id)) ?? []
+  const from = currentCard?.from
+  const listing =
+    listings.find(s => s.channel === from?.channel && s.set === from?.set) ??
+    listings.find(s => s.channel === activeName) ?? listings[0]
+  const playingChannel = from?.channel ?? listing?.channel
+
   const renderAlbumTrackMeta = (layout: 'overlay' | 'stacked') => {
     if (!currentCard) return null
     const isYt = (currentCard.track.source as string) === 'youtube'
-    const listings = songsByVideo.get(currentCard.track.id) ?? []
     // The earliest, when sets disagree: the later one is usually a reissue.
     const songYear = listings.reduce<number | undefined>((y, s) => (Number(s.year) ? Math.min(Number(s.year), y ?? Infinity) : y), undefined)
-    const { from } = currentCard
-    const activeName = channels.find(c => c.id === activeChannelId)?.name
-    const listing =
-      listings.find(s => s.channel === from?.channel && s.set === from?.set) ??
-      listings.find(s => s.channel === activeName) ?? listings[0]
     // With one channel on, its name is already highlighted.
-    const isMix = shuffleChannelIds.size > 1 || listing?.channel !== activeName
-    const place = listing && [...new Set(isMix ? [listing.channelGroup, listing.channel, listing.set] : [listing.set])].filter(Boolean)
+    const isMix = shuffleChannelIds.size > 0 || listing?.channel !== activeName
+    const place = listing && [...new Set(isMix ? [listing.channel, listing.set] : [listing.set])].filter(Boolean)
     const ytTracks = isYt && displayMode === 'tracks'
     const wrapperClass =
       layout === 'overlay'
@@ -6094,7 +6182,10 @@ export default function PlayerClient({
                 onCancelRename={() => setEditingChannelId(null)}
                 shuffleChannelIds={shuffleChannelIds}
                 onSelectChannel={(id, addToShuffle) => {
-                  if (addToShuffle) {
+                  const others = [...shuffleChannelIds].filter(x => x !== activeChannelId)
+                  if (addToShuffle && id === activeChannelId) {
+                    if (others.length) chooseForNext(others, playingChannel)
+                  } else if (addToShuffle) {
                     channelPickedRef.current = false // the song that is playing carries on
                     setShuffleChannelIds(prev => {
                       const next = new Set(prev)
@@ -6102,11 +6193,15 @@ export default function PlayerClient({
                       else next.add(id)
                       return next
                     })
+                  } else if (currentCard && channels.find(c => c.id === id)?.name === playingChannel) {
+                    chooseForNext([id])
                   } else {
                     setShuffleChannelIds(new Set())
                     switchChannel(id)
                   }
                 }}
+                playingChannel={playingChannel}
+                onSelectGroup={ids => chooseForNext(ids, playingChannel)}
                 onStartRename={(id, name) => {
                   setEditingChannelId(id)
                   setEditingChannelName(name)
