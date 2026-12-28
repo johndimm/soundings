@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
-/** Years and quality chosen in Browse. They also limit what the player picks at random. */
+/** Years and quality chosen in the player. They limit what it picks at random, and what Browse shows. */
 export type Limits = {
   /** Years; null leaves that end open. */
   low: number | null
@@ -9,6 +9,8 @@ export type Limits = {
   views: string[]
   video: string[]
   favorite: string[]
+  /** When they were last cleared, so that the controls start over. */
+  cleared?: number
 }
 
 export const FAVORITE = '♥ My favorites'
@@ -17,6 +19,8 @@ export const FAVORITE = '♥ My favorites'
 export type Limited = { videoId?: string | null; year?: string | number; honors?: string; views?: string; video?: string }
 
 const NONE: Limits = { low: null, high: null, honors: [], views: [], video: [], favorite: [] }
+/** Event: open the controls in the player. */
+export const SHOW_LIMITS = 'earprint-show-limits'
 const LIMITS_KEY = 'earprint-limits'
 const FAVORITES_KEY = 'earprint-favorites'
 const CHANGED = 'earprint-limits-changed'
@@ -49,7 +53,7 @@ export function saveLimits(change: Partial<Limits>) {
   const next = { ...readLimits(), ...change }
   if (JSON.stringify(next) !== JSON.stringify(readLimits())) save(LIMITS_KEY, next)
 }
-export const clearLimits = () => save(LIMITS_KEY, NONE)
+export const clearLimits = () => save(LIMITS_KEY, { ...NONE, cleared: Date.now() })
 
 export function toggleFavorite(videoId: string) {
   const next = new Set(readFavorites())

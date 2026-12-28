@@ -120,28 +120,33 @@ const GlobalStyles = () => {
   }
 }
 
-.fp_box {
-  margin: 6px 0 10px;
-  padding: 6px 8px;
-  border: 1px solid #c7d2fe;
-  border-radius: 8px;
-  background: #eef2ff;
+.fp_none {
+  color: #aaa;
 }
 
-.fp_box summary {
-  cursor: pointer;
-  font-size: 0.9167rem;
-  font-weight: 600;
-  color: #3730a3;
+.fp_dark .fp_none {
+  color: #71717a;
 }
 
-/* Never widens the panel: the options below set its width. */
-.fp_box_note {
-  width: 0;
-  min-width: 100%;
-  margin: 2px 0 4px;
-  font-size: 0.8333rem;
-  color: #3f3f46;
+.fp_dark .fp_feature_count,
+.fp_dark .fp_range_label {
+  color: #a1a1aa;
+}
+
+.fp_dark .fp_range_chosen {
+  color: #a5b4fc;
+}
+
+.fp_dark .fp_feature_filter {
+  font-weight: 400;
+}
+
+.fp_dark .fp_feature_filter input {
+  accent-color: #4f46e5;
+}
+
+.fp_dark .fp_range_track:not(.fp_range_on) {
+  background: #52525b;
 }
 
 .fp_range {

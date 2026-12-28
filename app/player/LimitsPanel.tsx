@@ -1,0 +1,116 @@
+'use client'
+
+import { memo, useEffect, useMemo, useRef, useState } from 'react'
+import FilterPanel from '@/app/components/filterpanel/FilterPanel'
+import { MY_SETS, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
+import {
+  FAVORITE, SHOW_LIMITS, clearLimits, describeLimits, fitsLimits, readLimits, saveLimits, useFavorites, useLimits,
+} from '@/app/lib/limits'
+import { VIEW_STEPS } from '@/app/lib/songFactNames'
+
+const FIELDS = [
+  { title: 'Mine', field: 'favorite' as const, onChoose: (favorite: string[]) => saveLimits({ favorite }) },
+  { title: 'On a published list', field: 'honors' as const, isList: true, onChoose: (honors: string[]) => saveLimits({ honors }) },
+  { title: 'YouTube views', field: 'views' as const, values: [...VIEW_STEPS].reverse(), onChoose: (views: string[]) => saveLimits({ views }) },
+  { title: 'Video', field: 'video' as const, onChoose: (video: string[]) => saveLimits({ video }) },
+]
+const nothing = () => {}
+
+/** Years and quality, for the songs the player picks and for Browse. Counts are for the chosen channels. */
+export default memo(function LimitsPanel({ channelNames }: {
+  /** Joined with line breaks, so that the same channels are the same prop. */
+  channelNames: string
+}) {
+  const [catalog, setCatalog] = useState<FlatSong[]>([])
+  const [open, setOpen] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches)
+  const box = useRef<HTMLDivElement>(null)
+  const limits = useLimits()
+  const favorites = useFavorites()
+  const chosen = describeLimits(limits)
+
+  useEffect(() => {
+    loadBrowseCatalog().then(setCatalog).catch(() => {})
+    const show = () => {
+      setOpen(true)
+      // Once the player is on the screen.
+      setTimeout(() => box.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 400)
+    }
+    window.addEventListener(SHOW_LIMITS, show)
+    return () => window.removeEventListener(SHOW_LIMITS, show)
+  }, [])
+
+  const songs = useMemo(() => {
+    const names = channelNames.split('\n')
+    const here = catalog.filter(s => s.videoId && s.channel !== MY_SETS && (names.includes('All') || names.includes(s.channel)))
+    return [...new Map(here.map(s => [s.videoId, { ...s, favorite: favorites.has(s.videoId!) ? FAVORITE : '' }])).values()]
+  }, [catalog, channelNames, favorites])
+  const fitting = useMemo(() => songs.filter(s => fitsLimits(s, limits, favorites)).length, [songs, limits, favorites])
+
+  // A lone choice that every song shares would look like a filter that can't be turned off.
+  const { fields, years } = useMemo(() => {
+    const now = readLimits()
+    const differ = (field: keyof (typeof songs)[number]) => new Set(songs.map(s => s[field] ?? '')).size > 1
+    return {
+      fields: FIELDS.filter(({ field }) => now[field].length > 0 || differ(field)),
+      years: now.low !== null || now.high !== null || differ('year'),
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- not on every tick, only when the controls start over
+  }, [songs, limits.cleared])
+
+  if (songs.length === 0) return null
+
+  return (
+    <div ref={box} data-guide="limits" className="fp_dark rounded-2xl border border-zinc-800 bg-zinc-950 text-sm text-zinc-200">
+      <div className="flex min-h-[36px] items-center">
+        <button
+          type="button"
+          onClick={() => setOpen(o => !o)}
+          aria-expanded={open}
+          className="flex min-h-[36px] min-w-0 flex-1 items-center justify-between gap-2 px-[16px] py-1.5 text-left"
+        >
+          <span className="min-w-0">
+            <span className="font-semibold">Year and quality</span>{' '}
+            <span className="text-zinc-400">
+              {!chosen ? 'any' : `${chosen} (${fitting.toLocaleString()} of ${songs.length.toLocaleString()} songs)`}
+            </span>
+          </span>
+          <span aria-hidden className="text-zinc-500">{open ? '▲' : '▼'}</span>
+        </button>
+        {chosen && (
+          <button type="button" onClick={clearLimits} className="min-h-[36px] shrink-0 pl-1 pr-[16px] text-zinc-300 underline hover:text-white">
+            Clear
+          </button>
+        )}
+      </div>
+      {chosen && fitting === 0 && (
+        <p className="px-[16px] pb-2 text-zinc-300">No song in these channels fits, so all of them can play.</p>
+      )}
+      {open && (
+        <div className="border-t border-zinc-800 px-[12px] pb-2">
+          <FilterPanel
+            // Starts again from the saved limits when the songs change or the limits were cleared.
+            key={`${channelNames}|${limits.cleared}|${favorites.size}`}
+            originalArray={songs}
+            callback={nothing}
+            independent
+            rangeField={!years ? undefined : {
+              title: 'Year', field: 'year', from: 1920,
+              initial: [readLimits().low, readLimits().high],
+              onChoose: (low, high) => saveLimits({ low, high }),
+            }}
+            filterFields={fields}
+            initialSelections={chosenQuality()}
+          />
+          {fields.length === 0 && !years && (
+            <p className="px-[4px] py-1 text-zinc-400">The songs here are too alike to narrow down. Choose more channels to see choices.</p>
+          )}
+        </div>
+      )}
+    </div>
+  )
+})
+
+function chosenQuality() {
+  const { favorite, honors, views, video } = readLimits()
+  return { favorite, honors, views, video }
+}

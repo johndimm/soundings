@@ -1,12 +1,11 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import AppHeader from '@/app/components/AppHeader'
 import FilterPanel from '@/app/components/filterpanel/FilterPanel'
 import { MY_SETS, artistKey, getCachedBrowseCatalog, loadBrowseCatalog, refreshBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
-import { FAVORITE, clearLimits, describeLimits, readLimits, readFavorites, saveLimits, useLimits } from '@/app/lib/limits'
-import { VIEW_STEPS } from '@/app/lib/songFactNames'
+import { SHOW_LIMITS, clearLimits, describeLimits, fitsLimits, readFavorites, useLimits } from '@/app/lib/limits'
 import AskForMusic from './AskForMusic'
 
 const CHANNELS_STORAGE_KEY = 'earprint-channels'
@@ -73,12 +72,6 @@ function selectionsFor(songs: FlatSong[], videoId: string | null, { artist, chan
   return playing && { channelGroup: playing.channelGroup, channel: playing.channel, set: playing.set }
 }
 
-/** The quality chosen earlier, ticked again. */
-function chosenQuality() {
-  const { favorite, honors, views, video } = readLimits()
-  return { favorite, honors, views, video }
-}
-
 function matching(songs: FlatSong[], sel: Partial<FlatSong> | undefined) {
   return sel ? songs.filter(s => Object.entries(sel).every(([k, v]) => s[k as keyof FlatSong] === v)) : songs
 }
@@ -97,14 +90,14 @@ export default function BrowsePage() {
   const [filtersVersion, setFiltersVersion] = useState(0)
   const [asking, setAsking] = useState(false)
   const [filtersOpen, setFiltersOpen] = useState(true)
-  const limits = describeLimits(useLimits())
+  const router = useRouter()
+  const chosenLimits = useLimits()
+  const limits = describeLimits(chosenLimits)
   const songs = useMemo(() => {
     const favorites = readFavorites()
-    return allSongs.map(s => ({ ...s, favorite: s.videoId && favorites.has(s.videoId) ? FAVORITE : '' }))
-  }, [allSongs])
-  // On a phone it would push everything else out of sight.
-  const [limitsOpen] = useState(() =>
-    params.has('limits') || limits !== '' || typeof window === 'undefined' || window.matchMedia('(min-width: 640px)').matches)
+    // Sets someone asked for are always there.
+    return allSongs.filter(s => s.channel === MY_SETS || fitsLimits(s, chosenLimits, favorites))
+  }, [allSongs, chosenLimits])
   const [sidebarWidth, setSidebarWidth] = useState<number | null>(() => {
     try { return parseInt(localStorage.getItem(SIDEBAR_WIDTH_KEY) || '') || null } catch { return null }
   })
@@ -235,28 +228,18 @@ export default function BrowsePage() {
           <div className={`${filtersOpen ? 'max-h-[35dvh]' : 'max-h-0'} sm:max-h-none overflow-y-auto overflow-x-hidden transition-[max-height] duration-200 p-2 text-sm`}>
             {allSongs.length > 0 && (
               <FilterPanel
-                key={filtersVersion}
+                key={`${filtersVersion}|${chosenLimits.cleared}`}
                 originalArray={songs}
                 callback={handleFilterChange}
                 query=""
                 searchFields={['title', 'artist', 'album', 'note']}
-                box={{ title: 'Year and quality', note: 'Also limits what the player picks.', open: limitsOpen }}
-                rangeField={{
-                  title: 'Year', field: 'year', from: 1920,
-                  initial: [readLimits().low, readLimits().high],
-                  onChoose: (low, high) => saveLimits({ low, high }),
-                }}
                 filterFields={[
                   { title: 'Group', field: 'channelGroup' },
                   { title: 'Channel', field: 'channel' },
                   { title: 'Set', field: 'set' },
                   { title: 'Artist', field: 'artistName' },
-                  { title: 'Mine', field: 'favorite', boxed: true, onChoose: favorite => saveLimits({ favorite }) },
-                  { title: 'On a published list', field: 'honors', isList: true, boxed: true, onChoose: honors => saveLimits({ honors }) },
-                  { title: 'YouTube views', field: 'views', values: [...VIEW_STEPS].reverse(), boxed: true, onChoose: views => saveLimits({ views }) },
-                  { title: 'Video', field: 'video', boxed: true, onChoose: video => saveLimits({ video }) },
                 ]}
-                initialSelections={{ ...(initialSelections as Record<string, string> | undefined), ...chosenQuality() }}
+                initialSelections={initialSelections as Record<string, string> | undefined}
               />
             )}
           </div>
@@ -278,6 +261,26 @@ export default function BrowsePage() {
         {/* Song list */}
         <div className="flex-1 min-h-0 overflow-y-auto">
           <div className="px-2 sm:px-4 py-1.5 sm:py-3 border-b border-zinc-200 bg-white sticky top-0 z-10">
+            {limits && (
+              <p data-guide="limits-warning" className="mb-2 flex flex-wrap items-center gap-x-3 rounded-lg border border-amber-400 bg-amber-50 px-3 py-1 text-sm text-amber-950">
+                <span className="min-w-0 flex-1">
+                  Showing only <strong>{limits}</strong>, as chosen in the player.
+                </span>
+                <span className="flex shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      router.push('/player')
+                      window.dispatchEvent(new Event(SHOW_LIMITS))
+                    }}
+                    className="min-h-[32px] px-2 font-medium underline"
+                  >
+                    Change
+                  </button>
+                  <button type="button" onClick={clearLimits} className="min-h-[32px] px-2 font-medium underline">Clear</button>
+                </span>
+              </p>
+            )}
             <div className="flex items-center justify-between gap-2">
               <span className="text-[0.625rem] sm:text-xs text-zinc-400">
                 {readyCount} ready / {totalCount} total tracks
@@ -298,10 +301,7 @@ export default function BrowsePage() {
               Nothing here fits {limits}.{' '}
               <button
                 type="button"
-                onClick={() => {
-                  clearLimits()
-                  setFiltersVersion(v => v + 1)
-                }}
+                onClick={clearLimits}
                 className="font-medium text-indigo-700 underline"
               >
                 Clear year and quality

@@ -74,7 +74,7 @@ export default function GuidePage() {
               ['Red slider', 'Drag it to move within the song.'],
               ['Artist name', 'Click it to see that artist’s songs in Browse.'],
               ['After the year', 'The set the song is from. When you play All or several channels, its channel comes first. Click it to see the set in Browse.'],
-              ['♡', 'Adds the song to your favorites, kept in this browser. You can then hear only those: see “Year and quality” under Browse.'],
+              ['♡', 'Adds the song to your favorites, kept in this browser. You can then hear only those: see “Year and quality” under Channels.'],
               ['YouTube ↗', 'Opens the video on YouTube.'],
               ['Full screen button', 'The four corners under the video. Makes the video fill the screen and keeps Prev and Next beside it. Exit or the Esc key brings the page back. On an iPhone, use YouTube’s own button in the video.'],
               ['Share button', 'Makes a link to the current channel and song.'],
@@ -97,7 +97,10 @@ export default function GuidePage() {
               ['♪', 'Marks the group and channel of the song that is playing. Purple marks what you have chosen.'],
               ['Click a group', 'Chooses all of its channels for the next song. The song that is playing carries on.'],
               ['Tick a box', 'Mixes that channel in with the current one. The song that is playing carries on.'],
-              ['Any year, any quality', 'Below the song. Choose Limit to hear only certain years, honored records, popular videos or your favorites. The line turns yellow and says what is chosen, until you clear it.'],
+              ['Year and quality', 'Below the channels. Limits what the player picks at random, and what Browse shows, until you clear it: only certain years, honored records, popular videos or your favorites. The song that is playing carries on, and a list you start from Browse plays as shown.'],
+              ['Year', 'Drag either end to choose a range of years. The slider covers the years of the channels you have chosen. A few songs have no year, and only play when you haven’t chosen any.'],
+              ['On a published list', 'Records in the Grammy Hall of Fame or the Library of Congress’s National Recording Registry. If an album is on the list, all its songs count.'],
+              ['YouTube views', 'How often this video has been watched. That is not always how popular the song is: a record label’s own upload may have few views when a famous video has millions.'],
               ['Sets', 'Below the song. Open it and untick the sets you want left out. Your choice is remembered.'],
             ]}
           />
@@ -112,10 +115,7 @@ export default function GuidePage() {
             items={[
               ['Play', 'Click a song. The songs after it follow in the order shown.'],
               ['Narrow the list', 'Tick any groups, channels, sets or artists. Click “more” to see the rest of a long list.'],
-              ['Year and quality', 'What you choose in this box also limits what the player picks at random, until you clear it. A list you start from Browse plays as shown.'],
-              ['On a published list', 'Records in the Grammy Hall of Fame or the Library of Congress’s National Recording Registry. If an album is on the list, all its songs count.'],
-              ['YouTube views', 'How often this video has been watched. That is not always how popular the song is: a record label’s own upload may have few views when a famous video has millions.'],
-              ['Year', 'Drag either end to choose a range of years. The slider covers the years of the groups, channels, sets or artists you ticked. A few songs have no year, and only appear when you haven’t chosen any.'],
+              ['Yellow line at the top', 'Appears when Year and quality in the player is hiding songs here. Clear shows everything again.'],
               ['Search', 'Looks in titles, artists, albums and the notes about each song.'],
               ['Ask for music', 'Name an artist, a style or a moment in history. If we don’t have it, we look for it right away, and the set appears under My Sets, usually in less than a minute. On a busy day it can take until the next morning. Good ones may be added to the collection for everyone.'],
               ['Grey songs', 'These have no video yet, so they can’t be played.'],

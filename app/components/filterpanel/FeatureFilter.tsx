@@ -140,8 +140,6 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
 
       if (counts[val] !== 0) numPopulated++
 
-      const color = counts[val] === 0 ? '#AAAAAA' : 'black'
-
       if (!showAll && idx >= DEFAULT_NUM_USERS) return null
 
       return (
@@ -153,9 +151,8 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
             checked={val in checkedBoxes && checkedBoxes[val]}
           />
           <span
-            className="fp_pointer fp_feature_name"
+            className={`fp_pointer fp_feature_name ${counts[val] === 0 ? 'fp_none' : ''}`}
             title={val}
-            style={{ color }}
             onClick={() => selectOnly(val)}
           >
             {val || 'None'}

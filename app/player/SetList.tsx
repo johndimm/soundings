@@ -1,8 +1,7 @@
 'use client'
 
 import { loadBrowseCatalog } from '@/app/lib/browseCatalog'
-import Link from 'next/link'
-import { clearLimits, describeLimits, fitsLimits, readFavorites, readLimits, useFavorites, useLimits, type Limited } from '@/app/lib/limits'
+import { fitsLimits, readFavorites, readLimits, type Limited } from '@/app/lib/limits'
 import { useCallback, useEffect, useImperativeHandle, forwardRef, useState, useMemo } from 'react'
 
 type SetSong = {
@@ -114,49 +113,12 @@ function inChosenSets(songs: PoolSong[], skipped: SkippedSets): PoolSong[] {
   return chosen.length > 0 ? chosen : songs
 }
 
-/** Songs within the years and quality chosen in Browse. If none are, all of them count, rather than silence. */
+/** Songs within the years and quality chosen in LimitsPanel. If none are, all of them count, rather than silence. */
 function withinLimits<T extends Limited>(songs: T[]): T[] {
   const limits = readLimits()
   const favorites = readFavorites()
   const fitting = songs.filter(s => fitsLimits(s, limits, favorites))
   return fitting.length > 0 ? fitting : songs
-}
-
-/** Says what limits the random picks, so that a choice made in Browse is never a mystery here. */
-function LimitsLine({ songs }: { songs: PoolSong[] }) {
-  const limits = useLimits()
-  const favorites = useFavorites()
-  const chosen = describeLimits(limits)
-  const all = new Set(songs.map(s => s.videoId)).size
-  const fitting = new Set(songs.filter(s => fitsLimits(s, limits, favorites)).map(s => s.videoId)).size
-  const buttonClass = 'min-h-[32px] shrink-0 content-center px-2 text-zinc-300 underline hover:text-white'
-  return (
-    <div
-      data-guide="limits"
-      className={`mb-2 flex min-h-[36px] flex-wrap items-center gap-x-2 rounded-2xl border px-[16px] py-1 text-sm ${
-        chosen ? 'border-amber-500/70 bg-amber-950/30 text-amber-100' : 'border-zinc-800 bg-zinc-950 text-zinc-400'
-      }`}
-    >
-      <span className="min-w-0 flex-1">
-        {!chosen ? 'Any year, any quality' : (
-          <>
-            <span className="font-semibold">Only {chosen}</span>
-            {all > 0 && (
-              <span className="text-amber-200/80">
-                {fitting > 0
-                  ? ` (${fitting.toLocaleString()} of ${all.toLocaleString()} songs)`
-                  : '. No song here fits, so all of them can play.'}
-              </span>
-            )}
-          </>
-        )}
-      </span>
-      <span className="flex shrink-0">
-        <Link href="/browse?limits=1" className={buttonClass}>{chosen ? 'Change' : 'Limit'}</Link>
-        {chosen && <button type="button" onClick={clearLimits} className={buttonClass}>Clear</button>}
-      </span>
-    </div>
-  )
 }
 
 /** Picks the songs of the chosen channels, and shows a folded list of their sets to turn on and off. */
@@ -248,20 +210,17 @@ export const SetList = forwardRef<SetListHandle, {
   }
 
   // Hundreds of sets are too many to list; the ones left out in their own channels stay out.
-  const limitsLine = <LimitsLine songs={inChosenSets(channels.flatMap(ch => ch.allPlayable), skippedSets)} />
-  if (channelNames.includes(ALL)) return limitsLine
+  if (channelNames.includes(ALL)) return null
 
   const shown = channels.map(ch => ({
     ...ch,
     titles: [...new Set(ch.allPlayable.map(s => s.setTitle))],
   })).filter(ch => ch.titles.length > 0)
   const total = shown.reduce((n, ch) => n + ch.titles.length, 0)
-  if (total < 2) return limitsLine
+  if (total < 2) return null
   const on = shown.reduce((n, ch) => n + ch.titles.filter(t => !skippedSets[ch.slug]?.includes(t)).length, 0)
 
   return (
-    <>
-    {limitsLine}
     <div data-guide="sets" className="rounded-2xl border border-zinc-800 bg-zinc-950 text-sm">
       <button
         type="button"
@@ -305,6 +264,5 @@ export const SetList = forwardRef<SetListHandle, {
         )
       })}
     </div>
-    </>
   )
 })

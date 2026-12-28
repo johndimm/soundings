@@ -19,6 +19,7 @@ import { writeNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
 import PlayerConstellationsEmbed from './PlayerConstellationsEmbed'
 import { SetList, markHeard, type SetListHandle, type PlayableSong } from './SetList'
 import { loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
+import LimitsPanel from './LimitsPanel'
 import { toggleFavorite, useFavorites } from '@/app/lib/limits'
 import AppHeader from '@/app/components/AppHeader'
 import { recordFetch, readStats } from '@/app/lib/callTracker'
@@ -5982,6 +5983,9 @@ export default function PlayerClient({
     listings.find(s => s.channel === from?.channel && s.set === from?.set) ??
     listings.find(s => s.channel === activeName) ?? listings[0]
   const playingChannel = from?.channel ?? listing?.channel
+  /** The channels the next song comes from. */
+  const chosenNames = [activeName, ...[...shuffleChannelIds].filter(id => id !== activeChannelId).map(id => channels.find(c => c.id === id)?.name)]
+    .filter((n): n is string => !!n)
 
   const renderAlbumTrackMeta = (layout: 'overlay' | 'stacked') => {
     if (!currentCard) return null
@@ -6227,6 +6231,7 @@ export default function PlayerClient({
                 onLoadStartupChannels={handleLoadStartupChannels}
                 starterChannelsTitle={`Load starter channels for ${(youtubeOnly || source === 'youtube') ? 'YouTube' : 'Spotify'}`}
               />
+              <LimitsPanel channelNames={chosenNames.join('\n')} />
             </aside>
           )}
           <div className="flex min-w-0 flex-col flex-1 min-h-0 max-lg:contents">
@@ -6652,12 +6657,7 @@ export default function PlayerClient({
         <div className="empty:hidden max-lg:order-2 short:col-span-2 short:row-start-6">
         <SetList
           ref={setListRef}
-          channelNames={[
-            channels.find(c => c.id === activeChannelId)?.name,
-            ...Array.from(shuffleChannelIds)
-              .filter(id => id !== activeChannelId)
-              .map(id => channels.find(c => c.id === id)?.name),
-          ].filter((n): n is string => !!n)}
+          channelNames={chosenNames}
           shouldAutoPlay={() => channelPickedRef.current || currentCardRef.current === null}
           onAutoPlay={(song) => {
             channelPickedRef.current = false

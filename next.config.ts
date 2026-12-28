@@ -10,6 +10,15 @@ const nextConfig: NextConfig = {
     // deploy makes Next.js reload the whole page, which interrupts the song.
     staleTimes: { static: 24 * 60 * 60 },
   },
+  // `npm run dev` prints this address, but YouTube refuses most videos on pages opened there.
+  async redirects() {
+    return [{
+      source: '/:path*',
+      has: [{ type: 'host', value: '127\\.0\\.0\\.1' }],
+      destination: 'http://localhost:8000/:path*',
+      permanent: false,
+    }]
+  },
   env: {
     // Never put API keys here: these values are compiled into scripts every visitor can read.
     VITE_AI_PROVIDER: process.env.VITE_AI_PROVIDER || process.env.NEXT_PUBLIC_VITE_AI_PROVIDER || '',
