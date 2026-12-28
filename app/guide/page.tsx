@@ -74,7 +74,7 @@ export default function GuidePage() {
               ['Red slider', 'Drag it to move within the song.'],
               ['Artist name', 'Click it to see that artist’s songs in Browse.'],
               ['After the year', 'The set the song is from. When you play All or several channels, its channel comes first. Click it to see the set in Browse.'],
-              ['♡', 'Adds the song to your favorites, kept in this browser. You can then hear only those: see “Year and quality” under Channels.'],
+              ['♡', 'Adds the song to your favorites. Click it again to take it off. On its own it doesn’t change what plays: see “♥ My favorites” under Channels.'],
               ['YouTube ↗', 'Opens the video on YouTube.'],
               ['Full screen button', 'The four corners under the video. Makes the video fill the screen and keeps Prev and Next beside it. Exit or the Esc key brings the page back. On an iPhone, use YouTube’s own button in the video.'],
               ['Share button', 'Makes a link to the current channel and song.'],
@@ -101,6 +101,7 @@ export default function GuidePage() {
               ['Year', 'Drag either end to choose a range of years. The slider covers the years of the channels you have chosen. A few songs have no year, and only play when you haven’t chosen any.'],
               ['On a published list', 'Records in the Grammy Hall of Fame or the Library of Congress’s National Recording Registry. If an album is on the list, all its songs count.'],
               ['YouTube views', 'How often this video has been watched. That is not always how popular the song is: a record label’s own upload may have few views when a famous video has millions.'],
+              ['♥ My favorites', 'To hear only the songs you marked with ♡, choose All, open Year and quality, and tick it. It is there once the channels you have chosen have a favorite in them. Clear goes back to everything.'],
               ['Sets', 'Below the song. Open it and untick the sets you want left out. Your choice is remembered.'],
             ]}
           />
@@ -174,7 +175,7 @@ export default function GuidePage() {
 
         <Section id="data">
           <p>
-            Your channels and history are kept in this browser, so your phone and computer each have their own.
+            Your channels, history and favorites are kept in this browser, so your phone and computer each have their own.
             Clearing the browser’s data for this site erases them.
           </p>
           <p>
