@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 
-const LIGHT_PAGES = ['/browse', '/ratings', '/guide', '/playback-log', '/requests', '/channels', '/status', '/map', '/connections', '/journal', '/prompt']
+const LIGHT_PAGES = ['/browse', '/ratings', '/guide', '/playback-log', '/requests', '/channels', '/status', '/map', '/journal', '/prompt']
 
 /** Matches the page above it: white on the white pages, black elsewhere. */
 export default function SiteFooter() {

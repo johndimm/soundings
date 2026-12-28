@@ -16,7 +16,8 @@ const NAV_LINKS = [
 
 export default function AppHeader() {
   const pathname = usePathname()
-  const isPlayer = pathname.startsWith('/player')
+  /** The bar has the background of the page below it. */
+  const isDark = pathname.startsWith('/player') || pathname.startsWith('/connections')
   const [textSize, setTextSize] = useState(DEFAULT_TEXT_SIZE)
 
   useEffect(() => {
@@ -37,9 +38,9 @@ export default function AppHeader() {
   const linkClass = (href: string) => {
     const active = isActive(href)
     if (active) {
-      return isPlayer ? 'bg-zinc-700 text-white' : 'bg-zinc-100 text-zinc-900'
+      return isDark ? 'bg-zinc-700 text-white' : 'bg-zinc-100 text-zinc-900'
     }
-    return isPlayer
+    return isDark
       ? 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
       : 'text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900'
   }
@@ -47,21 +48,21 @@ export default function AppHeader() {
   return (
     <header
       className={`sticky top-0 z-40 w-full min-w-0 shrink-0 border-b ${
-        isPlayer ? 'border-zinc-800 bg-black/95' : 'border-zinc-200 bg-white/95'
+        isDark ? 'border-zinc-800 bg-black/95' : 'border-zinc-200 bg-white/95'
       }`}
     >
       {/* Full width on every page, so the menu stays put when you go from one to another. */}
       <div className="flex h-11 min-w-0 items-stretch px-1 sm:px-4 lg:px-8">
         <div
           className={`sticky left-0 z-20 hidden shrink-0 items-center gap-1.5 self-center sm:flex border-r py-1 pr-2 sm:pr-3 ${
-            isPlayer
+            isDark
               ? 'border-zinc-800 bg-black/95 shadow-[6px_0_12px_rgba(0,0,0,0.45)]'
               : 'border-zinc-200 bg-white/95 shadow-[6px_0_12px_rgba(0,0,0,0.06)]'
           }`}
         >
           <span
             className={`text-sm font-bold tracking-tight whitespace-nowrap ${
-              isPlayer ? 'text-zinc-100' : 'text-zinc-900'
+              isDark ? 'text-zinc-100' : 'text-zinc-900'
             }`}
           >
             Soundings
@@ -85,7 +86,7 @@ export default function AppHeader() {
 
         <div
           className={`sticky right-0 z-20 flex shrink-0 items-center self-center gap-2 border-l py-1 pl-1 sm:pl-3 sm:gap-3 ${
-            isPlayer
+            isDark
               ? 'border-zinc-800 bg-black/95 shadow-[-6px_0_12px_rgba(0,0,0,0.45)]'
               : 'border-zinc-200 bg-white/95 shadow-[-6px_0_12px_rgba(0,0,0,0.06)]'
           }`}
@@ -93,11 +94,11 @@ export default function AppHeader() {
           <div className="flex items-center gap-0.5">
             <button type="button" onClick={() => changeSize(-1)} disabled={textSize <= TEXT_SIZES[0]}
               className={`px-1.5 py-0.5 text-xs font-bold rounded transition-colors ${
-                isPlayer ? 'text-zinc-400 hover:text-white disabled:text-zinc-700' : 'text-zinc-400 hover:text-zinc-900 disabled:text-zinc-200'
+                isDark ? 'text-zinc-400 hover:text-white disabled:text-zinc-700' : 'text-zinc-400 hover:text-zinc-900 disabled:text-zinc-200'
               }`} aria-label="Decrease text size">A-</button>
             <button type="button" onClick={() => changeSize(1)} disabled={textSize >= TEXT_SIZES[TEXT_SIZES.length - 1]}
               className={`px-1.5 py-0.5 text-xs font-bold rounded transition-colors ${
-                isPlayer ? 'text-zinc-400 hover:text-white disabled:text-zinc-700' : 'text-zinc-400 hover:text-zinc-900 disabled:text-zinc-200'
+                isDark ? 'text-zinc-400 hover:text-white disabled:text-zinc-700' : 'text-zinc-400 hover:text-zinc-900 disabled:text-zinc-200'
               }`} aria-label="Increase text size">A+</button>
           </div>
         </div>
