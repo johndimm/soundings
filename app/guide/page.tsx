@@ -8,6 +8,7 @@ const SECTIONS = [
   { id: 'channels', title: 'Channels' },
   { id: 'browse', title: 'Browse' },
   { id: 'map', title: 'Map' },
+  { id: 'connections', title: 'Connections' },
   { id: 'history', title: 'History' },
   { id: 'phone', title: 'On a phone' },
   { id: 'trouble', title: 'If a song won’t play' },
@@ -79,8 +80,7 @@ export default function GuidePage() {
               ['Full screen button', 'The four corners under the video. Makes the video fill the screen and keeps Prev and Next beside it. Exit or the Esc key brings the page back. On an iPhone, use YouTube’s own button in the video.'],
               ['Share button', 'Makes a link to the current channel and song.'],
               ['Back to what you were hearing', 'Appears after you start something from Browse or History. Click it to return to the earlier song. Otherwise that song comes back when your list ends.'],
-              ['Lines on the map below', 'Click one to see how the two things it joins are connected.'],
-              ['The map below', 'Shows the people and works connected to the song that is playing. Click or long-press an artist we have music by, then the purple button, to see their songs in Browse. If you click a song we have, the button plays it.'],
+              ['Connections', 'After the year and set. Opens the Connections page on this song.'],
             ]}
           />
         </Section>
@@ -140,6 +140,21 @@ export default function GuidePage() {
           />
         </Section>
 
+        <Section id="connections">
+          <p>
+            Shows the people and works a song is connected to: who wrote it, who played on it, what else they made. It
+            starts with the song that is playing, and stays as you left it when you visit other pages.
+          </p>
+          <Terms
+            items={[
+              ['Click a picture', 'Shows more connections from there, with a short description at the bottom. If we have music by that artist, a purple button leads to their songs in Browse. If it is a song we have, the button plays it.'],
+              ['Click a line', 'Explains how the two things it joins are connected.'],
+              ['Look up', 'Starts over from any person, song or album you type.'],
+              ['♪ Show', 'Appears when another song is playing. Click it to see that song’s connections.'],
+            ]}
+          />
+        </Section>
+
         <Section id="history">
           <p>History shows what you have played, latest first.</p>
           <Terms
@@ -153,7 +168,7 @@ export default function GuidePage() {
 
         <Section id="phone">
           <ul className="list-disc space-y-1 pl-5">
-            <li>On Player, the channels are below the song. Tap a group such as Jazz to see its channels. A group with just one channel starts playing it. Held sideways, every channel is listed below the video, with the map beside them.</li>
+            <li>On Player, the channels are below the song. Tap a group such as Jazz to see its channels. A group with just one channel starts playing it. Held sideways, every channel is listed below the video.</li>
             <li>In Browse, tap Filters to open or close the filters.</li>
             <li>Tap A− or A+ at the top to change the text size. The page adjusts to fit the screen.</li>
             <li>After a reload, your phone may wait for you to tap play before it allows sound.</li>

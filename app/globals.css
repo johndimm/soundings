@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* The parts of Constellations that the Connections page shows. */
+@source "../node_modules/@johndimm/constellations/App.tsx";
+@source "../node_modules/@johndimm/constellations/components/{Graph,NodeContextMenu,AppNotifications,AppConfirmDialog}.tsx";
 
 /* A phone held sideways: too short to stack the video above everything else. */
 @custom-variant short (@media (orientation: landscape) and (max-height: 600px) and (max-width: 1023px));

@@ -16,7 +16,6 @@ import {
 import { normalizeCategoryTree, type CategoryTree } from '@/app/lib/categoryTree'
 import SessionPanel, { HistoryEntry } from './SessionPanel'
 import { writeNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
-import PlayerConstellationsEmbed from './PlayerConstellationsEmbed'
 import { SetList, markHeard, type SetListHandle, type PlayableSong } from './SetList'
 import { loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import LimitsPanel from './LimitsPanel'
@@ -1075,7 +1074,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
         </div>
       )}
 
-      {/* Desktop, and a phone held sideways: every channel under its group, in two columns when there is room */}
+      {/* Desktop, and a phone held sideways: every channel under its group, in as many columns as there is room for */}
       <div
         data-guide="channels"
         className={`${hasGroups ? 'hidden lg:block short:block' : ''} max-h-[30vh] overflow-y-auto [scrollbar-width:thin] lg:max-h-none lg:overflow-visible short:max-h-none short:overflow-visible`}
@@ -1093,7 +1092,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
             {loadingStartupChannels ? 'Loading…' : 'Load starter channels'}
           </button>
         )}
-        <div className="gap-x-4 xl:columns-2 short:columns-2 short:gap-x-[8px]">
+        <div className="gap-x-4 xl:columns-2 short:columns-[170px] short:gap-x-[8px]">
           {ungrouped.length > 0 && (
             <div className="mb-2 flex break-inside-avoid flex-wrap gap-1 lg:flex-col lg:gap-0.5">
               {ungrouped.map(ch => (
@@ -6101,6 +6100,14 @@ export default function PlayerClient({
                 · {place.join(' › ')}
               </button>
             )}
+            <button
+              type="button"
+              onClick={() => router.push('/connections?now=1')}
+              className="ml-2 shrink-0 text-indigo-300 underline hover:text-white transition-colors"
+              title="See the people and works this song is connected to"
+            >
+              Connections
+            </button>
           </p>
           {currentCard.performer && (
             <p className="text-zinc-300 text-xs truncate mt-0.5">
@@ -6172,30 +6179,27 @@ export default function PlayerClient({
   }
 
   return (
-    // Held sideways: `clip` lets the map stay in view, and the header still scrolls away to leave room.
-    <div data-guide="full-player" className="min-h-screen min-w-[min(100%,900px)] bg-black text-white flex flex-col overflow-x-hidden short:overflow-x-clip short:[&>header]:static">
+    <div data-guide="full-player" className="min-h-screen min-w-[min(100%,900px)] bg-black text-white flex flex-col overflow-x-hidden">
       {/* Global nav header */}
       <AppHeader />
-      {/* Side padding here is in px so the video and the map keep their size when the text size changes;
+      {/* Side padding here is in px so the video keeps its size when the text size changes;
           resizing them on every step of a pinch stalls the page. */}
       <div className="flex flex-1 flex-col min-h-0 px-[12px] py-3 sm:px-[16px] sm:py-4 lg:px-8 lg:py-6 short:py-[8px]">
         {/* On a phone the wrappers inside become `contents`, so that `order` can put the channels under the song.
-            Held sideways: video on the left sized to fit under the header, song and buttons beside it; then
-            channels and map, half the width each; then the rest at full width. The video is as wide as the
-            first two columns, and the first column is half the page. */}
+            Held sideways: video on the left sized to fit under the header, song and buttons beside it,
+            then the rest at full width. */}
         <div
-          className={`mx-auto flex w-full flex-1 flex-col gap-4 max-lg:gap-3 min-h-0 short:grid short:max-w-none short:grid-cols-[calc(50%-4px)_max(0px,calc(min(60%,(100dvh-72px)*16/9)-50%-4px))_minmax(0,1fr)] short:grid-rows-[auto_auto_auto_1fr] short:gap-[8px] ${
+          className={`mx-auto flex w-full flex-1 flex-col gap-4 max-lg:gap-3 min-h-0 short:grid short:max-w-none short:grid-cols-[min(60%,calc((100dvh-72px)*16/9))_minmax(0,1fr)] short:grid-rows-[auto_auto_auto_1fr] short:gap-[8px] ${
             showChannelPanel
               ? 'max-w-[800px] lg:max-w-[min(100%,90rem)] lg:grid lg:grid-cols-[minmax(12rem,18rem)_minmax(0,1fr)] lg:items-start lg:gap-x-4 lg:gap-y-0 xl:grid-cols-[26rem_minmax(0,1fr)] xl:gap-x-5'
               : 'max-w-[800px]'
           }`}
         >
           {showChannelPanel && (
-            <aside className="flex min-w-0 flex-col gap-2 max-lg:order-1 short:contents sm:gap-3 lg:self-start lg:pr-1">
+            <aside className="flex min-w-0 flex-col gap-2 max-lg:order-1 short:col-span-2 short:row-start-5 sm:gap-3 lg:self-start lg:pr-1">
               <p className="hidden text-[11px] font-semibold uppercase tracking-wide text-zinc-500 lg:block">
                 Channels
               </p>
-              <div className="min-w-0 short:col-start-1 short:row-start-5">
               <PlayerChannelsToolbar
                 channels={channels}
                 activeChannelId={activeChannelId}
@@ -6243,10 +6247,7 @@ export default function PlayerClient({
                 onLoadStartupChannels={handleLoadStartupChannels}
                 starterChannelsTitle={`Load starter channels for ${(youtubeOnly || source === 'youtube') ? 'YouTube' : 'Spotify'}`}
               />
-              </div>
-              <div className="min-w-0 short:col-span-3 short:row-start-6">
-                <LimitsPanel channelNames={chosenNames.join('\n')} onChooseAll={chooseAllForNext} />
-              </div>
+              <LimitsPanel channelNames={chosenNames.join('\n')} onChooseAll={chooseAllForNext} />
             </aside>
           )}
           <div className="flex min-w-0 flex-col flex-1 min-h-0 max-lg:contents">
@@ -6330,7 +6331,7 @@ export default function PlayerClient({
         <div
           ref={albumPanelRef}
           data-guide="album-panel"
-          className={`relative rounded-2xl fullscreen:rounded-none overflow-hidden w-full bg-zinc-900 short:col-start-1 short:col-span-2 short:row-start-1 short:row-span-4 short:self-start ${
+          className={`relative rounded-2xl fullscreen:rounded-none overflow-hidden w-full bg-zinc-900 short:col-start-1 short:row-start-1 short:row-span-4 short:self-start ${
             isYoutubeCard ? 'aspect-video' : 'aspect-[4/3] short:aspect-video'
           }`}
           style={{ cursor: currentCard ? 'pointer' : 'default' }}
@@ -6669,7 +6670,7 @@ export default function PlayerClient({
         </div>
 
         {/* Picks the next song, and lets the user leave out sets */}
-        <div className="empty:hidden max-lg:order-2 short:col-span-3 short:row-start-7">
+        <div className="empty:hidden max-lg:order-2 short:col-span-2 short:row-start-6">
         <SetList
           ref={setListRef}
           channelNames={chosenNames}
@@ -6684,11 +6685,6 @@ export default function PlayerClient({
             lastPlayedUriRef.current = null
           }}
         />
-        </div>
-
-        {/* Constellations graph — below queue/up next */}
-        <div className={`max-lg:order-2 short:row-start-5 ${showChannelPanel ? 'short:col-start-2 short:col-span-2' : 'short:col-span-3'}`}>
-        <PlayerConstellationsEmbed />
         </div>
 
         </div>{/* end single column */}
