@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'fs'
 import { join } from 'path'
+import { songFacts } from '@/app/lib/songFacts'
 
 const SETS_DIR = join(process.cwd(), 'data', 'sets')
 const GROUPS_FILE = join(process.cwd(), 'data', 'channel-groups.json')
@@ -42,6 +43,7 @@ export async function GET() {
             channel,
             channelSlug: data.slug,
             channelGroup,
+            ...songFacts(song.videoId),
           })
         }
       }

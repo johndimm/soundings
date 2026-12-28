@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, existsSync } from 'fs'
 import { join } from 'path'
+import { songFacts } from '@/app/lib/songFacts'
 
 const SETS_DIR = join(process.cwd(), 'data', 'sets')
 
@@ -193,7 +194,7 @@ export function getFullSetList(channelName: string): {
     sets: data.sets.map(s => ({
       title: s.title,
       description: s.description,
-      songs: s.songs,
+      songs: s.songs.map(song => ({ ...song, ...songFacts(song.videoId) })),
     })),
   }
 }

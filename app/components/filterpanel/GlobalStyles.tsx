@@ -120,6 +120,30 @@ const GlobalStyles = () => {
   }
 }
 
+.fp_box {
+  margin: 6px 0 10px;
+  padding: 6px 8px;
+  border: 1px solid #c7d2fe;
+  border-radius: 8px;
+  background: #eef2ff;
+}
+
+.fp_box summary {
+  cursor: pointer;
+  font-size: 0.9167rem;
+  font-weight: 600;
+  color: #3730a3;
+}
+
+/* Never widens the panel: the options below set its width. */
+.fp_box_note {
+  width: 0;
+  min-width: 100%;
+  margin: 2px 0 4px;
+  font-size: 0.8333rem;
+  color: #3f3f46;
+}
+
 .fp_range {
   max-width: 24rem;
   padding: 0 10px 4px;

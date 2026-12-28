@@ -15,6 +15,9 @@ interface RangeFilterProps {
   from: number
   callback: (mask: boolean[]) => void
   inputMasks: boolean[] | undefined
+  /** The ends chosen before; null is open. */
+  initial?: [number | null, number | null]
+  onChoose?: (low: number | null, high: number | null) => void
 }
 
 export interface RangeFilterHandle {
@@ -22,7 +25,7 @@ export interface RangeFilterHandle {
 }
 
 const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
-  ({ title, originalArray, field, from, callback, inputMasks }, ref) => {
+  ({ title, originalArray, field, from, callback, inputMasks, initial, onChoose }, ref) => {
     const values = useMemo(() => originalArray.map(r => Number(r[field]) || null), [originalArray, field])
     /** The slider covers what the other filters leave. */
     const { min, max, shared, counts } = useMemo(() => {
@@ -35,18 +38,24 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
       return { min, max: highest, shared, counts }
     }, [values, inputMasks, from])
     // null: that end is open.
-    const [low, setLow] = useState<number | null>(null)
-    const [high, setHigh] = useState<number | null>(null)
+    const [low, setLow] = useState<number | null>(initial?.[0] ?? null)
+    const [high, setHigh] = useState<number | null>(initial?.[1] ?? null)
     const within = (v: number) => Math.min(max, Math.max(min, v))
     const [lo, hi] = [within(low ?? min), within(high ?? max)]
     const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-    useEffect(() => () => clearTimeout(timer.current), [])
+    const maskFor = (l: number | null, h: number | null) =>
+      values.map(v => (l === null && h === null) || (v !== null && v >= (l ?? -Infinity) && v <= (h ?? Infinity)))
+    useEffect(() => {
+      if (low !== null || high !== null) callback(maskFor(low, high))
+      return () => clearTimeout(timer.current)
+    }, [])
 
     useImperativeHandle(ref, () => ({
       clear() {
         clearTimeout(timer.current)
         setLow(null)
         setHigh(null)
+        onChoose?.(null, null)
       },
     }))
 
@@ -54,11 +63,10 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
       setLow(newLow)
       setHigh(newHigh)
       clearTimeout(timer.current)
-      const all = newLow === null && newHigh === null
-      timer.current = setTimeout(
-        () => callback(values.map(v => all || (v !== null && v >= (newLow ?? -Infinity) && v <= (newHigh ?? Infinity)))),
-        SETTLE_MS,
-      )
+      timer.current = setTimeout(() => {
+        callback(maskFor(newLow, newHigh))
+        onChoose?.(newLow, newHigh)
+      }, SETTLE_MS)
     }
 
     const chosen = low !== null || high !== null

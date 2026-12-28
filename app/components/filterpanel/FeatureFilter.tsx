@@ -14,7 +14,10 @@ interface FeatureFilterProps {
   inputMasks: boolean[] | undefined
   order: string
   isList?: boolean
-  initialValue?: string
+  initialValue?: string | string[]
+  /** Shown in this order instead of by how many there are. */
+  values?: string[]
+  onChoose?: (values: string[]) => void
   /** The user took these values off; `kept` are still ticked. */
   onUnselect?: (removed: string[], kept: string[]) => void
 }
@@ -26,9 +29,9 @@ export interface FeatureFilterHandle {
 }
 
 const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
-  ({ title, originalArray, field, callback, inputMasks, order, isList, initialValue, onUnselect }, ref) => {
+  ({ title, originalArray, field, callback, inputMasks, order, isList, initialValue, values, onChoose, onUnselect }, ref) => {
     const [checkedBoxes, setCheckedBoxes] = useState<Record<string, boolean>>(
-      () => (initialValue ? { [initialValue]: true } : {}),
+      () => Object.fromEntries([initialValue ?? []].flat().map(v => [v, true])),
     )
     const [showAll, setShowAll] = useState(false)
 
@@ -120,11 +123,12 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
 
       const outputMask = originalArray.map((record) => {
         if (checkedCategories.length === 0) return true
-        if (isList) return checkList(record[field])
+        if (isList) return checkList(record[field] ?? '')
         return checkedCategories.includes(record[field])
       })
 
       callback(outputMask)
+      onChoose?.(checkedCategories)
     }, [checkedBoxes])
 
     let numPopulated = 0
@@ -162,7 +166,7 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
     }
 
     let UI = Object.keys(counts)
-      .sort((a, b) => sortCategories(order, a, b, counts[a], counts[b]))
+      .sort((a, b) => values ? values.indexOf(a) - values.indexOf(b) : sortCategories(order, a, b, counts[a], counts[b]))
       .map((val, idx) => makeCheckbox(val, idx))
 
     const tooMany = Object.keys(counts).length > MAX_CHECKBOXES

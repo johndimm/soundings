@@ -23,6 +23,8 @@ node scripts/build-requests.mjs 2>&1
 node scripts/resolve-youtube.mjs --limit 1000 2>&1
 # New sets get a place on the Map page.
 node scripts/build-set-map.mjs 2>&1
+# Published lists, YouTube views and kind of video, for the limits in Browse.
+node scripts/build-song-facts.mjs 2>&1
 
 # Commit and push if any sets changed
 if [ -z "$(git status --porcelain data/)" ]; then

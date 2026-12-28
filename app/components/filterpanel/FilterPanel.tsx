@@ -11,6 +11,11 @@ interface FilterField {
   field: string
   order?: string
   isList?: boolean
+  /** Shown in this order instead of by how many there are. */
+  values?: string[]
+  /** Shown in the box at the top, with the range. */
+  boxed?: boolean
+  onChoose?: (values: string[]) => void
 }
 
 interface FilterPanelProps {
@@ -22,12 +27,18 @@ interface FilterPanelProps {
   filterFields: FilterField[]
   searchFields: string[]
   /** A slider for a number field; values under `from` share its first stop. */
-  rangeField?: { title: string; field: string; from: number }
+  rangeField?: {
+    title: string; field: string; from: number
+    initial?: [number | null, number | null]
+    onChoose?: (low: number | null, high: number | null) => void
+  }
+  /** What the box at the top is for, and whether it starts open. */
+  box?: { title: string; note: string; open: boolean }
   debug?: boolean
-  initialSelections?: Record<string, string>
+  initialSelections?: Record<string, string | string[]>
 }
 
-const FilterPanel = ({ originalArray, callback, query, filterFields, searchFields, rangeField, debug, initialSelections }: FilterPanelProps) => {
+const FilterPanel = ({ originalArray, callback, query, filterFields, searchFields, rangeField, box, debug, initialSelections }: FilterPanelProps) => {
   const numFilters = filterFields.length + 2
   const rangeRef = useRef<RangeFilterHandle>(null)
   const allIn = useMemo(() => originalArray.map(() => true), [originalArray])
@@ -70,7 +81,7 @@ const FilterPanel = ({ originalArray, callback, query, filterFields, searchField
     for (const [field, value] of entries) {
       const idx = filterFields.findIndex(f => f.field === field)
       if (idx >= 0 && refs[idx]?.current) {
-        refs[idx].current!.select(value)
+        refs[idx].current!.select([value].flat()[0])
         applied = true
       }
     }
@@ -106,7 +117,9 @@ const FilterPanel = ({ originalArray, callback, query, filterFields, searchField
       unless it also belongs to another value that is still ticked. */
   const unselectBelow = (sourceIdx: number, removed: string[], kept: string[]) => {
     const source = filterFields[sourceIdx].field
-    filterFields.slice(sourceIdx + 1).forEach(({ field }, i) => {
+    if (filterFields[sourceIdx].boxed) return
+    filterFields.slice(sourceIdx + 1).forEach(({ field, boxed }, i) => {
+      if (boxed) return
       const under = (values: string[]) =>
         new Set<string>(originalArray.filter(r => values.includes(r[source])).map(r => r[field]))
       const stillUnder = under(kept)
@@ -147,6 +160,8 @@ const FilterPanel = ({ originalArray, callback, query, filterFields, searchField
           callback={(data) => aggregateMasks(idx, data)}
           inputMasks={inputMasks[idx]}
           isList={val.isList}
+          values={val.values}
+          onChoose={val.onChoose}
           initialValue={initialSelections?.[val.field]}
           onUnselect={(removed, kept) => unselectBelow(idx, removed, kept)}
         />
@@ -173,6 +188,9 @@ const FilterPanel = ({ originalArray, callback, query, filterFields, searchField
           clear
         </div>
       </div>
+      <details className="fp_box" open={box?.open ?? true}>
+        <summary>{box?.title}</summary>
+        <p className="fp_box_note">{box?.note}</p>
       {rangeField && (
         <RangeFilter
           ref={rangeRef}
@@ -182,7 +200,9 @@ const FilterPanel = ({ originalArray, callback, query, filterFields, searchField
           inputMasks={inputMasks[rangeIdx]}
         />
       )}
-      {filters}
+        {filters.filter((_f, i) => filterFields[i].boxed)}
+      </details>
+      {filters.filter((_f, i) => !filterFields[i].boxed)}
     </div>
   )
 }

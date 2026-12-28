@@ -1,0 +1,86 @@
+import { useSyncExternalStore } from 'react'
+
+/** Years and quality chosen in Browse. They also limit what the player picks at random. */
+export type Limits = {
+  /** Years; null leaves that end open. */
+  low: number | null
+  high: number | null
+  honors: string[]
+  views: string[]
+  video: string[]
+  favorite: string[]
+}
+
+export const FAVORITE = '♥ My favorites'
+
+/** What the limits look at. */
+export type Limited = { videoId?: string | null; year?: string | number; honors?: string; views?: string; video?: string }
+
+const NONE: Limits = { low: null, high: null, honors: [], views: [], video: [], favorite: [] }
+const LIMITS_KEY = 'earprint-limits'
+const FAVORITES_KEY = 'earprint-favorites'
+const CHANGED = 'earprint-limits-changed'
+
+/** Reads a stored value again only when it has changed, so that React sees the same object until then. */
+function stored<T>(key: string, parse: (v: unknown) => T) {
+  let raw: string | null | undefined
+  let value = parse(null)
+  return () => {
+    try {
+      const now = localStorage.getItem(key)
+      if (now !== raw) {
+        raw = now
+        value = parse(now && JSON.parse(now))
+      }
+    } catch {}
+    return value
+  }
+}
+
+export const readLimits = stored<Limits>(LIMITS_KEY, v => ({ ...NONE, ...(v as Partial<Limits> | null) }))
+export const readFavorites = stored(FAVORITES_KEY, v => new Set(Array.isArray(v) ? (v as string[]) : []))
+
+function save(key: string, value: unknown) {
+  try { localStorage.setItem(key, JSON.stringify(value)) } catch {}
+  window.dispatchEvent(new Event(CHANGED))
+}
+
+export function saveLimits(change: Partial<Limits>) {
+  const next = { ...readLimits(), ...change }
+  if (JSON.stringify(next) !== JSON.stringify(readLimits())) save(LIMITS_KEY, next)
+}
+export const clearLimits = () => save(LIMITS_KEY, NONE)
+
+export function toggleFavorite(videoId: string) {
+  const next = new Set(readFavorites())
+  if (!next.delete(videoId)) next.add(videoId)
+  save(FAVORITES_KEY, [...next])
+}
+
+const subscribe = (changed: () => void) => {
+  window.addEventListener(CHANGED, changed)
+  window.addEventListener('storage', changed)
+  return () => {
+    window.removeEventListener(CHANGED, changed)
+    window.removeEventListener('storage', changed)
+  }
+}
+const NO_FAVORITES = new Set<string>()
+export const useLimits = () => useSyncExternalStore(subscribe, readLimits, () => NONE)
+export const useFavorites = () => useSyncExternalStore(subscribe, readFavorites, () => NO_FAVORITES)
+
+/** The chosen limits in a few words, '' without any. */
+export function describeLimits({ low, high, honors, views, video, favorite }: Limits): string {
+  const years = low && high ? (low === high ? `${low}` : `${low}–${high}`) : low ? `${low} and later` : high ? `up to ${high}` : ''
+  const seen = views.length ? `${views.join(' or ')} views` : ''
+  return [years, favorite.join(), honors.join(' or '), seen, video.join(' or ')].filter(Boolean).join(' · ')
+}
+
+export function fitsLimits(song: Limited, { low, high, honors, views, video, favorite }: Limits, favorites: Set<string>): boolean {
+  const year = Number(song.year) || null
+  if ((low || high) && (!year || year < (low ?? -Infinity) || year > (high ?? Infinity))) return false
+  if (honors.length && !song.honors?.split(', ').some(h => honors.includes(h))) return false
+  if (views.length && !views.includes(song.views ?? '')) return false
+  if (video.length && !video.includes(song.video ?? '')) return false
+  return !favorite.length || Boolean(song.videoId && favorites.has(song.videoId))
+}

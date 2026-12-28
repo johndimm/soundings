@@ -19,6 +19,7 @@ import { writeNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
 import PlayerConstellationsEmbed from './PlayerConstellationsEmbed'
 import { SetList, markHeard, type SetListHandle, type PlayableSong } from './SetList'
 import { loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
+import { toggleFavorite, useFavorites } from '@/app/lib/limits'
 import AppHeader from '@/app/components/AppHeader'
 import { recordFetch, readStats } from '@/app/lib/callTracker'
 import { getGuideDemoState } from '@/app/lib/guideDemo'
@@ -5530,6 +5531,7 @@ export default function PlayerClient({
     fillFromHeardWhenRateLimited,
   ])
 
+  const favorites = useFavorites()
   /** The collection by video, for the line under the title. Looked up, so songs saved before cards had these show them too. */
   const [songsByVideo, setSongsByVideo] = useState<Map<string, FlatSong[]>>(() => new Map())
   useEffect(() => {
@@ -6033,6 +6035,20 @@ export default function PlayerClient({
             >
               {isYt ? 'YouTube ↗' : '↗'}
             </a>
+            {isYt && (
+              <button
+                type="button"
+                onClick={() => toggleFavorite(currentCard.track.id)}
+                aria-pressed={favorites.has(currentCard.track.id)}
+                title={favorites.has(currentCard.track.id) ? 'Remove from my favorites' : 'Add to my favorites'}
+                aria-label="My favorite"
+                className={`mt-1 flex size-[40px] shrink-0 items-center justify-center rounded-xl border text-xl leading-none hover:border-zinc-400 hover:bg-zinc-800 ${
+                  favorites.has(currentCard.track.id) ? 'border-rose-400 text-rose-400' : 'border-zinc-600 text-zinc-100'
+                }`}
+              >
+                {favorites.has(currentCard.track.id) ? '♥' : '♡'}
+              </button>
+            )}
             {canFullScreen && isYt && (
               <button
                 type="button"
@@ -6661,11 +6677,6 @@ export default function PlayerClient({
         </div>
 
         </div>{/* end single column */}
-      </div>
-
-      {/* Footer */}
-      <div className="flex w-full max-w-[800px] justify-center border-t border-zinc-900 py-3 max-lg:order-2 short:col-span-2 short:row-start-8 short:max-w-none">
-        <a href="/status" className="text-xs text-zinc-700 hover:text-zinc-400 transition-colors px-2">Status</a>
       </div>
 
           </div>

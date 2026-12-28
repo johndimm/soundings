@@ -15,6 +15,10 @@ export type FlatSong = {
   channelGroup: string
   /** One spelling per artist, so "the Beatles" and "The Beatles" filter as one. `artist` stays as listed. */
   artistName: string
+  /** See songFacts.ts. Missing in My Sets. */
+  honors?: string
+  views?: string
+  video?: string
 }
 
 export const artistKey = (name: string) =>
