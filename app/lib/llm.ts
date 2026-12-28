@@ -33,7 +33,7 @@ export interface SongSuggestion {
   performer?: string
 }
 
-export type LLMProvider = 'anthropic' | 'openai' | 'deepseek' | 'gemini'
+export type LLMProvider = 'anthropic' | 'openai' | 'deepseek'
 
 export const DEFAULT_LLM_PROVIDER: LLMProvider =
   (process.env.DEFAULT_LLM_PROVIDER as LLMProvider) || 'deepseek'
@@ -43,7 +43,6 @@ export const LLM_MODEL_API_ID: Record<LLMProvider, string> = {
   anthropic: 'claude-opus-4-6',
   openai: 'gpt-4.1',
   deepseek: 'deepseek-chat',
-  gemini: 'gemini-2.0-flash',
 }
 
 export function getLLMModelApiId(provider: LLMProvider): string {
@@ -590,53 +589,6 @@ async function askDeepSeek(
   return data.choices[0].message.content
 }
 
-async function askGemini(
-  sessionHistory: ListenEvent[],
-  priorProfile?: string,
-  notes?: string,
-  alreadyHeard?: string[],
-  mode?: ExploreMode,
-  numSongs?: number,
-  treeExplorationSection?: string,
-  promptContext?: LlmPromptContext,
-): Promise<string> {
-  const apiKey = process.env.GEMINI_API_KEY
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
-        contents: [{
-          parts: [{
-            text: buildUserPrompt(
-              sessionHistory,
-              priorProfile,
-              notes,
-              alreadyHeard,
-              mode,
-              numSongs,
-              treeExplorationSection,
-              promptContext?.heardRecordings,
-              promptContext?.pendingSearches,
-              promptContext?.heardSkip,
-              promptContext?.heardRecent,
-            ),
-          }],
-        }],
-        generationConfig: { maxOutputTokens: 2048 },
-      }),
-    }
-  )
-  if (!res.ok) {
-    const body = await res.text().catch(() => '')
-    throw new Error(`Gemini responded with ${res.status}: ${body}`)
-  }
-  const data = await res.json()
-  return data.candidates[0].content.parts[0].text
-}
-
 const MAX_LLM_ATTEMPTS = 2
 
 export async function getNextSongQuery(
@@ -663,7 +615,6 @@ export async function getNextSongQuery(
     switch (provider) {
       case 'openai': return askOpenAI(sessionHistory, priorProfile, notes, alreadyHeard, mode, numSongs, treeExplorationSection, promptContext)
       case 'deepseek': return askDeepSeek(sessionHistory, priorProfile, notes, alreadyHeard, mode, numSongs, treeExplorationSection, promptContext)
-      case 'gemini': return askGemini(sessionHistory, priorProfile, notes, alreadyHeard, mode, numSongs, treeExplorationSection, promptContext)
       default: return askAnthropic(sessionHistory, priorProfile, notes, alreadyHeard, mode, numSongs, treeExplorationSection, promptContext)
     }
   }

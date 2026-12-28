@@ -310,6 +310,5 @@ In the header, a dropdown lets you choose the AI model powering the DJ:
 - **DeepSeek** (default) — fast and accurate
 - **Claude** (Anthropic) — strong musical reasoning
 - **GPT-4o** (OpenAI)
-- **Gemini** (Google)
 
 Switching providers mid-session is fine — the session history is passed to whichever model is active.

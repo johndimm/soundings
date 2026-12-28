@@ -32,8 +32,7 @@ export async function POST(req: NextRequest) {
   const provider =
     body.provider === 'anthropic' ||
     body.provider === 'openai' ||
-    body.provider === 'deepseek' ||
-    body.provider === 'gemini'
+    body.provider === 'deepseek'
       ? body.provider
       : DEFAULT_LLM_PROVIDER
 

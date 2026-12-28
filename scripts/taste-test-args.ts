@@ -1,6 +1,6 @@
 import { DEFAULT_LLM_PROVIDER, type LLMProvider } from '../app/lib/llm'
 
-export const LLM_PROVIDERS: LLMProvider[] = ['anthropic', 'openai', 'deepseek', 'gemini']
+export const LLM_PROVIDERS: LLMProvider[] = ['anthropic', 'openai', 'deepseek']
 
 export function isBaseUrl(value: string | undefined): value is string {
   return !!value && (value.startsWith('http://') || value.startsWith('https://'))

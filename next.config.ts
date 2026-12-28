@@ -1,5 +1,13 @@
 import type { NextConfig } from 'next'
 
+/** Constellations server the browser calls. The VITE names are older ones, still accepted. */
+const constellationsUrl =
+  process.env.NEXT_PUBLIC_CONSTELLATIONS_URL ||
+  process.env.NEXT_PUBLIC_VITE_CACHE_URL ||
+  process.env.VITE_CACHE_URL ||
+  process.env.VITE_CACHE_API_URL ||
+  ''
+
 /** Ensures .env.local values are visible to server + client bundles after `next dev` / `next build`. */
 const nextConfig: NextConfig = {
   transpilePackages: ['@johndimm/constellations'],
@@ -22,12 +30,9 @@ const nextConfig: NextConfig = {
   env: {
     // Never put API keys here: these values are compiled into scripts every visitor can read.
     VITE_AI_PROVIDER: process.env.VITE_AI_PROVIDER || process.env.NEXT_PUBLIC_VITE_AI_PROVIDER || '',
-    NEXT_PUBLIC_VITE_CACHE_URL: (
-      process.env.NEXT_PUBLIC_VITE_CACHE_URL ||
-      process.env.VITE_CACHE_URL ||
-      process.env.VITE_CACHE_API_URL ||
-      ''
-    ),
+    NEXT_PUBLIC_CONSTELLATIONS_URL: constellationsUrl,
+    // Name read by @johndimm/constellations 1.0.x; drop after upgrading the package.
+    NEXT_PUBLIC_VITE_CACHE_URL: constellationsUrl,
     YOUTUBE_RESOLVE_TEST: process.env.YOUTUBE_RESOLVE_TEST ?? '',
     NEXT_PUBLIC_YOUTUBE_RESOLVE_TEST: process.env.NEXT_PUBLIC_YOUTUBE_RESOLVE_TEST ?? '',
     /** Server: opt-in extra videos.list after search (see app/lib/youtube.ts). */

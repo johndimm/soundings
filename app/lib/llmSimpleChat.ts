@@ -4,7 +4,6 @@ const ENV_KEY: Record<LLMProvider, string> = {
   anthropic: 'ANTHROPIC_API_KEY',
   openai: 'OPENAI_API_KEY',
   deepseek: 'DEEPSEEK_API_KEY',
-  gemini: 'GEMINI_API_KEY',
 }
 
 export function llmProviderApiKey(provider: LLMProvider): string | undefined {
@@ -13,7 +12,7 @@ export function llmProviderApiKey(provider: LLMProvider): string | undefined {
 }
 
 export function parseLlmProvider(raw: string | null | undefined): LLMProvider {
-  if (raw === 'anthropic' || raw === 'openai' || raw === 'deepseek' || raw === 'gemini') {
+  if (raw === 'anthropic' || raw === 'openai' || raw === 'deepseek') {
     return raw
   }
   return DEFAULT_LLM_PROVIDER
@@ -54,26 +53,6 @@ export async function askLlmSimpleChat(
       }
       const data = await res.json()
       return data.choices[0].message.content as string
-    }
-    case 'gemini': {
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            system_instruction: { parts: [{ text: system }] },
-            contents: [{ parts: [{ text: user }] }],
-            generationConfig: { maxOutputTokens: maxTokens },
-          }),
-        }
-      )
-      if (!res.ok) {
-        const body = await res.text().catch(() => '')
-        throw new Error(`Gemini HTTP ${res.status}${body ? `: ${body.slice(0, 200)}` : ''}`)
-      }
-      const data = await res.json()
-      return data.candidates[0].content.parts[0].text as string
     }
     case 'deepseek': {
       const res = await fetch('https://api.deepseek.com/chat/completions', {

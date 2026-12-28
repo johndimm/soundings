@@ -48,27 +48,6 @@ export async function callLLMRaw(
       const data = await res.json()
       return data.choices[0].message.content as string
     }
-    case 'gemini': {
-      const apiKey = process.env.GEMINI_API_KEY
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            system_instruction: { parts: [{ text: systemPrompt }] },
-            contents: [{ parts: [{ text: userMessage }] }],
-            generationConfig: { maxOutputTokens: maxTokens },
-          }),
-        },
-      )
-      if (!res.ok) {
-        const body = await res.text().catch(() => '')
-        throw new Error(`Gemini responded with ${res.status}: ${body}`)
-      }
-      const data = await res.json()
-      return data.candidates[0].content.parts[0].text as string
-    }
     default: {
       const res = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',

@@ -108,24 +108,6 @@ async function askSuggestArtists(
       const data = await res.json()
       return data.choices[0].message.content as string
     }
-    case 'gemini': {
-      const apiKey = process.env.GEMINI_API_KEY
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            system_instruction: { parts: [{ text: SUGGEST_ARTISTS_SYSTEM }] },
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { maxOutputTokens: 1024 },
-          }),
-        }
-      )
-      if (!res.ok) throw new Error(`Gemini ${res.status}`)
-      const data = await res.json()
-      return data.candidates[0].content.parts[0].text as string
-    }
     case 'deepseek': {
       const res = await fetch('https://api.deepseek.com/chat/completions', {
         method: 'POST',

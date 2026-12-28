@@ -33,7 +33,7 @@ const PROMPT = `Build a web application called Soundings: an AI-powered music di
 - Next.js App Router (TypeScript, "use client" for interactive pages)
 - Tailwind CSS for all styling (dark theme, black/zinc palette)
 - Browser localStorage for all persistent state (no backend database)
-- LLM integration: Anthropic Claude, OpenAI GPT-4o, DeepSeek, Gemini (user-selectable)
+- LLM integration: Anthropic Claude, OpenAI GPT-4o, DeepSeek (user-selectable)
 - Music playback: Spotify Web Playback SDK (requires Premium) and YouTube Data API v3
 - Authentication: Spotify OAuth 2.0 with email allowlist; YouTube API key only
 
@@ -163,7 +163,7 @@ Right column — SessionPanel:
   - Time period chips (40s–Recent, Medieval, Renaissance, Baroque, Classical era, Romantic era, 20th C.) + free-text input
   - Popularity slider (0=Obscure … 100=Mainstream)
   - Tell the DJ textarea (freeform notes)
-- LLM selector: dropdown to pick which AI model is used (Claude, GPT-4o, DeepSeek, Gemini). Stored in \`earprint-settings.provider\`.
+- LLM selector: dropdown to pick which AI model is used (Claude, GPT-4o, DeepSeek). Stored in \`earprint-settings.provider\`.
 - Below the rating history list: compact MusicMap showing all heard songs for that channel.
 - Changes take effect on the next DJ query.
 
