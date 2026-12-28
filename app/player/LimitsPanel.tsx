@@ -17,9 +17,11 @@ const FIELDS = [
 const nothing = () => {}
 
 /** Years and quality, for the songs the player picks and for Browse. Counts are for the chosen channels. */
-export default memo(function LimitsPanel({ channelNames }: {
+export default memo(function LimitsPanel({ channelNames, onChooseAll }: {
   /** Joined with line breaks, so that the same channels are the same prop. */
   channelNames: string
+  /** Chooses the All channel for the next song. */
+  onChooseAll: () => void
 }) {
   const [catalog, setCatalog] = useState<FlatSong[]>([])
   const [open, setOpen] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches)
@@ -57,7 +59,14 @@ export default memo(function LimitsPanel({ channelNames }: {
   // eslint-disable-next-line react-hooks/exhaustive-deps -- not on every tick, only when the controls start over
   }, [songs, limits.cleared])
 
+  const leavesOut = useMemo(() => FIELDS.some(({ field }) => {
+    if (field === 'favorite') return false
+    const here = new Set(songs.map(s => s[field]))
+    return catalog.some(s => s.videoId && s[field] && !here.has(s[field]))
+  }), [catalog, songs])
+
   if (songs.length === 0) return null
+  const names = channelNames.split('\n')
 
   return (
     <div ref={box} data-guide="limits" className="fp_dark rounded-2xl border border-zinc-800 bg-zinc-950 text-sm text-zinc-200">
@@ -102,7 +111,15 @@ export default memo(function LimitsPanel({ channelNames }: {
             initialSelections={chosenQuality()}
           />
           {fields.length === 0 && !years && (
-            <p className="px-[4px] py-1 text-zinc-400">The songs here are too alike to narrow down. Choose more channels to see choices.</p>
+            <p className="px-[4px] py-1 text-zinc-400">The songs here are too alike to narrow down.</p>
+          )}
+          {leavesOut && (
+            <p className="flex flex-wrap items-center gap-x-2 px-[4px] pt-1 text-zinc-400">
+              Showing choices for {names.length > 2 ? `${names.length} channels` : names.join(' and ')}.
+              <button type="button" onClick={onChooseAll} className="min-h-[32px] text-zinc-200 underline hover:text-white" title="Selects All. The song that is playing carries on.">
+                See all choices
+              </button>
+            </p>
           )}
         </div>
       )}

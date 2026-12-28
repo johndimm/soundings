@@ -97,7 +97,7 @@ export default function GuidePage() {
               ['♪', 'Marks the group and channel of the song that is playing. Purple marks what you have chosen.'],
               ['Click a group', 'Chooses all of its channels for the next song. The song that is playing carries on.'],
               ['Tick a box', 'Mixes that channel in with the current one. The song that is playing carries on.'],
-              ['Year and quality', 'Below the channels. Limits what the player picks at random, and what Browse shows, until you clear it: only certain years, honored records, popular videos or your favorites. The song that is playing carries on, and a list you start from Browse plays as shown.'],
+              ['Year and quality', 'Below the channels. Limits what the player picks at random, and what Browse shows, until you clear it: only certain years, honored records, popular videos or your favorites. The song that is playing carries on, and a list you start from Browse plays as shown. The choices listed are those the chosen channels have; “See all choices” selects All.'],
               ['Year', 'Drag either end to choose a range of years. The slider covers the years of the channels you have chosen. A few songs have no year, and only play when you haven’t chosen any.'],
               ['On a published list', 'Records in the Grammy Hall of Fame or the Library of Congress’s National Recording Registry. If an album is on the list, all its songs count.'],
               ['YouTube views', 'How often this video has been watched. That is not always how popular the song is: a record label’s own upload may have few views when a famous video has millions.'],

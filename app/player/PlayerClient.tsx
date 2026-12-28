@@ -1803,6 +1803,7 @@ export default function PlayerClient({
     channelsRef.current = saved
     loadChannelIntoState(saved.find(c => c.id === target.id) ?? target, { keepCurrentSong: currentCardRef.current !== null })
   }, [snapshotCurrentChannel, loadChannelIntoState])
+  const chooseAllForNext = useCallback(() => chooseForNext([ALL_CHANNEL_ID]), [chooseForNext])
 
   const createChannel = useCallback(async () => {
     if (channelSwitchingRef.current) return
@@ -6231,7 +6232,7 @@ export default function PlayerClient({
                 onLoadStartupChannels={handleLoadStartupChannels}
                 starterChannelsTitle={`Load starter channels for ${(youtubeOnly || source === 'youtube') ? 'YouTube' : 'Spotify'}`}
               />
-              <LimitsPanel channelNames={chosenNames.join('\n')} />
+              <LimitsPanel channelNames={chosenNames.join('\n')} onChooseAll={chooseAllForNext} />
             </aside>
           )}
           <div className="flex min-w-0 flex-col flex-1 min-h-0 max-lg:contents">
