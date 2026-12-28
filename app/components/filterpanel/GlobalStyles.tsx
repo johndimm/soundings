@@ -149,6 +149,17 @@ const GlobalStyles = () => {
   background: #52525b;
 }
 
+/* A phone held sideways (the \`short\` variant in globals.css): use the width. */
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 1023px) {
+  .fp_dark .fp_filter_panel {
+    columns: 2;
+  }
+
+  .fp_dark .fp_filter_panel > * {
+    break-inside: avoid;
+  }
+}
+
 .fp_range {
   max-width: 24rem;
   padding: 0 10px 4px;

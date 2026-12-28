@@ -872,7 +872,7 @@ const ChannelButton = memo(function ChannelButton({
 }) {
   return (
     <div
-      className="group relative shrink-0 lg:w-full lg:min-w-0"
+      className="group relative shrink-0 lg:w-full lg:min-w-0 short:w-full short:min-w-0"
     >
       {editingChannelId === ch.id ? (
         <input
@@ -908,12 +908,13 @@ const ChannelButton = memo(function ChannelButton({
             onClick={() => {
               // On a phone a second tap must not open the rename box and its keyboard.
               // In a mix, the first click leaves only this channel on.
-              if (isActive && shuffleChannelIds.size === 0 && window.matchMedia('(min-width: 1024px)').matches) onStartRename(ch.id, ch.name)
+              // Until a song from here is on, a click asks for one.
+              if (isActive && isPlaying && shuffleChannelIds.size === 0 && window.matchMedia('(min-width: 1024px)').matches) onStartRename(ch.id, ch.name)
               else onSelectChannel(ch.id, false)
             }}
             aria-pressed={isActive}
             aria-current={isActive ? 'true' : undefined}
-            className={`min-w-0 min-h-[36px] flex-1 lg:min-h-0 rounded-full py-1 pl-2 text-left text-xs font-semibold transition-colors sm:py-1.5 sm:pl-2.5 sm:text-sm lg:rounded-md lg:py-0.5 lg:pl-1.5 lg:text-[13px] lg:leading-5 pr-2.5 sm:pr-3.5 lg:pr-1.5 ${
+            className={`min-w-0 min-h-[36px] flex-1 lg:min-h-0 rounded-full py-1 pl-2 text-left text-xs font-semibold transition-colors sm:py-1.5 sm:pl-2.5 sm:text-sm lg:rounded-md lg:py-0.5 lg:pl-1.5 lg:text-[13px] lg:leading-5 pr-2.5 sm:pr-3.5 lg:pr-1.5 short:min-h-[32px] short:rounded-md short:px-[8px] short:py-[4px] short:text-xs ${
               isActive
                 ? 'bg-indigo-600 text-white shadow-md'
                 : shuffleChannelIds.has(ch.id)
@@ -1026,9 +1027,9 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
 
   return (
     <>
-      {/* Mobile: group pills + selected group's channels */}
+      {/* Phone held upright: group pills + selected group's channels */}
       {hasGroups && (
-        <div className="lg:hidden" role="toolbar" aria-label="Channels">
+        <div className="lg:hidden short:hidden" role="toolbar" aria-label="Channels">
           {showLoadStarterChannelsPill && (
             <button type="button" onClick={onLoadStartupChannels} disabled={loadingStartupChannels}
               className="w-full rounded-lg border border-indigo-400/70 bg-indigo-950/60 px-3 py-1.5 text-xs font-semibold text-indigo-100 mb-1">
@@ -1074,10 +1075,10 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
         </div>
       )}
 
-      {/* Desktop: every channel under its group, in two columns when there is room */}
+      {/* Desktop, and a phone held sideways: every channel under its group, in two columns when there is room */}
       <div
         data-guide="channels"
-        className={`${hasGroups ? 'hidden lg:block' : ''} max-h-[30vh] overflow-y-auto [scrollbar-width:thin] lg:max-h-none lg:overflow-visible`}
+        className={`${hasGroups ? 'hidden lg:block short:block' : ''} max-h-[30vh] overflow-y-auto [scrollbar-width:thin] lg:max-h-none lg:overflow-visible short:max-h-none short:overflow-visible`}
         role="toolbar"
         aria-label="Channels"
       >
@@ -1092,7 +1093,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
             {loadingStartupChannels ? 'Loading…' : 'Load starter channels'}
           </button>
         )}
-        <div className="gap-x-4 xl:columns-2">
+        <div className="gap-x-4 xl:columns-2 short:columns-2 short:gap-x-[8px]">
           {ungrouped.length > 0 && (
             <div className="mb-2 flex break-inside-avoid flex-wrap gap-1 lg:flex-col lg:gap-0.5">
               {ungrouped.map(ch => (
@@ -1106,7 +1107,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
                 type="button"
                 onClick={() => onSelectGroup(grouped[group].map(c => c.id))}
                 title={`Play from all of ${group} next`}
-                className={`mt-1 self-start text-left text-sm font-bold hover:text-white ${
+                className={`mt-1 self-start text-left text-sm font-bold hover:text-white short:min-h-[32px] ${
                   group === playingGroup ? 'text-emerald-300' : isChosen(group) ? 'text-indigo-300' : 'text-zinc-400'
                 }`}
               >
@@ -6171,27 +6172,30 @@ export default function PlayerClient({
   }
 
   return (
-    <div data-guide="full-player" className="min-h-screen min-w-[min(100%,900px)] bg-black text-white flex flex-col overflow-x-hidden">
+    // Held sideways: `clip` lets the map stay in view, and the header still scrolls away to leave room.
+    <div data-guide="full-player" className="min-h-screen min-w-[min(100%,900px)] bg-black text-white flex flex-col overflow-x-hidden short:overflow-x-clip short:[&>header]:static">
       {/* Global nav header */}
       <AppHeader />
       {/* Side padding here is in px so the video and the map keep their size when the text size changes;
           resizing them on every step of a pinch stalls the page. */}
       <div className="flex flex-1 flex-col min-h-0 px-[12px] py-3 sm:px-[16px] sm:py-4 lg:px-8 lg:py-6 short:py-[8px]">
         {/* On a phone the wrappers inside become `contents`, so that `order` can put the channels under the song.
-            Held sideways: video on the left sized to fit under the header, song and buttons beside it,
-            then channels and map at full width. */}
+            Held sideways: video on the left sized to fit under the header, song and buttons beside it; then
+            channels and map, half the width each; then the rest at full width. The video is as wide as the
+            first two columns, and the first column is half the page. */}
         <div
-          className={`mx-auto flex w-full flex-1 flex-col gap-4 max-lg:gap-3 min-h-0 short:grid short:max-w-none short:grid-cols-[min(60%,calc((100dvh-72px)*16/9))_minmax(0,1fr)] short:grid-rows-[auto_auto_auto_1fr] short:gap-[8px] ${
+          className={`mx-auto flex w-full flex-1 flex-col gap-4 max-lg:gap-3 min-h-0 short:grid short:max-w-none short:grid-cols-[calc(50%-4px)_max(0px,calc(min(60%,(100dvh-72px)*16/9)-50%-4px))_minmax(0,1fr)] short:grid-rows-[auto_auto_auto_1fr] short:gap-[8px] ${
             showChannelPanel
               ? 'max-w-[800px] lg:max-w-[min(100%,90rem)] lg:grid lg:grid-cols-[minmax(12rem,18rem)_minmax(0,1fr)] lg:items-start lg:gap-x-4 lg:gap-y-0 xl:grid-cols-[26rem_minmax(0,1fr)] xl:gap-x-5'
               : 'max-w-[800px]'
           }`}
         >
           {showChannelPanel && (
-            <aside className="flex min-w-0 flex-col gap-2 max-lg:order-1 short:col-span-2 short:row-start-5 sm:gap-3 lg:self-start lg:pr-1">
+            <aside className="flex min-w-0 flex-col gap-2 max-lg:order-1 short:contents sm:gap-3 lg:self-start lg:pr-1">
               <p className="hidden text-[11px] font-semibold uppercase tracking-wide text-zinc-500 lg:block">
                 Channels
               </p>
+              <div className="min-w-0 short:col-start-1 short:row-start-5">
               <PlayerChannelsToolbar
                 channels={channels}
                 activeChannelId={activeChannelId}
@@ -6214,11 +6218,18 @@ export default function PlayerClient({
                       else next.add(id)
                       return next
                     })
-                  } else if (currentCard && channels.find(c => c.id === id)?.name === playingChannel) {
+                  } else if (currentCard && (id === ALL_CHANNEL_ID || channels.find(c => c.id === id)?.name === playingChannel)) {
+                    // The song that is playing is from there (every song is in All), so it carries on.
                     chooseForNext([id])
                   } else {
                     setShuffleChannelIds(new Set())
-                    switchChannel(id)
+                    if (id !== activeChannelId) switchChannel(id)
+                    else if (currentCard) {
+                      // Chosen already, through its group, but the song is from elsewhere.
+                      browsePlaylistRef.current = []
+                      if (others.length) channelPickedRef.current = true // SetList plays one when it has just this channel
+                      else advance()
+                    }
                   }
                 }}
                 playingChannel={playingChannel}
@@ -6232,7 +6243,10 @@ export default function PlayerClient({
                 onLoadStartupChannels={handleLoadStartupChannels}
                 starterChannelsTitle={`Load starter channels for ${(youtubeOnly || source === 'youtube') ? 'YouTube' : 'Spotify'}`}
               />
-              <LimitsPanel channelNames={chosenNames.join('\n')} onChooseAll={chooseAllForNext} />
+              </div>
+              <div className="min-w-0 short:col-span-3 short:row-start-6">
+                <LimitsPanel channelNames={chosenNames.join('\n')} onChooseAll={chooseAllForNext} />
+              </div>
             </aside>
           )}
           <div className="flex min-w-0 flex-col flex-1 min-h-0 max-lg:contents">
@@ -6316,7 +6330,7 @@ export default function PlayerClient({
         <div
           ref={albumPanelRef}
           data-guide="album-panel"
-          className={`relative rounded-2xl fullscreen:rounded-none overflow-hidden w-full bg-zinc-900 short:col-start-1 short:row-start-1 short:row-span-4 short:self-start ${
+          className={`relative rounded-2xl fullscreen:rounded-none overflow-hidden w-full bg-zinc-900 short:col-start-1 short:col-span-2 short:row-start-1 short:row-span-4 short:self-start ${
             isYoutubeCard ? 'aspect-video' : 'aspect-[4/3] short:aspect-video'
           }`}
           style={{ cursor: currentCard ? 'pointer' : 'default' }}
@@ -6655,7 +6669,7 @@ export default function PlayerClient({
         </div>
 
         {/* Picks the next song, and lets the user leave out sets */}
-        <div className="empty:hidden max-lg:order-2 short:col-span-2 short:row-start-6">
+        <div className="empty:hidden max-lg:order-2 short:col-span-3 short:row-start-7">
         <SetList
           ref={setListRef}
           channelNames={chosenNames}
@@ -6673,7 +6687,7 @@ export default function PlayerClient({
         </div>
 
         {/* Constellations graph — below queue/up next */}
-        <div className="max-lg:order-2 short:col-span-2 short:row-start-7">
+        <div className={`max-lg:order-2 short:row-start-5 ${showChannelPanel ? 'short:col-start-2 short:col-span-2' : 'short:col-span-3'}`}>
         <PlayerConstellationsEmbed />
         </div>
 

@@ -93,7 +93,7 @@ export default function GuidePage() {
           <Terms
             items={[
               ['Click a channel', 'Switches to it and plays a song from it, unless the song that is playing is already from there.'],
-              ['All', 'Plays from the whole collection, giving every channel an equal turn, whatever its size.'],
+              ['All', 'Plays from the whole collection, giving every channel an equal turn, whatever its size. The song that is playing carries on.'],
               ['♪', 'Marks the group and channel of the song that is playing. Purple marks what you have chosen.'],
               ['Click a group', 'Chooses all of its channels for the next song. The song that is playing carries on.'],
               ['Tick a box', 'Mixes that channel in with the current one. The song that is playing carries on.'],
@@ -152,7 +152,7 @@ export default function GuidePage() {
 
         <Section id="phone">
           <ul className="list-disc space-y-1 pl-5">
-            <li>On Player, the channels are below the song. Tap a group such as Jazz to see its channels. A group with just one channel starts playing it.</li>
+            <li>On Player, the channels are below the song. Tap a group such as Jazz to see its channels. A group with just one channel starts playing it. Held sideways, every channel is listed below the video, with the map beside them.</li>
             <li>In Browse, tap Filters to open or close the filters.</li>
             <li>Tap A− or A+ at the top to change the text size. The page adjusts to fit the screen.</li>
             <li>After a reload, your phone may wait for you to tap play before it allows sound.</li>

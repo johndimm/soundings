@@ -185,12 +185,12 @@ export default function PlayerConstellationsEmbed() {
   }, [])
 
   return (
-    <div id="soundings-constellations" className="w-full shrink-0">
-      <div className="mx-auto w-full max-w-[800px] pb-4 short:max-w-none">
+    <div id="soundings-constellations" className="w-full shrink-0 short:sticky short:top-[8px]">
+      <div className="mx-auto w-full max-w-[800px] pb-4 short:max-w-none short:pb-0">
         {/* As tall as the player above it: a 16:9 video plus the song and buttons (about 205px), or, on a phone
-            held sideways, just the video beside them. Padding percentages are of the width. In px so that
+            held sideways, the height of the screen, staying in view beside the channels. Padding percentages are of the width. In px so that
             pinching the text does not resize the map. */}
-        <div ref={mapRef} className="relative scroll-mt-[52px] pt-[calc(56.25%+205px)] short:pt-[min(33.75%,calc(100dvh-72px))]">
+        <div ref={mapRef} className="relative scroll-mt-[52px] pt-[calc(56.25%+205px)] short:pt-[calc(100dvh-72px)]">
           <div className="absolute inset-0">
             <Suspense
               fallback={
