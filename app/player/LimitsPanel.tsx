@@ -117,7 +117,6 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll 
             key={`${channelNames}|${views}|${limits.cleared}|${favorites.size}`}
             originalArray={listed}
             callback={nothing}
-            independent
             rangeField={!years ? undefined : {
               title: 'Year', field: 'year', from: 1920,
               initial: [readLimits().low, readLimits().high],

@@ -6,6 +6,7 @@ import type { ConstellationsSessionHandoffV1 } from '@johndimm/constellations/se
 import type { GraphLink, GraphNode } from '@johndimm/constellations/types'
 import { readNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
 import { artistKey, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
+import { coverFor, isMusicWork, isPerson, plain, splitTitle } from './covers'
 
 const ConstellationsApp = lazy(() =>
   import('@johndimm/constellations/host').then((m) => ({ default: m.App }))
@@ -40,6 +41,30 @@ function ConnectionCard({ link, onClose }: { link: GraphLink; onClose: () => voi
       )}
     </div>
   )
+}
+
+/** The song a node stands for, if we have it. */
+function findSong(catalog: FlatSong[], node: GraphNode) {
+  const { name, extra } = splitTitle(node.title)
+  const titles = [artistKey(node.title), artistKey(name)]
+  const about = plain(`${extra} ${node.description ?? ''}`)
+  // A title alone is not enough: many songs share one.
+  const named = catalog.filter(s => titles.includes(artistKey(s.title)))
+  // The name after the title decides: a description can mention others who recorded it.
+  return named.find(s => plain(s.artist) === plain(extra)) ??
+    (extra && catalog.some(s => plain(s.artist) === plain(extra)) ? undefined : named.find(s => about.includes(plain(s.artist))))
+}
+
+/** The cover of a song or album on the map. The map's own look-up finds hardly any. */
+async function getNodeImage(node: GraphNode): Promise<string | null> {
+  if (isPerson(node)) return null
+  const catalog = (await loadBrowseCatalog().catch(() => [])).filter(s => s.videoId)
+  const song = findSong(catalog, node)
+  const { name, extra } = splitTitle(node.title)
+  // The map calls some songs films. An artist's name after the title gives them away.
+  if (!song && !isMusicWork(node) && !(extra && catalog.some(s => plain(s.artist) === plain(extra)))) return null
+  const artist = song?.artist ?? (/^(\d{4} )?(song|album|single|ep|soundtrack)$/i.test(extra) ? '' : extra)
+  return coverFor(name, artist, song && { album: song.album, picture: `https://i.ytimg.com/vi/${song.videoId}/hqdefault.jpg` })
 }
 
 type Song = { title: string; term: string }
@@ -117,13 +142,8 @@ export default function ConnectionsMap() {
   }, [])
 
   const getNodeAction = (node: GraphNode): { label: string; run: () => void } | null => {
-    // Titles can say more: "Queen (band)", "Sympathy for the Devil (the Rolling Stones)".
-    const [, name, extra = ''] = node.title.match(/^(.*?)(?: \(([^()]*)\))?$/) ?? [, node.title]
-    const plain = (t: string) => ` ${artistKey(t).replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `
-    const about = plain(`${extra} ${node.description ?? ''}`)
-    // A title alone is not enough: many songs share one.
-    const song = catalog.find(s =>
-      [artistKey(node.title), artistKey(name)].includes(artistKey(s.title)) && about.includes(plain(s.artist)))
+    const { name, extra } = splitTitle(node.title)
+    const song = findSong(catalog, node)
     if (song) {
       const { videoId, title, artist, album, note, channel } = song
       // Nothing to offer for the song that is already on.
@@ -205,6 +225,7 @@ export default function ConnectionsMap() {
             initialSession={restored?.session}
             onNodeNavigate={setClicked}
             getNodeAction={getNodeAction}
+            getNodeImage={getNodeImage}
             hideFindBetterPhoto
             renderEvidencePopup={(link, onClose) => link && <ConnectionCard link={link} onClose={onClose} />}
           />

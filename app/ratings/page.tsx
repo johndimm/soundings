@@ -350,32 +350,30 @@ export default function RatingsPage() {
                   onChange={() => toggleSelect(channelId, globalIndex)}
                   className="flex-shrink-0 accent-zinc-400 cursor-pointer"
                 />
-                <div className="flex-1 min-w-0 flex items-center gap-2 bg-zinc-100 rounded-xl px-2 py-1">
-                  <button
-                    type="button"
-                    disabled={!canPlay}
-                    onClick={() => playList(allEntries, (page - 1) * PAGE_SIZE + i)}
-                    className={`flex-shrink-0 disabled:opacity-40 disabled:cursor-not-allowed ${
-                      canPlay ? 'cursor-pointer hover:opacity-80' : ''
-                    }`}
-                    title={canPlay ? 'Play' : undefined}
-                  >
+                <button
+                  type="button"
+                  disabled={!canPlay}
+                  onClick={() => playList(allEntries, (page - 1) * PAGE_SIZE + i)}
+                  title={canPlay ? 'Play' : undefined}
+                  className={`group flex-1 min-w-0 flex items-center gap-2 bg-zinc-100 rounded-xl px-2 py-1 text-left ${
+                    canPlay ? 'cursor-pointer hover:bg-indigo-50' : 'cursor-not-allowed'
+                  }`}
+                >
                   {entry.albumArt ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={entry.albumArt}
                       alt=""
-                      className="w-9 h-9 rounded-md object-cover flex-shrink-0"
+                      className="w-9 h-9 rounded-md object-cover flex-shrink-0 group-disabled:opacity-40"
                     />
                   ) : (
-                    <div className="w-9 h-9 rounded-md bg-zinc-300" />
+                    <span className="w-9 h-9 flex-shrink-0 rounded-md bg-zinc-300 group-disabled:opacity-40" />
                   )}
-                  </button>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-black text-xs font-medium truncate">{entry.track}</p>
-                    <p className="text-zinc-500 text-xs truncate">{entry.artist}</p>
-                  </div>
-                </div>
+                  <span className="flex-1 min-w-0">
+                    <span className="block text-black text-xs font-medium truncate group-enabled:group-hover:underline">{entry.track}</span>
+                    <span className="block text-zinc-500 text-xs truncate">{entry.artist}</span>
+                  </span>
+                </button>
                 {!isChannelView && (
                   <span className="text-xs text-zinc-400 flex-shrink-0 hidden sm:block w-[80px] truncate text-right" title={channelName}>
                     {channelName}

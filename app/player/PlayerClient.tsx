@@ -1121,7 +1121,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
             {loadingStartupChannels ? 'Loading…' : 'Load starter channels'}
           </button>
         )}
-        <div className="gap-x-4 xl:columns-2 short:columns-[170px] short:gap-x-[8px]">
+        <div className="gap-x-4 xl:columns-2 2xl:columns-[15rem] short:columns-[170px] short:gap-x-[8px]">
           {ungrouped.length > 0 && (
             <div className="mb-3 flex break-inside-avoid flex-wrap gap-1 rounded-lg border border-zinc-700 p-1 lg:flex-col lg:gap-0.5">
               {ungrouped.map(ch => (
@@ -6230,7 +6230,7 @@ export default function PlayerClient({
         <div
           className={`mx-auto flex w-full flex-1 flex-col gap-4 max-lg:gap-3 min-h-0 short:grid short:max-w-none short:grid-cols-[min(60%,calc((100dvh-72px)*16/9))_minmax(0,1fr)] short:grid-rows-[auto_auto_auto_1fr] short:gap-[8px] ${
             showChannelPanel
-              ? 'max-w-[800px] lg:max-w-[min(100%,90rem)] lg:grid lg:grid-cols-[minmax(12rem,18rem)_minmax(0,1fr)] lg:items-start lg:gap-x-4 lg:gap-y-0 xl:grid-cols-[26rem_minmax(0,1fr)] xl:gap-x-5'
+              ? 'max-w-[800px] lg:max-w-none lg:grid lg:grid-cols-[minmax(12rem,18rem)_minmax(0,1fr)] lg:items-start lg:gap-x-4 lg:gap-y-0 xl:grid-cols-[minmax(26rem,1fr)_minmax(0,800px)] xl:gap-x-5'
               : 'max-w-[800px]'
           }`}
         >

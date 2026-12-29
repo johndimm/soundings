@@ -1,8 +1,8 @@
 diff --git a/node_modules/@johndimm/constellations/App.tsx b/node_modules/@johndimm/constellations/App.tsx
-index d60636c..bf13667 100644
+index d60636c..cc1d6bc 100644
 --- a/node_modules/@johndimm/constellations/App.tsx
 +++ b/node_modules/@johndimm/constellations/App.tsx
-@@ -103,6 +103,10 @@ type AppProps = {
+@@ -103,6 +103,12 @@ type AppProps = {
      homeHref?: string;
      /** Soundings: create a new DJ channel seeded from the right-clicked graph node. */
      onNewChannelFromNode?: (node: GraphNode) => void;
@@ -10,19 +10,52 @@ index d60636c..bf13667 100644
 +    hideFindBetterPhoto?: boolean;
 +    /** The host's own entry at the top of a node's menu, or null when it has nothing to offer for that node. */
 +    getNodeAction?: (node: GraphNode) => { label: string; run: () => void } | null;
++    /** The host's picture for a node, used instead of the one found here. Null when it has none. */
++    getNodeImage?: (node: GraphNode) => Promise<string | null>;
      /**
       * Restored graph from player embed (session handoff) — avoids re-running searches.
       * Only used on full-screen mount; not for embedded mode.
-@@ -229,6 +233,8 @@ const App: React.FC<AppProps> = ({
+@@ -229,6 +235,9 @@ const App: React.FC<AppProps> = ({
      closeHref,
      homeHref,
      onNewChannelFromNode,
 +    getNodeAction,
++    getNodeImage,
 +    hideFindBetterPhoto,
      initialSession: initialSessionProp = null,
      hostNavOffsetPx = 0,
      useViewportForPanels = false,
-@@ -789,8 +795,9 @@ const App: React.FC<AppProps> = ({
+@@ -283,6 +292,29 @@ const App: React.FC<AppProps> = ({
+         searchMode, setSearchMode, lockedPair, loadNodeImage, handleFindBetterImage, saveCacheNodeMeta
+     } = state;
+ 
++    // By title. Null while the host is looking, and when it has none.
++    const hostImagesRef = useRef(new Map<string, string | null>());
++    useEffect(() => {
++        if (!getNodeImage) return;
++        const images = hostImagesRef.current;
++        const apply = () => setGraphData(prev => {
++            const missing = (n: GraphNode) => !!images.get(n.title) && n.imageUrl !== images.get(n.title);
++            if (!prev.nodes.some(missing)) return prev;
++            return { ...prev, nodes: prev.nodes.map(n => missing(n) ? { ...n, imageUrl: images.get(n.title), imageChecked: true } : n) };
++        });
++        for (const node of nodes) {
++            if (images.has(node.title)) continue;
++            images.set(node.title, null);
++            void getNodeImage(node).then(url => {
++                if (!url) return;
++                images.set(node.title, url);
++                apply();
++            }).catch(() => { });
++        }
++        // Expanding a node can bring back the picture stored on the server.
++        apply();
++    }, [nodes, getNodeImage, setGraphData]);
++
+     const { fetchAndExpandNode, saveCacheExpansion } = useExpansion({
+         graphDataRef, setGraphData, setIsProcessing, setError, searchIdRef, lockedPairRef: state.lockedPairRef,
+         nodesRef, selectedNodeRef: state.selectedNodeRef, autoExpandMoreDoneRef,
+@@ -789,8 +821,9 @@ const App: React.FC<AppProps> = ({
                          y={contextMenu.y}
                          onExpandLeaves={handleExpandLeaves}
                          onAddMore={handleExpandMore}

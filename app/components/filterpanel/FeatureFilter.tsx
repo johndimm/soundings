@@ -18,18 +18,15 @@ interface FeatureFilterProps {
   /** Shown in this order instead of by how many there are. */
   values?: string[]
   onChoose?: (values: string[]) => void
-  /** The user took these values off; `kept` are still ticked. */
-  onUnselect?: (removed: string[], kept: string[]) => void
 }
 
 export interface FeatureFilterHandle {
   clear: () => void
   select: (value: string) => void
-  unselect: (values: Set<string>) => void
 }
 
 const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
-  ({ title, originalArray, field, callback, inputMasks, order, isList, initialValue, values, onChoose, onUnselect }, ref) => {
+  ({ title, originalArray, field, callback, inputMasks, order, isList, initialValue, values, onChoose }, ref) => {
     const [checkedBoxes, setCheckedBoxes] = useState<Record<string, boolean>>(
       () => Object.fromEntries([initialValue ?? []].flat().map(v => [v, true])),
     )
@@ -42,9 +39,6 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
       },
       select(value: string) {
         setCheckedBoxes({ [value]: true })
-      },
-      unselect(values: Set<string>) {
-        setCheckedBoxes(prev => Object.fromEntries(Object.entries(prev).filter(([v]) => !values.has(v))))
       },
     }))
 
@@ -85,18 +79,12 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
       return c
     }
 
-    const change = (next: Record<string, boolean>) => {
-      setCheckedBoxes(next)
-      const removed = Object.keys(checkedBoxes).filter(v => checkedBoxes[v] && !next[v])
-      if (removed.length > 0) onUnselect?.(removed, Object.keys(next).filter(v => next[v]))
-    }
-
     const checkboxClicked = (e: React.ChangeEvent<HTMLInputElement>) => {
-      change({ ...checkedBoxes, [e.currentTarget.name]: e.currentTarget.checked })
+      setCheckedBoxes({ ...checkedBoxes, [e.currentTarget.name]: e.currentTarget.checked })
     }
 
     const selectOnly = (val: string) => {
-      change({ [val]: true })
+      setCheckedBoxes({ [val]: true })
     }
 
     const sortCategories = (ord: string, a: string, b: string, countsa: number, countsb: number) => {

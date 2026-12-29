@@ -37,6 +37,20 @@ function Terms({ items }: { items: [string, React.ReactNode][] }) {
   )
 }
 
+/** A picture from public/guide. Click it to see it full size. */
+function Shot({ name, width, height, alt, children }: { name: string; width: number; height: number; alt: string; children: React.ReactNode }) {
+  const src = `/guide/${name}.webp`
+  return (
+    <figure className="space-y-1.5 py-1">
+      <a href={src} target="_blank" rel="noopener" title="See it full size">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} width={width} height={height} loading="lazy" className="h-auto w-full rounded-lg border border-zinc-300" />
+      </a>
+      <figcaption className="text-sm text-zinc-600">{children}</figcaption>
+    </figure>
+  )
+}
+
 export default function GuidePage() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-black">
@@ -67,6 +81,9 @@ export default function GuidePage() {
             The music keeps playing while you look around the other pages. A song stops only when it ends or you choose
             another one. If you reload the page, the same song picks up where it left off.
           </p>
+          <Shot name="player" width={1600} height={1009} alt="The player on a computer: channels on the left, the video, song and controls on the right">
+            The player on a computer. Channels are on the left, and the song and its controls on the right.
+          </Shot>
           <Terms
             items={[
               ['Next', 'Plays another song: the next one on your list if you started from Browse or History, otherwise one you haven’t heard yet from the current channel.'],
@@ -107,6 +124,9 @@ export default function GuidePage() {
               ['Sets', 'Below the song. Open it and untick the sets you want left out. Your choice is remembered.'],
             ]}
           />
+          <Shot name="year-and-quality" width={1600} height={720} alt="The Year and quality panel with Huge hits chosen">
+            Year and quality, with only Huge hits chosen: 2,550 of the 8,490 songs. Clear goes back to everything.
+          </Shot>
         </Section>
 
         <Section id="browse">
@@ -114,6 +134,9 @@ export default function GuidePage() {
             Browse lists every song. It opens on the set that is playing now, with its group, channel and set ticked among the others.
             Choose <strong>clear</strong> to see everything.
           </p>
+          <Shot name="browse" width={1600} height={1203} alt="Browse, with filters on the left and the songs of one set on the right">
+            Browse, opened from the song that is playing. The yellow line says that the player is set to Huge hits only.
+          </Shot>
           <Terms
             items={[
               ['Play', 'Click a song. The songs after it follow in the order shown.'],
@@ -132,6 +155,12 @@ export default function GuidePage() {
             Every set in the collection, arranged so that sets that sound alike are near each other. A language model
             rated how each set sounds, from its performers and songs.
           </p>
+          <Shot name="map" width={1600} height={1364} alt="The whole map, with a small picture for each set and the names of the channels">
+            The whole map. Each small picture is a set, and the labels are channels.
+          </Shot>
+          <Shot name="map-close-up" width={1600} height={1369} alt="The map up close, with one set in an orange frame">
+            Up close. The orange frame marks the set that is playing.
+          </Shot>
           <Terms
             items={[
               ['Move around', 'Drag to move. Turn the mouse wheel, pinch, or use + and − to zoom. Fit shows everything.'],
@@ -147,6 +176,9 @@ export default function GuidePage() {
             Shows the people and works a song is connected to: who wrote it, who played on it, what else they made. It
             starts with the song that is playing, and stays as you left it when you visit other pages.
           </p>
+          <Shot name="connections" width={1344} height={1426} alt="John Lennon’s Stand By Me, joined by lines to the musicians and songwriters behind it">
+            John Lennon’s Stand By Me, with the people who wrote it and played on it.
+          </Shot>
           <Terms
             items={[
               ['Click a picture', 'Shows more connections from there, with a short description at the bottom. If we have music by that artist, a purple button leads to their songs in Browse. If it is a song we have, the button plays it.'],
@@ -159,9 +191,12 @@ export default function GuidePage() {
 
         <Section id="history">
           <p>History shows what you have played, latest first.</p>
+          <Shot name="history" width={1600} height={718} alt="The history page, a list of songs with their channels">
+            History, with the latest song on top.
+          </Shot>
           <Terms
             items={[
-              ['Click a picture', 'Plays that song, then continues down the list.'],
+              ['Click a song', 'Plays it, then continues down the list.'],
               ['Tick songs', 'Then choose Play to hear just those, or Delete to remove them.'],
               ['Sort', 'By time, title or channel. Click again to reverse the order.'],
             ]}
