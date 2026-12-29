@@ -1,6 +1,7 @@
 'use client'
 
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import FilterPanel from '@/app/components/filterpanel/FilterPanel'
 import { MY_SETS, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import {
@@ -16,16 +17,20 @@ const FIELDS = [
 const nothing = () => {}
 
 /** Years and quality, for the songs the player picks and for Browse. Counts are for the chosen channels. */
-export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll }: {
+export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll, onSlideAway }: {
   /** Joined with line breaks, so that the same channels are the same prop. */
   channelNames: string
   /** YouTube id of the song that is playing. */
   playingId?: string
   /** Chooses the All channel for the next song. */
-  onChooseAll: () => void
+  onChooseAll?: () => void
+  /** On the map, where it slides off the screen instead of closing, and there is no Next to press. */
+  onSlideAway?: () => void
 }) {
+  const pathname = usePathname()
   const [catalog, setCatalog] = useState<FlatSong[]>([])
-  const [open, setOpen] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches)
+  const [unfolded, setOpen] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches)
+  const open = unfolded || Boolean(onSlideAway)
   const box = useRef<HTMLDivElement>(null)
   const limits = useLimits()
   const favorites = useFavorites()
@@ -88,8 +93,9 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll 
       <div className="flex min-h-[36px] items-center">
         <button
           type="button"
-          onClick={() => setOpen(o => !o)}
+          onClick={onSlideAway ?? (() => setOpen(o => !o))}
           aria-expanded={open}
+          title={onSlideAway && 'Slide off the screen'}
           className="flex min-h-[36px] min-w-0 flex-1 items-center justify-between gap-2 px-[16px] py-1.5 text-left"
         >
           <span className="min-w-0">
@@ -98,7 +104,7 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll 
               {!chosen ? 'any' : `${chosen} (${fitting.toLocaleString()} of ${songs.length.toLocaleString()} songs)`}
             </span>
           </span>
-          <span aria-hidden className="text-zinc-500">{open ? '▲' : '▼'}</span>
+          <span aria-hidden className="text-zinc-500">{onSlideAway ? '◀' : open ? '▲' : '▼'}</span>
         </button>
         {chosen && (
           <button type="button" onClick={clearLimits} className="min-h-[36px] shrink-0 pl-1 pr-[16px] text-zinc-300 underline hover:text-white">
@@ -109,12 +115,13 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll 
       {chosen && fitting === 0 && (
         <p className="px-[16px] pb-2 text-zinc-300">No song in these channels fits, so all of them can play.</p>
       )}
-      <FamousStrip chosen={limits.views} counts={counts} playing={playing} />
+      <FamousStrip chosen={limits.views} counts={counts} playing={playing} noNext={Boolean(onSlideAway)} />
       {open && (
         <div className="border-t border-zinc-800 px-[12px] pb-2">
           <FilterPanel
             // Starts again from the saved limits when the songs change or the limits were cleared.
-            key={`${channelNames}|${views}|${limits.cleared}|${favorites.size}`}
+            // So do they on coming back from the map, which has these controls too.
+            key={`${channelNames}|${views}|${limits.cleared}|${favorites.size}|${pathname}`}
             originalArray={listed}
             callback={nothing}
             rangeField={!years ? undefined : {
@@ -128,7 +135,7 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll 
           {fields.length === 0 && !years && (
             <p className="px-[4px] py-1 text-zinc-400">The songs here are too alike to narrow down.</p>
           )}
-          {leavesOut && (
+          {leavesOut && onChooseAll && (
             <p className="flex flex-wrap items-center gap-x-2 px-[4px] pt-1 text-zinc-400">
               Showing choices for {views && 'these songs in '}{names.length > 2 ? `${names.length} channels` : names.join(' and ')}.
               <button type="button" onClick={onChooseAll} className="min-h-[32px] text-zinc-200 underline hover:text-white" title="Selects All. The song that is playing carries on.">

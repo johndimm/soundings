@@ -4,9 +4,12 @@ import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import AppHeader from '@/app/components/AppHeader'
 import { loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
+import { clearLimits, describeLimits, fitsLimits, useFavorites, useLimits } from '@/app/lib/limits'
+import LimitsPanel from '@/app/player/LimitsPanel'
+import { arrange } from './arrange'
 
 /** One set: where it is, in picture widths, and what is in it. */
-type Place = { key: string; x: number; y: number; near: string[]; title: string; channel: string; songs: FlatSong[]; picture: string }
+type Place = { key: string; x: number; y: number; near: string[]; title: string; channel: string; songs: FlatSong[]; picture: string; of: number }
 type View = { x: number; y: number; scale: number }
 
 const PLAYING = '#f59e0b'
@@ -17,6 +20,13 @@ const TITLES_FROM = 64
 
 /** Near enough to see one set and its neighbours well. */
 const closeUp = (width: number) => Math.min(170, width / 3.4)
+
+const PANEL_KEY = 'earprint-map-panel'
+
+/** Which way each arrow key looks, and how far it goes: at once, and per second while it is held. */
+const ARROWS: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
+const FIRST_STEP = 40
+const HELD_SPEED = 800
 
 const setKey = (s: FlatSong) => `${s.channelSlug}/${s.set}`
 
@@ -31,7 +41,7 @@ async function loadPlaces(): Promise<Place[]> {
     const own = bySet.get(spot.key)
     if (!own) return []
     const picture = own.some(s => s.videoId === spot.picture) ? spot.picture : own[0].videoId!
-    return [{ ...spot, title: own[0].set, channel: own[0].channel, songs: own, picture }]
+    return [{ ...spot, title: own[0].set, channel: own[0].channel, songs: own, of: own.length, picture }]
   })
 }
 
@@ -52,13 +62,38 @@ function twoLines(ctx: CanvasRenderingContext2D, text: string, width: number): s
 }
 
 export default function MapPage() {
-  const [places, setPlaces] = useState<Place[]>([])
+  const [everything, setEverything] = useState<Place[]>([])
+  const limits = useLimits()
+  const favorites = useFavorites()
+  /** The sets with a song that fits Year and quality, moved together, with only those songs. */
+  const places = useMemo(() => {
+    const fitting = everything.flatMap(p => {
+      const songs = p.songs.filter(s => fitsLimits(s, limits, favorites))
+      return songs.length ? [{ ...p, songs, of: p.songs.length }] : []
+    })
+    return arrange(fitting, everything.length)
+  }, [everything, limits, favorites])
   const [failed, setFailed] = useState(false)
-  const [selected, setSelected] = useState<Place | null>(null)
-  const [hovered, setHovered] = useState<Place | null>(null)
+  const [selectedKey, setSelectedKey] = useState<string | null>(null)
+  /** The Year and quality panel is off the screen. A phone starts without it. */
+  const [away, setAway] = useState(() => {
+    if (typeof window === 'undefined') return true
+    const last = localStorage.getItem(PANEL_KEY)
+    return last ? last === 'away' : window.innerWidth < 900
+  })
+  const slide = (off: boolean) => {
+    setAway(off)
+    try { localStorage.setItem(PANEL_KEY, off ? 'away' : 'here') } catch {}
+  }
+  const [hoveredKey, setHoveredKey] = useState<string | null>(null)
   const [playingId, setPlayingId] = useState<string | null>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+  /** Where each picture is drawn right now, and how big, 0 to 1: they glide to new places. */
+  const drawn = useRef(new Map<string, { place: Place; x: number; y: number; size: number }>())
   const view = useRef<View | null>(null)
+  /** The last view that showed everything. */
+  const fit = useRef<View | null>(null)
   const pictures = useRef(new Map<string, HTMLImageElement>())
   const fingers = useRef(new Map<number, { x: number; y: number }>())
   const moved = useRef(false)
@@ -66,13 +101,15 @@ export default function MapPage() {
   const flight = useRef(0)
 
   const byKey = useMemo(() => new Map(places.map(p => [p.key, p])), [places])
+  const selected = byKey.get(selectedKey ?? '') ?? null
+  const hovered = byKey.get(hoveredKey ?? '') ?? null
   const playing = useMemo(() => {
     if (!playingId) return null
     const having = places.filter(p => p.songs.some(s => s.videoId === playingId))
     // A song can be in several sets: the selected one first, then one in the channel that is on.
     const channel = localStorage.getItem('earprint-active-channel')
-    return having.find(p => p === selected) ?? having.find(p => channel === `builtin-${p.songs[0].channelSlug}`) ?? having[0] ?? null
-  }, [places, playingId, selected])
+    return having.find(p => p.key === selectedKey) ?? having.find(p => channel === `builtin-${p.songs[0].channelSlug}`) ?? having[0] ?? null
+  }, [places, playingId, selectedKey])
   /** The middle of each channel's sets, for its name. */
   const channels = useMemo(() => {
     const own = new Map<string, Place[]>()
@@ -82,22 +119,26 @@ export default function MapPage() {
       .map(([name, sets]) => ({ name, x: middle(sets.map(p => p.x)), y: middle(sets.map(p => p.y)) }))
   }, [places])
 
-  /** The view that shows everything. */
+  /** The view that shows everything, beside the open panel, or below it on a narrow screen. */
   const fitted = useCallback((): View => {
     const canvas = canvasRef.current!
+    const panel = panelRef.current
+    const open = panel && !panel.inert
+    const beside = open && canvas.clientWidth >= 900 ? panel.offsetLeft + panel.offsetWidth : 0
+    const below = open && canvas.clientWidth < 640 ? panel.offsetTop + panel.offsetHeight : 0
     const [xs, ys] = [places.map(p => p.x), places.map(p => p.y)]
     const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
-    return {
-      x: (x0 + x1) / 2, y: (y0 + y1) / 2,
-      scale: Math.min(canvas.clientWidth / (x1 - x0 + 2), canvas.clientHeight / (y1 - y0 + 2)),
-    }
+    const scale = Math.min((canvas.clientWidth - beside) / (x1 - x0 + 2), (canvas.clientHeight - below) / (y1 - y0 + 2), closeUp(canvas.clientWidth))
+    fit.current = { x: (x0 + x1) / 2 - beside / 2 / scale, y: (y0 + y1) / 2 - below / 2 / scale, scale }
+    return fit.current
   }, [places])
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current
     const ctx = canvas?.getContext('2d')
-    if (!canvas || !ctx || !places.length || !canvas.clientWidth) return
+    if (!canvas || !ctx || !canvas.clientWidth) return
     const [w, h] = [canvas.clientWidth, canvas.clientHeight]
+    if (!places.length && !view.current) return
     // Opens on the set that is playing. With nothing playing, a phone is too small to start with everything.
     view.current ??= playing ? { x: playing.x, y: playing.y, scale: closeUp(w) } : w < 640 ? { ...fitted(), scale: 56 } : fitted()
     const { x, y, scale } = view.current
@@ -108,7 +149,10 @@ export default function MapPage() {
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     ctx.clearRect(0, 0, w, h)
-    const at = (p: { x: number; y: number }) => ({ sx: (p.x - x) * scale + w / 2, sy: (p.y - y) * scale + h / 2 })
+    const at = (p: { key?: string; x: number; y: number }) => {
+      const { x: px, y: py } = drawn.current.get(p.key ?? '') ?? p
+      return { sx: (px - x) * scale + w / 2, sy: (py - y) * scale + h / 2 }
+    }
 
     const near = new Set(selected?.near)
     if (selected) {
@@ -142,12 +186,14 @@ export default function MapPage() {
       return img.complete && img.naturalWidth ? img : null
     }
 
-    const side = Math.max(4, scale * (scale < TITLES_FROM ? 0.96 : 0.94))
+    const full = Math.max(4, scale * (scale < TITLES_FROM ? 0.96 : 0.94))
     ctx.textAlign = 'center'
     ctx.textBaseline = 'top'
     const size = Math.max(10, Math.min(14, scale / 9))
     const titleFont = `${size}px Arial, Helvetica, sans-serif`
-    for (const p of places) {
+    for (const { place, size: grown } of drawn.current.values()) {
+      const p = byKey.get(place.key) ?? place
+      const side = full * grown
       const { sx, sy } = at(p)
       if (sx < -scale || sx > w + scale || sy < -scale || sy > h + scale) continue
       ctx.globalAlpha = selected && p !== selected && !near.has(p.key) ? 0.35 : 1
@@ -168,7 +214,7 @@ export default function MapPage() {
         ctx.lineWidth = Math.max(3, Math.min(5, scale / 22))
         ctx.strokeRect(sx - side / 2, sy - side / 2, side, side)
       }
-      if (scale >= TITLES_FROM) {
+      if (scale >= TITLES_FROM && grown > 0.9) {
         ctx.font = titleFont
         ctx.fillStyle = '#e4e4e7'
         twoLines(ctx, p.title, scale * 1.06).forEach((line, i) => ctx.fillText(line, sx, sy + side / 2 + 3 + i * size * 1.1))
@@ -202,6 +248,38 @@ export default function MapPage() {
     draw()
   }, [draw])
 
+  // When Year or quality changes, the pictures glide to their new places, and the view follows.
+  useEffect(() => {
+    const before = new Map(drawn.current)
+    const settled = new Map(places.map(p => [p.key, { place: p, x: p.x, y: p.y, size: 1 }]))
+    if (!before.size || !view.current || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      drawn.current = settled
+      if (before.size && places.length) view.current = fitted()
+      drawRef.current()
+      return
+    }
+    const from = view.current
+    const to = places.length ? fitted() : from
+    const start = performance.now()
+    cancelAnimationFrame(flight.current)
+    const step = (now: number) => {
+      const t = Math.min(1, Math.max(0, (now - start) / 500))
+      const e = 1 - (1 - t) ** 3
+      const next: typeof drawn.current = new Map()
+      for (const [key, b] of before) if (!settled.has(key) && t < 1) next.set(key, { ...b, size: b.size * (1 - e) })
+      for (const [key, s] of settled) {
+        const b = before.get(key)
+        next.set(key, b ? { ...s, x: b.x + (s.x - b.x) * e, y: b.y + (s.y - b.y) * e, size: b.size + (1 - b.size) * e } : { ...s, size: e })
+      }
+      drawn.current = next
+      view.current = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, scale: from.scale * (to.scale / from.scale) ** e }
+      drawRef.current()
+      if (t < 1) gliding = requestAnimationFrame(step)
+    }
+    let gliding = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(gliding)
+  }, [places, fitted])
+
   const redraw = () => {
     cancelAnimationFrame(frame.current)
     frame.current = requestAnimationFrame(() => drawRef.current())
@@ -211,17 +289,17 @@ export default function MapPage() {
   const zoom = useCallback((factor: number, sx?: number, sy?: number) => {
     const canvas = canvasRef.current
     const v = view.current
-    if (!canvas || !v) return
+    if (!canvas || !v || !places.length) return
     cancelAnimationFrame(flight.current)
     const [dx, dy] = [(sx ?? canvas.clientWidth / 2) - canvas.clientWidth / 2, (sy ?? canvas.clientHeight / 2) - canvas.clientHeight / 2]
     const scale = Math.max(Math.min(fitted().scale, 20) * 0.8, Math.min(MAX_SCALE, v.scale * factor))
     view.current = { x: v.x + dx / v.scale - dx / scale, y: v.y + dy / v.scale - dy / scale, scale }
     cancelAnimationFrame(frame.current)
     frame.current = requestAnimationFrame(() => drawRef.current())
-  }, [fitted])
+  }, [fitted, places.length])
 
   useEffect(() => {
-    loadPlaces().then(setPlaces).catch(() => setFailed(true))
+    loadPlaces().then(setEverything).catch(() => setFailed(true))
     const update = () => setPlayingId(localStorage.getItem('earprint-now-playing-id'))
     update()
     window.addEventListener('earprint-now-playing', update)
@@ -249,6 +327,69 @@ export default function MapPage() {
     }
   }, [zoom])
 
+  useEffect(() => {
+    if (!places.length) return
+    const [xs, ys] = [places.map(p => p.x), places.map(p => p.y)]
+    const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
+    const held = new Set<string>()
+    let next = 0
+    let last = 0
+    const pan = (keys: Iterable<string>, distance: number) => {
+      const v = view.current
+      if (!v) return
+      let [dx, dy] = [0, 0]
+      for (const key of keys) {
+        dx += ARROWS[key][0]
+        dy += ARROWS[key][1]
+      }
+      const far = distance / v.scale / (Math.hypot(dx, dy) || 1)
+      // Not past the last pictures, unless it was already dragged there.
+      view.current = {
+        ...v,
+        x: Math.max(Math.min(x0, v.x), Math.min(Math.max(x1, v.x), v.x + dx * far)),
+        y: Math.max(Math.min(y0, v.y), Math.min(Math.max(y1, v.y), v.y + dy * far)),
+      }
+      drawRef.current()
+    }
+    const step = (now: number) => {
+      pan(held, (HELD_SPEED * Math.min(100, Math.max(0, now - last))) / 1000)
+      last = now
+      next = requestAnimationFrame(step)
+    }
+    const stop = () => {
+      held.clear()
+      cancelAnimationFrame(next)
+    }
+    const onDown = (e: KeyboardEvent) => {
+      if (!(e.key in ARROWS) || e.altKey || e.ctrlKey || e.metaKey) return
+      // The year slider has its own use for them.
+      if (panelRef.current?.contains(e.target as Node)) return
+      e.preventDefault()
+      if (held.has(e.key)) return
+      cancelAnimationFrame(flight.current)
+      setHoveredKey(null)
+      pan([e.key], FIRST_STEP)
+      held.add(e.key)
+      if (held.size > 1) return
+      last = performance.now()
+      next = requestAnimationFrame(step)
+    }
+    const onUp = (e: KeyboardEvent) => {
+      // A Mac doesn't report keys let go while ⌘ is down.
+      if (e.key === 'Meta') stop()
+      if (held.delete(e.key) && !held.size) stop()
+    }
+    window.addEventListener('keydown', onDown)
+    window.addEventListener('keyup', onUp)
+    window.addEventListener('blur', stop)
+    return () => {
+      stop()
+      window.removeEventListener('keydown', onDown)
+      window.removeEventListener('keyup', onUp)
+      window.removeEventListener('blur', stop)
+    }
+  }, [places])
+
   const flyTo = (to: View) => {
     const from = view.current
     if (!from) return
@@ -266,8 +407,27 @@ export default function MapPage() {
     flight.current = requestAnimationFrame(step)
   }
 
+  // Opening or closing the panel leaves more or less room for everything.
+  const refit = useRef(() => {})
+  useEffect(() => {
+    refit.current = () => {
+      const [v, f] = [view.current, fit.current]
+      if (!places.length || !v || !f || Math.abs(v.scale / f.scale - 1) > 0.01 || Math.hypot(v.x - f.x, v.y - f.y) * f.scale > 2) return
+      const to = fitted()
+      if (Math.abs(to.scale / v.scale - 1) > 0.01 || Math.hypot(v.x - to.x, v.y - to.y) * v.scale > 2) flyTo(to)
+    }
+  })
+  useEffect(() => refit.current(), [away])
+  const loaded = everything.length > 0
+  useEffect(() => {
+    if (!panelRef.current) return
+    const observer = new ResizeObserver(() => refit.current())
+    observer.observe(panelRef.current)
+    return () => observer.disconnect()
+  }, [loaded])
+
   const goTo = (p: Place) => {
-    setSelected(p)
+    setSelectedKey(p.key)
     flyTo({ x: p.x, y: p.y, scale: Math.max(view.current?.scale ?? 0, closeUp(canvasRef.current!.clientWidth)) })
   }
 
@@ -316,7 +476,7 @@ export default function MapPage() {
             const before = fingers.current.get(e.pointerId)
             const v = view.current
             if (!before) {
-              if (e.pointerType === 'mouse') setHovered(placeAt(now))
+              if (e.pointerType === 'mouse') setHoveredKey(placeAt(now)?.key ?? null)
               return
             }
             if (!v) return
@@ -335,13 +495,37 @@ export default function MapPage() {
           }}
           onPointerUp={e => {
             fingers.current.delete(e.pointerId)
-            if (!moved.current && fingers.current.size === 0) setSelected(placeAt(point(e)))
+            if (!moved.current && fingers.current.size === 0) setSelectedKey(placeAt(point(e))?.key ?? null)
           }}
           onPointerCancel={e => { fingers.current.delete(e.pointerId) }}
-          onPointerLeave={() => setHovered(null)}
+          onPointerLeave={() => setHoveredKey(null)}
         />
 
-        {!places.length && (
+        {everything.length > 0 && (
+          <div ref={panelRef} inert={away} className={`transition-transform duration-300 ${away ? '-translate-x-[calc(100%+1rem)]' : ''} absolute left-3 top-3 max-h-[50%] w-[min(360px,calc(100%-4.75rem))] overflow-y-auto rounded-2xl [&_.fp_filter_panel>*]:basis-full! sm:max-h-[calc(100%-1.5rem)]`}>
+            <LimitsPanel channelNames="All" playingId={playingId ?? undefined} onSlideAway={() => slide(true)} />
+          </div>
+        )}
+        {everything.length > 0 && away && (
+          <button
+            type="button"
+            onClick={() => slide(false)}
+            title="Show Year and quality"
+            className="absolute left-0 top-3 min-h-[40px] max-w-[calc(100%-4.5rem)] rounded-r-lg border border-l-0 border-zinc-700 bg-zinc-900 px-3 py-1.5 text-left text-sm font-semibold text-zinc-200 hover:bg-zinc-800"
+          >
+            <span aria-hidden className="mr-1.5 text-zinc-400">▶</span>
+            Year and quality
+            {describeLimits(limits) && <span className="font-normal text-amber-300"> {describeLimits(limits)}</span>}
+          </button>
+        )}
+        {everything.length > 0 && !places.length && (
+          <p className="absolute inset-x-0 top-1/2 text-center text-sm text-zinc-300">
+            No set has a song like that.{' '}
+            <button type="button" onClick={clearLimits} className="min-h-[36px] underline">Clear year and quality</button>
+          </p>
+        )}
+
+        {!everything.length && (
           <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-zinc-400">
             {failed ? 'The map could not be loaded. Reload the page to try again.' : 'Loading the map…'}
           </p>
@@ -350,7 +534,7 @@ export default function MapPage() {
         <div className="absolute right-3 top-3 flex flex-col gap-1.5">
           <button type="button" aria-label="Zoom in" onClick={() => zoom(1.5)} className={control}>+</button>
           <button type="button" aria-label="Zoom out" onClick={() => zoom(1 / 1.5)} className={control}>−</button>
-          <button type="button" onClick={() => flyTo(fitted())} className={control}>Fit</button>
+          <button type="button" onClick={() => { if (places.length) flyTo(fitted()) }} className={control}>Fit</button>
           {playing && (
             <button type="button" aria-label="Go to the set that is playing" title="Go to the set that is playing" onClick={() => goTo(playing)} className={control}>
               <span aria-hidden className="h-4 w-4 border-[3px]" style={{ borderColor: PLAYING }} />
@@ -359,7 +543,7 @@ export default function MapPage() {
         </div>
 
         {hovered && hovered !== selected && (
-          <div className="pointer-events-none absolute left-3 top-3 max-w-[60%] rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-white">
+          <div className="pointer-events-none absolute right-[4.5rem] top-3 max-w-[40%] rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-white">
             <p className="text-sm font-semibold">{hovered.title}</p>
             <p className="text-xs text-zinc-300">{hovered.channel}</p>
           </div>
@@ -368,16 +552,16 @@ export default function MapPage() {
         {selected && (
           <section
             aria-label="Selected set"
-            className="absolute inset-x-0 bottom-0 max-h-[45%] overflow-y-auto border-t border-zinc-700 bg-zinc-900 p-3 sm:inset-x-auto sm:bottom-3 sm:left-3 sm:max-h-[70%] sm:w-[360px] sm:rounded-xl sm:border"
+            className="absolute inset-x-0 bottom-0 max-h-[45%] overflow-y-auto border-t border-zinc-700 bg-zinc-900 p-3 sm:inset-x-auto sm:bottom-3 sm:right-3 sm:max-h-[60%] sm:w-[360px] sm:rounded-xl sm:border"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <h1 className="font-semibold leading-snug">{selected.title}</h1>
                 <p className="text-xs text-zinc-400">
-                  {selected.channel} · {selected.songs.length === 1 ? '1 song' : `${selected.songs.length} songs`}
+                  {selected.channel} · {selected.songs.length < selected.of ? `${selected.songs.length} of ${selected.of} songs: ${describeLimits(limits)}` : selected.of === 1 ? '1 song' : `${selected.of} songs`}
                 </p>
               </div>
-              <button type="button" aria-label="Close" onClick={() => setSelected(null)} className="-mr-1 -mt-1 h-[36px] w-[36px] shrink-0 rounded-lg text-zinc-400 hover:bg-zinc-800">✕</button>
+              <button type="button" aria-label="Close" onClick={() => setSelectedKey(null)} className="-mr-1 -mt-1 h-[36px] w-[36px] shrink-0 rounded-lg text-zinc-400 hover:bg-zinc-800">✕</button>
             </div>
             <p className="mt-1 text-xs text-zinc-300">{performers(selected)}</p>
             <div className="mt-2 flex items-center gap-3">

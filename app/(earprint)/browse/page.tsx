@@ -212,7 +212,7 @@ export default function BrowsePage() {
   return (
     <div className="min-h-screen bg-zinc-50 text-zinc-900 flex flex-col">
       <AppHeader />
-      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row h-[calc(100dvh-2.75rem)] w-full min-h-0">
+      <div className="max-w-[110rem] mx-auto flex flex-col sm:flex-row h-[calc(100dvh-2.75rem)] w-full min-h-0">
         {/* FilterPanel sidebar + drag handle */}
         <div className="shrink-0 border-r border-zinc-200 bg-white sm:w-[var(--sidebar-w)] sm:max-w-[45%] [scrollbar-gutter:stable] sm:overflow-y-auto"
           ref={sidebarRef}
@@ -264,7 +264,7 @@ export default function BrowsePage() {
             {limits && (
               <p data-guide="limits-warning" className="mb-2 flex flex-wrap items-center gap-x-3 rounded-lg border border-amber-400 bg-amber-50 px-3 py-1 text-sm text-amber-950">
                 <span className="min-w-0 flex-1">
-                  Showing only <strong>{limits}</strong>, as chosen in the player.
+                  Showing only <strong>{limits}</strong>, as chosen under Year and quality.
                 </span>
                 <span className="flex shrink-0">
                   <button
@@ -316,7 +316,8 @@ export default function BrowsePage() {
               and we’ll look for it.
             </p>
           )}
-          <div className="divide-y divide-zinc-100">
+          {/* As many columns as fit, in reading order: across, then down. */}
+          <div className="song-list grid grid-cols-[repeat(auto-fill,minmax(min(100%,25rem),1fr))]">
             {filteredSongs.map((song, i) => {
               const available = Boolean(song.videoId)
               const isPlaying = available && song.videoId === nowPlayingId
@@ -327,7 +328,7 @@ export default function BrowsePage() {
                   type="button"
                   disabled={!available}
                   onClick={available ? () => playSong(song) : undefined}
-                  className={`w-full text-left flex items-center gap-2 sm:gap-3 px-2 sm:px-4 py-1.5 sm:py-2 transition-colors ${
+                  className={`w-full text-left flex items-center gap-2 sm:gap-3 px-2 sm:px-4 py-1.5 sm:py-2 border-b border-b-zinc-100 transition-colors ${
                     isPlaying
                       ? 'bg-indigo-100 border-l-4 border-l-indigo-500'
                       : available

@@ -11,12 +11,13 @@ const LOOKS = [
 ]
 
 /** Chooses songs by how often their videos have been watched, from famous to obscure. */
-export default function FamousStrip({ chosen, counts, playing }: {
+export default function FamousStrip({ chosen, counts, playing, noNext }: {
   chosen: string[]
   /** Songs in the chosen channels, by step. */
   counts: Map<string, number>
   /** Step of the song that is playing. */
   playing?: string
+  noNext?: boolean
 }) {
   const most = Math.max(1, ...counts.values())
   const about = chosen.length === 1 && LOOKS[VIEW_STEPS.indexOf(chosen[0])]?.about
@@ -59,7 +60,7 @@ export default function FamousStrip({ chosen, counts, playing }: {
         })}
       </div>
       <p className="mt-1.5 text-xs text-zinc-300">
-        {about ? <>{about}{playing !== chosen[0] && ' Press Next to hear one.'}</> : 'From the most watched on YouTube to the least.'}
+        {about ? <>{about}{playing !== chosen[0] && !noNext && ' Press Next to hear one.'}</> : 'From the most watched on YouTube to the least.'}
       </p>
     </div>
   )

@@ -1,9 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import AppHeader from '@/app/components/AppHeader'
 import { normalizeSpotifyTrackId } from '@/app/lib/spotifyTrackId'
+import { MY_SETS, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import type { HistoryEntry } from '@/app/player/SessionPanel'
 import type { CardState, PlaybackSource, Track } from '@/app/lib/playback/types'
 
@@ -58,7 +59,10 @@ interface Channel {
 interface FlatEntry {
   entry: HistoryEntry
   channelId: string
+  /** The channel that was on. */
   channelName: string
+  /** The channel the song belongs to. */
+  songChannel: string
   globalIndex: number
 }
 
@@ -73,6 +77,17 @@ export default function RatingsPage() {
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
   const [sortBy, setSortBy] = useState<'date' | 'title' | 'channel'>('date')
   const [sortAsc, setSortAsc] = useState(false)
+  const [catalog, setCatalog] = useState<FlatSong[]>([])
+  const channelsOf = useMemo(() => {
+    const map = new Map<string, string[]>()
+    for (const s of catalog) if (s.videoId && s.channel !== MY_SETS) map.set(s.videoId, [...(map.get(s.videoId) ?? []), s.channel])
+    return map
+  }, [catalog])
+  /** With All on, or several channels, the channel that was on doesn't say where a song is from. */
+  const songChannelOf = (entry: HistoryEntry, playedIn: string) => {
+    const own = channelsOf.get(historyEntryToCardState(entry)?.track.videoId ?? '') ?? []
+    return own.length === 0 || own.includes(playedIn) ? playedIn : own[0]
+  }
 
   useEffect(() => {
     const load = () => {
@@ -83,6 +98,7 @@ export default function RatingsPage() {
       } catch {}
     }
     load()
+    loadBrowseCatalog().then(setCatalog).catch(() => {})
     setMounted(true)
     window.addEventListener('earprint-now-playing', load)
     return () => window.removeEventListener('earprint-now-playing', load)
@@ -113,6 +129,7 @@ export default function RatingsPage() {
       entry,
       channelId: ch.id,
       channelName: ch.name,
+      songChannel: songChannelOf(entry, ch.name),
       globalIndex: ch.cardHistory.length - 1 - reversedIdx,
     }))
   ).sort((a, b) => {
@@ -121,8 +138,8 @@ export default function RatingsPage() {
     else if (sortBy === 'channel') {
       // Primary: channel name alphabetical. Secondary: newest first within a channel,
       // so grouping stays sensible even when the user toggles ascending.
-      cmp = a.channelName.localeCompare(b.channelName)
-      if (cmp === 0) cmp = b.globalIndex - a.globalIndex
+      cmp = a.songChannel.localeCompare(b.songChannel)
+      if (cmp === 0) cmp = (b.entry.playedAt ?? 0) - (a.entry.playedAt ?? 0) || b.globalIndex - a.globalIndex
     }
     else {
       // Entries saved before play times were recorded go last, newest first within their channel.
@@ -253,7 +270,7 @@ export default function RatingsPage() {
     <div className="min-h-screen bg-white text-black flex flex-col">
       <AppHeader />
 
-      <div className="flex-1 max-w-[800px] mx-auto w-full flex flex-col">
+      <div className="flex-1 max-w-[110rem] mx-auto w-full flex flex-col">
         {/* Header */}
         <div className="px-4 pt-4 pb-2 flex items-center justify-between">
           <div>
@@ -324,7 +341,8 @@ export default function RatingsPage() {
         </div>
 
         {/* History list */}
-        <div className="flex-1 px-4 flex flex-col gap-1">
+        {/* As many columns as fit, in reading order: across, then down. */}
+        <div className="flex-1 px-4 grid content-start gap-x-6 gap-y-1 grid-cols-[repeat(auto-fill,minmax(min(100%,25rem),1fr))]">
           {allEntries.length === 0 && (
             <p className="text-zinc-400 text-sm py-4">
               No history yet. Head to the{' '}
@@ -333,7 +351,7 @@ export default function RatingsPage() {
           )}
 
           {pageEntries.map((fe, i) => {
-            const { entry, channelId, channelName, globalIndex } = fe
+            const { entry, channelId, songChannel, globalIndex } = fe
             const selKey = encodeSelectionKey(channelId, globalIndex)
             const isSelected = selectedKeys.has(selKey)
             const canPlay = historyEntryToCardState(entry) !== null
@@ -375,8 +393,8 @@ export default function RatingsPage() {
                   </span>
                 </button>
                 {!isChannelView && (
-                  <span className="text-xs text-zinc-400 flex-shrink-0 hidden sm:block w-[80px] truncate text-right" title={channelName}>
-                    {channelName}
+                  <span className="text-xs text-zinc-400 flex-shrink-0 hidden sm:block w-28 text-right leading-tight">
+                    {songChannel}
                   </span>
                 )}
               </div>

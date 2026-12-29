@@ -167,7 +167,8 @@ export default function GuidePage() {
           </Shot>
           <Terms
             items={[
-              ['Move around', 'Drag to move. Turn the mouse wheel, pinch, or use + and − to zoom. Fit shows everything.'],
+              ['Move around', 'Drag to move, or hold an arrow key. Turn the mouse wheel, pinch, or use + and − to zoom. Fit shows everything.'],
+              ['Year and quality', 'Shows only the sets with songs that fit, moved close together. Drag the years to watch the map change. Click its title to slide the panel off the screen, and the tab at the left edge to bring it back. These are the same choices as on Player, so they also limit what it picks and what Browse shows, until you clear them.'],
               ['Click a picture', 'Shows what is in the set, with lines to the sets most like it. The song that is playing carries on.'],
               ['Play set', 'Plays its songs in order.'],
               ['Orange frame', 'The set the current song is from.'],
