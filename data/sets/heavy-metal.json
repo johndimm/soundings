@@ -869,6 +869,284 @@
           "year": 1979,
           "note": "Bon Scott's last album. The title track is pure rock and roll joy despite the subject.",
           "videoId": "l482T0yNkeo"
+        },
+        {
+          "title": "Paradise City",
+          "artist": "Guns N' Roses",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "Rbm6GXllBiw"
+        },
+        {
+          "title": "Shoot to Thrill",
+          "artist": "AC/DC",
+          "album": "",
+          "year": 1980,
+          "note": "",
+          "videoId": "xRQnJyP77tY"
+        },
+        {
+          "title": "Who Made Who",
+          "artist": "AC/DC",
+          "album": "",
+          "year": 1986,
+          "note": "",
+          "videoId": "PiZHNw1MtzI"
+        },
+        {
+          "title": "Wasted Years",
+          "artist": "Iron Maiden",
+          "album": "",
+          "year": 1986,
+          "note": "",
+          "videoId": "Ij99dud8-0A"
+        },
+        {
+          "title": "We're Not Gonna Take It",
+          "artist": "Twisted Sister",
+          "album": "",
+          "year": 1984,
+          "note": "",
+          "videoId": "V9AbeALNVkk"
+        },
+        {
+          "title": "Pour Some Sugar on Me",
+          "artist": "Def Leppard",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "0UIB9Y4OFPs"
+        },
+        {
+          "title": "Warriors of the World United",
+          "artist": "Manowar",
+          "album": "",
+          "year": 2002,
+          "note": "",
+          "videoId": "G1G9D8A4Fiw"
+        }
+      ]
+    },
+    {
+      "title": "Ballads by Metal Bands",
+      "description": "The slow songs of loud bands.",
+      "flow": "Acoustic, then electric",
+      "songs": [
+        {
+          "title": "Fade to Black",
+          "artist": "Metallica",
+          "album": "",
+          "year": 1984,
+          "note": "",
+          "videoId": "WEQnzs8wl6E"
+        },
+        {
+          "title": "Hysteria",
+          "artist": "Def Leppard",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "yMzyleT2FqY"
+        },
+        {
+          "title": "Don't Know What You Got (Till It's Gone)",
+          "artist": "Cinderella",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "i28UEoLXVFQ"
+        },
+        {
+          "title": "Patience",
+          "artist": "Guns N' Roses",
+          "album": "",
+          "year": 1989,
+          "note": "",
+          "videoId": "ErvgV4P6Fzc"
+        },
+        {
+          "title": "I Remember You",
+          "artist": "Skid Row",
+          "album": "",
+          "year": 1989,
+          "note": "",
+          "videoId": "qjuEXKwnkLE"
+        },
+        {
+          "title": "She's Gone",
+          "artist": "Steelheart",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "ICJs1CxCRt0"
+        },
+        {
+          "title": "Don't Cry",
+          "artist": "Guns N' Roses",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "zRIbf6JqkNc"
+        },
+        {
+          "title": "The Unforgiven",
+          "artist": "Metallica",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "Ckom3gf57Yw"
+        },
+        {
+          "title": "Mama, I'm Coming Home",
+          "artist": "Ozzy Osbourne",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "K0siYUjV9UM"
+        },
+        {
+          "title": "Engel",
+          "artist": "Rammstein",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "x2rQzv8OWEY"
+        },
+        {
+          "title": "No More Tears",
+          "artist": "Ozzy Osbourne",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "CprfjfN5PRs"
+        },
+        {
+          "title": "The Sound of Silence",
+          "artist": "Disturbed",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "u9Dg-g7t2l4"
+        },
+        {
+          "title": "Dreamer",
+          "artist": "Ozzy Osbourne",
+          "album": "",
+          "year": 2001,
+          "note": "",
+          "videoId": "LCCiwPEdEpg"
+        }
+      ]
+    },
+    {
+      "title": "Metal since 1990",
+      "description": "Groove, industrial and alternative metal.",
+      "flow": "Grinding and heavy",
+      "songs": [
+        {
+          "title": "Cowboys from Hell",
+          "artist": "Pantera",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "i97OkCXwotE"
+        },
+        {
+          "title": "Sad But True",
+          "artist": "Metallica",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "A8MO7fkZc5o"
+        },
+        {
+          "title": "Symphony of Destruction",
+          "artist": "Megadeth",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "WdoXZf-FZyA"
+        },
+        {
+          "title": "Walk",
+          "artist": "Pantera",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "AkFqg5wAuFk"
+        },
+        {
+          "title": "Sweet Dreams (Are Made of This)",
+          "artist": "Marilyn Manson",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "QUvVdTlA23w"
+        },
+        {
+          "title": "Du hast",
+          "artist": "Rammstein",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "W3q8Od5qJio"
+        },
+        {
+          "title": "The Beautiful People",
+          "artist": "Marilyn Manson",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "Ypkv0HeUvTc"
+        },
+        {
+          "title": "Freak on a Leash",
+          "artist": "Korn",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "jRGrNDV2mKc"
+        },
+        {
+          "title": "Dragula",
+          "artist": "Rob Zombie",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "EqQuihD0hoI"
+        },
+        {
+          "title": "Whiskey in the Jar",
+          "artist": "Metallica",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "boanuwUMNNQ"
+        },
+        {
+          "title": "Du riechst so gut",
+          "artist": "Rammstein",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "rrmsJhf89MY"
+        },
+        {
+          "title": "Wait and Bleed",
+          "artist": "Slipknot",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "B1zCN0YhW1s"
+        },
+        {
+          "title": "Toxicity",
+          "artist": "System of a Down",
+          "album": "",
+          "year": 2001,
+          "note": "",
+          "videoId": "iywaBOMvYLI"
         }
       ]
     }

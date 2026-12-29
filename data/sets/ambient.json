@@ -871,6 +871,45 @@
           "videoId": "DvyCbevQbtI"
         }
       ]
+    },
+    {
+      "title": "New Age",
+      "description": "Chant, synthesizers and slow beats, such as Enigma and Yanni.",
+      "flow": "Mist and echo",
+      "songs": [
+        {
+          "title": "Sadeness",
+          "artist": "Enigma",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "x4maoo4A3x4"
+        },
+        {
+          "title": "Ameno",
+          "artist": "ERA",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "RkZkekS8NQU"
+        },
+        {
+          "title": "Return to Innocence",
+          "artist": "Enigma",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "Rk_sAHh9s08"
+        },
+        {
+          "title": "Prelude and Nostalgia",
+          "artist": "Yanni",
+          "album": "",
+          "year": 2006,
+          "note": "",
+          "videoId": "tKVzm0SBYtQ"
+        }
+      ]
     }
   ]
 }

@@ -1807,6 +1807,53 @@
           "videoId": "_3z52aT8lV4"
         }
       ]
+    },
+    {
+      "title": "Christmas Pop",
+      "description": "Christmas songs by pop singers since the eighties.",
+      "flow": "Sleigh bells and synths",
+      "songs": [
+        {
+          "title": "Merry Christmas Everyone",
+          "artist": "Shakin' Stevens",
+          "album": "",
+          "year": 1985,
+          "note": "",
+          "videoId": "ZeyHl1tQeaQ"
+        },
+        {
+          "title": "O Holy Night",
+          "artist": "Mariah Carey",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "BEJmP8T07JU"
+        },
+        {
+          "title": "Mistletoe",
+          "artist": "Justin Bieber",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "LUjn3RpkcKY"
+        },
+        {
+          "title": "Santa Tell Me",
+          "artist": "Ariana Grande",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "nlR0MkrRklg"
+        },
+        {
+          "title": "Snowman",
+          "artist": "Sia",
+          "album": "",
+          "year": 2020,
+          "note": "",
+          "videoId": "gset79KMmt0"
+        }
+      ]
     }
   ]
 }

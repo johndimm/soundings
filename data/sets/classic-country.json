@@ -86,6 +86,38 @@
           "year": 1970,
           "note": "A spoken intro and a song about why songwriters keep going. Kristofferson at his most self-aware.",
           "videoId": "faF0wOsVucw"
+        },
+        {
+          "title": "A Country Boy Can Survive",
+          "artist": "Hank Williams Jr.",
+          "album": "",
+          "year": 1981,
+          "note": "",
+          "videoId": "3cQNkIrg-Tk"
+        },
+        {
+          "title": "Seven Spanish Angels",
+          "artist": "Willie Nelson",
+          "album": "",
+          "year": 1984,
+          "note": "",
+          "videoId": "x8A9Y1Dq_cQ"
+        },
+        {
+          "title": "Always On My Mind",
+          "artist": "Willie Nelson",
+          "album": "",
+          "year": 1982,
+          "note": "",
+          "videoId": "R7f189Z0v0Y"
+        },
+        {
+          "title": "(Ghost) Riders in the Sky",
+          "artist": "The Highwaymen",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "nOWjX4BpC24"
         }
       ]
     },
@@ -1450,6 +1482,69 @@
           "year": 1975,
           "note": "",
           "videoId": "615FliyuqGI"
+        }
+      ]
+    },
+    {
+      "title": "Country on the Radio, 1971–1989",
+      "description": "Country songs that crossed over to pop radio, by Kenny Rogers, Dolly Parton, John Denver and others.",
+      "flow": "Warm and well told",
+      "songs": [
+        {
+          "title": "Take Me Home, Country Roads",
+          "artist": "John Denver",
+          "album": "",
+          "year": 1971,
+          "note": "",
+          "videoId": "1vrEljMfXYo"
+        },
+        {
+          "title": "Always on My Mind",
+          "artist": "Elvis Presley",
+          "album": "",
+          "year": 1972,
+          "note": "",
+          "videoId": "u9sRJ-eOHnc"
+        },
+        {
+          "title": "The Gambler",
+          "artist": "Kenny Rogers",
+          "album": "",
+          "year": 1978,
+          "note": "",
+          "videoId": "7hx4gdlfamo"
+        },
+        {
+          "title": "Islands in the Stream",
+          "artist": "Dolly Parton & Kenny Rogers",
+          "album": "",
+          "year": 1983,
+          "note": "",
+          "videoId": "UaNGtgYwSsU"
+        },
+        {
+          "title": "Coward of the County",
+          "artist": "Kenny Rogers",
+          "album": "",
+          "year": 1979,
+          "note": "",
+          "videoId": "XT0KhHqpEXw"
+        },
+        {
+          "title": "Copperhead Road",
+          "artist": "Steve Earle",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "xvaEJzoaYZk"
+        },
+        {
+          "title": "Lady",
+          "artist": "Kenny Rogers",
+          "album": "",
+          "year": 1980,
+          "note": "",
+          "videoId": "ZYRfUoR9Q4Y"
         }
       ]
     }

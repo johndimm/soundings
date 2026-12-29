@@ -782,6 +782,30 @@
           "year": 2020,
           "note": "Thundercat seduces with a durag. The bass line is filthy and the humor is genuine.",
           "videoId": "rW2_p6_3Qhc"
+        },
+        {
+          "title": "Uptown Funk",
+          "artist": "Mark Ronson ft. Bruno Mars",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "OPf0YbXqDm0"
+        },
+        {
+          "title": "Virtual Insanity",
+          "artist": "Jamiroquai",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "4JkIs37a2JE"
+        },
+        {
+          "title": "Cosmic Girl",
+          "artist": "Jamiroquai",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "D-NvQ6VJYtE"
         }
       ]
     },
@@ -1124,6 +1148,227 @@
           "year": 1991,
           "note": "",
           "videoId": "tPiWaQZnVrg"
+        }
+      ]
+    },
+    {
+      "title": "Disco",
+      "description": "Strings, four-on-the-floor drums and big voices.",
+      "flow": "Mirror ball",
+      "songs": [
+        {
+          "title": "Stayin' Alive",
+          "artist": "Bee Gees",
+          "album": "",
+          "year": 1977,
+          "note": "",
+          "videoId": "I_izvAbhExY"
+        },
+        {
+          "title": "Y.M.C.A.",
+          "artist": "Village People",
+          "album": "",
+          "year": 1978,
+          "note": "",
+          "videoId": "CS9OO0S5w2k"
+        },
+        {
+          "title": "How Deep Is Your Love",
+          "artist": "Bee Gees",
+          "album": "",
+          "year": 1977,
+          "note": "",
+          "videoId": "XpqqjU7u5Yc"
+        },
+        {
+          "title": "I Will Survive",
+          "artist": "Gloria Gaynor",
+          "album": "",
+          "year": 1978,
+          "note": "",
+          "videoId": "6dYWe1c3OyU"
+        },
+        {
+          "title": "Night Fever",
+          "artist": "Bee Gees",
+          "album": "",
+          "year": 1977,
+          "note": "",
+          "videoId": "-ihs-vT9T3Q"
+        },
+        {
+          "title": "Don't Stop 'Til You Get Enough",
+          "artist": "Michael Jackson",
+          "album": "",
+          "year": 1979,
+          "note": "",
+          "videoId": "yURRmWtbTbo"
+        },
+        {
+          "title": "Give Me the Night",
+          "artist": "George Benson",
+          "album": "",
+          "year": 1980,
+          "note": "",
+          "videoId": "imYJpr09IgQ"
+        },
+        {
+          "title": "Rock with You",
+          "artist": "Michael Jackson",
+          "album": "",
+          "year": 1979,
+          "note": "",
+          "videoId": "5X-Mrc2l1d0"
+        },
+        {
+          "title": "It's Raining Men",
+          "artist": "The Weather Girls",
+          "album": "",
+          "year": 1982,
+          "note": "",
+          "videoId": "l5aZJBLAu1E"
+        },
+        {
+          "title": "Can't Take My Eyes Off You",
+          "artist": "Gloria Gaynor",
+          "album": "",
+          "year": 1982,
+          "note": "",
+          "videoId": "BT4GIljqr-A"
+        }
+      ]
+    },
+    {
+      "title": "Euro Disco",
+      "description": "Disco from Europe, such as Boney M..",
+      "flow": "Theatrical and tireless",
+      "songs": [
+        {
+          "title": "Ma Baker",
+          "artist": "Boney M.",
+          "album": "",
+          "year": 1977,
+          "note": "",
+          "videoId": "9c5yPIQ3LQI"
+        },
+        {
+          "title": "Born to Be Alive",
+          "artist": "Patrick Hernandez",
+          "album": "",
+          "year": 1979,
+          "note": "",
+          "videoId": "9UaJAnnipkY"
+        },
+        {
+          "title": "Rasputin",
+          "artist": "Boney M.",
+          "album": "",
+          "year": 1978,
+          "note": "",
+          "videoId": "16y1AkoZkmQ"
+        },
+        {
+          "title": "Rivers of Babylon",
+          "artist": "Boney M.",
+          "album": "",
+          "year": 1978,
+          "note": "",
+          "videoId": "l3QxT-w3WMo"
+        },
+        {
+          "title": "Daddy Cool",
+          "artist": "Boney M.",
+          "album": "",
+          "year": 1979,
+          "note": "",
+          "videoId": "FYGTT7YhywA"
+        },
+        {
+          "title": "Gotta Go Home",
+          "artist": "Boney M.",
+          "album": "",
+          "year": 1979,
+          "note": "",
+          "videoId": "hBP9txbREWI"
+        }
+      ]
+    },
+    {
+      "title": "Funk Bands",
+      "description": "Bands with horns, bass and a groove.",
+      "flow": "Tight and greasy",
+      "songs": [
+        {
+          "title": "Come and Get Your Love",
+          "artist": "Redbone",
+          "album": "",
+          "year": 1973,
+          "note": "",
+          "videoId": "bc0KhhjJP98"
+        },
+        {
+          "title": "Play That Funky Music",
+          "artist": "Wild Cherry",
+          "album": "",
+          "year": 1976,
+          "note": "",
+          "videoId": "yILr8KdTPsU"
+        },
+        {
+          "title": "September",
+          "artist": "Earth, Wind & Fire",
+          "album": "",
+          "year": 1978,
+          "note": "",
+          "videoId": "Gs069dndIYk"
+        },
+        {
+          "title": "Celebration",
+          "artist": "Kool & The Gang",
+          "album": "",
+          "year": 1980,
+          "note": "",
+          "videoId": "3GwjfUFyY6M"
+        },
+        {
+          "title": "Boogie Wonderland",
+          "artist": "Earth, Wind & Fire",
+          "album": "",
+          "year": 1979,
+          "note": "",
+          "videoId": "god7hAPv8f0"
+        },
+        {
+          "title": "Get Down on It",
+          "artist": "Kool & The Gang",
+          "album": "",
+          "year": 1981,
+          "note": "",
+          "videoId": "qchPLaiKocI"
+        },
+        {
+          "title": "Let's Groove",
+          "artist": "Earth, Wind & Fire",
+          "album": "",
+          "year": 1981,
+          "note": "",
+          "videoId": "Lrle0x_DHBM"
+        },
+        {
+          "title": "Super Freak",
+          "artist": "Rick James",
+          "album": "",
+          "year": 1981,
+          "note": "",
+          "videoId": "QYHxGBH6o4M"
+        },
+        {
+          "title": "Fresh",
+          "artist": "Kool & The Gang",
+          "album": "",
+          "year": 1984,
+          "note": "",
+          "videoId": "sTJ1XwGDcA4"
         }
       ]
     }

@@ -988,6 +988,53 @@
           "videoId": "3y6pwIPJMS0"
         }
       ]
+    },
+    {
+      "title": "Sinatra and Friends",
+      "description": "Frank Sinatra, Dean Martin and Louis Armstrong as popular singers.",
+      "flow": "Tuxedo and easy smile",
+      "songs": [
+        {
+          "title": "Sway",
+          "artist": "Dean Martin",
+          "album": "",
+          "year": 1954,
+          "note": "",
+          "videoId": "jx0llzSntd8"
+        },
+        {
+          "title": "Fly Me to the Moon",
+          "artist": "Frank Sinatra",
+          "album": "",
+          "year": 1964,
+          "note": "",
+          "videoId": "ZEcqHA7dbwM"
+        },
+        {
+          "title": "What a Wonderful World",
+          "artist": "Louis Armstrong",
+          "album": "",
+          "year": 1967,
+          "note": "",
+          "videoId": "A3yCcXgbKrE"
+        },
+        {
+          "title": "That's Life",
+          "artist": "Frank Sinatra",
+          "album": "",
+          "year": 1966,
+          "note": "",
+          "videoId": "TnlPtaPxXfc"
+        },
+        {
+          "title": "My Way",
+          "artist": "Frank Sinatra",
+          "album": "",
+          "year": 1969,
+          "note": "",
+          "videoId": "qQzdAsjWGPg"
+        }
+      ]
     }
   ]
 }

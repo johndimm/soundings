@@ -42,6 +42,8 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
     const [high, setHigh] = useState<number | null>(initial?.[1] ?? null)
     const within = (v: number) => Math.min(max, Math.max(min, v))
     const [lo, hi] = [within(low ?? min), within(high ?? max)]
+    /** The bar under the mouse, counted from the left. */
+    const [pointed, setPointed] = useState<number | null>(null)
     const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
     const pending = useRef<[number | null, number | null]>([null, null])
     /** Where a drag of the whole range began. */
@@ -105,11 +107,28 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
         <h3>
           {title} <span className={`fp_range_label ${chosen ? 'fp_range_chosen' : ''}`}>{label}</span>
         </h3>
-        {counts.length > 1 && <div className="fp_range_area">
+        {counts.length > 1 && <div
+          className="fp_range_area"
+          onPointerMove={e => {
+            if (e.pointerType === 'touch' || e.buttons) return setPointed(null)
+            const box = e.currentTarget.getBoundingClientRect()
+            setPointed(Math.max(0, Math.min(counts.length - 1, Math.floor(((e.clientX - box.left) / box.width) * counts.length))))
+          }}
+          onPointerDown={() => setPointed(null)}
+          onPointerLeave={() => setPointed(null)}
+        >
+        {pointed !== null && pointed < counts.length && (
+          <div
+            className="fp_range_tip"
+            // Over its bar, but never past the ends of the graph.
+            style={{ left: `${((pointed + 0.4) / counts.length) * 100}%`, transform: `translate(-${((pointed + 0.4) / counts.length) * 100}%, -100%)` }}
+          >
+            <b>{name(pointed + min)}</b> {counts[pointed].toLocaleString()} {counts[pointed] === 1 ? 'song' : 'songs'}
+          </div>
+        )}
         {(lo > min || hi < max) && (
           <div
             className="fp_range_grab"
-            title="Drag to move the whole range"
             style={{ left: `${(percent(lo) + percent(hi)) / 2}%`, width: `${percent(hi) - percent(lo)}%` }}
             onPointerDown={e => {
               if (e.button !== 0) return
@@ -122,6 +141,7 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
           />
         )}
         <svg className="fp_range_bars" viewBox={`0 0 ${counts.length} 100`} preserveAspectRatio="none" aria-hidden>
+          {pointed !== null && <rect x={pointed} y={0} width={0.8} height={100} fill="#a1a1aa" opacity={0.35} />}
           {counts.map((n, i) => {
             const h = n ? Math.max(6, Math.min(100, (n / tallest) * 100)) : 0
             const on = i + min >= lo && i + min <= hi

@@ -47,7 +47,7 @@ export default function GuidePage() {
           <img src="/soundings.png" alt="" className="h-auto w-full" />
           <h1 className="text-2xl font-semibold">Help</h1>
           <p>
-            Soundings plays hand-picked music from YouTube: about 6,500 songs in 45 channels, from A History of Rock
+            Soundings plays hand-picked music from YouTube: about 8,900 songs in 55 channels, from A History of Rock
             Music to Bebop, Bossa Nova and Romantic Piano. There is nothing to sign in to.
           </p>
           <p>
@@ -99,9 +99,9 @@ export default function GuidePage() {
               ['Click a group', 'Chooses all of its channels for the next song. The song that is playing carries on.'],
               ['Tick a box', 'Mixes that channel in with the current one. The song that is playing carries on.'],
               ['Year and quality', 'Under Prev and Next. Limits what the player picks at random, and what Browse shows, until you clear it: only certain years, honored records, popular videos or your favorites. The song that is playing carries on, and a list you start from Browse plays as shown. The choices listed are those the chosen channels have; “See all choices” selects All.'],
-              ['Year', 'Drag either end to choose a range of years, then drag the part between them to move the whole range, say from one decade to the next. The numbers above change as you go. The slider covers the years of the channels you have chosen. A few songs have no year, and only play when you haven’t chosen any.'],
+              ['Year', 'Drag either end to choose a range of years, then drag the part between them to move the whole range, say from one decade to the next. The numbers above change as you go. With a mouse, point at a bar to see its year and how many songs it has. The slider covers the years of the channels you have chosen. A few songs have no year, and only play when you haven’t chosen any.'],
               ['On a published list', 'Records in the Grammy Hall of Fame or the Library of Congress’s National Recording Registry. If an album is on the list, all its songs count.'],
-              ['Everyone knows … Rarely heard', 'The colored strip under Year and quality sorts songs by how often their videos have been watched, from famous to obscure. The bars and numbers show how many songs of each kind the channels you have chosen have. Click one part to hear only that kind, and click it again for everything. ♪ marks where the song that is playing belongs. The views are for our video: a famous song can land in Rarely heard when a record label’s own upload has few.'],
+              ['Huge hits … Rarely heard', 'The colored strip under Year and quality sorts songs by how often their videos have been watched, anywhere in the world. The bars and numbers show how many songs of each kind the channels you have chosen have. Click one part to hear only that kind, and click it again for everything. ♪ marks where the song that is playing belongs. The views are for our video: a famous song can land in Rarely heard when a record label’s own upload has few.'],
               ['♥ My favorites', 'To hear only the songs you marked with ♡, choose All, open Year and quality, and tick it. It is there once the channels you have chosen have a favorite in them. Clear goes back to everything.'],
               ['Sets', 'Below the song. Open it and untick the sets you want left out. Your choice is remembered.'],
             ]}

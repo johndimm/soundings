@@ -1,0 +1,2167 @@
+{
+  "category": "Latin Pop",
+  "slug": "latin-pop",
+  "sets": [
+    {
+      "title": "Shakira",
+      "description": "Songs by Shakira, from 1995 to 2017.",
+      "flow": "In order of release",
+      "songs": [
+        {
+          "title": "Antología",
+          "artist": "Shakira",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "ZGsjpuUrKGc"
+        },
+        {
+          "title": "Estoy Aquí",
+          "artist": "Shakira",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "NmJHH026X0c"
+        },
+        {
+          "title": "Ciega, Sordomuda",
+          "artist": "Shakira",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "B3gbisdtJnA"
+        },
+        {
+          "title": "Inevitable",
+          "artist": "Shakira",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "nYbcVK2jjXc"
+        },
+        {
+          "title": "Ojos Así",
+          "artist": "Shakira",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "5BzkbSq7pww"
+        },
+        {
+          "title": "Tú",
+          "artist": "Shakira",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "wTZ7A-h8yTs"
+        },
+        {
+          "title": "Whenever, Wherever",
+          "artist": "Shakira",
+          "album": "",
+          "year": 2001,
+          "note": "",
+          "videoId": "weRHyjj34ZE"
+        },
+        {
+          "title": "Loca",
+          "artist": "Shakira ft. El Cata",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "XAhTt60W7qo"
+        },
+        {
+          "title": "Rabiosa",
+          "artist": "Shakira ft. Pitbull",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "a5irTX82olg"
+        },
+        {
+          "title": "Addicted to You",
+          "artist": "Shakira",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "MntbN1DdEP0"
+        },
+        {
+          "title": "Can't Remember to Forget You",
+          "artist": "Shakira ft. Rihanna",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "o3mP3mJDL2k"
+        },
+        {
+          "title": "La La La (Brazil 2014)",
+          "artist": "Shakira ft. Carlinhos Brown",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "7-7knsP2n5w"
+        },
+        {
+          "title": "Chantaje",
+          "artist": "Shakira ft. Maluma",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "6Mgqbai3fKo"
+        },
+        {
+          "title": "Perro Fiel",
+          "artist": "Shakira ft. Nicky Jam",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "SHq2qrFUlGY"
+        },
+        {
+          "title": "Me Enamoré",
+          "artist": "Shakira",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "sPTn0QEhxds"
+        }
+      ]
+    },
+    {
+      "title": "Enrique Iglesias",
+      "description": "Songs by Enrique Iglesias, from 1995 to 2018.",
+      "flow": "In order of release",
+      "songs": [
+        {
+          "title": "Si Tú Te Vas",
+          "artist": "Enrique Iglesias",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "fge78Gv0f1E"
+        },
+        {
+          "title": "Nunca te olvidaré",
+          "artist": "Enrique Iglesias",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "pRrjt4htXlE"
+        },
+        {
+          "title": "Bailamos",
+          "artist": "Enrique Iglesias",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "5sye_VxmNZA"
+        },
+        {
+          "title": "Hero",
+          "artist": "Enrique Iglesias",
+          "album": "",
+          "year": 2001,
+          "note": "",
+          "videoId": "koJlIGDImiU"
+        },
+        {
+          "title": "I Like It",
+          "artist": "Enrique Iglesias",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "X9_n8jakvWU"
+        },
+        {
+          "title": "Loco",
+          "artist": "Enrique Iglesias ft. Romeo Santos",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "RSyUWjftHrs"
+        },
+        {
+          "title": "El Perdedor",
+          "artist": "Enrique Iglesias ft. Marco Antonio Solís",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "tLcfAnN2QgY"
+        },
+        {
+          "title": "Duele el Corazón",
+          "artist": "Enrique Iglesias ft. Wisin",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "xFutjZEBTXs"
+        },
+        {
+          "title": "Súbeme la Radio",
+          "artist": "Enrique Iglesias ft. Descemer Bueno, Zion & Lennox",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "9sg-A-eS6Ig"
+        },
+        {
+          "title": "El Baño",
+          "artist": "Enrique Iglesias ft. Bad Bunny",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "gu9_m0vm7fM"
+        }
+      ]
+    },
+    {
+      "title": "Luis Miguel",
+      "description": "Songs by Luis Miguel, from 1987 to 1997.",
+      "flow": "In order of release",
+      "songs": [
+        {
+          "title": "Ahora Te Puedes Marchar",
+          "artist": "Luis Miguel",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "yG7MPEQm1-w"
+        },
+        {
+          "title": "Fría Como El Viento",
+          "artist": "Luis Miguel",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "D79-FN99dRI"
+        },
+        {
+          "title": "Culpable o No (Miénteme Como Siempre)",
+          "artist": "Luis Miguel",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "oqBE5d7G2cA"
+        },
+        {
+          "title": "La Incondicional",
+          "artist": "Luis Miguel",
+          "album": "",
+          "year": 1989,
+          "note": "",
+          "videoId": "wOjzo02Tmck"
+        },
+        {
+          "title": "Entrégate",
+          "artist": "Luis Miguel",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "ETVV404OzTA"
+        },
+        {
+          "title": "La Mentira",
+          "artist": "Luis Miguel",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "P8BLkulZGX8"
+        },
+        {
+          "title": "No Sé Tú",
+          "artist": "Luis Miguel",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "T_oE3qkbo5s"
+        },
+        {
+          "title": "Hasta Que Me Olvides",
+          "artist": "Luis Miguel",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "kCv8ipMi-BE"
+        },
+        {
+          "title": "Por Debajo de la Mesa",
+          "artist": "Luis Miguel",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "giAE7Yz7gHI"
+        },
+        {
+          "title": "Y",
+          "artist": "Luis Miguel",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "LK6UmfC8N6E"
+        }
+      ]
+    },
+    {
+      "title": "Baladas of the Sixties and Seventies",
+      "description": "Romantic ballads in Spanish from before 1980.",
+      "flow": "Strings and heartbreak",
+      "songs": [
+        {
+          "title": "Ella ya me olvidó",
+          "artist": "Leonardo Favio",
+          "album": "",
+          "year": 1968,
+          "note": "",
+          "videoId": "qlM_U1T8D2M"
+        },
+        {
+          "title": "Un Gato En La Oscuridad",
+          "artist": "Roberto Carlos",
+          "album": "",
+          "year": 1972,
+          "note": "",
+          "videoId": "lEjZQ57E3uE"
+        },
+        {
+          "title": "Un Beso Y Una Flor",
+          "artist": "Nino Bravo",
+          "album": "",
+          "year": 1972,
+          "note": "",
+          "videoId": "2gsmZ-UZAA4"
+        },
+        {
+          "title": "Porque te vas",
+          "artist": "Jeanette",
+          "album": "",
+          "year": 1974,
+          "note": "",
+          "videoId": "TjUhXbGdLYo"
+        },
+        {
+          "title": "Recuerdos de una Noche",
+          "artist": "Los Pasteles Verdes",
+          "album": "",
+          "year": 1975,
+          "note": "",
+          "videoId": "i4z-iVYhoWM"
+        },
+        {
+          "title": "Me llamas",
+          "artist": "José Luis Perales",
+          "album": "",
+          "year": 1977,
+          "note": "",
+          "videoId": "HThwascSkzA"
+        },
+        {
+          "title": "Así Fue",
+          "artist": "Juan Gabriel",
+          "album": "",
+          "year": 1986,
+          "note": "",
+          "videoId": "0O4CLgXvbjU"
+        },
+        {
+          "title": "El Amar y el Querer",
+          "artist": "José José",
+          "album": "",
+          "year": 1977,
+          "note": "",
+          "videoId": "RzJ3QjBsqM0"
+        },
+        {
+          "title": "Yo Te Esperaba",
+          "artist": "Alejandra Guzmán",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "jcH4hL0LVn8"
+        },
+        {
+          "title": "Almohada",
+          "artist": "José José",
+          "album": "",
+          "year": 1978,
+          "note": "",
+          "videoId": "-I8ERJNhHAQ"
+        },
+        {
+          "title": "Mary Es Mi Amor",
+          "artist": "Leo Dan ft. Andrés Cepeda",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "9NhaC0-ecWw"
+        },
+        {
+          "title": "He Renunciado a Ti",
+          "artist": "José José",
+          "album": "",
+          "year": 1983,
+          "note": "",
+          "videoId": "1Cler6PrRbg"
+        },
+        {
+          "title": "Te He Prometido",
+          "artist": "Leo Dan ft. Ricardo Montaner",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "x5HfHl7FBb4"
+        },
+        {
+          "title": "¿Y Quién Puede Ser?",
+          "artist": "José José",
+          "album": "",
+          "year": 1983,
+          "note": "",
+          "videoId": "6e0XWqAeTwc"
+        },
+        {
+          "title": "Cómo Te Extraño Mi Amor",
+          "artist": "Leo Dan ft. Rubén Albarrán",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "RmsICVbs8Z4"
+        },
+        {
+          "title": "¿Qué pasará mañana?",
+          "artist": "José Luis Perales",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "rgHid0W5YiU"
+        },
+        {
+          "title": "Yo Sé Que No Es Feliz",
+          "artist": "Leo Dan ft. Matisse",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "qARcTcs_zoo"
+        },
+        {
+          "title": "Melina",
+          "artist": "Camilo Sesto",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "xVDmyuzkiPo"
+        },
+        {
+          "title": "Tú Llegaste Cuando Menos Te Esperaba",
+          "artist": "Leo Dan",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "DU7BhrMx2ic"
+        },
+        {
+          "title": "Siempre Estoy Pensando en Ella",
+          "artist": "Leo Dan ft. Luis Humberto Navejas",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "TGL0w6Aq0Zk"
+        },
+        {
+          "title": "Ojos Azules",
+          "artist": "Leo Dan ft. Amanda Miguel",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "rBbW2LHm4xM"
+        },
+        {
+          "title": "Tú Me Pides Que Te Olvide",
+          "artist": "Leo Dan",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "a9tRZITaIp0"
+        }
+      ]
+    },
+    {
+      "title": "Baladas of the Eighties",
+      "description": "Romantic ballads in Spanish from 1980 to 1989.",
+      "flow": "Dramatic and full-voiced",
+      "songs": [
+        {
+          "title": "Quiero dormir cansado",
+          "artist": "Emmanuel",
+          "album": "",
+          "year": 1980,
+          "note": "",
+          "videoId": "vLyl3H7fRsE"
+        },
+        {
+          "title": "Corazón mágico",
+          "artist": "Dyango",
+          "album": "",
+          "year": 1981,
+          "note": "",
+          "videoId": "l83yrpd5kyc"
+        },
+        {
+          "title": "La Gata Bajo la Lluvia",
+          "artist": "Rocío Dúrcal",
+          "album": "",
+          "year": 1981,
+          "note": "",
+          "videoId": "lOi4KbGuNJU"
+        },
+        {
+          "title": "El amor de mi vida",
+          "artist": "Camilo Sesto",
+          "album": "",
+          "year": 1981,
+          "note": "",
+          "videoId": "vM6r0Z8ie1g"
+        },
+        {
+          "title": "Volveré",
+          "artist": "Diego Verdaguer",
+          "album": "",
+          "year": 1981,
+          "note": "",
+          "videoId": "ZbxnDaWYl9o"
+        },
+        {
+          "title": "Así No Te Amará Jamás",
+          "artist": "Amanda Miguel",
+          "album": "",
+          "year": 1981,
+          "note": "",
+          "videoId": "G7ktj4mWwEE"
+        },
+        {
+          "title": "Maldita Primavera",
+          "artist": "Yuri",
+          "album": "",
+          "year": 1982,
+          "note": "",
+          "videoId": "-Jxpybi-N78"
+        },
+        {
+          "title": "Y Como Es Él",
+          "artist": "José Luis Perales",
+          "album": "",
+          "year": 1982,
+          "note": "",
+          "videoId": "XBA5J0B2Llg"
+        },
+        {
+          "title": "Amor eterno",
+          "artist": "Rocío Dúrcal",
+          "album": "",
+          "year": 1984,
+          "note": "",
+          "videoId": "8DE4H7bd0vs"
+        },
+        {
+          "title": "Mujeriego",
+          "artist": "José José",
+          "album": "",
+          "year": 1983,
+          "note": "",
+          "videoId": "UYfCGXfAMNU"
+        },
+        {
+          "title": "Un Buen Perdedor",
+          "artist": "Franco De Vita",
+          "album": "",
+          "year": 1984,
+          "note": "",
+          "videoId": "O7OrckGRlAs"
+        },
+        {
+          "title": "Cómo Te Va Mi Amor",
+          "artist": "Pandora",
+          "album": "",
+          "year": 1985,
+          "note": "",
+          "videoId": "gQxBYcn9FhQ"
+        },
+        {
+          "title": "Eclipse Total del Amor",
+          "artist": "Lissette",
+          "album": "",
+          "year": 1985,
+          "note": "",
+          "videoId": "jUQqLLVjnGk"
+        },
+        {
+          "title": "Ni Te Tengo Ni Te Olvido",
+          "artist": "Julio Iglesias",
+          "album": "",
+          "year": 1985,
+          "note": "",
+          "videoId": "__bO_WXELG0"
+        },
+        {
+          "title": "Cuando Se Acaba El Amor",
+          "artist": "Guillermo Dávila",
+          "album": "",
+          "year": 1986,
+          "note": "",
+          "videoId": "MYorWVp7zZU"
+        },
+        {
+          "title": "El Rey Azul",
+          "artist": "Emmanuel",
+          "album": "",
+          "year": 1986,
+          "note": "",
+          "videoId": "yDibxsV3HdI"
+        },
+        {
+          "title": "En algún lugar",
+          "artist": "Duncan Dhu",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "XvDw0LXZCNI"
+        },
+        {
+          "title": "La Chica de Humo",
+          "artist": "Emmanuel",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "58R_K4xWZ-s"
+        },
+        {
+          "title": "Así fue",
+          "artist": "Isabel Pantoja",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "Ruz3jIu-HfE"
+        },
+        {
+          "title": "El cigarrillo",
+          "artist": "Ana Gabriel",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "Lhk7EI88BRE"
+        },
+        {
+          "title": "Tan Enamorados",
+          "artist": "Ricardo Montaner",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "vwPz_uPahMM"
+        },
+        {
+          "title": "Simplemente amigos",
+          "artist": "Ana Gabriel",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "_HQQBHjGYiU"
+        },
+        {
+          "title": "El hombre que yo amo",
+          "artist": "Myriam Hernández",
+          "album": "",
+          "year": 1989,
+          "note": "",
+          "videoId": "1ddK89KqVe8"
+        },
+        {
+          "title": "Quién Como Tú",
+          "artist": "Ana Gabriel",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "QFVkLGqVhbo"
+        },
+        {
+          "title": "Otro Ocupa Mi Lugar",
+          "artist": "Miguel Gallardo",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "za5c3kya6sY"
+        }
+      ]
+    },
+    {
+      "title": "Baladas of the Nineties",
+      "description": "Romantic ballads in Spanish from 1990 to 1999.",
+      "flow": "Polished and yearning",
+      "songs": [
+        {
+          "title": "Todo Se Derrumbo Dentro De Mi",
+          "artist": "Emmanuel",
+          "album": "",
+          "year": 1980,
+          "note": "",
+          "videoId": "7oKZeo779Xg"
+        },
+        {
+          "title": "A esa",
+          "artist": "Pimpinela",
+          "album": "",
+          "year": 1984,
+          "note": "",
+          "videoId": "vdFCr0XOu7o"
+        },
+        {
+          "title": "Se Cómo Duele",
+          "artist": "Karina",
+          "album": "",
+          "year": 1985,
+          "note": "",
+          "videoId": "qbBBL9Uk7iA"
+        },
+        {
+          "title": "No Te Hago Falta",
+          "artist": "Ana Gabriel",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "gr6RzMi4L3o"
+        },
+        {
+          "title": "No Basta",
+          "artist": "Franco de Vita",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "Pmkk53FPIck"
+        },
+        {
+          "title": "Quiero Perderme Contigo",
+          "artist": "José José",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "n4cFH3EmOLk"
+        },
+        {
+          "title": "Tiempo De Vals",
+          "artist": "Chayanne",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "j3ObHjm1fAE"
+        },
+        {
+          "title": "Amnesia",
+          "artist": "José José",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "fmi0bdJi2vs"
+        },
+        {
+          "title": "Cosas del Amor",
+          "artist": "Ana Gabriel ft. Vikki Carr",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "qvzzMPPZezU"
+        },
+        {
+          "title": "Pídeme",
+          "artist": "Diego Verdaguer",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "jqFjZguPkSg"
+        },
+        {
+          "title": "No podrás",
+          "artist": "Cristian Castro",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "yZ8mJgcsbw8"
+        },
+        {
+          "title": "Te Pareces Tanto a Él",
+          "artist": "Myriam Hernández",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "EetAf5XJBQw"
+        },
+        {
+          "title": "La Fuerza del Corazón",
+          "artist": "Alejandro Sanz",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "K8CS9v6Fa9g"
+        },
+        {
+          "title": "Amores Extraños",
+          "artist": "Laura Pausini",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "n1mDNXEKWw4"
+        },
+        {
+          "title": "Con Los Años Que Me Quedan",
+          "artist": "Gloria Estefan",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "l6LjNOYvhMk"
+        },
+        {
+          "title": "Se fué",
+          "artist": "Laura Pausini",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "g-GBiuujmL8"
+        },
+        {
+          "title": "Tú Lo Decidiste",
+          "artist": "Ana Gabriel",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "eA34JZOXCko"
+        },
+        {
+          "title": "El día más triste",
+          "artist": "Marco Antonio Solís",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "kdGufQTN5bM"
+        },
+        {
+          "title": "Si Una Vez",
+          "artist": "Selena",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "pjDc3nK8cN4"
+        },
+        {
+          "title": "Mi soledad y yo",
+          "artist": "Alejandro Sanz",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "lo3G6GYB9Zs"
+        },
+        {
+          "title": "Tu Cárcel",
+          "artist": "Marco Antonio Solís",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "3SSxbIi_hJ8"
+        },
+        {
+          "title": "Laura no està",
+          "artist": "Nek",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "DAIxrSvq6bo"
+        },
+        {
+          "title": "Amiga mía",
+          "artist": "Alejandro Sanz",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "44Qh0p9xE6o"
+        },
+        {
+          "title": "Vivo por Ella",
+          "artist": "Andrea Bocelli ft. Marta Sánchez",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "m5UcZ9thgPI"
+        },
+        {
+          "title": "Corazón Partío",
+          "artist": "Alejandro Sanz",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "ZMUqIoDtSwc"
+        },
+        {
+          "title": "Atado a Tu Amor",
+          "artist": "Chayanne",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "Ubxb1u3izeM"
+        },
+        {
+          "title": "Vuelve",
+          "artist": "Ricky Martin",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "p7QYo-9SlP0"
+        },
+        {
+          "title": "Dejaría Todo",
+          "artist": "Chayanne",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "uMrN1W4ryoE"
+        },
+        {
+          "title": "Por Amarte Así",
+          "artist": "Cristian Castro",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "iajZ1R5dIXU"
+        },
+        {
+          "title": "Si No Te Hubieras Ido",
+          "artist": "Marco Antonio Solís",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "Jfqx9rkDZbs"
+        },
+        {
+          "title": "No Me Ames",
+          "artist": "Jennifer Lopez ft. Marc Anthony",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "-rbe6YT_t0c"
+        },
+        {
+          "title": "Si Te Pudiera Mentir",
+          "artist": "Marco Antonio Solís",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "sLmejtnX-Xo"
+        },
+        {
+          "title": "30 Años",
+          "artist": "José María Napoleón ft. Beto Zapata",
+          "album": "",
+          "year": 2008,
+          "note": "",
+          "videoId": "Dvy_-rvSeoE"
+        },
+        {
+          "title": "Te Veo Venir Soledad",
+          "artist": "Franco de Vita ft. Gilberto Santa Rosa",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "LYVipCVCdLg"
+        }
+      ]
+    },
+    {
+      "title": "Baladas since 2000",
+      "description": "Ballads in Spanish by solo singers and groups since 2000.",
+      "flow": "Tender to pleading",
+      "songs": [
+        {
+          "title": "Historia de Taxi",
+          "artist": "Ricardo Arjona",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "-apU2sviHCM"
+        },
+        {
+          "title": "Sigue Sin Mí",
+          "artist": "Marco Antonio Solís",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "T-xdMVVALgI"
+        },
+        {
+          "title": "Dime que no",
+          "artist": "Ricardo Arjona",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "b7_D-sQ9ung"
+        },
+        {
+          "title": "Sumérgeme",
+          "artist": "Jesús Adrián Romero",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "taENjQXJbl8"
+        },
+        {
+          "title": "Será Mejor Que Te Vayas",
+          "artist": "Marco Antonio Solís",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "YDov2DaKTbI"
+        },
+        {
+          "title": "You Sang to Me",
+          "artist": "Marc Anthony",
+          "album": "",
+          "year": 2000,
+          "note": "",
+          "videoId": "MY4YJxn-9Og"
+        },
+        {
+          "title": "Rosas",
+          "artist": "La Oreja de Van Gogh",
+          "album": "",
+          "year": 2003,
+          "note": "",
+          "videoId": "nYnLVWXmRm8"
+        },
+        {
+          "title": "Volver a Amar",
+          "artist": "Cristian Castro",
+          "album": "",
+          "year": 2003,
+          "note": "",
+          "videoId": "9EwFfh18Svo"
+        },
+        {
+          "title": "Me Enseñaste",
+          "artist": "Ricardo Arjona",
+          "album": "",
+          "year": 2005,
+          "note": "",
+          "videoId": "BWTx8N0AKLE"
+        },
+        {
+          "title": "Si Tú No Estás",
+          "artist": "Franco De Vita ft. Amaia Montero",
+          "album": "",
+          "year": 2006,
+          "note": "",
+          "videoId": "i3F0vWjboMM"
+        },
+        {
+          "title": "Prefiero Ser Su Amante",
+          "artist": "María José",
+          "album": "",
+          "year": 2007,
+          "note": "",
+          "videoId": "rd-jfq--VAQ"
+        },
+        {
+          "title": "Colgando en tus manos",
+          "artist": "Carlos Baute ft. Marta Sánchez",
+          "album": "",
+          "year": 2008,
+          "note": "",
+          "videoId": "qExd-3oCTl4"
+        },
+        {
+          "title": "Fuiste tú",
+          "artist": "Ricardo Arjona ft. Gaby Moreno",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "I9cCPQVPv8o"
+        },
+        {
+          "title": "¡Corre!",
+          "artist": "Jesse & Joy",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "P2hM9CLAMu4"
+        },
+        {
+          "title": "Flor Pálida",
+          "artist": "Marc Anthony",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "3VmoZrxXbmg"
+        },
+        {
+          "title": "Destino o Casualidad",
+          "artist": "Melendi ft. Ha*Ash",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "D9W4DLjmoOM"
+        },
+        {
+          "title": "No Hay Nadie Más",
+          "artist": "Sebastián Yatra",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "sD9_l3oDOag"
+        }
+      ]
+    },
+    {
+      "title": "Rock from Argentina and Uruguay",
+      "description": "Rock en español from the Río de la Plata.",
+      "flow": "Wry, moody, loud",
+      "songs": [
+        {
+          "title": "Luna de Miel",
+          "artist": "Virus",
+          "album": "",
+          "year": 1985,
+          "note": "",
+          "videoId": "XLSR7rqjilU"
+        },
+        {
+          "title": "Cuando Pase el Temblor",
+          "artist": "Soda Stereo",
+          "album": "",
+          "year": 1985,
+          "note": "",
+          "videoId": "ZNzYr4U7Zs8"
+        },
+        {
+          "title": "Loco (Tu Forma de Ser)",
+          "artist": "Los Auténticos Decadentes",
+          "album": "",
+          "year": 1989,
+          "note": "",
+          "videoId": "pHPTDX_vS-4"
+        },
+        {
+          "title": "Signos",
+          "artist": "Soda Stereo",
+          "album": "",
+          "year": 1986,
+          "note": "",
+          "videoId": "vNKUDiA2YQE"
+        },
+        {
+          "title": "Aún estás en mis sueños",
+          "artist": "Rata Blanca",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "c0aQkYxjMdI"
+        },
+        {
+          "title": "Siguiendo La Luna",
+          "artist": "Los Fabulosos Cadillacs",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "94J9VrY9QBA"
+        },
+        {
+          "title": "Mujer Amante",
+          "artist": "Rata Blanca",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "V7q1jN7k5lg"
+        },
+        {
+          "title": "Bye Bye",
+          "artist": "Vilma Palma e Vampiros",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "1r-XsNYFhiU"
+        },
+        {
+          "title": "Matador",
+          "artist": "Los Fabulosos Cadillacs",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "pjPA7CXutDw"
+        },
+        {
+          "title": "La Planta",
+          "artist": "Caos",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "nPY9ZGg34so"
+        },
+        {
+          "title": "Un osito de peluche de Taiwán",
+          "artist": "Los Auténticos Decadentes",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "S0lBe9ww5eQ"
+        },
+        {
+          "title": "Trátame Suavemente",
+          "artist": "Soda Stereo",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "xXD_IEcZbMI"
+        },
+        {
+          "title": "La Guitarra",
+          "artist": "Los Auténticos Decadentes",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "ID-iJOw9rLo"
+        },
+        {
+          "title": "Flaca",
+          "artist": "Andrés Calamaro",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "UCF9oHXhDMU"
+        },
+        {
+          "title": "Luz de Día",
+          "artist": "Enanitos Verdes",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "mSBo57dQwSY"
+        },
+        {
+          "title": "Para No Verte Más",
+          "artist": "La Mosca Tsé-Tsé",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "myW8YuosTq4"
+        },
+        {
+          "title": "Puente",
+          "artist": "Gustavo Cerati",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "eAO7CEcCD3s"
+        },
+        {
+          "title": "Tu cárcel",
+          "artist": "Enanitos Verdes",
+          "album": "",
+          "year": 2004,
+          "note": "",
+          "videoId": "BQAKKp6ziD0"
+        },
+        {
+          "title": "En la Ciudad de la Furia",
+          "artist": "Soda Stereo",
+          "album": "",
+          "year": 2007,
+          "note": "",
+          "videoId": "VoGwvVoaoCw"
+        },
+        {
+          "title": "Ji Ji Ji",
+          "artist": "Indio Solari",
+          "album": "",
+          "year": 2008,
+          "note": "",
+          "videoId": "tVvTDVswTxQ"
+        },
+        {
+          "title": "Prófugos",
+          "artist": "Soda Stereo",
+          "album": "",
+          "year": 2007,
+          "note": "",
+          "videoId": "eguctGjUNLI"
+        },
+        {
+          "title": "Rezo por Vos",
+          "artist": "Luis Alberto Spinetta ft. Charly García",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "kHPja5eLZdU"
+        },
+        {
+          "title": "Nada Personal",
+          "artist": "Soda Stereo",
+          "album": "",
+          "year": 2007,
+          "note": "",
+          "videoId": "LB6_e2uA7rE"
+        },
+        {
+          "title": "Tus ojos",
+          "artist": "Los Cafres",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "UdITqp3EmHI"
+        }
+      ]
+    },
+    {
+      "title": "Rock from Mexico and Beyond",
+      "description": "Rock en español from Mexico, Chile, Colombia and elsewhere.",
+      "flow": "Guitars with a Latin sway",
+      "songs": [
+        {
+          "title": "Triste canción",
+          "artist": "El Tri",
+          "album": "",
+          "year": 1985,
+          "note": "",
+          "videoId": "AhtbVyG3wDk"
+        },
+        {
+          "title": "Tren al Sur",
+          "artist": "Los Prisioneros",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "NgEJ9gMxP90"
+        },
+        {
+          "title": "Vivir Sin Aire",
+          "artist": "Maná",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "g3uxeG1rrlE"
+        },
+        {
+          "title": "Afuera",
+          "artist": "Caifanes",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "UamQYzPCwUg"
+        },
+        {
+          "title": "Oye mi amor",
+          "artist": "Maná",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "h0p8yTqj8i4"
+        },
+        {
+          "title": "La Ingrata",
+          "artist": "Café Tacvba",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "kIr8hsVTCzg"
+        },
+        {
+          "title": "Te Lloré Un Río",
+          "artist": "Maná",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "z4HvWIJp62U"
+        },
+        {
+          "title": "Gimme Tha Power",
+          "artist": "Molotov",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "TXzdHsgQVWo"
+        },
+        {
+          "title": "Clavado en un Bar",
+          "artist": "Maná",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "fBrX8ym3dBM"
+        },
+        {
+          "title": "Nada",
+          "artist": "Zoé",
+          "album": "",
+          "year": 2008,
+          "note": "",
+          "videoId": "poYiUZ9NMeA"
+        },
+        {
+          "title": "En El Muelle De San Blás",
+          "artist": "Maná",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "teprNzF6J1I"
+        }
+      ]
+    },
+    {
+      "title": "Spain in the Eighties",
+      "description": "Pop and rock bands and singers from Spain, up to 1992.",
+      "flow": "Jangly and carefree",
+      "songs": [
+        {
+          "title": "Lobo Hombre en París",
+          "artist": "La Unión",
+          "album": "",
+          "year": 1984,
+          "note": "",
+          "videoId": "sl4GO6pgRas"
+        },
+        {
+          "title": "Devuélveme a mi chica",
+          "artist": "Hombres G",
+          "album": "",
+          "year": 1985,
+          "note": "",
+          "videoId": "sHQ9BdvZPco"
+        },
+        {
+          "title": "Cruz de navajas",
+          "artist": "Mecano",
+          "album": "",
+          "year": 1986,
+          "note": "",
+          "videoId": "2-HWcpiA8t0"
+        },
+        {
+          "title": "Maldito duende",
+          "artist": "Héroes del Silencio",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "SqB4FSettTI"
+        },
+        {
+          "title": "A un minuto de ti",
+          "artist": "Mikel Erentxun",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "h_I9xto06A0"
+        },
+        {
+          "title": "Entre dos tierras",
+          "artist": "Héroes del Silencio",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "SzimletXB7M"
+        }
+      ]
+    },
+    {
+      "title": "Spain since the Nineties",
+      "description": "Pop, rock and flamenco pop from Spain since 1993.",
+      "flow": "From smoky to sunny",
+      "songs": [
+        {
+          "title": "Hoy Quiero Confesarme",
+          "artist": "Isabel Pantoja",
+          "album": "",
+          "year": 1983,
+          "note": "",
+          "videoId": "RmOniqBHH4U"
+        },
+        {
+          "title": "Me Quedaré Sólo",
+          "artist": "Amistades Peligrosas",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "95JHOXoXR6M"
+        },
+        {
+          "title": "Si tú no vuelves",
+          "artist": "Miguel Bosé",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "sIWq-V2H4V8"
+        },
+        {
+          "title": "Sin documentos",
+          "artist": "Los Rodríguez",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "BUKHMGiW_rY"
+        },
+        {
+          "title": "La chispa adecuada",
+          "artist": "Héroes del Silencio",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "jnDjEHyhFpU"
+        },
+        {
+          "title": "Es por ti",
+          "artist": "Cómplices",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "fQlxwUbLbMg"
+        },
+        {
+          "title": "Que Bonito",
+          "artist": "Rosario",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "F1lf6kJzQWM"
+        },
+        {
+          "title": "Molinos de Viento",
+          "artist": "Mägo de Oz",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "BCAht19XC8Q"
+        },
+        {
+          "title": "Agua",
+          "artist": "Jarabe de Palo",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "2GhF2mPKnDg"
+        },
+        {
+          "title": "Hasta Que El Cuerpo Aguante",
+          "artist": "Mägo de Oz",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "up1UIrAVzqc"
+        },
+        {
+          "title": "19 Días y 500 Noches",
+          "artist": "Joaquín Sabina",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "cmmJ1uiRiUM"
+        },
+        {
+          "title": "Fiesta Pagana",
+          "artist": "Mägo de Oz",
+          "album": "",
+          "year": 2000,
+          "note": "",
+          "videoId": "vZP2XLqjFIg"
+        },
+        {
+          "title": "La Lola",
+          "artist": "Café Quijano",
+          "album": "",
+          "year": 2003,
+          "note": "",
+          "videoId": "ccsUjRhpo_U"
+        },
+        {
+          "title": "Te Amaré",
+          "artist": "Miguel Bosé",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "lA041ndP2BE"
+        }
+      ]
+    },
+    {
+      "title": "Latin Dance-Pop",
+      "description": "Upbeat Latin pop from the eighties to the 2000s.",
+      "flow": "Hips first",
+      "songs": [
+        {
+          "title": "Lambada",
+          "artist": "Kaoma",
+          "album": "",
+          "year": 1989,
+          "note": "",
+          "videoId": "iyLdoQGBchQ"
+        },
+        {
+          "title": "Just Another Day",
+          "artist": "Jon Secada",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "B6LhWbQthAI"
+        },
+        {
+          "title": "Bidi Bidi Bom Bom",
+          "artist": "Selena",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "RKGbjJarMeA"
+        },
+        {
+          "title": "Otro Día Más Sin Verte",
+          "artist": "Jon Secada",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "0t5iCwpuD8I"
+        },
+        {
+          "title": "La Llamada",
+          "artist": "Selena",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "om3KWmuFRAA"
+        },
+        {
+          "title": "María",
+          "artist": "Ricky Martin",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "vCEvCXuglqo"
+        },
+        {
+          "title": "Azúcar Amargo",
+          "artist": "Fey",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "AyxpXVUy81o"
+        },
+        {
+          "title": "Salomé",
+          "artist": "Chayanne",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "Z2BMBrCKMcY"
+        },
+        {
+          "title": "Tu",
+          "artist": "Noelia",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "kdeXZK5jrqw"
+        },
+        {
+          "title": "Smooth",
+          "artist": "Santana ft. Rob Thomas",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "6Whgn_iE5uc"
+        },
+        {
+          "title": "Let's Get Loud",
+          "artist": "Jennifer Lopez",
+          "album": "",
+          "year": 2000,
+          "note": "",
+          "videoId": "Q91hydQRGyM"
+        },
+        {
+          "title": "Papi",
+          "artist": "Jennifer Lopez",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "6XbIuSLaCnk"
+        }
+      ]
+    },
+    {
+      "title": "Tropical Pop",
+      "description": "Latin pop mixed with vallenato, cumbia, merengue or salsa.",
+      "flow": "Accordion, sun, sea",
+      "songs": [
+        {
+          "title": "No Renunciaré",
+          "artist": "Alci Acosta",
+          "album": "",
+          "year": 1980,
+          "note": "",
+          "videoId": "Eo5dUwmhlyM"
+        },
+        {
+          "title": "Pequeñas Cosas",
+          "artist": "Willie González",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "MApDfslMljg"
+        },
+        {
+          "title": "Muchacha triste",
+          "artist": "Los Fantasmas del Caribe",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "owLarXhTxUI"
+        },
+        {
+          "title": "La Gota Fría",
+          "artist": "Carlos Vives",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "Nmb80HXWsFQ"
+        },
+        {
+          "title": "Los Caminos de la Vida",
+          "artist": "Los Diablitos",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "5L9itEadUCE"
+        },
+        {
+          "title": "Tiburón",
+          "artist": "Proyecto Uno",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "4Qy0vs80T5M"
+        },
+        {
+          "title": "Amor Prohibido",
+          "artist": "Selena",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "dvfZ95ueOcQ"
+        },
+        {
+          "title": "Contra el Dragón",
+          "artist": "Los Acosta",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "y-FcrrZ0KGk"
+        },
+        {
+          "title": "Basta Ya",
+          "artist": "Olga Tañón",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "iwzeruC0Y9U"
+        },
+        {
+          "title": "Guallando",
+          "artist": "Fulanito",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "rv6DF7z6qLE"
+        },
+        {
+          "title": "La Bomba",
+          "artist": "Azul Azul",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "tEVyDmcF7u0"
+        },
+        {
+          "title": "Cuando Casi Te Olvidaba",
+          "artist": "Los Diablitos",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "2h9pIhTocOk"
+        },
+        {
+          "title": "Vamos a amarla los dos",
+          "artist": "Grupo Mandingo",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "3GMKiU4Cmgs"
+        },
+        {
+          "title": "No Voy a Llorar",
+          "artist": "Los Diablitos",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "mg5KZgpxrm0"
+        },
+        {
+          "title": "Me Dejaste Sin Nada",
+          "artist": "Patricia Teherán",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "DUGXFJIRJaY"
+        },
+        {
+          "title": "Amor a Primera Vista",
+          "artist": "Los Ángeles Azules, Belinda, Lalo Ebratt ft. Horacio Palencia",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "SlgtjRq5AXs"
+        },
+        {
+          "title": "Volver",
+          "artist": "Los Inquietos del Vallenato",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "AVB_I-OF678"
+        }
+      ]
+    },
+    {
+      "title": "Latin Pop, 2010–2015",
+      "description": "Upbeat pop in Spanish, often with a reggaeton beat.",
+      "flow": "Light on its feet",
+      "songs": [
+        {
+          "title": "Bon, Bon",
+          "artist": "Pitbull",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "9O72RLP5fF4"
+        },
+        {
+          "title": "Disfruto",
+          "artist": "Carla Morrison",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "jwP1HRmDVII"
+        },
+        {
+          "title": "Tu Sin Mí",
+          "artist": "Dread Mar I",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "QlPxhHpfj1o"
+        },
+        {
+          "title": "Donde Está El Amor",
+          "artist": "Pablo Alborán ft. Jesse & Joy",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "POP9_phDB2g"
+        },
+        {
+          "title": "Propuesta Indecente",
+          "artist": "Romeo Santos",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "QFs3PIZb3js"
+        },
+        {
+          "title": "El pájaro vio el cielo y se voló",
+          "artist": "Los Auténticos Decadentes",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "fXRvlqPYth0"
+        },
+        {
+          "title": "Eres Mía",
+          "artist": "Romeo Santos",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "8iPcqtHoR3U"
+        },
+        {
+          "title": "We Are One (Ole Ola)",
+          "artist": "Pitbull ft. Jennifer Lopez & Claudia Leitte",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "TGtWWb9emYI"
+        },
+        {
+          "title": "Perdón, Perdón",
+          "artist": "Ha*Ash",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "_wL3Pc-EmjA"
+        },
+        {
+          "title": "Back It Up",
+          "artist": "Prince Royce ft. Jennifer Lopez, Pitbull",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "9w9dXWU5nMI"
+        },
+        {
+          "title": "La Gozadera",
+          "artist": "Gente de Zona ft. Marc Anthony",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "VMp55KH_3wo"
+        },
+        {
+          "title": "Me Voy Enamorando (Remix)",
+          "artist": "Chino & Nacho ft. Farruko",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "0yr75-gxVtM"
+        },
+        {
+          "title": "La Mordidita",
+          "artist": "Ricky Martin ft. Yotuel",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "lBztnahrOFw"
+        },
+        {
+          "title": "Por Fin Te Encontré",
+          "artist": "Cali y El Dandee ft. Juan Magán & Sebastián Yatra",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "_kxz7WX4mLU"
+        },
+        {
+          "title": "Oye Mujer",
+          "artist": "Raymix",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "qqqMyxv5al4"
+        },
+        {
+          "title": "Lo Aprendí de Ti",
+          "artist": "HA-ASH",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "Uws510cVia4"
+        }
+      ]
+    },
+    {
+      "title": "Latin Pop since 2016",
+      "description": "Upbeat pop in Spanish, often with a reggaeton beat.",
+      "flow": "Light on its feet",
+      "songs": [
+        {
+          "title": "Sofía",
+          "artist": "Álvaro Soler",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "qaZ0oAh4evU"
+        },
+        {
+          "title": "Me Rehúso",
+          "artist": "Danny Ocean",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "aDCcLQto5BM"
+        },
+        {
+          "title": "Vente Pa' Ca",
+          "artist": "Ricky Martin ft. Maluma",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "iOe6dI2JhgU"
+        },
+        {
+          "title": "Andas en Mi Cabeza",
+          "artist": "Chino y Nacho ft. Daddy Yankee",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "AMTAQ-AJS4Y"
+        },
+        {
+          "title": "Reggaetón Lento (Bailemos)",
+          "artist": "CNCO",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "7jpqqBX-Myw"
+        },
+        {
+          "title": "La Bicicleta",
+          "artist": "Carlos Vives, Shakira",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "-UV0QGLmYys"
+        },
+        {
+          "title": "Desde Esa Noche",
+          "artist": "Thalía ft. Maluma",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "6C_s56iscpQ"
+        },
+        {
+          "title": "Sua Cara",
+          "artist": "Major Lazer ft. Anitta & Pabllo Vittar",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "omzk3klIy0E"
+        },
+        {
+          "title": "Échame La Culpa",
+          "artist": "Luis Fonsi, Demi Lovato",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "TyHvyGVs42U"
+        },
+        {
+          "title": "Robarte un Beso",
+          "artist": "Carlos Vives, Sebastián Yatra",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "Mtau4v6foHA"
+        },
+        {
+          "title": "Culpables",
+          "artist": "Manuel Turizo",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "OYwdXMPu17E"
+        },
+        {
+          "title": "1, 2, 3",
+          "artist": "Sofia Reyes ft. Jason Derulo & De La Ghetto",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "p03TIGqEc8o"
+        },
+        {
+          "title": "Calma (Remix)",
+          "artist": "Pedro Capó ft. Farruko",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "1_zgKRBrT0Y"
+        },
+        {
+          "title": "No Me Acuerdo",
+          "artist": "Thalia, NATTI NATASHA",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "iQEVguV71sI"
+        },
+        {
+          "title": "Desconocidos",
+          "artist": "Mau y Ricky, Manuel Turizo & Camilo",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "8avC3hHNeSE"
+        },
+        {
+          "title": "Ya No Tiene Novio",
+          "artist": "Sebastián Yatra, Mau y Ricky",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "-qGbUNQqVNc"
+        },
+        {
+          "title": "I Can't Get Enough",
+          "artist": "benny blanco, Tainy, Selena Gomez & J Balvin",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "Tztc73r8348"
+        },
+        {
+          "title": "Tutu",
+          "artist": "Camilo, Pedro Capó",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "5AkDqm-cEgg"
+        },
+        {
+          "title": "Hola Señorita (Maria)",
+          "artist": "GIMS & Maluma",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "4j725wScY0E"
+        },
+        {
+          "title": "Yo x Ti, Tu x Mi",
+          "artist": "ROSALÍA, Ozuna",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "2j3x0VYnehg"
+        },
+        {
+          "title": "MAMACITA",
+          "artist": "Black Eyed Peas, Ozuna, J. Rey Soul",
+          "album": "",
+          "year": 2020,
+          "note": "",
+          "videoId": "4bP8wbt4SeA"
+        },
+        {
+          "title": "Con Altura",
+          "artist": "ROSALÍA, J Balvin ft. El Guincho",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "p7bfOZek9t4"
+        },
+        {
+          "title": "Vida de Rico",
+          "artist": "Camilo",
+          "album": "",
+          "year": 2020,
+          "note": "",
+          "videoId": "qKp1f7Vn9dM"
+        },
+        {
+          "title": "La Bachata",
+          "artist": "Manuel Turizo",
+          "album": "",
+          "year": 2022,
+          "note": "",
+          "videoId": "TiM_TFpT_DE"
+        }
+      ]
+    }
+  ]
+}

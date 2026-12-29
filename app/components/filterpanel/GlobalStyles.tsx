@@ -203,6 +203,24 @@ const GlobalStyles = () => {
   position: relative;
 }
 
+.fp_range_tip {
+  position: absolute;
+  top: -2px;
+  z-index: 3;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #27272a;
+  color: #fff;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.fp_dark .fp_range_tip {
+  background: #e4e4e7;
+  color: #18181b;
+}
+
 /* The years between the handles, from the top of the bars down. The handles lie above it. */
 .fp_range_grab {
   position: absolute;

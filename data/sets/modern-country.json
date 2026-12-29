@@ -1,0 +1,164 @@
+{
+  "category": "Modern Country",
+  "slug": "modern-country",
+  "sets": [
+    {
+      "title": "Country of the Nineties",
+      "description": "Country singles from 1990 to 1999.",
+      "flow": "Boots and ballads",
+      "songs": [
+        {
+          "title": "Neon Moon",
+          "artist": "Brooks & Dunn",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "8IjOQmwlGmk"
+        },
+        {
+          "title": "Achy Breaky Heart",
+          "artist": "Billy Ray Cyrus",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "byQIPdHMpjc"
+        },
+        {
+          "title": "Boot Scootin' Boogie",
+          "artist": "Brooks & Dunn",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "d05tQrhNMkA"
+        },
+        {
+          "title": "Chattahoochee",
+          "artist": "Alan Jackson",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "JW5UEW2kYvc"
+        },
+        {
+          "title": "Any Man of Mine",
+          "artist": "Shania Twain",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "8N2k-gv6xNE"
+        },
+        {
+          "title": "Livin' on Love",
+          "artist": "Alan Jackson",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "DDXLmYyFu4I"
+        },
+        {
+          "title": "When You Say Nothing at All",
+          "artist": "Alison Krauss",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "1SCOimBo5tg"
+        },
+        {
+          "title": "Little Bitty",
+          "artist": "Alan Jackson",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "Eo2OIUpWznY"
+        },
+        {
+          "title": "Man! I Feel Like a Woman!",
+          "artist": "Shania Twain",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "ZJL4UGSbeFg"
+        },
+        {
+          "title": "You're Still the One",
+          "artist": "Shania Twain",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "KNZH-emehxA"
+        },
+        {
+          "title": "That Don't Impress Me Much",
+          "artist": "Shania Twain",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "mqFLXayD6e8"
+        },
+        {
+          "title": "From This Moment On",
+          "artist": "Shania Twain",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "a-Lp2uC_1lg"
+        }
+      ]
+    },
+    {
+      "title": "Country since 2000",
+      "description": "Country singers and country-pop since 2000.",
+      "flow": "Porch to stadium",
+      "songs": [
+        {
+          "title": "Our Song",
+          "artist": "Taylor Swift",
+          "album": "",
+          "year": 2006,
+          "note": "",
+          "videoId": "Jb2stN7kH28"
+        },
+        {
+          "title": "Need You Now",
+          "artist": "Lady Antebellum",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "eM213aMKTHg"
+        },
+        {
+          "title": "Mine",
+          "artist": "Taylor Swift",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "XPBwXKgDTdE"
+        },
+        {
+          "title": "Meant to Be",
+          "artist": "Bebe Rexha ft. Florida Georgia Line",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "zDo0H8Fm7d0"
+        },
+        {
+          "title": "Mean",
+          "artist": "Taylor Swift",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "jYa1eI1hpDE"
+        },
+        {
+          "title": "Old Town Road",
+          "artist": "Lil Nas X ft. Billy Ray Cyrus",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "r7qovpFAGrQ"
+        }
+      ]
+    }
+  ]
+}

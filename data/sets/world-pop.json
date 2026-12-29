@@ -1,0 +1,361 @@
+{
+  "category": "World Pop",
+  "slug": "world-pop",
+  "sets": [
+    {
+      "title": "Songs in French",
+      "description": "Chanson and pop from France, Belgium and Canada.",
+      "flow": "Elegant to restless",
+      "songs": [
+        {
+          "title": "Non, je ne regrette rien",
+          "artist": "Édith Piaf",
+          "album": "",
+          "year": 1960,
+          "note": "",
+          "videoId": "Q3Kvu6Kgp88"
+        },
+        {
+          "title": "Voyage, voyage",
+          "artist": "Desireless",
+          "album": "",
+          "year": 1986,
+          "note": "",
+          "videoId": "6PDmZnG8KsM"
+        },
+        {
+          "title": "Ella, elle l'a",
+          "artist": "France Gall",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "lgHGU8gqz9U"
+        },
+        {
+          "title": "Pour que tu m'aimes encore",
+          "artist": "Céline Dion",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "AzaTyxMduH4"
+        },
+        {
+          "title": "J't'emmène au vent",
+          "artist": "Louise Attaque",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "BRTDC9Z5UdE"
+        },
+        {
+          "title": "La Tribu de Dana",
+          "artist": "Manau",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "80hMEKlLVgQ"
+        },
+        {
+          "title": "Parler à mon père",
+          "artist": "Céline Dion",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "_LTsjwiTN7w"
+        },
+        {
+          "title": "Dernière Danse",
+          "artist": "Indila",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "K5KAc5CoCuk"
+        },
+        {
+          "title": "Papaoutai",
+          "artist": "Stromae",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "oiKj0Z_Xnjc"
+        },
+        {
+          "title": "Bella",
+          "artist": "GIMS",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "rMltoD1jCGI"
+        },
+        {
+          "title": "Tous les mêmes",
+          "artist": "Stromae",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "CAMWdvo71ls"
+        },
+        {
+          "title": "J'me tire",
+          "artist": "GIMS",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "F_rEHfLgdcY"
+        },
+        {
+          "title": "Formidable",
+          "artist": "Stromae",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "S_xH7noaqTA"
+        },
+        {
+          "title": "Andalouse",
+          "artist": "Kendji Girac",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "FndmvPkI1Ms"
+        },
+        {
+          "title": "Sapés comme jamais",
+          "artist": "GIMS ft. Niska",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "4bPGxLxogvw"
+        },
+        {
+          "title": "Les Menottes",
+          "artist": "L'Algérino",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "Fvw4vOXyBPU"
+        },
+        {
+          "title": "Chocolat",
+          "artist": "Lartiste ft. Awa Imani",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "NuXaPB_KWg8"
+        },
+        {
+          "title": "Djadja",
+          "artist": "Aya Nakamura",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "iPGgnzc34tY"
+        }
+      ]
+    },
+    {
+      "title": "Songs from Italy",
+      "description": "Italian pop and ballads.",
+      "flow": "Sunlit and heartfelt",
+      "songs": [
+        {
+          "title": "L'italiano",
+          "artist": "Toto Cutugno",
+          "album": "",
+          "year": 1983,
+          "note": "",
+          "videoId": "DlOO-EkdTCM"
+        },
+        {
+          "title": "Otra Como Tú",
+          "artist": "Eros Ramazzotti",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "E-u_uSJcWm0"
+        },
+        {
+          "title": "Mi historia entre tus dedos",
+          "artist": "Gianluca Grignani",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "aHFAXW840uM"
+        },
+        {
+          "title": "Più bella cosa",
+          "artist": "Eros Ramazzotti",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "UojBaKX5Vz4"
+        },
+        {
+          "title": "Cose della vita",
+          "artist": "Tina Turner & Eros Ramazzotti",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "ko7qunEkmzE"
+        }
+      ]
+    },
+    {
+      "title": "Pop from Japan",
+      "description": "Japanese songs from the seventies to today.",
+      "flow": "Bittersweet and bright",
+      "songs": [
+        {
+          "title": "Stay with Me",
+          "artist": "Miki Matsubara",
+          "album": "",
+          "year": 1979,
+          "note": "",
+          "videoId": "QNYT9wVwQ8A"
+        },
+        {
+          "title": "Mō Koi Nante Shinai",
+          "artist": "Noriyuki Makihara",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "naz0-szzYXk"
+        },
+        {
+          "title": "Sora mo Toberu Hazu",
+          "artist": "Spitz",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "h-kQw4JqCHE"
+        },
+        {
+          "title": "Tomorrow never knows",
+          "artist": "Mr.Children",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "Nxwt_s1lM04"
+        },
+        {
+          "title": "Robinson",
+          "artist": "Spitz",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "51CH3dPaWXc"
+        },
+        {
+          "title": "First Love",
+          "artist": "Hikaru Utada",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "o1sUaVJUeB0"
+        },
+        {
+          "title": "Cherry",
+          "artist": "Spitz",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "Eze6-eHmtJg"
+        },
+        {
+          "title": "Lemon",
+          "artist": "Kenshi Yonezu",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "SX_ViT4Ra7k"
+        },
+        {
+          "title": "Kaede",
+          "artist": "Spitz",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "YapsFDcGe_s"
+        }
+      ]
+    },
+    {
+      "title": "Germany, Russia and Eastern Europe",
+      "description": "Pop from central and eastern Europe.",
+      "flow": "Brisk and melancholy",
+      "songs": [
+        {
+          "title": "Veter S Morya Dul",
+          "artist": "Natali",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "ngsWYx0XN2I"
+        },
+        {
+          "title": "Made in Romania",
+          "artist": "Ionuț Cercel",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "VHygTMF98Rw"
+        },
+        {
+          "title": "I Got Love",
+          "artist": "Miyagi & Endshpil ft. Rem Digga",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "nidQCt_HEsY"
+        },
+        {
+          "title": "Zemër",
+          "artist": "Dhurata Dora ft. Soolking",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "GCpvmHi1gxU"
+        }
+      ]
+    },
+    {
+      "title": "From the Pacific, Africa and the Middle East",
+      "description": "Songs from Hawaii, Indonesia, Morocco, Egypt and other places.",
+      "flow": "Many shores",
+      "songs": [
+        {
+          "title": "Somewhere Over the Rainbow/What a Wonderful World",
+          "artist": "Israel Kamakawiwo'ole",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "U-Ooxpz0Eqk"
+        },
+        {
+          "title": "Dan",
+          "artist": "Sheila on 7",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "dGcGbF4ex5o"
+        },
+        {
+          "title": "LM3ALLEM",
+          "artist": "Saad Lamjarred",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "_Fwf45pIAtM"
+        },
+        {
+          "title": "3 Daqat",
+          "artist": "Abu ft. Yousra",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "ejvpVhvKesM"
+        }
+      ]
+    }
+  ]
+}

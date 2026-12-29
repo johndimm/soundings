@@ -173,6 +173,14 @@
           "year": 1965,
           "note": "Dylan's most psychedelic folk song. The imagery floats like smoke.",
           "videoId": "OeP4FFr88SQ"
+        },
+        {
+          "title": "Dance Me to the End of Love",
+          "artist": "Leonard Cohen",
+          "album": "",
+          "year": 1984,
+          "note": "",
+          "videoId": "NGorjBVag0I"
         }
       ]
     },
@@ -260,6 +268,38 @@
           "year": 1980,
           "note": "Kate Bush as storyteller — a wife tests her husband's fidelity. The twist is devastating.",
           "videoId": "YE76ZuexVTk"
+        },
+        {
+          "title": "Jar of Hearts",
+          "artist": "Christina Perri",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "8v_4O44sfjM"
+        },
+        {
+          "title": "Luka",
+          "artist": "Suzanne Vega",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "VZt7J0iaUD0"
+        },
+        {
+          "title": "Baby Can I Hold You",
+          "artist": "Tracy Chapman",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "QvYSckKSL5g"
+        },
+        {
+          "title": "Angel",
+          "artist": "Sarah McLachlan",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "1SiylvmFI_8"
         }
       ]
     },
@@ -869,6 +909,54 @@
           "year": 1971,
           "note": "Tapestry sold 25 million copies. This is the song that holds it together.",
           "videoId": "eAR_Ff5A8Rk"
+        },
+        {
+          "title": "Harvest Moon",
+          "artist": "Neil Young",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "n2MtEsrcTTs"
+        },
+        {
+          "title": "Honesty",
+          "artist": "Billy Joel",
+          "album": "",
+          "year": 1978,
+          "note": "",
+          "videoId": "SuFScoO4tb0"
+        },
+        {
+          "title": "Lady in Red",
+          "artist": "Chris de Burgh",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "p_B6J-ZNDHs"
+        },
+        {
+          "title": "Hallelujah",
+          "artist": "Jeff Buckley",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "y8AWFf7EAc4"
+        },
+        {
+          "title": "Shape of My Heart",
+          "artist": "Sting",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "QK-Z1K67uaA"
+        },
+        {
+          "title": "American Pie",
+          "artist": "Don McLean",
+          "album": "",
+          "year": 1971,
+          "note": "",
+          "videoId": "iX_TFkut1PM"
         }
       ]
     },
@@ -1035,6 +1123,61 @@
           "year": 1986,
           "note": "",
           "videoId": "TQDRPU4ACiI"
+        }
+      ]
+    },
+    {
+      "title": "Songwriters since 2005",
+      "description": "Newer songwriters with guitar or piano.",
+      "flow": "Plain and personal",
+      "songs": [
+        {
+          "title": "The A Team",
+          "artist": "Ed Sheeran",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "UAWcs5H-qgQ"
+        },
+        {
+          "title": "Let Her Go",
+          "artist": "Passenger",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "RBumgq5yVrA"
+        },
+        {
+          "title": "Give Me Love",
+          "artist": "Ed Sheeran",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "FOjdXSrtUxA"
+        },
+        {
+          "title": "Another Love",
+          "artist": "Tom Odell",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "MwpMEbgC7DA"
+        },
+        {
+          "title": "Lego House",
+          "artist": "Ed Sheeran",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "c4BLVznuWnU"
+        },
+        {
+          "title": "I See Fire",
+          "artist": "Ed Sheeran",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "2fngvQS_PmQ"
         }
       ]
     }

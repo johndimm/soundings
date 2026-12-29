@@ -1,0 +1,520 @@
+{
+  "category": "Bollywood & Punjabi",
+  "slug": "bollywood-punjabi",
+  "sets": [
+    {
+      "title": "Bollywood Dance Songs",
+      "description": "Film songs made for a big dance scene.",
+      "flow": "Drums, crowd, color",
+      "songs": [
+        {
+          "title": "Chittiyaan Kalaiyaan",
+          "artist": "Meet Bros Anjjan ft. Kanika Kapoor",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "zpsVpnvFfZQ"
+        },
+        {
+          "title": "Laila Main Laila",
+          "artist": "Pawni Pandey",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "95I5VaR7GeU"
+        },
+        {
+          "title": "Cham Cham",
+          "artist": "Meet Bros, Monali Thakur",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "f6vY6tYvKGA"
+        },
+        {
+          "title": "Kala Chashma",
+          "artist": "Badshah, Neha Kakkar, Prem & Hardeep",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "k4yXQkG2s1E"
+        },
+        {
+          "title": "Badri Ki Dulhania",
+          "artist": "Tanishk Bagchi, Neha Kakkar, Monali Thakur, Ikka",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "1YBl3Zbt80A"
+        },
+        {
+          "title": "Swag Se Swagat",
+          "artist": "Vishal - Shekhar, Neha B, Irshad",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "xmU0s2QtaEY"
+        },
+        {
+          "title": "Galti Se Mistake",
+          "artist": "Arijit Singh ft. Amit Mishra",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "05TA9jNnCdU"
+        },
+        {
+          "title": "Dilbar",
+          "artist": "Neha Kakkar, Dhvani Bhanushali & Ikka",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "JFcgOboQZ08"
+        },
+        {
+          "title": "Aankh Marey",
+          "artist": "Mika Singh, Neha Kakkar & Kumar Sanu",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "vu5-aKf_QqA"
+        },
+        {
+          "title": "O Saki Saki",
+          "artist": "Neha Kakkar ft. Tulsi Kumar",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "_uUdJalMaF8"
+        },
+        {
+          "title": "Jhoome Jo Pathaan",
+          "artist": "Vishal & Sheykhar ft. Arijit Singh, Sukriti Kakar",
+          "album": "",
+          "year": 2022,
+          "note": "",
+          "videoId": "YxWlaYCA8MU"
+        },
+        {
+          "title": "Aaj Ki Raat",
+          "artist": "Madhubanti Bagchi",
+          "album": "",
+          "year": 2024,
+          "note": "",
+          "videoId": "roz9sXFkTuE"
+        }
+      ]
+    },
+    {
+      "title": "Bollywood Love Songs",
+      "description": "Romantic songs from Hindi films.",
+      "flow": "Longing and strings",
+      "songs": [
+        {
+          "title": "Tujh Mein Rab Dikhta Hai",
+          "artist": "Roop Kumar Rathod",
+          "album": "",
+          "year": 2008,
+          "note": "",
+          "videoId": "qoq8B8ThgEM"
+        },
+        {
+          "title": "Prem Ratan Dhan Payo",
+          "artist": "Palak Muchhal",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "bPk9bSvQQoc"
+        },
+        {
+          "title": "Phir Bhi Tumko Chaahunga",
+          "artist": "Arijit Singh",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "_iktURk0X-A"
+        },
+        {
+          "title": "Raataan Lambiyan",
+          "artist": "Jubin Nautiyal, Asees Kaur",
+          "album": "",
+          "year": 2021,
+          "note": "",
+          "videoId": "gvyUuxdRdR4"
+        },
+        {
+          "title": "Tera Fitoor",
+          "artist": "Arijit Singh",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "qfdShSZZxlg"
+        },
+        {
+          "title": "Khairiyat",
+          "artist": "Arijit Singh",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "hoNb6HuNmU0"
+        }
+      ]
+    },
+    {
+      "title": "Hindi Film Songs before 2008",
+      "description": "Older songs from Hindi films.",
+      "flow": "Sweet and melodic",
+      "songs": [
+        {
+          "title": "Jimmi Jimmi Jimmi Aaja Aaja Aaja Aaja Re Mere",
+          "artist": "Parvati Khan",
+          "album": "",
+          "year": 1982,
+          "note": "",
+          "videoId": "ZUdJQSUcK_Y"
+        },
+        {
+          "title": "Bole Chudiyan",
+          "artist": "Udit Narayan, Alka Yagnik, Sonu Nigam & Amit Kumar",
+          "album": "",
+          "year": 2001,
+          "note": "",
+          "videoId": "IBvg3WeqP1U"
+        },
+        {
+          "title": "Dil Laga Liya Maine Tumse Pyaar Karke",
+          "artist": "Alka Yagnik, Udit Narayan",
+          "album": "",
+          "year": 2002,
+          "note": "",
+          "videoId": "6qBdQzPnw4E"
+        },
+        {
+          "title": "Papa Mere Papa",
+          "artist": "Himesh Reshammiya",
+          "album": "",
+          "year": 2005,
+          "note": "",
+          "videoId": "bhRswBsogNw"
+        },
+        {
+          "title": "Bum Bum Bole",
+          "artist": "Shaan",
+          "album": "",
+          "year": 2007,
+          "note": "",
+          "videoId": "NJ1NIIdHhXs"
+        }
+      ]
+    },
+    {
+      "title": "Hindi Singles",
+      "description": "Songs released on their own, outside films.",
+      "flow": "Glossy romance",
+      "songs": [
+        {
+          "title": "Zaroori Tha",
+          "artist": "Rahat Fateh Ali Khan",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "6-n_szx2XRE"
+        },
+        {
+          "title": "Abhi Toh Party Shuru Hui Hai",
+          "artist": "Badshah ft. Aastha Gill",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "8LZgzAZ2lpQ"
+        },
+        {
+          "title": "Mile Ho Tum",
+          "artist": "Neha Kakkar",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "N2-HsIYd0Go"
+        },
+        {
+          "title": "Jaha Tum Rahoge",
+          "artist": "Altamash Faridi",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "Mi3GdCyzHCY"
+        },
+        {
+          "title": "Namo Namo",
+          "artist": "Amit Trivedi",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "dx4Teh-nv3A"
+        },
+        {
+          "title": "Leja Re",
+          "artist": "Dhvani Bhanushali",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "NNqLB7znMLU"
+        },
+        {
+          "title": "Humnava Mere",
+          "artist": "Jubin Nautiyal",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "TmRgK-pXH9c"
+        },
+        {
+          "title": "Vaaste",
+          "artist": "Dhvani Bhanushali & Nikhil D'Souza",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "BBAyRBTfsOU"
+        },
+        {
+          "title": "Tum Hi Aana",
+          "artist": "Jubin Nautiyal ft. Payal Dev",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "tLqtnGLfm4Q"
+        },
+        {
+          "title": "Filhall",
+          "artist": "B Praak ft. Akshay Kumar, Nupur Sanon",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "hMy5za-m5Ew"
+        },
+        {
+          "title": "Genda Phool",
+          "artist": "Badshah ft. Payal Dev",
+          "album": "",
+          "year": 2020,
+          "note": "",
+          "videoId": "SD4Z8dlZPd8"
+        },
+        {
+          "title": "Thoda Thoda Pyaar",
+          "artist": "Stebin Ben",
+          "album": "",
+          "year": 2021,
+          "note": "",
+          "videoId": "NoucUuveKJ8"
+        },
+        {
+          "title": "Lut Gaye",
+          "artist": "Jubin Nautiyal",
+          "album": "",
+          "year": 2021,
+          "note": "",
+          "videoId": "sCbbMZ-q4-I"
+        },
+        {
+          "title": "Saiyaara",
+          "artist": "Faheem Abdullah",
+          "album": "",
+          "year": 2025,
+          "note": "",
+          "videoId": "ge4M2dVBgTw"
+        }
+      ]
+    },
+    {
+      "title": "Punjabi Pop",
+      "description": "Songs from Punjab and its singers abroad.",
+      "flow": "Bhangra beat, big voice",
+      "songs": [
+        {
+          "title": "Amplifier",
+          "artist": "Imran Khan",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "uuCFRaFWjwY"
+        },
+        {
+          "title": "Khaab",
+          "artist": "Akhil",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "2eliQ_KR8yA"
+        },
+        {
+          "title": "Satisfya",
+          "artist": "Imran Khan",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "pfVODjDBFxU"
+        },
+        {
+          "title": "3 Peg",
+          "artist": "Sharry Mann",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "hzTg4zPBtDU"
+        },
+        {
+          "title": "Daru Badnaam",
+          "artist": "Kamal Kahlon & Param Singh",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "bzW9fmwcmG4"
+        },
+        {
+          "title": "So High",
+          "artist": "Sidhu Moose Wala ft. BYG BYRD",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "GgmFC8y8q3k"
+        },
+        {
+          "title": "High Rated Gabru",
+          "artist": "Guru Randhawa",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "hjWf8A0YNSE"
+        },
+        {
+          "title": "Prada",
+          "artist": "Jass Manak",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "PjTU0DmBWiU"
+        },
+        {
+          "title": "Lahore",
+          "artist": "Guru Randhawa",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "dZ0fwJojhrs"
+        },
+        {
+          "title": "Nikle Currant",
+          "artist": "Jassi Gill, Neha Kakkar",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "uBaqgt5V0mU"
+        },
+        {
+          "title": "Laung Laachi",
+          "artist": "Mannat Noor",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "YpkJO_GrCo0"
+        },
+        {
+          "title": "Bom Diggy Diggy",
+          "artist": "Zack Knight & Jasmin Walia",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "yIIGQB6EMAM"
+        },
+        {
+          "title": "Lehanga",
+          "artist": "Jass Manak",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "RKioDWlajvo"
+        },
+        {
+          "title": "8 Parche",
+          "artist": "Baani Sandhu",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "8WWv5_k8D14"
+        },
+        {
+          "title": "Titliaan",
+          "artist": "Harrdy Sandhu ft. Afsana Khan",
+          "album": "",
+          "year": 2020,
+          "note": "",
+          "videoId": "YPohR_9v6HA"
+        }
+      ]
+    },
+    {
+      "title": "Around the Subcontinent",
+      "description": "Songs from Tamil and Telugu films, Haryana, Bhojpuri and Pakistan.",
+      "flow": "From one region to the next",
+      "songs": [
+        {
+          "title": "Hello Koun",
+          "artist": "Ritesh Pandey, Sneh Upadhya",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "0hGGaVCCqPk"
+        },
+        {
+          "title": "Rowdy Baby",
+          "artist": "Yuvan Shankar Raja",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "x6Q7c9RyMzk"
+        },
+        {
+          "title": "Coco Cola",
+          "artist": "Ruchika Jangid",
+          "album": "",
+          "year": 2020,
+          "note": "",
+          "videoId": "9UaG7UL5yS4"
+        },
+        {
+          "title": "Butta Bomma",
+          "artist": "Armaan Malik",
+          "album": "",
+          "year": 2020,
+          "note": "",
+          "videoId": "2mDCVzruYzQ"
+        },
+        {
+          "title": "52 Gaj Ka Daman",
+          "artist": "Pranjal Dahiya",
+          "album": "",
+          "year": 2020,
+          "note": "",
+          "videoId": "CZt-rVn2BJs"
+        },
+        {
+          "title": "Chatak Matak",
+          "artist": "Renuka Panwar",
+          "album": "",
+          "year": 2020,
+          "note": "",
+          "videoId": "s9AICwTKgOg"
+        },
+        {
+          "title": "Pasoori",
+          "artist": "Ali Sethi x Shae Gill",
+          "album": "",
+          "year": 2022,
+          "note": "",
+          "videoId": "5Eqb_-j3FDA"
+        }
+      ]
+    }
+  ]
+}

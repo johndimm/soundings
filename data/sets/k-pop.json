@@ -1,0 +1,283 @@
+{
+  "category": "K-Pop",
+  "slug": "k-pop",
+  "sets": [
+    {
+      "title": "BLACKPINK",
+      "description": "Songs by BLACKPINK, from 2016 to 2022.",
+      "flow": "In order of release",
+      "songs": [
+        {
+          "title": "BOOMBAYAH",
+          "artist": "BLACKPINK",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "bwmSjveL3Lc"
+        },
+        {
+          "title": "Playing with Fire",
+          "artist": "BLACKPINK",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "9pdj4iJD08s"
+        },
+        {
+          "title": "Whistle",
+          "artist": "BLACKPINK",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "dISNgvVpWlo"
+        },
+        {
+          "title": "As If It's Your Last",
+          "artist": "BLACKPINK",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "Amq-qlqbjYA"
+        },
+        {
+          "title": "DDU-DU DDU-DU",
+          "artist": "BLACKPINK",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "IHNzOHi8sJs"
+        },
+        {
+          "title": "Kill This Love",
+          "artist": "BLACKPINK",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "2S24-y0Ij3Y"
+        },
+        {
+          "title": "How You Like That",
+          "artist": "BLACKPINK",
+          "album": "",
+          "year": 2020,
+          "note": "",
+          "videoId": "32si5cfrCNc"
+        },
+        {
+          "title": "Ice Cream",
+          "artist": "BLACKPINK ft. Selena Gomez",
+          "album": "",
+          "year": 2020,
+          "note": "",
+          "videoId": "vRXZj0DzXIA"
+        },
+        {
+          "title": "Pink Venom",
+          "artist": "BLACKPINK",
+          "album": "",
+          "year": 2022,
+          "note": "",
+          "videoId": "gQlMMD8auMs"
+        }
+      ]
+    },
+    {
+      "title": "Girl Groups and Singers",
+      "description": "Women of K-pop, together and solo.",
+      "flow": "Sharp moves, sharp hooks",
+      "songs": [
+        {
+          "title": "Gee",
+          "artist": "Girls' Generation",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "U7mPqycQ0tQ"
+        },
+        {
+          "title": "I Am the Best",
+          "artist": "2NE1",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "j7_lSP8Vc3o"
+        },
+        {
+          "title": "The Boys",
+          "artist": "Girls' Generation",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "6pA_Tou-DPI"
+        },
+        {
+          "title": "Bubble Pop!",
+          "artist": "HyunA",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "bw9CALKOvAI"
+        },
+        {
+          "title": "Electric Shock",
+          "artist": "f(x)",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "n8I8QGFA1oM"
+        },
+        {
+          "title": "I GOT A BOY",
+          "artist": "Girls' Generation",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "wq7ftOZBy0E"
+        },
+        {
+          "title": "SOLO",
+          "artist": "JENNIE",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "b73BI9eUkjM"
+        },
+        {
+          "title": "Money",
+          "artist": "LISA",
+          "album": "",
+          "year": 2021,
+          "note": "",
+          "videoId": "dNCWe_6HAM8"
+        },
+        {
+          "title": "APT.",
+          "artist": "ROSÉ & Bruno Mars",
+          "album": "",
+          "year": 2024,
+          "note": "",
+          "videoId": "ekr2nIex040"
+        }
+      ]
+    },
+    {
+      "title": "Boy Groups and Singers",
+      "description": "Men of K-pop, together and solo.",
+      "flow": "Precision and drama",
+      "songs": [
+        {
+          "title": "Mr. Simple",
+          "artist": "Super Junior",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "r6TwzSGYycM"
+        },
+        {
+          "title": "Gangnam Style",
+          "artist": "PSY",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "9bZkp7q19f0"
+        },
+        {
+          "title": "Fantastic Baby",
+          "artist": "BIGBANG",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "AAbokV76tkU"
+        },
+        {
+          "title": "Gentleman",
+          "artist": "PSY",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "ASO_zypdnsQ"
+        },
+        {
+          "title": "Growl",
+          "artist": "EXO",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "I3dezFzsNss"
+        },
+        {
+          "title": "HANGOVER",
+          "artist": "PSY ft. Snoop Dogg",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "HkMNOlYcpHg"
+        },
+        {
+          "title": "Blood Sweat & Tears",
+          "artist": "BTS",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "hmE9f-TEutc"
+        },
+        {
+          "title": "Daddy",
+          "artist": "PSY ft. CL",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "FrG4TEcSuRg"
+        },
+        {
+          "title": "DNA",
+          "artist": "BTS",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "MBdVXkSdhwU"
+        },
+        {
+          "title": "MIC Drop",
+          "artist": "BTS",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "kTlv5_Bs8aw"
+        },
+        {
+          "title": "IDOL",
+          "artist": "BTS",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "pBuZEGYXA6E"
+        },
+        {
+          "title": "FAKE LOVE",
+          "artist": "BTS",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "7C2z4GqqS5E"
+        },
+        {
+          "title": "Boy With Luv",
+          "artist": "BTS ft. Halsey",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "XsX3ATc3FbA"
+        },
+        {
+          "title": "Dynamite",
+          "artist": "BTS",
+          "album": "",
+          "year": 2020,
+          "note": "",
+          "videoId": "gdZLi9oWNZg"
+        }
+      ]
+    }
+  ]
+}

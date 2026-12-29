@@ -558,6 +558,37 @@
           "videoId": "JerqBzubINU"
         }
       ]
+    },
+    {
+      "title": "Opera Voices in Pop",
+      "description": "Classically trained singers in popular songs.",
+      "flow": "Grand and tender",
+      "songs": [
+        {
+          "title": "Nessun dorma",
+          "artist": "Luciano Pavarotti",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "cWc7vYjgnTs"
+        },
+        {
+          "title": "Time to Say Goodbye",
+          "artist": "Sarah Brightman & Andrea Bocelli",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "g3ENX3aHlqU"
+        },
+        {
+          "title": "The Prayer",
+          "artist": "Andrea Bocelli ft. Céline Dion",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "qt_OkgSOrkU"
+        }
+      ]
     }
   ]
 }

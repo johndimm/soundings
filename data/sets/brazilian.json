@@ -1,0 +1,187 @@
+{
+  "category": "Brazilian",
+  "slug": "brazilian",
+  "sets": [
+    {
+      "title": "Sertanejo",
+      "description": "Brazil's country music, sung mostly as duets.",
+      "flow": "Beer, tears, chorus",
+      "songs": [
+        {
+          "title": "Ai Se Eu Te Pego",
+          "artist": "Michel Teló",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "hcm55lU9knw"
+        },
+        {
+          "title": "Será Que Foi Saudade?",
+          "artist": "Zezé Di Camargo & Luciano",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "62ippjVhLdc"
+        },
+        {
+          "title": "Loka",
+          "artist": "Simone & Simaria ft. Anitta",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "UrT0zCmsN8c"
+        },
+        {
+          "title": "Largado às Traças",
+          "artist": "Zé Neto e Cristiano",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "WcTRQXtXJPs"
+        },
+        {
+          "title": "Notificação Preferida",
+          "artist": "Zé Neto e Cristiano",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "rYKOuKaWEjg"
+        }
+      ]
+    },
+    {
+      "title": "Brazilian Rock, Pagode and Songwriters",
+      "description": "Songwriters, rock singers and samba groups of Brazil, from Raul Seixas to Raça Negra.",
+      "flow": "Poetic and electric",
+      "songs": [
+        {
+          "title": "Metamorfose Ambulante",
+          "artist": "Raul Seixas",
+          "album": "",
+          "year": 1973,
+          "note": "",
+          "videoId": "7VE6PNwmr9g"
+        },
+        {
+          "title": "Tocando em Frente",
+          "artist": "Almir Sater",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "SWtjTkixv5M"
+        },
+        {
+          "title": "Cheia de Manias",
+          "artist": "Raça Negra",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "uJz0F36TGoc"
+        },
+        {
+          "title": "La Belle de Jour / Girassol",
+          "artist": "Alceu Valença",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "l-FxY25lYzY"
+        },
+        {
+          "title": "Malandragem",
+          "artist": "Cássia Eller",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "bFRBQjBuQmo"
+        },
+        {
+          "title": "Cachimbo da Paz",
+          "artist": "Gabriel o Pensador",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "dpUp-iVSNXA"
+        },
+        {
+          "title": "Primeiros Erros (Chove)",
+          "artist": "Capital Inicial",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "jabmx3QoJGA"
+        },
+        {
+          "title": "Chão de Giz",
+          "artist": "Zé Ramalho",
+          "album": "",
+          "year": 2005,
+          "note": "",
+          "videoId": "FBMMNBOXins"
+        },
+        {
+          "title": "Esse Cara Sou Eu",
+          "artist": "Roberto Carlos",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "UaQSLWJxIwc"
+        },
+        {
+          "title": "Ninguém Explica Deus",
+          "artist": "Preto no Branco ft. Gabriela Rocha",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "LYsaKn8FRhc"
+        },
+        {
+          "title": "É Tarde Demais",
+          "artist": "Gigantes do Samba, Raça Negra, Só Pra Contrariar",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "fOGVqrMJiTw"
+        }
+      ]
+    },
+    {
+      "title": "Brazilian Funk and Pop",
+      "description": "Dance songs from Rio and São Paulo.",
+      "flow": "Fast and cheeky",
+      "songs": [
+        {
+          "title": "Olha a Explosão",
+          "artist": "MC Kevinho",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "3yd_eoMOvqk"
+        },
+        {
+          "title": "Era Uma Vez",
+          "artist": "Mc Cabelinho, Orochi, Bob, Maquiny, Azzy, Filipe Ret, Dudu, Xamã",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "jK2k1P56Cno"
+        },
+        {
+          "title": "Bum Bum Tam Tam",
+          "artist": "MC Fioti",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "_P7S2lKif-A"
+        },
+        {
+          "title": "Amor de Verdade",
+          "artist": "MC Kekel e MC Rita",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "8_oE-iQeFeE"
+        }
+      ]
+    }
+  ]
+}

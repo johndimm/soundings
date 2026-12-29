@@ -86,6 +86,14 @@
           "year": 1999,
           "note": "Choral intensity over a driving rhythm. The best thing about the prequels, by a wide margin.",
           "videoId": "J1gH_cjdb60"
+        },
+        {
+          "title": "The Imperial March (Darth Vader's Theme)",
+          "artist": "John Williams",
+          "album": "",
+          "year": 1980,
+          "note": "",
+          "videoId": "-bzWSJG93P8"
         }
       ]
     },
@@ -434,6 +442,14 @@
           "year": 1976,
           "note": "A Black Mass in Latin. Goldsmith won the Oscar for literally praising Satan in choral form.",
           "videoId": "b5vyuaDjJXc"
+        },
+        {
+          "title": "Mission: Impossible Theme",
+          "artist": "Lalo Schifrin",
+          "album": "",
+          "year": 1967,
+          "note": "",
+          "videoId": "XAYhNHhxN0A"
         }
       ]
     },
@@ -1107,6 +1123,132 @@
           "year": 1987,
           "note": "Barry's last Bond score adds electronic drums to the orchestra.",
           "videoId": "ARR51SFcm5Y"
+        }
+      ]
+    },
+    {
+      "title": "Songs from Animated Films",
+      "description": "Songs from Disney and Pixar films.",
+      "flow": "Wishes and wonder",
+      "songs": [
+        {
+          "title": "Under the Sea",
+          "artist": "Samuel E. Wright",
+          "album": "",
+          "year": 1989,
+          "note": "",
+          "videoId": "GC_mV1IpjWA"
+        },
+        {
+          "title": "Part of Your World",
+          "artist": "Jodi Benson",
+          "album": "",
+          "year": 1989,
+          "note": "",
+          "videoId": "SXKlJuO07eM"
+        },
+        {
+          "title": "Circle of Life",
+          "artist": "Carmen Twillie ft. Lebo M.",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "GibiNy4d4gc"
+        },
+        {
+          "title": "Can You Feel the Love Tonight",
+          "artist": "Elton John",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "25QyCxVkXwQ"
+        },
+        {
+          "title": "Let It Go",
+          "artist": "Idina Menzel",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "L0MK7qz13bU"
+        },
+        {
+          "title": "Let It Go",
+          "artist": "Demi Lovato",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "kHue-HaXXzg"
+        },
+        {
+          "title": "You're Welcome",
+          "artist": "Dwayne Johnson",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "79DijItQXMM"
+        },
+        {
+          "title": "How Far I'll Go",
+          "artist": "Auli'i Cravalho",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "cPAbx5kgCJo"
+        },
+        {
+          "title": "Saber Quem Sou",
+          "artist": "Any Gabrielly",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "mUVUmG9vOFw"
+        },
+        {
+          "title": "Un Poco Loco",
+          "artist": "Luis Ángel Gómez Jaramillo ft. Gael García Bernal",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "yZ7cBunq8xo"
+        }
+      ]
+    },
+    {
+      "title": "Songs from Film Musicals",
+      "description": "Songs sung on screen, in films such as Grease and A Star Is Born.",
+      "flow": "Curtain up",
+      "songs": [
+        {
+          "title": "Hopelessly Devoted to You",
+          "artist": "Olivia Newton-John",
+          "album": "",
+          "year": 1978,
+          "note": "",
+          "videoId": "r-3NvDp28U4"
+        },
+        {
+          "title": "You're The One That I Want",
+          "artist": "John Travolta & Olivia Newton-John",
+          "album": "",
+          "year": 1978,
+          "note": "",
+          "videoId": "7oKPYe53h78"
+        },
+        {
+          "title": "Cups",
+          "artist": "Anna Kendrick",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "cmSbXsFE3l8"
+        },
+        {
+          "title": "Shallow",
+          "artist": "Lady Gaga, Bradley Cooper",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "bo_efYhYU2A"
         }
       ]
     }

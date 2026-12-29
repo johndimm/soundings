@@ -7,7 +7,7 @@ const LOOKS = [
   { range: '100K–1M', line: 'bg-fuchsia-400', chosen: 'bg-fuchsia-300', about: 'Album tracks, jazz, country and house that fewer people find.' },
   { range: '1–10M', line: 'bg-rose-400', chosen: 'bg-rose-300', about: 'What fans of a style or a band play again and again.' },
   { range: '10–100M', line: 'bg-orange-400', chosen: 'bg-orange-300', about: 'Hits, and the famous songs of famous albums.' },
-  { range: '100M+', line: 'bg-amber-300', chosen: 'bg-amber-300', about: 'The songs you have heard over and over.' },
+  { range: '100M+', line: 'bg-amber-300', chosen: 'bg-amber-300', about: 'Songs that someone, somewhere, is always playing.' },
 ]
 
 /** Chooses songs by how often their videos have been watched, from famous to obscure. */
@@ -59,7 +59,7 @@ export default function FamousStrip({ chosen, counts, playing }: {
         })}
       </div>
       <p className="mt-1.5 text-xs text-zinc-300">
-        {about ? <>{about}{playing !== chosen[0] && ' Press Next to hear one.'}</> : 'From songs everyone knows to ones few have heard, by views on YouTube.'}
+        {about ? <>{about}{playing !== chosen[0] && ' Press Next to hear one.'}</> : 'From the most watched on YouTube to the least.'}
       </p>
     </div>
   )

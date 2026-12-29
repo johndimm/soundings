@@ -1,0 +1,4064 @@
+{
+  "category": "Pop",
+  "slug": "pop",
+  "sets": [
+    {
+      "title": "Maroon 5",
+      "description": "Songs by Maroon 5, from 2004 to 2019.",
+      "flow": "In order of release",
+      "songs": [
+        {
+          "title": "She Will Be Loved",
+          "artist": "Maroon 5",
+          "album": "",
+          "year": 2004,
+          "note": "",
+          "videoId": "nIjVuRTm-dc"
+        },
+        {
+          "title": "Misery",
+          "artist": "Maroon 5",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "6g6g2mvItp4"
+        },
+        {
+          "title": "Moves Like Jagger",
+          "artist": "Maroon 5 ft. Christina Aguilera",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "iEPTlhBmwRg"
+        },
+        {
+          "title": "One More Night",
+          "artist": "Maroon 5",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "fwK7ggA3-bU"
+        },
+        {
+          "title": "Payphone",
+          "artist": "Maroon 5 ft. Wiz Khalifa",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "KRaWnd3LJfs"
+        },
+        {
+          "title": "Animals",
+          "artist": "Maroon 5",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "qpgTC9MDx1o"
+        },
+        {
+          "title": "Maps",
+          "artist": "Maroon 5",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "NmugSMBh_iI"
+        },
+        {
+          "title": "Sugar",
+          "artist": "Maroon 5",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "09R8_2nJtjg"
+        },
+        {
+          "title": "Don't Wanna Know",
+          "artist": "Maroon 5",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "ANS9sSJA9Yc"
+        },
+        {
+          "title": "What Lovers Do",
+          "artist": "Maroon 5 ft. SZA",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "5Wiio4KoGe8"
+        },
+        {
+          "title": "Girls Like You",
+          "artist": "Maroon 5 ft. Cardi B",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "aJOTlE1K90k"
+        },
+        {
+          "title": "Memories",
+          "artist": "Maroon 5",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "SlPhMPnQ58k"
+        }
+      ]
+    },
+    {
+      "title": "Katy Perry",
+      "description": "Songs by Katy Perry, from 2008 to 2017.",
+      "flow": "In order of release",
+      "songs": [
+        {
+          "title": "Hot n Cold",
+          "artist": "Katy Perry",
+          "album": "",
+          "year": 2008,
+          "note": "",
+          "videoId": "kTHNpusq654"
+        },
+        {
+          "title": "Firework",
+          "artist": "Katy Perry",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "QGJuMBdaqIw"
+        },
+        {
+          "title": "California Gurls",
+          "artist": "Katy Perry ft. Snoop Dogg",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "F57P9C4SAW4"
+        },
+        {
+          "title": "Teenage Dream",
+          "artist": "Katy Perry",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "98WtmW-lfeE"
+        },
+        {
+          "title": "Last Friday Night (T.G.I.F.)",
+          "artist": "Katy Perry",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "KlyXNRrsk4A"
+        },
+        {
+          "title": "The One That Got Away",
+          "artist": "Katy Perry",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "Ahha3Cqe_fk"
+        },
+        {
+          "title": "E.T.",
+          "artist": "Katy Perry ft. Kanye West",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "t5Sd5c4o9UM"
+        },
+        {
+          "title": "Wide Awake",
+          "artist": "Katy Perry",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "k0BWlvnBmIE"
+        },
+        {
+          "title": "Part of Me",
+          "artist": "Katy Perry",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "uuwfgXD8qV8"
+        },
+        {
+          "title": "Roar",
+          "artist": "Katy Perry",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "CevxZvSJLk8"
+        },
+        {
+          "title": "Dark Horse",
+          "artist": "Katy Perry ft. Juicy J",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "0KSOMA3QBU0"
+        },
+        {
+          "title": "Unconditionally",
+          "artist": "Katy Perry",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "XjwZAa2EjKA"
+        },
+        {
+          "title": "This Is How We Do",
+          "artist": "Katy Perry",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "7RMQksXpQSk"
+        },
+        {
+          "title": "Birthday",
+          "artist": "Katy Perry",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "jqYxyd1iSNk"
+        },
+        {
+          "title": "Bon Appétit",
+          "artist": "Katy Perry ft. Migos",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "dPI-mRFEIH0"
+        },
+        {
+          "title": "Chained to the Rhythm",
+          "artist": "Katy Perry ft. Skip Marley",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "Um7pMggPnug"
+        },
+        {
+          "title": "Swish Swish",
+          "artist": "Katy Perry ft. Nicki Minaj",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "iGk5fR-t5AU"
+        }
+      ]
+    },
+    {
+      "title": "Justin Bieber",
+      "description": "Songs by Justin Bieber, from 2009 to 2020.",
+      "flow": "In order of release",
+      "songs": [
+        {
+          "title": "One Time",
+          "artist": "Justin Bieber",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "CHVhwcOg6y8"
+        },
+        {
+          "title": "One Less Lonely Girl",
+          "artist": "Justin Bieber",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "LXUSaVw3Mvk"
+        },
+        {
+          "title": "Baby",
+          "artist": "Justin Bieber ft. Ludacris",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "kffacxfA7G4"
+        },
+        {
+          "title": "Never Say Never",
+          "artist": "Justin Bieber ft. Jaden",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "_Z5-P9v3F8w"
+        },
+        {
+          "title": "Somebody to Love (Remix)",
+          "artist": "Justin Bieber ft. Usher",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "SOI4OF7iIr4"
+        },
+        {
+          "title": "Love Me",
+          "artist": "Justin Bieber",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "qdDVtFvJwUc"
+        },
+        {
+          "title": "Never Let You Go",
+          "artist": "Justin Bieber",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "3ExWsVFJlFo"
+        },
+        {
+          "title": "U Smile",
+          "artist": "Justin Bieber",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "r2ozuCXpVJY"
+        },
+        {
+          "title": "Pray",
+          "artist": "Justin Bieber",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "o9tJW9MDs2M"
+        },
+        {
+          "title": "Beauty and a Beat",
+          "artist": "Justin Bieber ft. Nicki Minaj",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "Ys7-6_t7OEQ"
+        },
+        {
+          "title": "Boyfriend",
+          "artist": "Justin Bieber",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "4GuqB1BQVr4"
+        },
+        {
+          "title": "As Long as You Love Me",
+          "artist": "Justin Bieber ft. Big Sean",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "R4em3LKQCAQ"
+        },
+        {
+          "title": "All That Matters",
+          "artist": "Justin Bieber",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "JC2yu2a9sHk"
+        },
+        {
+          "title": "Sorry",
+          "artist": "Justin Bieber",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "fRh_vgS2dFE"
+        },
+        {
+          "title": "What Do You Mean?",
+          "artist": "Justin Bieber",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "DK_0jXPuIr0"
+        },
+        {
+          "title": "Love Yourself",
+          "artist": "Justin Bieber",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "oyEuk8j8imI"
+        },
+        {
+          "title": "Company",
+          "artist": "Justin Bieber",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "gdx7gN1UyX0"
+        },
+        {
+          "title": "I'll Show You",
+          "artist": "Justin Bieber",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "PfGaX8G0f2E"
+        },
+        {
+          "title": "Intentions",
+          "artist": "Justin Bieber ft. Quavo",
+          "album": "",
+          "year": 2020,
+          "note": "",
+          "videoId": "3AyMjyHu1bA"
+        },
+        {
+          "title": "Yummy",
+          "artist": "Justin Bieber",
+          "album": "",
+          "year": 2020,
+          "note": "",
+          "videoId": "8EJ3zbKTWQ8"
+        }
+      ]
+    },
+    {
+      "title": "Taylor Swift",
+      "description": "Songs by Taylor Swift, from 2008 to 2019.",
+      "flow": "In order of release",
+      "songs": [
+        {
+          "title": "Love Story",
+          "artist": "Taylor Swift",
+          "album": "",
+          "year": 2008,
+          "note": "",
+          "videoId": "8xg3vE8Ie_E"
+        },
+        {
+          "title": "You Belong with Me",
+          "artist": "Taylor Swift",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "VuNIsY6JdUw"
+        },
+        {
+          "title": "Back To December",
+          "artist": "Taylor Swift",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "QUwxKWT6m7U"
+        },
+        {
+          "title": "We Are Never Ever Getting Back Together",
+          "artist": "Taylor Swift",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "WA4iX5D9Z64"
+        },
+        {
+          "title": "22",
+          "artist": "Taylor Swift",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "AgFeZr5ptV8"
+        },
+        {
+          "title": "I Knew You Were Trouble",
+          "artist": "Taylor Swift",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "vNoKguSdy4Y"
+        },
+        {
+          "title": "Everything Has Changed",
+          "artist": "Taylor Swift ft. Ed Sheeran",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "w1oM3kQpXRo"
+        },
+        {
+          "title": "Blank Space",
+          "artist": "Taylor Swift",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "e-ORhEE9VVg"
+        },
+        {
+          "title": "Shake It Off",
+          "artist": "Taylor Swift",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "nfWlot6h_JM"
+        },
+        {
+          "title": "Wildest Dreams",
+          "artist": "Taylor Swift",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "IdneKLhsWOQ"
+        },
+        {
+          "title": "Style",
+          "artist": "Taylor Swift",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "-CmadmM5cOk"
+        },
+        {
+          "title": "Bad Blood",
+          "artist": "Taylor Swift ft. Kendrick Lamar",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "QcIy9NiNbmo"
+        },
+        {
+          "title": "Look What You Made Me Do",
+          "artist": "Taylor Swift",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "3tmd-ClpJxA"
+        },
+        {
+          "title": "ME!",
+          "artist": "Taylor Swift ft. Brendon Urie",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "FuXNumBwDOM"
+        }
+      ]
+    },
+    {
+      "title": "Bruno Mars",
+      "description": "Songs by Bruno Mars, from 2010 to 2018.",
+      "flow": "In order of release",
+      "songs": [
+        {
+          "title": "Just the Way You Are",
+          "artist": "Bruno Mars",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "LjhCEhWiKXk"
+        },
+        {
+          "title": "Grenade",
+          "artist": "Bruno Mars",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "SR6iYWJxHqs"
+        },
+        {
+          "title": "The Lazy Song",
+          "artist": "Bruno Mars",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "fLexgOxsZu0"
+        },
+        {
+          "title": "It Will Rain",
+          "artist": "Bruno Mars",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "W-w3WfgpcGg"
+        },
+        {
+          "title": "Locked Out of Heaven",
+          "artist": "Bruno Mars",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "e-fA-gBCkj0"
+        },
+        {
+          "title": "When I Was Your Man",
+          "artist": "Bruno Mars",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "ekzHIouo8Q4"
+        },
+        {
+          "title": "Treasure",
+          "artist": "Bruno Mars",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "nPvuNsRccVw"
+        },
+        {
+          "title": "That's What I Like",
+          "artist": "Bruno Mars",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "PMivT7MJ41M"
+        },
+        {
+          "title": "Finesse (Remix)",
+          "artist": "Bruno Mars ft. Cardi B",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "LsoLEjrDogU"
+        }
+      ]
+    },
+    {
+      "title": "Ariana Grande",
+      "description": "Songs by Ariana Grande, from 2013 to 2024.",
+      "flow": "In order of release",
+      "songs": [
+        {
+          "title": "The Way",
+          "artist": "Ariana Grande ft. Mac Miller",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "_sV0S8qWSy0"
+        },
+        {
+          "title": "Baby I",
+          "artist": "Ariana Grande",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "bJuWlMFToNo"
+        },
+        {
+          "title": "Right There",
+          "artist": "Ariana Grande ft. Big Sean",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "fhcpubAVdmc"
+        },
+        {
+          "title": "Problem",
+          "artist": "Ariana Grande ft. Iggy Azalea",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "iS1g8G_njx8"
+        },
+        {
+          "title": "Break Free",
+          "artist": "Ariana Grande ft. Zedd",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "L8eRzOYhLuw"
+        },
+        {
+          "title": "Love Me Harder",
+          "artist": "Ariana Grande ft. The Weeknd",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "g5qU7p7yOY8"
+        },
+        {
+          "title": "One Last Time",
+          "artist": "Ariana Grande",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "BPgEgaPk62M"
+        },
+        {
+          "title": "Focus",
+          "artist": "Ariana Grande",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "lf_wVfwpfp8"
+        },
+        {
+          "title": "Side to Side",
+          "artist": "Ariana Grande ft. Nicki Minaj",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "SXiSVQZLje8"
+        },
+        {
+          "title": "Into You",
+          "artist": "Ariana Grande",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "1ekZEVeXwek"
+        },
+        {
+          "title": "Dangerous Woman",
+          "artist": "Ariana Grande",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "9WbCfHutDSE"
+        },
+        {
+          "title": "thank u, next",
+          "artist": "Ariana Grande",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "gl1aHhXnN1k"
+        },
+        {
+          "title": "God Is a Woman",
+          "artist": "Ariana Grande",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "kHLHSlExFis"
+        },
+        {
+          "title": "7 rings",
+          "artist": "Ariana Grande",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "QYh6mYIJG2Y"
+        },
+        {
+          "title": "break up with your girlfriend, i'm bored",
+          "artist": "Ariana Grande",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "LH4Y1ZUUx2g"
+        },
+        {
+          "title": "we can't be friends (wait for your love)",
+          "artist": "Ariana Grande",
+          "album": "",
+          "year": 2024,
+          "note": "",
+          "videoId": "KNtJGQkC-WI"
+        }
+      ]
+    },
+    {
+      "title": "Lady Gaga",
+      "description": "Songs by Lady Gaga, from 2008 to 2024.",
+      "flow": "In order of release",
+      "songs": [
+        {
+          "title": "Poker Face",
+          "artist": "Lady Gaga",
+          "album": "",
+          "year": 2008,
+          "note": "",
+          "videoId": "bESGLojNYSo"
+        },
+        {
+          "title": "Just Dance",
+          "artist": "Lady Gaga ft. Colby O'Donis",
+          "album": "",
+          "year": 2008,
+          "note": "",
+          "videoId": "2Abk1jAONjw"
+        },
+        {
+          "title": "Bad Romance",
+          "artist": "Lady Gaga",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "qrO4YZeyl0I"
+        },
+        {
+          "title": "Paparazzi",
+          "artist": "Lady Gaga",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "d2smz_1L2_0"
+        },
+        {
+          "title": "LoveGame",
+          "artist": "Lady Gaga",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "1mB0tP1I-14"
+        },
+        {
+          "title": "Alejandro",
+          "artist": "Lady Gaga",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "niqrrmev4mA"
+        },
+        {
+          "title": "Telephone",
+          "artist": "Lady Gaga ft. Beyoncé",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "EVBsypHzF3U"
+        },
+        {
+          "title": "Judas",
+          "artist": "Lady Gaga",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "wagn8Wrmzuc"
+        },
+        {
+          "title": "Born This Way",
+          "artist": "Lady Gaga",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "wV1FrqwZyKw"
+        },
+        {
+          "title": "Applause",
+          "artist": "Lady Gaga",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "pco91kroVgQ"
+        },
+        {
+          "title": "Rain on Me",
+          "artist": "Lady Gaga, Ariana Grande",
+          "album": "",
+          "year": 2020,
+          "note": "",
+          "videoId": "AoAm4om0wTs"
+        },
+        {
+          "title": "Die With a Smile",
+          "artist": "Lady Gaga & Bruno Mars",
+          "album": "",
+          "year": 2024,
+          "note": "",
+          "videoId": "kPa7bsKwL-c"
+        }
+      ]
+    },
+    {
+      "title": "One Direction",
+      "description": "Songs by One Direction, from 2011 to 2015.",
+      "flow": "In order of release",
+      "songs": [
+        {
+          "title": "What Makes You Beautiful",
+          "artist": "One Direction",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "QJO3ROT-A4E"
+        },
+        {
+          "title": "Gotta Be You",
+          "artist": "One Direction",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "nvfejaHz-o0"
+        },
+        {
+          "title": "One Thing",
+          "artist": "One Direction",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "Y1xs_xPb46M"
+        },
+        {
+          "title": "Live While We're Young",
+          "artist": "One Direction",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "AbPED9bisSc"
+        },
+        {
+          "title": "Little Things",
+          "artist": "One Direction",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "xGPeNN9S0Fg"
+        },
+        {
+          "title": "Story of My Life",
+          "artist": "One Direction",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "W-TE_Ys4iwM"
+        },
+        {
+          "title": "Best Song Ever",
+          "artist": "One Direction",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "o_v9MY_FMcw"
+        },
+        {
+          "title": "Kiss You",
+          "artist": "One Direction",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "T4cdfRohhcg"
+        },
+        {
+          "title": "One Way or Another (Teenage Kicks)",
+          "artist": "One Direction",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "36mCEZzzQ3o"
+        },
+        {
+          "title": "Night Changes",
+          "artist": "One Direction",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "syFZfO_wfMQ"
+        },
+        {
+          "title": "You & I",
+          "artist": "One Direction",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "_kqQDCxRCzM"
+        },
+        {
+          "title": "Steal My Girl",
+          "artist": "One Direction",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "UpsKGvPjAgw"
+        },
+        {
+          "title": "Drag Me Down",
+          "artist": "One Direction",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "Jwgf3wmiA04"
+        },
+        {
+          "title": "Perfect",
+          "artist": "One Direction",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "Ho32Oh6b4jc"
+        },
+        {
+          "title": "History",
+          "artist": "One Direction",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "yjmp8CoZBIo"
+        }
+      ]
+    },
+    {
+      "title": "Michael Jackson",
+      "description": "Songs by Michael Jackson, from 1987 to 1997.",
+      "flow": "In order of release",
+      "songs": [
+        {
+          "title": "Smooth Criminal",
+          "artist": "Michael Jackson",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "h_D3VFfhvs4"
+        },
+        {
+          "title": "Bad",
+          "artist": "Michael Jackson",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "dsUXAEzaC3Q"
+        },
+        {
+          "title": "The Way You Make Me Feel",
+          "artist": "Michael Jackson",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "HzZ_urpj4As"
+        },
+        {
+          "title": "Speed Demon",
+          "artist": "Michael Jackson",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "l039y9FaIjc"
+        },
+        {
+          "title": "Man in the Mirror",
+          "artist": "Michael Jackson",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "PivWY9wn5ps"
+        },
+        {
+          "title": "Leave Me Alone",
+          "artist": "Michael Jackson",
+          "album": "",
+          "year": 1989,
+          "note": "",
+          "videoId": "crbFmpezO4A"
+        },
+        {
+          "title": "Black or White",
+          "artist": "Michael Jackson",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "F2AitTPI5U0"
+        },
+        {
+          "title": "Heal the World",
+          "artist": "Michael Jackson",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "BWf-eARnf6U"
+        },
+        {
+          "title": "Give In to Me",
+          "artist": "Michael Jackson",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "LJ7qXHjxj_0"
+        },
+        {
+          "title": "Will You Be There",
+          "artist": "Michael Jackson",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "jQY_QL_wvQU"
+        },
+        {
+          "title": "They Don't Care About Us",
+          "artist": "Michael Jackson",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "QNJL6nfu__Q"
+        },
+        {
+          "title": "Earth Song",
+          "artist": "Michael Jackson",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "XAi3VTSdTxU"
+        },
+        {
+          "title": "Scream",
+          "artist": "Michael Jackson & Janet Jackson",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "0P4A1K4lXDo"
+        },
+        {
+          "title": "Stranger In Moscow",
+          "artist": "Michael Jackson",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "pEEMi2j6lYE"
+        },
+        {
+          "title": "Dangerous",
+          "artist": "Michael Jackson",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "jr9uliNQwNA"
+        },
+        {
+          "title": "Ghosts",
+          "artist": "Michael Jackson",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "Xh9Cp4rd7mI"
+        }
+      ]
+    },
+    {
+      "title": "Miley Cyrus",
+      "description": "Songs by Miley Cyrus, from 2008 to 2023.",
+      "flow": "In order of release",
+      "songs": [
+        {
+          "title": "7 Things",
+          "artist": "Miley Cyrus",
+          "album": "",
+          "year": 2008,
+          "note": "",
+          "videoId": "Hr0Wv5DJhuk"
+        },
+        {
+          "title": "Party in the U.S.A.",
+          "artist": "Miley Cyrus",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "M11SvDtPBhA"
+        },
+        {
+          "title": "The Climb",
+          "artist": "Miley Cyrus",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "NG2zyeVRcbs"
+        },
+        {
+          "title": "Can't Be Tamed",
+          "artist": "Miley Cyrus",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "sjSG6z_13-Q"
+        },
+        {
+          "title": "Who Owns My Heart",
+          "artist": "Miley Cyrus",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "iVbQxC2c3-8"
+        },
+        {
+          "title": "When I Look at You",
+          "artist": "Miley Cyrus",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "8wxOVn99FTE"
+        },
+        {
+          "title": "Wrecking Ball",
+          "artist": "Miley Cyrus",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "My2FRPA3Gf8"
+        },
+        {
+          "title": "We Can't Stop",
+          "artist": "Miley Cyrus",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "LrUvu1mlWco"
+        },
+        {
+          "title": "Flowers",
+          "artist": "Miley Cyrus",
+          "album": "",
+          "year": 2023,
+          "note": "",
+          "videoId": "G7KNmW9a75Y"
+        }
+      ]
+    },
+    {
+      "title": "Britney Spears",
+      "description": "Songs by Britney Spears, from 1998 to 2015.",
+      "flow": "In order of release",
+      "songs": [
+        {
+          "title": "...Baby One More Time",
+          "artist": "Britney Spears",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "C-u5WLJ9Yk4"
+        },
+        {
+          "title": "Sometimes",
+          "artist": "Britney Spears",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "t0bPrt69rag"
+        },
+        {
+          "title": "(You Drive Me) Crazy",
+          "artist": "Britney Spears",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "Q4VK9_CfOLQ"
+        },
+        {
+          "title": "Toxic",
+          "artist": "Britney Spears",
+          "album": "",
+          "year": 2003,
+          "note": "",
+          "videoId": "LOZuxwVk7TU"
+        },
+        {
+          "title": "Womanizer",
+          "artist": "Britney Spears",
+          "album": "",
+          "year": 2008,
+          "note": "",
+          "videoId": "rMqayQ-U74s"
+        },
+        {
+          "title": "I Wanna Go",
+          "artist": "Britney Spears",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "T-sxSd1uwoU"
+        },
+        {
+          "title": "Till the World Ends",
+          "artist": "Britney Spears",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "qzU9OrZlKb8"
+        },
+        {
+          "title": "Work Bitch",
+          "artist": "Britney Spears",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "pt8VYOfr8To"
+        },
+        {
+          "title": "Pretty Girls",
+          "artist": "Britney Spears & Iggy Azalea",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "uV2uebhnqOw"
+        }
+      ]
+    },
+    {
+      "title": "Madonna",
+      "description": "Songs by Madonna, from 1984 to 2015.",
+      "flow": "In order of release",
+      "songs": [
+        {
+          "title": "Material Girl",
+          "artist": "Madonna",
+          "album": "",
+          "year": 1984,
+          "note": "",
+          "videoId": "6p-lDYPR2P8"
+        },
+        {
+          "title": "Like a Virgin",
+          "artist": "Madonna",
+          "album": "",
+          "year": 1984,
+          "note": "",
+          "videoId": "s__rX_WL100"
+        },
+        {
+          "title": "Papa Don't Preach",
+          "artist": "Madonna",
+          "album": "",
+          "year": 1986,
+          "note": "",
+          "videoId": "G333Is7VPOg"
+        },
+        {
+          "title": "Live to Tell",
+          "artist": "Madonna",
+          "album": "",
+          "year": 1986,
+          "note": "",
+          "videoId": "IzAO9A9GjgI"
+        },
+        {
+          "title": "La Isla Bonita",
+          "artist": "Madonna",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "zpzdgmqIHOQ"
+        },
+        {
+          "title": "Like a Prayer",
+          "artist": "Madonna",
+          "album": "",
+          "year": 1989,
+          "note": "",
+          "videoId": "79fzeNUqQbQ"
+        },
+        {
+          "title": "Vogue",
+          "artist": "Madonna",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "GuJQSAiODqI"
+        },
+        {
+          "title": "Frozen",
+          "artist": "Madonna",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "XS088Opj9o0"
+        },
+        {
+          "title": "Bitch I'm Madonna",
+          "artist": "Madonna ft. Nicki Minaj",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "7hPMmzKs62w"
+        }
+      ]
+    },
+    {
+      "title": "ABBA",
+      "description": "Songs by ABBA, from 1974 to 1980.",
+      "flow": "In order of release",
+      "songs": [
+        {
+          "title": "Waterloo",
+          "artist": "ABBA",
+          "album": "",
+          "year": 1974,
+          "note": "",
+          "videoId": "Sj_9CiNkkn4"
+        },
+        {
+          "title": "Mamma Mia",
+          "artist": "ABBA",
+          "album": "",
+          "year": 1975,
+          "note": "",
+          "videoId": "unfzfe8f9NI"
+        },
+        {
+          "title": "SOS",
+          "artist": "ABBA",
+          "album": "",
+          "year": 1975,
+          "note": "",
+          "videoId": "cvChjHcABPA"
+        },
+        {
+          "title": "Dancing Queen",
+          "artist": "ABBA",
+          "album": "",
+          "year": 1976,
+          "note": "",
+          "videoId": "xFrGuyw1V8s"
+        },
+        {
+          "title": "Fernando",
+          "artist": "ABBA",
+          "album": "",
+          "year": 1976,
+          "note": "",
+          "videoId": "dQsjAbZDx-4"
+        },
+        {
+          "title": "Money, Money, Money",
+          "artist": "ABBA",
+          "album": "",
+          "year": 1976,
+          "note": "",
+          "videoId": "ETxmCCsMoD0"
+        },
+        {
+          "title": "Knowing Me, Knowing You",
+          "artist": "ABBA",
+          "album": "",
+          "year": 1976,
+          "note": "",
+          "videoId": "iUrzicaiRLU"
+        },
+        {
+          "title": "Take a Chance on Me",
+          "artist": "ABBA",
+          "album": "",
+          "year": 1977,
+          "note": "",
+          "videoId": "-crgQGdpZR0"
+        },
+        {
+          "title": "Gimme! Gimme! Gimme! (A Man After Midnight)",
+          "artist": "ABBA",
+          "album": "",
+          "year": 1979,
+          "note": "",
+          "videoId": "XEjLoHdbVeE"
+        },
+        {
+          "title": "Chiquitita",
+          "artist": "ABBA",
+          "album": "",
+          "year": 1979,
+          "note": "",
+          "videoId": "p4QqMKe3rwY"
+        },
+        {
+          "title": "The Winner Takes It All",
+          "artist": "ABBA",
+          "album": "",
+          "year": 1980,
+          "note": "",
+          "videoId": "92cwKCU8Z5c"
+        },
+        {
+          "title": "Lay All Your Love on Me",
+          "artist": "ABBA",
+          "album": "",
+          "year": 1980,
+          "note": "",
+          "videoId": "ulZQTrV8QlQ"
+        },
+        {
+          "title": "Super Trouper",
+          "artist": "ABBA",
+          "album": "",
+          "year": 1980,
+          "note": "",
+          "videoId": "BshxCIjNEjY"
+        }
+      ]
+    },
+    {
+      "title": "Selena Gomez",
+      "description": "Songs by Selena Gomez, from 2008 to 2016.",
+      "flow": "In order of release",
+      "songs": [
+        {
+          "title": "Tell Me Something I Don't Know",
+          "artist": "Selena Gomez",
+          "album": "",
+          "year": 2008,
+          "note": "",
+          "videoId": "_RRyniZG0Jo"
+        },
+        {
+          "title": "Naturally",
+          "artist": "Selena Gomez & The Scene",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "a_YR4dKArgo"
+        },
+        {
+          "title": "A Year Without Rain",
+          "artist": "Selena Gomez & The Scene",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "M8uPvX2te0I"
+        },
+        {
+          "title": "Round & Round",
+          "artist": "Selena Gomez & The Scene",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "UfcvO2t8Ntg"
+        },
+        {
+          "title": "Love You Like a Love Song",
+          "artist": "Selena Gomez & The Scene",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "EgT_us6AsDg"
+        },
+        {
+          "title": "Who Says",
+          "artist": "Selena Gomez & The Scene",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "BzE1mX4Px0I"
+        },
+        {
+          "title": "Hit the Lights",
+          "artist": "Selena Gomez & The Scene",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "8c2ahBlTPz0"
+        },
+        {
+          "title": "Come & Get It",
+          "artist": "Selena Gomez",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "n-D1EB74Ckg"
+        },
+        {
+          "title": "Slow Down",
+          "artist": "Selena Gomez",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "Z8eXaXoUJRQ"
+        },
+        {
+          "title": "The Heart Wants What It Wants",
+          "artist": "Selena Gomez",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "ij_0p_6qTss"
+        },
+        {
+          "title": "Same Old Love",
+          "artist": "Selena Gomez",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "9h30Bx4Klxg"
+        },
+        {
+          "title": "Good for You",
+          "artist": "Selena Gomez",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "1TsVjvEkc4s"
+        },
+        {
+          "title": "Kill Em with Kindness",
+          "artist": "Selena Gomez",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "HHP5MKgK0o8"
+        }
+      ]
+    },
+    {
+      "title": "Eighties Pop",
+      "description": "Synthesizers, drum machines and big melodies from 1980 to 1989.",
+      "flow": "Neon, bouncy, bright",
+      "songs": [
+        {
+          "title": "Gloria",
+          "artist": "Laura Branigan",
+          "album": "",
+          "year": 1982,
+          "note": "",
+          "videoId": "nNEb2k_EmMg"
+        },
+        {
+          "title": "Say Say Say",
+          "artist": "Paul McCartney and Michael Jackson",
+          "album": "",
+          "year": 1983,
+          "note": "",
+          "videoId": "aLEhh_XpJ-0"
+        },
+        {
+          "title": "Girls Just Want to Have Fun",
+          "artist": "Cyndi Lauper",
+          "album": "",
+          "year": 1983,
+          "note": "",
+          "videoId": "PIb6AZdTr-A"
+        },
+        {
+          "title": "Easy Lover",
+          "artist": "Philip Bailey ft. Phil Collins",
+          "album": "",
+          "year": 1984,
+          "note": "",
+          "videoId": "JkRKT6T0QLg"
+        },
+        {
+          "title": "The Power of Love",
+          "artist": "Jennifer Rush",
+          "album": "",
+          "year": 1984,
+          "note": "",
+          "videoId": "b_zHQ6kFuQ0"
+        },
+        {
+          "title": "Wake Me Up Before You Go-Go",
+          "artist": "Wham!",
+          "album": "",
+          "year": 1984,
+          "note": "",
+          "videoId": "pIgZ7gMze7A"
+        },
+        {
+          "title": "Self Control",
+          "artist": "Laura Branigan",
+          "album": "",
+          "year": 1984,
+          "note": "",
+          "videoId": "RP0_8J7uxhs"
+        },
+        {
+          "title": "Tarzan Boy",
+          "artist": "Baltimora",
+          "album": "",
+          "year": 1985,
+          "note": "",
+          "videoId": "_r0n9Dv6XnY"
+        },
+        {
+          "title": "We Are the World",
+          "artist": "USA for Africa",
+          "album": "",
+          "year": 1985,
+          "note": "",
+          "videoId": "p34sK9AYQN4"
+        },
+        {
+          "title": "Manic Monday",
+          "artist": "The Bangles",
+          "album": "",
+          "year": 1986,
+          "note": "",
+          "videoId": "SsmVgoXDq2w"
+        },
+        {
+          "title": "True Colors",
+          "artist": "Cyndi Lauper",
+          "album": "",
+          "year": 1986,
+          "note": "",
+          "videoId": "LPn0KFlbqX8"
+        },
+        {
+          "title": "(I've Had) The Time of My Life",
+          "artist": "Bill Medley & Jennifer Warnes",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "WpmILPAcRQo"
+        },
+        {
+          "title": "Nothing's Gonna Stop Us Now",
+          "artist": "Starship",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "3wxyN3z9PL4"
+        },
+        {
+          "title": "Father Figure",
+          "artist": "George Michael",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "m_9hfHvQSNo"
+        },
+        {
+          "title": "I Think We're Alone Now",
+          "artist": "Tiffany",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "w6Q3mHyzn78"
+        },
+        {
+          "title": "Tell It to My Heart",
+          "artist": "Taylor Dayne",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "Ud6sU3AclT4"
+        },
+        {
+          "title": "I Wanna Dance with Somebody (Who Loves Me)",
+          "artist": "Whitney Houston",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "eH3giaIzONA"
+        },
+        {
+          "title": "Never Gonna Give You Up",
+          "artist": "Rick Astley",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "dQw4w9WgXcQ"
+        },
+        {
+          "title": "Stay On These Roads",
+          "artist": "a-ha",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "nWey1DBAchM"
+        },
+        {
+          "title": "Girl You Know It's True",
+          "artist": "Milli Vanilli",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "RdSmokR0Enk"
+        },
+        {
+          "title": "Together Forever",
+          "artist": "Rick Astley",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "yPYZpwSpKmA"
+        },
+        {
+          "title": "Toy Soldiers",
+          "artist": "Martika",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "LvdLovAaYzM"
+        },
+        {
+          "title": "Don't Worry Be Happy",
+          "artist": "Bobby McFerrin",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "d-diB65scQU"
+        },
+        {
+          "title": "Woman in Chains",
+          "artist": "Tears for Fears ft. Oleta Adams",
+          "album": "",
+          "year": 1989,
+          "note": "",
+          "videoId": "O5-c79LQ3aM"
+        },
+        {
+          "title": "Lily Was Here",
+          "artist": "Candy Dulfer & David A. Stewart",
+          "album": "",
+          "year": 1989,
+          "note": "",
+          "videoId": "86BmSaXZMHw"
+        },
+        {
+          "title": "Girl I'm Gonna Miss You",
+          "artist": "Milli Vanilli",
+          "album": "",
+          "year": 1989,
+          "note": "",
+          "videoId": "ZbUENJ5FjBk"
+        },
+        {
+          "title": "If I Could Turn Back Time",
+          "artist": "Cher",
+          "album": "",
+          "year": 1989,
+          "note": "",
+          "videoId": "9n3A_-HRFfc"
+        },
+        {
+          "title": "Freedom! '90",
+          "artist": "George Michael",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "diYAc7gB-0A"
+        }
+      ]
+    },
+    {
+      "title": "Eighties Ballads",
+      "description": "Slow pop songs of the eighties.",
+      "flow": "Slow dance under lights",
+      "songs": [
+        {
+          "title": "Careless Whisper",
+          "artist": "George Michael",
+          "album": "",
+          "year": 1984,
+          "note": "",
+          "videoId": "izGwDsrQ1eQ"
+        },
+        {
+          "title": "It Must Have Been Love",
+          "artist": "Roxette",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "k2C5TjS2sh4"
+        },
+        {
+          "title": "She's Like the Wind",
+          "artist": "Patrick Swayze ft. Wendy Fraser",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "lU9p1WRfA9w"
+        },
+        {
+          "title": "One More Try",
+          "artist": "George Michael",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "bG5N3GC-m20"
+        },
+        {
+          "title": "Sacrifice",
+          "artist": "Elton John",
+          "album": "",
+          "year": 1989,
+          "note": "",
+          "videoId": "NrLkTZrPZA4"
+        },
+        {
+          "title": "Lost in Your Eyes",
+          "artist": "Debbie Gibson",
+          "album": "",
+          "year": 1989,
+          "note": "",
+          "videoId": "8Ms3mJFkSeg"
+        },
+        {
+          "title": "Right Here Waiting",
+          "artist": "Richard Marx",
+          "album": "",
+          "year": 1989,
+          "note": "",
+          "videoId": "S_E2EHVxNAE"
+        }
+      ]
+    },
+    {
+      "title": "Pop Made in Europe",
+      "description": "English-language pop of the seventies and eighties by European acts.",
+      "flow": "Glossy and melodramatic",
+      "songs": [
+        {
+          "title": "Words",
+          "artist": "F.R. David",
+          "album": "",
+          "year": 1982,
+          "note": "",
+          "videoId": "PTsSk0r_Tq8"
+        },
+        {
+          "title": "You're My Heart, You're My Soul",
+          "artist": "Modern Talking",
+          "album": "",
+          "year": 1984,
+          "note": "",
+          "videoId": "4kHl4FoK1Ys"
+        },
+        {
+          "title": "You're a Woman",
+          "artist": "Bad Boys Blue",
+          "album": "",
+          "year": 1985,
+          "note": "",
+          "videoId": "5dkpk1gmaDc"
+        },
+        {
+          "title": "Cheri Cheri Lady",
+          "artist": "Modern Talking",
+          "album": "",
+          "year": 1985,
+          "note": "",
+          "videoId": "eNvUS-6PTbs"
+        },
+        {
+          "title": "How Can I Go On",
+          "artist": "Freddie Mercury & Montserrat Caballé",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "ksNoe8W2jTc"
+        },
+        {
+          "title": "Brother Louie",
+          "artist": "Modern Talking",
+          "album": "",
+          "year": 1986,
+          "note": "",
+          "videoId": "Lp2qcCrdBLA"
+        },
+        {
+          "title": "Geronimo's Cadillac",
+          "artist": "Modern Talking",
+          "album": "",
+          "year": 1986,
+          "note": "",
+          "videoId": "A5C8AC6V2KQ"
+        },
+        {
+          "title": "Atlantis Is Calling (S.O.S. for Love)",
+          "artist": "Modern Talking",
+          "album": "",
+          "year": 1986,
+          "note": "",
+          "videoId": "x5Pop80FoXk"
+        }
+      ]
+    },
+    {
+      "title": "Nineties Pop",
+      "description": "Pop singles of the nineties, from upbeat to wistful.",
+      "flow": "Easygoing to restless",
+      "songs": [
+        {
+          "title": "Hold On",
+          "artist": "Wilson Phillips",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "uIbXvaE39wM"
+        },
+        {
+          "title": "Groove Is in the Heart",
+          "artist": "Deee-Lite",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "etviGf1uWlg"
+        },
+        {
+          "title": "It Ain't Over 'Til It's Over",
+          "artist": "Lenny Kravitz",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "TmENMZFUU_0"
+        },
+        {
+          "title": "Rush, Rush",
+          "artist": "Paula Abdul",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "yqyIaNWP0T0"
+        },
+        {
+          "title": "Spending My Time",
+          "artist": "Roxette",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "eG0IYV6G0I0"
+        },
+        {
+          "title": "Stars",
+          "artist": "Simply Red",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "izOdvBmTDh0"
+        },
+        {
+          "title": "All That She Wants",
+          "artist": "Ace of Base",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "d73tiBBzvFM"
+        },
+        {
+          "title": "Ordinary World",
+          "artist": "Duran Duran",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "FqIACCH20JU"
+        },
+        {
+          "title": "Happy Nation",
+          "artist": "Ace of Base",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "HWjCStB6k4o"
+        },
+        {
+          "title": "Fields of Gold",
+          "artist": "Sting",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "KLVq0IAzh1A"
+        },
+        {
+          "title": "Living on My Own",
+          "artist": "Freddie Mercury",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "HTdd8QxifbY"
+        },
+        {
+          "title": "Love Is All Around",
+          "artist": "Wet Wet Wet",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "h3gEkwhdXUE"
+        },
+        {
+          "title": "Mysterious Girl",
+          "artist": "Peter Andre",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "iqIq4B1rgl4"
+        },
+        {
+          "title": "Lovefool",
+          "artist": "The Cardigans",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "NI6aOFI7hms"
+        },
+        {
+          "title": "Immortality",
+          "artist": "Bee Gees",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "bZolfKgW5Is"
+        },
+        {
+          "title": "Torn",
+          "artist": "Natalie Imbruglia",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "VV1XWJN3nJo"
+        },
+        {
+          "title": "Angels",
+          "artist": "Robbie Williams",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "luwAMFcc2f8"
+        },
+        {
+          "title": "To the Moon & Back",
+          "artist": "Savage Garden",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "HCm6gRHINqA"
+        },
+        {
+          "title": "Save Tonight",
+          "artist": "Eagle-Eye Cherry",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "Nntd2fgMUYw"
+        },
+        {
+          "title": "Truly Madly Deeply",
+          "artist": "Savage Garden",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "WQnAxOQxQIU"
+        },
+        {
+          "title": "Thank You",
+          "artist": "Dido",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "1TO48Cnl66w"
+        },
+        {
+          "title": "Genie in a Bottle",
+          "artist": "Christina Aguilera",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "kIDWgqDBNXA"
+        },
+        {
+          "title": "Here with Me",
+          "artist": "Dido",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "PSu5nAQ7uZw"
+        },
+        {
+          "title": "I Knew I Loved You",
+          "artist": "Savage Garden",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "jjnmICxvoVY"
+        },
+        {
+          "title": "When You Say Nothing at All",
+          "artist": "Ronan Keating",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "IobNcpiwpSc"
+        },
+        {
+          "title": "Desert Rose",
+          "artist": "Sting",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "C3lWwBslWqg"
+        },
+        {
+          "title": "Mambo No. 5 (A Little Bit of...)",
+          "artist": "Lou Bega",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "EK_LN3XEcnw"
+        }
+      ]
+    },
+    {
+      "title": "Big Voices of the Nineties",
+      "description": "Ballads for powerful singers, such as Celine Dion and Toni Braxton.",
+      "flow": "Quiet verse, huge chorus",
+      "songs": [
+        {
+          "title": "Don't Let the Sun Go Down on Me",
+          "artist": "George Michael ft. Elton John",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "RsKqMNDoR4o"
+        },
+        {
+          "title": "When a Man Loves a Woman",
+          "artist": "Michael Bolton",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "MUuNDb-nm5M"
+        },
+        {
+          "title": "The Power of Love",
+          "artist": "Céline Dion",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "Y8HOfcYWZoo"
+        },
+        {
+          "title": "Said I Loved You...But I Lied",
+          "artist": "Michael Bolton",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "bv5vMJKBAbo"
+        },
+        {
+          "title": "Think Twice",
+          "artist": "Céline Dion",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "vGwIaL0jOUg"
+        },
+        {
+          "title": "Without You",
+          "artist": "Mariah Carey",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "Hat1Hc9SNwE"
+        },
+        {
+          "title": "I Love You",
+          "artist": "Céline Dion",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "xaOtiz1K9-w"
+        },
+        {
+          "title": "My Heart Will Go On",
+          "artist": "Celine Dion",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "F2RnxZnubCM"
+        },
+        {
+          "title": "It's All Coming Back to Me Now",
+          "artist": "Céline Dion",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "j8fHNdrZTSI"
+        },
+        {
+          "title": "When You Believe",
+          "artist": "Whitney Houston & Mariah Carey",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "LKaXY4IdZ40"
+        },
+        {
+          "title": "That's the Way It Is",
+          "artist": "Céline Dion",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "T6wbugWrfLU"
+        },
+        {
+          "title": "I Turn to You",
+          "artist": "Christina Aguilera",
+          "album": "",
+          "year": 2000,
+          "note": "",
+          "videoId": "z4q05resEvc"
+        },
+        {
+          "title": "Could I Have This Kiss Forever",
+          "artist": "Whitney Houston ft. Enrique Iglesias",
+          "album": "",
+          "year": 2000,
+          "note": "",
+          "videoId": "zsfj9j0kjoU"
+        }
+      ]
+    },
+    {
+      "title": "Boy Bands and Girl Groups",
+      "description": "Vocal groups with harmonies and dance routines, from the nineties on.",
+      "flow": "Harmony, then choreography",
+      "songs": [
+        {
+          "title": "Back for Good",
+          "artist": "Take That",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "N2ICtCO8TCw"
+        },
+        {
+          "title": "Wannabe",
+          "artist": "Spice Girls",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "gJLIiF15wjQ"
+        },
+        {
+          "title": "Quit Playing Games (With My Heart)",
+          "artist": "Backstreet Boys",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "Ug88HO2mg44"
+        },
+        {
+          "title": "MMMBop",
+          "artist": "Hanson",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "NHozn0YXAeE"
+        },
+        {
+          "title": "As Long As You Love Me",
+          "artist": "Backstreet Boys",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "0Gl2QnHNpkA"
+        },
+        {
+          "title": "Tearin' Up My Heart",
+          "artist": "*NSYNC",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "_ZcmuKsyvzg"
+        },
+        {
+          "title": "Everybody (Backstreet's Back)",
+          "artist": "Backstreet Boys",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "6M6samPEMpM"
+        },
+        {
+          "title": "No Matter What",
+          "artist": "Boyzone",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "7eul_Vt6SZY"
+        },
+        {
+          "title": "Show Me the Meaning of Being Lonely",
+          "artist": "Backstreet Boys",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "aBt8fN7mJNg"
+        },
+        {
+          "title": "If I Let You Go",
+          "artist": "Westlife",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "7NrQei36fJk"
+        },
+        {
+          "title": "Larger Than Life",
+          "artist": "Backstreet Boys",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "MEb2CecR11I"
+        },
+        {
+          "title": "Fool Again",
+          "artist": "Westlife",
+          "album": "",
+          "year": 2000,
+          "note": "",
+          "videoId": "H4BB9eGUEaE"
+        },
+        {
+          "title": "I Want It That Way",
+          "artist": "Backstreet Boys",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "4fndeDfaWCg"
+        },
+        {
+          "title": "When You Tell Me That You Love Me",
+          "artist": "Westlife ft. Diana Ross",
+          "album": "",
+          "year": 2005,
+          "note": "",
+          "videoId": "MwSL-57pNqM"
+        },
+        {
+          "title": "Wings",
+          "artist": "Little Mix",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "cOQDsmEqVt8"
+        }
+      ]
+    },
+    {
+      "title": "Pop of the 2000s",
+      "description": "Pop singles from 2000 to 2009 that aren't ballads.",
+      "flow": "Sleek and confident",
+      "songs": [
+        {
+          "title": "Who Let the Dogs Out",
+          "artist": "Baha Men",
+          "album": "",
+          "year": 2000,
+          "note": "",
+          "videoId": "ojULkWEUsPs"
+        },
+        {
+          "title": "Lady Marmalade",
+          "artist": "Christina Aguilera, Lil' Kim, Mya, P!nk",
+          "album": "",
+          "year": 2001,
+          "note": "",
+          "videoId": "RQa7SvVCdZk"
+        },
+        {
+          "title": "Because of You",
+          "artist": "Kelly Clarkson",
+          "album": "",
+          "year": 2004,
+          "note": "",
+          "videoId": "Ra-Om7UMSJc"
+        },
+        {
+          "title": "My Humps",
+          "artist": "The Black Eyed Peas",
+          "album": "",
+          "year": 2005,
+          "note": "",
+          "videoId": "iEe_eraFWWs"
+        },
+        {
+          "title": "Say It Right",
+          "artist": "Nelly Furtado",
+          "album": "",
+          "year": 2006,
+          "note": "",
+          "videoId": "6JnGBs88sL0"
+        },
+        {
+          "title": "Pump It",
+          "artist": "The Black Eyed Peas",
+          "album": "",
+          "year": 2005,
+          "note": "",
+          "videoId": "ZaI2IlHwmgQ"
+        },
+        {
+          "title": "What Goes Around... Comes Around",
+          "artist": "Justin Timberlake",
+          "album": "",
+          "year": 2006,
+          "note": "",
+          "videoId": "TOrnUquxtwA"
+        },
+        {
+          "title": "SOS",
+          "artist": "Jonas Brothers",
+          "album": "",
+          "year": 2007,
+          "note": "",
+          "videoId": "8JUvbJekM88"
+        },
+        {
+          "title": "Bleeding Love",
+          "artist": "Leona Lewis",
+          "album": "",
+          "year": 2007,
+          "note": "",
+          "videoId": "7_weSk0BonM"
+        },
+        {
+          "title": "Say OK",
+          "artist": "Vanessa Hudgens",
+          "album": "",
+          "year": 2007,
+          "note": "",
+          "videoId": "F5VvvVxuKko"
+        },
+        {
+          "title": "Beautiful Liar",
+          "artist": "Beyoncé & Shakira",
+          "album": "",
+          "year": 2007,
+          "note": "",
+          "videoId": "QrOe2h9RtWI"
+        },
+        {
+          "title": "I'm Yours",
+          "artist": "Jason Mraz",
+          "album": "",
+          "year": 2008,
+          "note": "",
+          "videoId": "EkHTsc9PU2A"
+        },
+        {
+          "title": "When I Grow Up",
+          "artist": "The Pussycat Dolls",
+          "album": "",
+          "year": 2008,
+          "note": "",
+          "videoId": "K0K46C82v9o"
+        },
+        {
+          "title": "So What",
+          "artist": "P!nk",
+          "album": "",
+          "year": 2008,
+          "note": "",
+          "videoId": "FJfFZqTlWrQ"
+        },
+        {
+          "title": "Meet Me Halfway",
+          "artist": "The Black Eyed Peas",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "I7HahVwYpwo"
+        },
+        {
+          "title": "Fireflies",
+          "artist": "Owl City",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "psuRGfAaju4"
+        }
+      ]
+    },
+    {
+      "title": "Quiet Songs since 2000",
+      "description": "Ballads and gentle songs with piano or guitar.",
+      "flow": "Close, plain, tender",
+      "songs": [
+        {
+          "title": "You're Beautiful",
+          "artist": "James Blunt",
+          "album": "",
+          "year": 2004,
+          "note": "",
+          "videoId": "oofSnsGkops"
+        },
+        {
+          "title": "Wish You Were Here",
+          "artist": "Avril Lavigne",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "VT1-sitWRtY"
+        },
+        {
+          "title": "We Are Young",
+          "artist": "Fun. ft. Janelle Monáe",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "Sv6dMFF_yts"
+        },
+        {
+          "title": "Skyscraper",
+          "artist": "Demi Lovato",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "r_8ydghbGSg"
+        },
+        {
+          "title": "A Thousand Years",
+          "artist": "Christina Perri",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "rtOvBOTyX00"
+        },
+        {
+          "title": "California King Bed",
+          "artist": "Rihanna",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "nhBorPm6JjQ"
+        },
+        {
+          "title": "Say Something",
+          "artist": "A Great Big World & Christina Aguilera",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "-2U0Ivkn2Ds"
+        },
+        {
+          "title": "Just Give Me a Reason",
+          "artist": "P!nk ft. Nate Ruess",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "OpQFFLBMEPI"
+        },
+        {
+          "title": "Photograph",
+          "artist": "Ed Sheeran",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "nSDgHBxUbVQ"
+        },
+        {
+          "title": "Like I'm Gonna Lose You",
+          "artist": "Meghan Trainor ft. John Legend",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "2-MBfn8XjIU"
+        },
+        {
+          "title": "Perfect",
+          "artist": "Ed Sheeran",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "2Vv-BfVoq4g"
+        },
+        {
+          "title": "You Are The Reason",
+          "artist": "Calum Scott",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "ShZ978fBl6Y"
+        },
+        {
+          "title": "Someone You Loved",
+          "artist": "Lewis Capaldi",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "zABLecsR5UE"
+        },
+        {
+          "title": "drivers license",
+          "artist": "Olivia Rodrigo",
+          "album": "",
+          "year": 2021,
+          "note": "",
+          "videoId": "ZmDBbnmKpqQ"
+        }
+      ]
+    },
+    {
+      "title": "Dark Pop",
+      "description": "Hushed or gloomy pop, such as Lana Del Rey, Lorde and Billie Eilish.",
+      "flow": "Low lights, slow pulse",
+      "songs": [
+        {
+          "title": "Born to Die",
+          "artist": "Lana Del Rey",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "Bag1gUxuU0g"
+        },
+        {
+          "title": "La La La",
+          "artist": "Naughty Boy ft. Sam Smith",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "3O1_3zBUKM8"
+        },
+        {
+          "title": "Summertime Sadness",
+          "artist": "Lana Del Rey",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "nVjsGKrE6E8"
+        },
+        {
+          "title": "Elastic Heart",
+          "artist": "Sia",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "KWZGAExj-es"
+        },
+        {
+          "title": "Habits (Stay High)",
+          "artist": "Tove Lo",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "SYM-RJwSGQ8"
+        },
+        {
+          "title": "Pillowtalk",
+          "artist": "ZAYN",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "C_3d6GntKbk"
+        },
+        {
+          "title": "lovely",
+          "artist": "Billie Eilish ft. Khalid",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "V1Pl8CzNzCw"
+        },
+        {
+          "title": "Without Me",
+          "artist": "Halsey",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "ZAfAud_M_mg"
+        },
+        {
+          "title": "Nothing Breaks Like a Heart",
+          "artist": "Mark Ronson ft. Miley Cyrus",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "A9hcJgtnm6Q"
+        },
+        {
+          "title": "when the party's over",
+          "artist": "Billie Eilish",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "pbMwTqkKSps"
+        },
+        {
+          "title": "bad guy",
+          "artist": "Billie Eilish",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "DyDfgMOUjCI"
+        },
+        {
+          "title": "Bury a Friend",
+          "artist": "Billie Eilish",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "HUHC9tYz8ik"
+        },
+        {
+          "title": "everything i wanted",
+          "artist": "Billie Eilish",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "qCTMq7xvdXU"
+        }
+      ]
+    },
+    {
+      "title": "Soulful Voices from Britain",
+      "description": "British solo singers since 2008 with soul in the voice, such as Adele and Sam Smith.",
+      "flow": "Smoky and heartfelt",
+      "songs": [
+        {
+          "title": "Rolling in the Deep",
+          "artist": "Adele",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "rYEDA3JcQqw"
+        },
+        {
+          "title": "Love Me Again",
+          "artist": "John Newman",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "CfihYWRWRTQ"
+        },
+        {
+          "title": "Set Fire to the Rain",
+          "artist": "Adele",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "Ri7-vnrJD3k"
+        },
+        {
+          "title": "Stay With Me",
+          "artist": "Sam Smith",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "pB-5XG-DbAA"
+        },
+        {
+          "title": "Hello",
+          "artist": "Adele",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "YQHsXMglC9A"
+        },
+        {
+          "title": "Lay Me Down",
+          "artist": "Sam Smith",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "HaMq2nn5ac0"
+        },
+        {
+          "title": "Send My Love (To Your New Lover)",
+          "artist": "Adele",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "fk4BbF7B29w"
+        },
+        {
+          "title": "I'm Not the Only One",
+          "artist": "Sam Smith",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "nCkpzqqog4k"
+        },
+        {
+          "title": "Too Good At Goodbyes",
+          "artist": "Sam Smith",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "J_ub7Etch2U"
+        },
+        {
+          "title": "Dancing with a Stranger",
+          "artist": "Sam Smith, Normani",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "av5JD1dfj_c"
+        },
+        {
+          "title": "How Do You Sleep?",
+          "artist": "Sam Smith",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "PmYypVozQb4"
+        }
+      ]
+    },
+    {
+      "title": "Pop with a Caribbean Beat",
+      "description": "Pop that borrows its rhythm from dancehall, reggae or Latin music.",
+      "flow": "Warm and swaying",
+      "songs": [
+        {
+          "title": "She Wolf",
+          "artist": "Shakira",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "booKP974B0k"
+        },
+        {
+          "title": "Eenie Meenie",
+          "artist": "Sean Kingston ft. Justin Bieber",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "prmmCg5bKxA"
+        },
+        {
+          "title": "Bumpy Ride",
+          "artist": "Mohombi",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "G2RCCDSBEGk"
+        },
+        {
+          "title": "On the Floor",
+          "artist": "Jennifer Lopez ft. Pitbull",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "t4H_Zoh7G5A"
+        },
+        {
+          "title": "Rude",
+          "artist": "MAGIC!",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "PIh2xe4jnpk"
+        },
+        {
+          "title": "I'm Into You",
+          "artist": "Jennifer Lopez ft. Lil Wayne",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "IgLcQmlN2Xg"
+        },
+        {
+          "title": "Am I Wrong",
+          "artist": "Nico & Vinz",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "bg1sT4ILG0w"
+        },
+        {
+          "title": "Goin' In",
+          "artist": "Jennifer Lopez ft. Flo Rida",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "z5W7DVFKrcs"
+        },
+        {
+          "title": "Cheap Thrills",
+          "artist": "Sia ft. Sean Paul",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "nYh-n7EOtMA"
+        },
+        {
+          "title": "Dance Again",
+          "artist": "Jennifer Lopez ft. Pitbull",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "bjgFH01k0gU"
+        },
+        {
+          "title": "Bonbon",
+          "artist": "Era Istrefi",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "cedoBlUvBlI"
+        },
+        {
+          "title": "Live It Up",
+          "artist": "Jennifer Lopez ft. Pitbull",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "BofL1AaiTjo"
+        },
+        {
+          "title": "Havana",
+          "artist": "Camila Cabello ft. Young Thug",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "HCjNJDNzw8Y"
+        },
+        {
+          "title": "Booty",
+          "artist": "Jennifer Lopez ft. Iggy Azalea",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "nxtIRArhVD4"
+        },
+        {
+          "title": "Swalla",
+          "artist": "Jason Derulo ft. Nicki Minaj & Ty Dolla $ign",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "NGLxoKOvzu4"
+        },
+        {
+          "title": "Señorita",
+          "artist": "Shawn Mendes ft. Camila Cabello",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "Pkh8UtuejGw"
+        },
+        {
+          "title": "RITMO (Bad Boys For Life)",
+          "artist": "Black Eyed Peas ft. J Balvin",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "EzKkl64rRbM"
+        },
+        {
+          "title": "Girl Like Me",
+          "artist": "Black Eyed Peas & Shakira",
+          "album": "",
+          "year": 2020,
+          "note": "",
+          "videoId": "vMLk_T0PPbk"
+        }
+      ]
+    },
+    {
+      "title": "Pop, 2009–2011",
+      "description": "Upbeat pop singles of these years.",
+      "flow": "Bright and quick",
+      "songs": [
+        {
+          "title": "Starstrukk",
+          "artist": "3OH!3 ft. Katy Perry",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "dvf--10EYXw"
+        },
+        {
+          "title": "Boom Boom Pow",
+          "artist": "The Black Eyed Peas",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "4m48GqaOz90"
+        },
+        {
+          "title": "TiK ToK",
+          "artist": "Kesha",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "iP6XpLQM2Cs"
+        },
+        {
+          "title": "I Gotta Feeling",
+          "artist": "The Black Eyed Peas",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "uSD4vsh1zDA"
+        },
+        {
+          "title": "Break Your Heart",
+          "artist": "Taio Cruz ft. Ludacris",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "y_SI2EDM6Lo"
+        },
+        {
+          "title": "Lights",
+          "artist": "Ellie Goulding",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "0NKUpo_xKyQ"
+        },
+        {
+          "title": "Dynamite",
+          "artist": "Taio Cruz",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "VUjdiDeJ0xg"
+        },
+        {
+          "title": "Cheers (Drink to That)",
+          "artist": "Rihanna",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "ZR0v0i63PQ4"
+        },
+        {
+          "title": "Billionaire",
+          "artist": "Travie McCoy ft. Bruno Mars",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "8aRor905cCw"
+        },
+        {
+          "title": "Only Girl (In the World)",
+          "artist": "Rihanna",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "pa14VNsdSYM"
+        },
+        {
+          "title": "Check It Out",
+          "artist": "will.i.am & Nicki Minaj",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "pqky5B179nM"
+        },
+        {
+          "title": "The Time (Dirty Bit)",
+          "artist": "The Black Eyed Peas",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "JwQZQygg3Lk"
+        },
+        {
+          "title": "Smile",
+          "artist": "Avril Lavigne",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "KagvExF-ijc"
+        },
+        {
+          "title": "Hangover",
+          "artist": "Taio Cruz ft. Flo Rida",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "dLhFDYQHDQY"
+        },
+        {
+          "title": "You Make Me Feel...",
+          "artist": "Cobra Starship ft. Sabi",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "HpyZEzrDf4c"
+        },
+        {
+          "title": "Run the World (Girls)",
+          "artist": "Beyoncé",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "VBmMU_iwe6U"
+        },
+        {
+          "title": "Stronger (What Doesn't Kill You)",
+          "artist": "Kelly Clarkson",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "Xn676-fLq7I"
+        },
+        {
+          "title": "Sexy and I Know It",
+          "artist": "LMFAO",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "wyx6JDQCslE"
+        },
+        {
+          "title": "Somebody That I Used to Know",
+          "artist": "Gotye ft. Kimbra",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "8UVNT4wvIGY"
+        },
+        {
+          "title": "Call Me Maybe",
+          "artist": "Carly Rae Jepsen",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "fWNaR-rxAic"
+        },
+        {
+          "title": "Stereo Hearts",
+          "artist": "Gym Class Heroes ft. Adam Levine",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "T3E9Wjbq44E"
+        },
+        {
+          "title": "Price Tag",
+          "artist": "Jessie J ft. B.o.B",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "qMxX-QOV9tI"
+        },
+        {
+          "title": "Wild Ones",
+          "artist": "Flo Rida ft. Sia",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "bpOR_HuHRNs"
+        },
+        {
+          "title": "What the Hell",
+          "artist": "Avril Lavigne",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "tQmEd_UeeIk"
+        },
+        {
+          "title": "Domino",
+          "artist": "Jessie J",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "UJtB55MaoD0"
+        },
+        {
+          "title": "Just Can't Get Enough",
+          "artist": "The Black Eyed Peas",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "OrTyD7rjBpw"
+        }
+      ]
+    },
+    {
+      "title": "Pop, 2012–2013",
+      "description": "Upbeat pop singles of these years.",
+      "flow": "Bright and quick",
+      "songs": [
+        {
+          "title": "Want U Back",
+          "artist": "Cher Lloyd",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "LPgvNlrBfb0"
+        },
+        {
+          "title": "Ready or Not",
+          "artist": "Bridgit Mendler",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "dPKG1-3LXBs"
+        },
+        {
+          "title": "Your Body",
+          "artist": "Christina Aguilera",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "6cfCgLgiFDM"
+        },
+        {
+          "title": "Try",
+          "artist": "P!nk",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "yTCDVfMz15M"
+        },
+        {
+          "title": "Scream & Shout",
+          "artist": "will.i.am ft. Britney Spears",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "kYtGl1dX5qI"
+        },
+        {
+          "title": "Diamonds",
+          "artist": "Rihanna",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "lWA2pjMjpBs"
+        },
+        {
+          "title": "This Is Love",
+          "artist": "will.i.am ft. Eva Simons",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "9I9Ar6upx34"
+        },
+        {
+          "title": "Give Your Heart a Break",
+          "artist": "Demi Lovato",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "1zfzka5VwRc"
+        },
+        {
+          "title": "Good Time",
+          "artist": "Owl City & Carly Rae Jepsen",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "H7HmzwI67ec"
+        },
+        {
+          "title": "Hall of Fame",
+          "artist": "The Script ft. will.i.am",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "mk48xRzuNvA"
+        },
+        {
+          "title": "Neon Lights",
+          "artist": "Demi Lovato",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "v9uDwppN5-w"
+        },
+        {
+          "title": "Move",
+          "artist": "Little Mix",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "RwD4eJGxPc4"
+        },
+        {
+          "title": "Burn",
+          "artist": "Ellie Goulding",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "CGyEd0aKWZE"
+        },
+        {
+          "title": "Happy",
+          "artist": "Pharrell Williams",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "ZbZSe6N_BXs"
+        },
+        {
+          "title": "Mirrors",
+          "artist": "Justin Timberlake",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "uuZE_IRwLNI"
+        },
+        {
+          "title": "Counting Stars",
+          "artist": "OneRepublic",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "hT_nvWreIhg"
+        },
+        {
+          "title": "Heart Attack",
+          "artist": "Demi Lovato",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "AByfaYcOm4A"
+        },
+        {
+          "title": "Uncover",
+          "artist": "Zara Larsson",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "U-PXEe-qeK4"
+        },
+        {
+          "title": "Replay",
+          "artist": "Zendaya",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "cyLE48i4XY0"
+        }
+      ]
+    },
+    {
+      "title": "Pop, 2014–2015",
+      "description": "Upbeat pop singles of these years.",
+      "flow": "Bright and quick",
+      "songs": [
+        {
+          "title": "Shower",
+          "artist": "Becky G",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "50-_oTkmF5I"
+        },
+        {
+          "title": "Boom Clap",
+          "artist": "Charli XCX",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "AOPMlIIg_38"
+        },
+        {
+          "title": "Black Widow",
+          "artist": "Iggy Azalea ft. Rita Ora",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "u3u22OYqFGo"
+        },
+        {
+          "title": "She Looks So Perfect",
+          "artist": "5 Seconds of Summer",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "X2BYmmTI04I"
+        },
+        {
+          "title": "BO$$",
+          "artist": "Fifth Harmony",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "Y4JfPlry-iQ"
+        },
+        {
+          "title": "Mmm Yeah",
+          "artist": "Austin Mahone ft. Pitbull",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "MMAppa1cAVo"
+        },
+        {
+          "title": "Sing",
+          "artist": "Ed Sheeran",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "tlYcUqEPN58"
+        },
+        {
+          "title": "Lips Are Movin",
+          "artist": "Meghan Trainor",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "qDc_5zpBj7s"
+        },
+        {
+          "title": "Thinking Out Loud",
+          "artist": "Ed Sheeran",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "lp-EO5I60KA"
+        },
+        {
+          "title": "Chandelier",
+          "artist": "Sia",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "2vjPBrBU-TM"
+        },
+        {
+          "title": "All About That Bass",
+          "artist": "Meghan Trainor",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "7PCkvCPvDXk"
+        },
+        {
+          "title": "Bang Bang",
+          "artist": "Jessie J ft. Ariana Grande, Nicki Minaj",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "0HDdjwpPM3Y"
+        },
+        {
+          "title": "A Sky Full Of Stars",
+          "artist": "Coldplay",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "VPRjCeoBqrI"
+        },
+        {
+          "title": "Cool for the Summer",
+          "artist": "Demi Lovato",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "il9nqWw9W3Y"
+        },
+        {
+          "title": "Never Forget You",
+          "artist": "Zara Larsson & MNEK",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "GTyN-DB_v5M"
+        },
+        {
+          "title": "Runnin' (Lose It All)",
+          "artist": "Naughty Boy ft. Beyoncé, Arrow Benjamin",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "eJSik6ejkr0"
+        },
+        {
+          "title": "Want to Want Me",
+          "artist": "Jason Derulo",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "rClUOdS5Zyw"
+        },
+        {
+          "title": "I Know What You Did Last Summer",
+          "artist": "Shawn Mendes, Camila Cabello",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "ngORmvyvAaI"
+        },
+        {
+          "title": "Marvin Gaye",
+          "artist": "Charlie Puth ft. Meghan Trainor",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "igNVdlXhKcI"
+        },
+        {
+          "title": "Fight Song",
+          "artist": "Rachel Platten",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "xo1VInw-SKc"
+        },
+        {
+          "title": "Be the One",
+          "artist": "Dua Lipa",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "-rey3m8SWQI"
+        },
+        {
+          "title": "Dear Future Husband",
+          "artist": "Meghan Trainor",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "ShlW5plD_40"
+        },
+        {
+          "title": "King",
+          "artist": "Years & Years",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "g_uoH6hJilc"
+        },
+        {
+          "title": "I Really Like You",
+          "artist": "Carly Rae Jepsen",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "qV5lzRHrGeg"
+        },
+        {
+          "title": "On My Mind",
+          "artist": "Ellie Goulding",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "H202k7KfZL0"
+        },
+        {
+          "title": "Do It Again",
+          "artist": "Pia Mia ft. Chris Brown, Tyga",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "cNw8A5pwbVI"
+        },
+        {
+          "title": "Lost on You",
+          "artist": "LP",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "hn3wJ1_1Zsg"
+        },
+        {
+          "title": "FourFiveSeconds",
+          "artist": "Rihanna, Kanye West & Paul McCartney",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "kt0g4dWxEBo"
+        },
+        {
+          "title": "Cake by the Ocean",
+          "artist": "DNCE",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "vWaRiD5ym74"
+        },
+        {
+          "title": "7 Years",
+          "artist": "Lukas Graham",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "LHCob76kigA"
+        },
+        {
+          "title": "Adventure of a Lifetime",
+          "artist": "Coldplay",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "QtXby3twMmI"
+        },
+        {
+          "title": "Stitches",
+          "artist": "Shawn Mendes",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "VbfpW0pbvaU"
+        },
+        {
+          "title": "Worth It",
+          "artist": "Fifth Harmony ft. Kid Ink",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "YBHQbu5rbdQ"
+        },
+        {
+          "title": "Love Me Like You Do",
+          "artist": "Ellie Goulding",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "AJtDXIazrMo"
+        },
+        {
+          "title": "Black Magic",
+          "artist": "Little Mix",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "MkElfR_NPBI"
+        },
+        {
+          "title": "Locked Away",
+          "artist": "R. City ft. Adam Levine",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "6GUm5g8SG4o"
+        },
+        {
+          "title": "Lush Life",
+          "artist": "Zara Larsson",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "tD4HCZe-tew"
+        },
+        {
+          "title": "One Call Away",
+          "artist": "Charlie Puth",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "BxuY9FET9Y4"
+        },
+        {
+          "title": "Flashlight",
+          "artist": "Jessie J",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "DzwkcbTQ7ZE"
+        }
+      ]
+    },
+    {
+      "title": "Pop, 2016–2017",
+      "description": "Upbeat pop singles of these years.",
+      "flow": "Bright and quick",
+      "songs": [
+        {
+          "title": "All in My Head (Flex)",
+          "artist": "Fifth Harmony ft. Fetty Wap",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "jsbeemdD2rQ"
+        },
+        {
+          "title": "Ain't My Fault",
+          "artist": "Zara Larsson",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "eC-F_VZ2T1c"
+        },
+        {
+          "title": "Me Too",
+          "artist": "Meghan Trainor",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "qDRORgoZxZU"
+        },
+        {
+          "title": "Try Everything",
+          "artist": "Shakira",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "c6rP-YP4c5I"
+        },
+        {
+          "title": "I Don't Wanna Live Forever",
+          "artist": "ZAYN, Taylor Swift",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "7F37r50VUTQ"
+        },
+        {
+          "title": "M.I.L.F. $",
+          "artist": "Fergie",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "bsUWK-fixiA"
+        },
+        {
+          "title": "Just Like Fire",
+          "artist": "P!nk",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "5Nrv5teMc9Y"
+        },
+        {
+          "title": "NO",
+          "artist": "Meghan Trainor",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "cMTAUr3Nm6I"
+        },
+        {
+          "title": "We Don't Talk Anymore",
+          "artist": "Charlie Puth ft. Selena Gomez",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "3AtDnEC4zak"
+        },
+        {
+          "title": "Work from Home",
+          "artist": "Fifth Harmony ft. Ty Dolla $ign",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "5GL9JoH4Sws"
+        },
+        {
+          "title": "Treat You Better",
+          "artist": "Shawn Mendes",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "lY2yjAdbvdQ"
+        },
+        {
+          "title": "Can't Stop the Feeling!",
+          "artist": "Justin Timberlake",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "ru0K8uYEZWw"
+        },
+        {
+          "title": "Say You Won't Let Go",
+          "artist": "James Arthur",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "0yW7w8F2TVA"
+        },
+        {
+          "title": "Ain't Your Mama",
+          "artist": "Jennifer Lopez",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "Pgmx7z49OEk"
+        },
+        {
+          "title": "i hate u, i love u",
+          "artist": "gnash ft. Olivia O'Brien",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "BiQIc7fG9pA"
+        },
+        {
+          "title": "The Greatest",
+          "artist": "Sia",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "GKSRyLdjsPA"
+        },
+        {
+          "title": "Shape of You",
+          "artist": "Ed Sheeran",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "JGwWNGJdvx8"
+        },
+        {
+          "title": "New Rules",
+          "artist": "Dua Lipa",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "k2qgadSvNyU"
+        },
+        {
+          "title": "Dusk Till Dawn",
+          "artist": "ZAYN ft. Sia",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "tt2k8PGm-TI"
+        },
+        {
+          "title": "How Long",
+          "artist": "Charlie Puth",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "CwfoyVa980U"
+        },
+        {
+          "title": "Wolves",
+          "artist": "Selena Gomez & Marshmello",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "cH4E_t3m3xM"
+        },
+        {
+          "title": "Attention",
+          "artist": "Charlie Puth",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "nfs8NYg7yQM"
+        },
+        {
+          "title": "There's Nothing Holdin' Me Back",
+          "artist": "Shawn Mendes",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "dT2owtxkU8k"
+        },
+        {
+          "title": "Back to You",
+          "artist": "Louis Tomlinson ft. Bebe Rexha & Digital Farm Animals",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "-HjpL-Ns6_A"
+        }
+      ]
+    },
+    {
+      "title": "Pop since 2018",
+      "description": "Upbeat pop singles of these years.",
+      "flow": "Bright and quick",
+      "songs": [
+        {
+          "title": "2002",
+          "artist": "Anne-Marie",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "Il-an3K9pjg"
+        },
+        {
+          "title": "Sweet but Psycho",
+          "artist": "Ava Max",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "WXBHCQYxwr0"
+        },
+        {
+          "title": "IDGAF",
+          "artist": "Dua Lipa",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "Mgfe5tIwOj0"
+        },
+        {
+          "title": "Eastside",
+          "artist": "benny blanco, Halsey & Khalid",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "56WBK4ZK_cw"
+        },
+        {
+          "title": "Let You Love Me",
+          "artist": "Rita Ora",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "XCQK6LmhYqc"
+        },
+        {
+          "title": "I'm a Mess",
+          "artist": "Bebe Rexha",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "LdH7aFjDzjI"
+        },
+        {
+          "title": "Dance Monkey",
+          "artist": "Tones and I",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "q0hyYWKXF0Q"
+        },
+        {
+          "title": "I Don't Care",
+          "artist": "Ed Sheeran & Justin Bieber",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "y83x7MgzWOA"
+        },
+        {
+          "title": "Sucker",
+          "artist": "Jonas Brothers",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "CnAmeh0-E-U"
+        },
+        {
+          "title": "Break My Heart",
+          "artist": "Dua Lipa",
+          "album": "",
+          "year": 2020,
+          "note": "",
+          "videoId": "Nj2U6rhnucI"
+        },
+        {
+          "title": "STAY",
+          "artist": "The Kid LAROI, Justin Bieber",
+          "album": "",
+          "year": 2021,
+          "note": "",
+          "videoId": "kTJczUoc26U"
+        },
+        {
+          "title": "Physical",
+          "artist": "Dua Lipa",
+          "album": "",
+          "year": 2020,
+          "note": "",
+          "videoId": "9HDEHj2yzew"
+        },
+        {
+          "title": "Bad Habits",
+          "artist": "Ed Sheeran",
+          "album": "",
+          "year": 2021,
+          "note": "",
+          "videoId": "orJSJGHjBLI"
+        },
+        {
+          "title": "Build a B*tch",
+          "artist": "Bella Poarch",
+          "album": "",
+          "year": 2021,
+          "note": "",
+          "videoId": "FLGCGc7sAUw"
+        },
+        {
+          "title": "As It Was",
+          "artist": "Harry Styles",
+          "album": "",
+          "year": 2022,
+          "note": "",
+          "videoId": "H5v3kku4y6Q"
+        },
+        {
+          "title": "Left and Right",
+          "artist": "Charlie Puth ft. Jung Kook",
+          "album": "",
+          "year": 2022,
+          "note": "",
+          "videoId": "a7GITgqwDVg"
+        },
+        {
+          "title": "greedy",
+          "artist": "Tate McRae",
+          "album": "",
+          "year": 2023,
+          "note": "",
+          "videoId": "To4SWGZkEPk"
+        },
+        {
+          "title": "Houdini",
+          "artist": "Dua Lipa",
+          "album": "",
+          "year": 2023,
+          "note": "",
+          "videoId": "suAR1PYFNYA"
+        },
+        {
+          "title": "Beautiful Things",
+          "artist": "Benson Boone",
+          "album": "",
+          "year": 2024,
+          "note": "",
+          "videoId": "Oa_RSwwpPaA"
+        }
+      ]
+    }
+  ]
+}

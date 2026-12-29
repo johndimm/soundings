@@ -1,0 +1,710 @@
+{
+  "category": "Mexican",
+  "slug": "mexican",
+  "sets": [
+    {
+      "title": "Vicente Fernández",
+      "description": "Songs by Vicente Fernández, from 1972 to 2016.",
+      "flow": "In order of release",
+      "songs": [
+        {
+          "title": "Volver, volver",
+          "artist": "Vicente Fernández",
+          "album": "",
+          "year": 1972,
+          "note": "",
+          "videoId": "ugNQ5uIN09Q"
+        },
+        {
+          "title": "Hermoso Cariño",
+          "artist": "Vicente Fernández",
+          "album": "",
+          "year": 1974,
+          "note": "",
+          "videoId": "oq70h9XBj_0"
+        },
+        {
+          "title": "Los Mandados",
+          "artist": "Vicente Fernández",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "359olhg6NWQ"
+        },
+        {
+          "title": "Por Tu Maldito Amor",
+          "artist": "Vicente Fernández",
+          "album": "",
+          "year": 1989,
+          "note": "",
+          "videoId": "gfm2zSgQ8cQ"
+        },
+        {
+          "title": "Sublime Mujer",
+          "artist": "Vicente Fernández",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "4hRL7S1Qu_w"
+        },
+        {
+          "title": "Acá Entre Nos",
+          "artist": "Vicente Fernández",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "bkIstlkAxdw"
+        },
+        {
+          "title": "A Mi Manera",
+          "artist": "Vicente Fernández",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "9F_BRjGi3L8"
+        },
+        {
+          "title": "A Pesar de Todo",
+          "artist": "Vicente Fernández",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "x4OyNMBkMIw"
+        },
+        {
+          "title": "Las Mañanitas",
+          "artist": "Vicente Fernández",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "cDT12zAWDuM"
+        },
+        {
+          "title": "Mujeres Divinas",
+          "artist": "Vicente Fernández",
+          "album": "",
+          "year": 1985,
+          "note": "",
+          "videoId": "xa2GLqL12Zk"
+        },
+        {
+          "title": "Cruz de Olvido",
+          "artist": "Vicente Fernández",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "-O4oNznaKSw"
+        },
+        {
+          "title": "Qué de Raro Tiene",
+          "artist": "Vicente Fernández",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "YOIavOWa6po"
+        },
+        {
+          "title": "Le Pese a Quien Le Pese",
+          "artist": "Vicente Fernández",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "tPg2hpOBSmw"
+        }
+      ]
+    },
+    {
+      "title": "Ranchera and Mariachi",
+      "description": "Songs of love and pride with mariachi.",
+      "flow": "Trumpets, tears, a shout",
+      "songs": [
+        {
+          "title": "Un puño de tierra",
+          "artist": "Antonio Aguilar",
+          "album": "",
+          "year": 1973,
+          "note": "",
+          "videoId": "Iv3T2Y1QJ7M"
+        },
+        {
+          "title": "Quiéreme",
+          "artist": "Los Bukis",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "cUQZILrshZw"
+        },
+        {
+          "title": "La media vuelta",
+          "artist": "Luis Miguel",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "QfGc8PLZgaY"
+        },
+        {
+          "title": "Pero Qué Necesidad",
+          "artist": "Juan Gabriel",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "vQW-zB_JHbs"
+        },
+        {
+          "title": "Mi querido viejo",
+          "artist": "Alejandro Fernández",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "joNnRnZwcZQ"
+        },
+        {
+          "title": "Lobo Domesticado",
+          "artist": "Joan Sebastian",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "Fn7h7QxFixE"
+        },
+        {
+          "title": "Como Quien Pierde Una Estrella",
+          "artist": "Alejandro Fernández",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "MXlwuZ_nEk0"
+        },
+        {
+          "title": "Amor Limosnero",
+          "artist": "Joan Sebastian",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "PXDHW2IGBJc"
+        },
+        {
+          "title": "El Destino",
+          "artist": "Juan Gabriel y Rocío Dúrcal",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "gYBfhh2sVDY"
+        },
+        {
+          "title": "Por Mujeres Como Tú",
+          "artist": "Pepe Aguilar",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "apFHxRBXkzg"
+        },
+        {
+          "title": "Tatuajes",
+          "artist": "Joan Sebastian",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "AN9jsmZhSmg"
+        },
+        {
+          "title": "Fue un Placer Conocerte",
+          "artist": "Rocío Dúrcal ft. Juan Gabriel",
+          "album": "",
+          "year": 2005,
+          "note": "",
+          "videoId": "jD6Sb_ENf3g"
+        },
+        {
+          "title": "Por Qué Me Haces Llorar",
+          "artist": "Juan Gabriel",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "f8U4L49QPyE"
+        },
+        {
+          "title": "Hasta Que Amanezca",
+          "artist": "Joan Sebastian",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "bx-FrNoav5o"
+        },
+        {
+          "title": "Nube Viajera",
+          "artist": "Alejandro Fernández",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "ZTPVeup5UFk"
+        },
+        {
+          "title": "Rumores",
+          "artist": "Joan Sebastian",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "FL7ktlvZnH8"
+        }
+      ]
+    },
+    {
+      "title": "Norteño and Corridos",
+      "description": "Accordion, bajo sexto and true stories from the north.",
+      "flow": "Polka step, straight face",
+      "songs": [
+        {
+          "title": "La Puerta Negra",
+          "artist": "Los Tigres Del Norte",
+          "album": "",
+          "year": 1987,
+          "note": "",
+          "videoId": "rryDND06LHU"
+        },
+        {
+          "title": "Las monjitas",
+          "artist": "Grupo Exterminador",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "_W_RIl0gPeI"
+        },
+        {
+          "title": "La Chona",
+          "artist": "Los Tucanes de Tijuana",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "41xlHlhGz7o"
+        },
+        {
+          "title": "Entre perico y perico",
+          "artist": "Grupo Exterminador",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "EoOzO3GBayY"
+        },
+        {
+          "title": "El Centenario",
+          "artist": "Los Tucanes De Tijuana",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "3es727JJxY8"
+        },
+        {
+          "title": "Mi cómplice",
+          "artist": "Cardenales de Nuevo León",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "nph0Pt91dEE"
+        },
+        {
+          "title": "Jefe de Jefes",
+          "artist": "Los Tigres del Norte",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "tKQwOuTiY-A"
+        },
+        {
+          "title": "Necesito Decirte",
+          "artist": "Conjunto Primavera",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "nSQ_Jtit0y0"
+        },
+        {
+          "title": "Por Tu Culpa",
+          "artist": "Los Huracanes del Norte",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "hldstaEvvgY"
+        },
+        {
+          "title": "Nieves de Enero",
+          "artist": "Chalino Sánchez",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "475DMIsiuBw"
+        },
+        {
+          "title": "Mi novia mujer",
+          "artist": "Jesús Manuel Estrada",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "eWrB1M7_rQw"
+        },
+        {
+          "title": "Alma Enamorada",
+          "artist": "Chalino Sánchez",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "dMNBjH--74w"
+        }
+      ]
+    },
+    {
+      "title": "Banda",
+      "description": "Brass bands from Sinaloa and their singers.",
+      "flow": "Tubas and heartbreak",
+      "songs": [
+        {
+          "title": "Mi Último Deseo",
+          "artist": "Banda Los Recoditos",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "cVlAmP-KDT4"
+        },
+        {
+          "title": "Después de Ti, ¿Quién?",
+          "artist": "La Adictiva Banda San José de Mesillas",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "YWu9mB6X9Oc"
+        },
+        {
+          "title": "No Me Pidas Perdón",
+          "artist": "Banda MS",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "-7w9tdzndjc"
+        },
+        {
+          "title": "Pídeme la Luna",
+          "artist": "Leo Dan ft. La Original Banda el Limón de Salvador Lizárraga",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "1aSc2xjtn6M"
+        },
+        {
+          "title": "Solo Con Verte",
+          "artist": "Banda MS",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "GOs96LMUCDA"
+        },
+        {
+          "title": "El Color de Tus Ojos",
+          "artist": "Banda MS",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "7UO0O6ADu4Q"
+        }
+      ]
+    },
+    {
+      "title": "Romantic Groups, 1970–1989",
+      "description": "Grupera ballads with organ and synthesizer.",
+      "flow": "Gentle and pleading",
+      "songs": [
+        {
+          "title": "Oiga",
+          "artist": "Joan Sebastian y Prisma",
+          "album": "",
+          "year": 1985,
+          "note": "",
+          "videoId": "vU9eluhQ2pQ"
+        },
+        {
+          "title": "María Elena",
+          "artist": "Los Caminantes",
+          "album": "",
+          "year": 1986,
+          "note": "",
+          "videoId": "OLOGGN06f_Y"
+        },
+        {
+          "title": "Como Tu Mujer",
+          "artist": "Rocío Dúrcal",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "Q39xeaVM_zg"
+        },
+        {
+          "title": "Dos Cartas y una Flor",
+          "artist": "Los Caminantes",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "FNA5JUwJBn8"
+        },
+        {
+          "title": "Como Fui a Enamorarme de Ti",
+          "artist": "Los Bukis",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "Nvd9M6bEPEw"
+        }
+      ]
+    },
+    {
+      "title": "Romantic Groups since 1990",
+      "description": "Later grupera ballads and dances.",
+      "flow": "Sentimental and smooth",
+      "songs": [
+        {
+          "title": "Amigo Bronco",
+          "artist": "Bronco",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "zRWCyNuwDtU"
+        },
+        {
+          "title": "Mi Mayor Necesidad",
+          "artist": "Los Bukis",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "v7NsfoHX8tc"
+        },
+        {
+          "title": "Tu Traición",
+          "artist": "Grupo Bryndis",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "RDp20ddLf-k"
+        },
+        {
+          "title": "Como Una Novela",
+          "artist": "Los Acosta",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "d6x2gyBFWVg"
+        },
+        {
+          "title": "Ese Loco Soy Yo",
+          "artist": "Liberación",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "Zf5WPpyaPWo"
+        },
+        {
+          "title": "Cómo Te Voy a Olvidar",
+          "artist": "Los Ángeles Azules",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "nxXvOEPsE0s"
+        },
+        {
+          "title": "La Venia Bendita",
+          "artist": "Marco Antonio Solís",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "lN4p0Pbc-xk"
+        },
+        {
+          "title": "Enamorado de Ti",
+          "artist": "Los Temerarios",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "yc5UPdpraU0"
+        },
+        {
+          "title": "Enamorado de un fantasma",
+          "artist": "Liberación",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "ylOU1GyXDjo"
+        },
+        {
+          "title": "Tu Última Canción",
+          "artist": "Los Temerarios",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "wAHGqZOZrtM"
+        },
+        {
+          "title": "Ramito de Violetas",
+          "artist": "Grupo el Mexicano",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "k7HlE8jiU4g"
+        },
+        {
+          "title": "Ven Porque Te Necesito",
+          "artist": "Los Temerarios",
+          "album": "",
+          "year": 1998,
+          "note": "",
+          "videoId": "qJz0YGSOgmo"
+        },
+        {
+          "title": "Mis sentimientos",
+          "artist": "Los Ángeles Azules ft. Ximena Sariñana",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "BokdSWC2R68"
+        },
+        {
+          "title": "Mi Alma Reclama",
+          "artist": "Los Temerarios",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "l9FjFRTE8HQ"
+        },
+        {
+          "title": "Deja Una Rosa En Tu Balcón",
+          "artist": "Los Acosta",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "qCbHE4-eIdw"
+        },
+        {
+          "title": "Todo me recuerda a ti",
+          "artist": "Los Temerarios",
+          "album": "",
+          "year": null,
+          "note": "",
+          "videoId": "oOgpV-Kd6HQ"
+        }
+      ]
+    },
+    {
+      "title": "Tejano",
+      "description": "Mexican American music from Texas, such as Selena.",
+      "flow": "Accordion meets synthesizer",
+      "songs": [
+        {
+          "title": "Como la flor",
+          "artist": "Selena y Los Dinos",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "JsUt2jsLM1k"
+        },
+        {
+          "title": "Me Estoy Enamorando",
+          "artist": "La Mafia",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "YO-JGE1c8hE"
+        },
+        {
+          "title": "La Carcacha",
+          "artist": "Selena",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "p0Az7ULwdvU"
+        },
+        {
+          "title": "Desvelado",
+          "artist": "Bobby Pulido",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "qyMp1ADlRD8"
+        },
+        {
+          "title": "No Me Queda Mas",
+          "artist": "Selena",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "FCi-Xp2TVoQ"
+        },
+        {
+          "title": "Se Murió de Amor",
+          "artist": "Bobby Pulido",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "A6CLvslJIAk"
+        }
+      ]
+    },
+    {
+      "title": "Regional Mexican since 2015",
+      "description": "Newer songs that cross regional styles.",
+      "flow": "Old sounds, young voices",
+      "songs": [
+        {
+          "title": "Adiós Amor",
+          "artist": "Christian Nodal",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "ETLoTxVVvjM"
+        },
+        {
+          "title": "Déjame Llorar",
+          "artist": "Conjunto Primavera ft. Ricardo Montaner",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "3aOM2yoX_nc"
+        },
+        {
+          "title": "No Te Contaron Mal",
+          "artist": "Christian Nodal",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "CnuoXtaX8q0"
+        },
+        {
+          "title": "Qué Agonía",
+          "artist": "Yuridia ft. Ángela Aguilar",
+          "album": "",
+          "year": 2022,
+          "note": "",
+          "videoId": "Q8xIa7KcI1A"
+        },
+        {
+          "title": "Dime Cómo Quieres",
+          "artist": "Christian Nodal, Ángela Aguilar",
+          "album": "",
+          "year": 2020,
+          "note": "",
+          "videoId": "Ge4AKbnr6ME"
+        },
+        {
+          "title": "El Amor de Su Vida",
+          "artist": "Grupo Frontera & Grupo Firme",
+          "album": "",
+          "year": 2023,
+          "note": "",
+          "videoId": "Vr1M_l-1wjc"
+        },
+        {
+          "title": "UN X100TO",
+          "artist": "Grupo Frontera x Bad Bunny",
+          "album": "",
+          "year": 2023,
+          "note": "",
+          "videoId": "3inw26U-os4"
+        }
+      ]
+    }
+  ]
+}

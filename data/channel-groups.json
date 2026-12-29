@@ -7,6 +7,10 @@
     "Punk & Post-Punk",
     "Alternative Rock"
   ],
+  "Pop": [
+    "Pop",
+    "K-Pop"
+  ],
   "Jazz": [
     "Bebop",
     "Cool Jazz",
@@ -35,24 +39,34 @@
     "Laurel Canyon",
     "Singer-Songwriter"
   ],
+  "Latin": [
+    "Latin & Salsa",
+    "Latin Pop",
+    "Reggaeton",
+    "Mexican",
+    "Brazilian",
+    "Bossa Nova"
+  ],
   "World": [
     "Afrobeat",
-    "Bossa Nova",
-    "Latin & Salsa",
     "Reggae",
     "World Classical",
-    "Field Recordings"
+    "Field Recordings",
+    "Bollywood & Punjabi",
+    "World Pop"
   ],
   "Electronic": [
     "Ambient & Electronic",
     "House",
     "Deep House",
     "Synthwave",
-    "Trip-Hop"
+    "Trip-Hop",
+    "EDM & Eurodance"
   ],
   "Country": [
     "Classic Country",
-    "Old-Time & Folk"
+    "Old-Time & Folk",
+    "Modern Country"
   ],
   "Hip-Hop": [
     "Old School Hip-Hop",
