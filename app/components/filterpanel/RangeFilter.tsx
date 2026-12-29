@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect, useRef, useMemo, forwardRef, useImperativeHandle } from 'react'
 
-/** Dragging moves the handles at once; the list follows when they pause. */
-const SETTLE_MS = 120
+/** Dragging moves the handles at once; the list follows at most this often. */
+const FOLLOW_MS = 100
 
 interface RangeFilterProps {
   title: string
@@ -43,16 +43,23 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
     const within = (v: number) => Math.min(max, Math.max(min, v))
     const [lo, hi] = [within(low ?? min), within(high ?? max)]
     const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+    const pending = useRef<[number | null, number | null]>([null, null])
+    /** Where a drag of the whole range began. */
+    const grabbed = useRef<{ x: number; lo: number; hi: number; perPixel: number } | null>(null)
     const maskFor = (l: number | null, h: number | null) =>
       values.map(v => (l === null && h === null) || (v !== null && v >= (l ?? -Infinity) && v <= (h ?? Infinity)))
     useEffect(() => {
       if (low !== null || high !== null) callback(maskFor(low, high))
-      return () => clearTimeout(timer.current)
+      return () => {
+        clearTimeout(timer.current)
+        timer.current = undefined
+      }
     }, [])
 
     useImperativeHandle(ref, () => ({
       clear() {
         clearTimeout(timer.current)
+        timer.current = undefined
         setLow(null)
         setHigh(null)
         onChoose?.(null, null)
@@ -62,11 +69,21 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
     const move = (newLow: number | null, newHigh: number | null) => {
       setLow(newLow)
       setHigh(newHigh)
-      clearTimeout(timer.current)
-      timer.current = setTimeout(() => {
-        callback(maskFor(newLow, newHigh))
-        onChoose?.(newLow, newHigh)
-      }, SETTLE_MS)
+      pending.current = [newLow, newHigh]
+      timer.current ??= setTimeout(() => {
+        timer.current = undefined
+        callback(maskFor(...pending.current))
+        onChoose?.(...pending.current)
+      }, FOLLOW_MS)
+    }
+
+    /** Slides both ends together, keeping the number of years. */
+    const slide = (x: number) => {
+      const start = grabbed.current
+      if (!start) return
+      const by = Math.max(min - start.lo, Math.min(max - start.hi, Math.round((x - start.x) * start.perPixel)))
+      const [a, b] = [start.lo + by, start.hi + by]
+      if (a !== lo || b !== hi) move(a <= min ? null : a, b >= max ? null : b)
     }
 
     const chosen = low !== null || high !== null
@@ -88,7 +105,22 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
         <h3>
           {title} <span className={`fp_range_label ${chosen ? 'fp_range_chosen' : ''}`}>{label}</span>
         </h3>
-        {counts.length > 1 && (<>
+        {counts.length > 1 && <div className="fp_range_area">
+        {(lo > min || hi < max) && (
+          <div
+            className="fp_range_grab"
+            title="Drag to move the whole range"
+            style={{ left: `${(percent(lo) + percent(hi)) / 2}%`, width: `${percent(hi) - percent(lo)}%` }}
+            onPointerDown={e => {
+              if (e.button !== 0) return
+              e.currentTarget.setPointerCapture(e.pointerId)
+              const width = e.currentTarget.parentElement!.getBoundingClientRect().width
+              grabbed.current = { x: e.clientX, lo, hi, perPixel: (max - min) / width }
+            }}
+            onPointerMove={e => slide(e.clientX)}
+            onLostPointerCapture={() => { grabbed.current = null }}
+          />
+        )}
         <svg className="fp_range_bars" viewBox={`0 0 ${counts.length} 100`} preserveAspectRatio="none" aria-hidden>
           {counts.map((n, i) => {
             const h = n ? Math.max(6, Math.min(100, (n / tallest) * 100)) : 0
@@ -113,7 +145,7 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
             onChange={e => { const v = Math.max(Number(e.target.value), lo); move(low, v >= max ? null : v) }}
           />
         </div>
-        </>)}
+        </div>}
       </div>
     )
   },

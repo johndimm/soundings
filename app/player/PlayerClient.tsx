@@ -6196,7 +6196,7 @@ export default function PlayerClient({
           }`}
         >
           {showChannelPanel && (
-            <aside className="flex min-w-0 flex-col gap-2 max-lg:order-1 short:col-span-2 short:row-start-5 sm:gap-3 lg:self-start lg:pr-1">
+            <aside className="flex min-w-0 flex-col gap-2 max-lg:order-1 short:col-span-2 short:row-start-6 sm:gap-3 lg:self-start lg:pr-1">
               <p className="hidden text-[11px] font-semibold uppercase tracking-wide text-zinc-500 lg:block">
                 Channels
               </p>
@@ -6247,7 +6247,6 @@ export default function PlayerClient({
                 onLoadStartupChannels={handleLoadStartupChannels}
                 starterChannelsTitle={`Load starter channels for ${(youtubeOnly || source === 'youtube') ? 'YouTube' : 'Spotify'}`}
               />
-              <LimitsPanel channelNames={chosenNames.join('\n')} onChooseAll={chooseAllForNext} />
             </aside>
           )}
           <div className="flex min-w-0 flex-col flex-1 min-h-0 max-lg:contents">
@@ -6594,6 +6593,12 @@ export default function PlayerClient({
           </div>
         )}
 
+        {showChannelPanel && (
+          <div className="empty:hidden w-full lg:px-1 short:col-span-2 short:row-start-5">
+            <LimitsPanel channelNames={chosenNames.join('\n')} playingId={currentCard?.track.id} onChooseAll={chooseAllForNext} />
+          </div>
+        )}
+
         {/* Session panel — nothing to show for a set channel */}
         <div data-guide="sidebar" className="has-[>div:empty]:hidden w-full px-[16px] py-4 border border-zinc-800 rounded-2xl bg-zinc-950">
           <SessionPanel
@@ -6670,7 +6675,7 @@ export default function PlayerClient({
         </div>
 
         {/* Picks the next song, and lets the user leave out sets */}
-        <div className="empty:hidden max-lg:order-2 short:col-span-2 short:row-start-6">
+        <div className="empty:hidden max-lg:order-2 short:col-span-2 short:row-start-7">
         <SetList
           ref={setListRef}
           channelNames={chosenNames}

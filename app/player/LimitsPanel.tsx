@@ -6,20 +6,21 @@ import { MY_SETS, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatal
 import {
   FAVORITE, SHOW_LIMITS, clearLimits, describeLimits, fitsLimits, readLimits, saveLimits, useFavorites, useLimits,
 } from '@/app/lib/limits'
-import { VIEW_STEPS } from '@/app/lib/songFactNames'
+import FamousStrip from './FamousStrip'
 
 const FIELDS = [
   { title: 'Mine', field: 'favorite' as const, onChoose: (favorite: string[]) => saveLimits({ favorite }) },
   { title: 'On a published list', field: 'honors' as const, isList: true, onChoose: (honors: string[]) => saveLimits({ honors }) },
-  { title: 'YouTube views', field: 'views' as const, values: [...VIEW_STEPS].reverse(), onChoose: (views: string[]) => saveLimits({ views }) },
   { title: 'Video', field: 'video' as const, onChoose: (video: string[]) => saveLimits({ video }) },
 ]
 const nothing = () => {}
 
 /** Years and quality, for the songs the player picks and for Browse. Counts are for the chosen channels. */
-export default memo(function LimitsPanel({ channelNames, onChooseAll }: {
+export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll }: {
   /** Joined with line breaks, so that the same channels are the same prop. */
   channelNames: string
+  /** YouTube id of the song that is playing. */
+  playingId?: string
   /** Chooses the All channel for the next song. */
   onChooseAll: () => void
 }) {
@@ -48,22 +49,36 @@ export default memo(function LimitsPanel({ channelNames, onChooseAll }: {
   }, [catalog, channelNames, favorites])
   const fitting = useMemo(() => songs.filter(s => fitsLimits(s, limits, favorites)).length, [songs, limits, favorites])
 
+  /** Songs the strip can choose from, given everything else that is chosen. */
+  const counts = useMemo(() => {
+    const map = new Map<string, number>()
+    for (const s of songs) if (s.views && fitsLimits(s, { ...limits, views: [] }, favorites)) map.set(s.views, (map.get(s.views) ?? 0) + 1)
+    return map
+  }, [songs, limits, favorites])
+  /** The counts beside the other choices are for the chosen part of the strip. */
+  const views = limits.views.join()
+  const listed = useMemo(() => {
+    const some = songs.filter(s => !views || views.split(',').includes(s.views ?? ''))
+    return some.length ? some : songs
+  }, [songs, views])
+  const playing = useMemo(() => catalog.find(s => s.videoId === playingId)?.views, [catalog, playingId])
+
   // A lone choice that every song shares would look like a filter that can't be turned off.
   const { fields, years } = useMemo(() => {
     const now = readLimits()
-    const differ = (field: keyof (typeof songs)[number]) => new Set(songs.map(s => s[field] ?? '')).size > 1
+    const differ = (field: keyof (typeof listed)[number]) => new Set(listed.map(s => s[field] ?? '')).size > 1
     return {
       fields: FIELDS.filter(({ field }) => now[field].length > 0 || differ(field)),
       years: now.low !== null || now.high !== null || differ('year'),
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps -- not on every tick, only when the controls start over
-  }, [songs, limits.cleared])
+  }, [listed, limits.cleared])
 
   const leavesOut = useMemo(() => FIELDS.some(({ field }) => {
     if (field === 'favorite') return false
-    const here = new Set(songs.map(s => s[field]))
+    const here = new Set(listed.map(s => s[field]))
     return catalog.some(s => s.videoId && s[field] && !here.has(s[field]))
-  }), [catalog, songs])
+  }), [catalog, listed])
 
   if (songs.length === 0) return null
   const names = channelNames.split('\n')
@@ -94,12 +109,13 @@ export default memo(function LimitsPanel({ channelNames, onChooseAll }: {
       {chosen && fitting === 0 && (
         <p className="px-[16px] pb-2 text-zinc-300">No song in these channels fits, so all of them can play.</p>
       )}
+      <FamousStrip chosen={limits.views} counts={counts} playing={playing} />
       {open && (
         <div className="border-t border-zinc-800 px-[12px] pb-2">
           <FilterPanel
             // Starts again from the saved limits when the songs change or the limits were cleared.
-            key={`${channelNames}|${limits.cleared}|${favorites.size}`}
-            originalArray={songs}
+            key={`${channelNames}|${views}|${limits.cleared}|${favorites.size}`}
+            originalArray={listed}
             callback={nothing}
             independent
             rangeField={!years ? undefined : {
@@ -115,7 +131,7 @@ export default memo(function LimitsPanel({ channelNames, onChooseAll }: {
           )}
           {leavesOut && (
             <p className="flex flex-wrap items-center gap-x-2 px-[4px] pt-1 text-zinc-400">
-              Showing choices for {names.length > 2 ? `${names.length} channels` : names.join(' and ')}.
+              Showing choices for {views && 'these songs in '}{names.length > 2 ? `${names.length} channels` : names.join(' and ')}.
               <button type="button" onClick={onChooseAll} className="min-h-[32px] text-zinc-200 underline hover:text-white" title="Selects All. The song that is playing carries on.">
                 See all choices
               </button>
@@ -128,6 +144,6 @@ export default memo(function LimitsPanel({ channelNames, onChooseAll }: {
 })
 
 function chosenQuality() {
-  const { favorite, honors, views, video } = readLimits()
-  return { favorite, honors, views, video }
+  const { favorite, honors, video } = readLimits()
+  return { favorite, honors, video }
 }

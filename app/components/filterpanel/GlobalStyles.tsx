@@ -149,14 +149,28 @@ const GlobalStyles = () => {
   background: #52525b;
 }
 
-/* A phone held sideways (the \`short\` variant in globals.css): use the width. */
-@media (orientation: landscape) and (max-height: 600px) and (max-width: 1023px) {
+/* On a computer, or a phone held sideways (the \`short\` variant in globals.css): use the width. */
+@media (min-width: 1024px), (orientation: landscape) and (max-height: 600px) and (max-width: 1023px) {
   .fp_dark .fp_filter_panel {
-    columns: 2;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 16px;
   }
 
   .fp_dark .fp_filter_panel > * {
-    break-inside: avoid;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .fp_dark .fp_filter_panel > :empty {
+    display: none;
+  }
+
+  /* The years get a line of their own, with the choices side by side below. (The first child holds these styles.) */
+  .fp_dark .fp_filter_panel > :first-child,
+  .fp_dark .fp_range {
+    flex-basis: 100%;
+    max-width: none;
   }
 }
 
@@ -185,8 +199,38 @@ const GlobalStyles = () => {
   height: 22px;
 }
 
+.fp_range_area {
+  position: relative;
+}
+
+/* The years between the handles, from the top of the bars down. The handles lie above it. */
+.fp_range_grab {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 40px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  background: #6366f126;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.fp_range_grab:hover {
+  background: #6366f140;
+}
+
+.fp_range_grab:active {
+  cursor: grabbing;
+}
+
+.fp_range_track {
+  pointer-events: none;
+}
+
 .fp_range_slider {
   position: relative;
+  pointer-events: none;
   height: 22px;
 }
 

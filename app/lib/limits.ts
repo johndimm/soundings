@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { VIEW_NAMES, VIEW_STEPS } from './songFactNames'
 
 /** Years and quality chosen in the player. They limit what it picks at random, and what Browse shows. */
 export type Limits = {
@@ -76,7 +77,7 @@ export const useFavorites = () => useSyncExternalStore(subscribe, readFavorites,
 /** The chosen limits in a few words, '' without any. */
 export function describeLimits({ low, high, honors, views, video, favorite }: Limits): string {
   const years = low && high ? (low === high ? `${low}` : `${low}–${high}`) : low ? `${low} and later` : high ? `up to ${high}` : ''
-  const seen = views.length ? `${views.join(' or ')} views` : ''
+  const seen = views.length ? `${views.map(v => VIEW_NAMES[VIEW_STEPS.indexOf(v)]).join(' or ')} (${views.join(' or ')} views)` : ''
   return [years, favorite.join(), honors.join(' or '), seen, video.join(' or ')].filter(Boolean).join(' · ')
 }
 
