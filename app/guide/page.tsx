@@ -69,7 +69,7 @@ export default function GuidePage() {
             particular songs in <Link href="/browse" className={linkClass}>Browse</Link>.
           </p>
           <p>
-            The first time, it plays Huge hits from All: the best-known songs of every kind. Click Clear, next to Year
+            Soundings is silent when it opens. Click the arrow on the picture to start. The first time, it plays Huge hits from All: the best-known songs of every kind. Click Clear, next to Year
             and quality, to hear the rest too.
           </p>
           <nav aria-label="Help sections" className="flex flex-wrap gap-x-4 gap-y-1">
@@ -83,7 +83,7 @@ export default function GuidePage() {
         <Section id="listen">
           <p>
             The music keeps playing while you look around the other pages. A song stops only when it ends or you choose
-            another one. If you reload the page, the same song picks up where it left off.
+            another one. If you reload the page, the same song waits where it left off: click the arrow to go on.
           </p>
           <Shot name="player" width={1600} height={1009} alt="The player on a computer: channels on the left, the video, song and controls on the right">
             The player on a computer. Channels are on the left, and the song and its controls on the right.
@@ -212,7 +212,6 @@ export default function GuidePage() {
             <li>On Player, the channels are below the song. Tap a group such as Jazz to see its channels. A group with just one channel starts playing it. Held sideways, every channel is listed below the video.</li>
             <li>In Browse, tap Filters to open or close the filters.</li>
             <li>Tap A− or A+ at the top to change the text size. The page adjusts to fit the screen.</li>
-            <li>After a reload, your phone may wait for you to tap play before it allows sound.</li>
           </ul>
         </Section>
 

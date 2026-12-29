@@ -100,9 +100,13 @@ function invoke(
 const IFRAME_ALLOW =
   'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
 
-/** How long a song may take to start before the play button shows. Browsers allow no sound before the first click. */
+/** How long a song may take to start before the play button shows. */
 const START_MS = 3500
-const START_BEFORE_FIRST_CLICK_MS = 1000
+
+/** The page stays silent until its first click, also where the browser would allow sound. */
+let clickedHere = false
+if (typeof window !== 'undefined') window.addEventListener('click', () => { clickedHere = true }, { capture: true, once: true })
+const mayPlay = () => navigator.userActivation?.hasBeenActive ?? clickedHere
 
 interface Props {
   videoId: string
@@ -125,14 +129,14 @@ export type YoutubePlayerHandle = {
   seek: (ms: number) => void
 }
 
-function buildEmbedSrc(videoId: string, startSec = 0): string {
+function buildEmbedSrc(videoId: string, startSec: number, autoplay: boolean): string {
   const origin = typeof window !== 'undefined' ? window.location.origin : ''
   const start = Math.max(0, Math.floor(startSec))
   // The player has its own full screen, with Next in it. An iPhone only allows YouTube's.
   const fs = typeof document !== 'undefined' && document.fullscreenEnabled ? 0 : 1
   return (
     `https://www.youtube.com/embed/${encodeURIComponent(videoId)}` +
-    `?autoplay=1&playsinline=1&fs=${fs}&enablejsapi=1&start=${start}&origin=${encodeURIComponent(origin)}`
+    `?autoplay=${autoplay ? 1 : 0}&playsinline=1&fs=${fs}&enablejsapi=1&start=${start}&origin=${encodeURIComponent(origin)}`
   )
 }
 
@@ -163,6 +167,19 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
   const [showPoster, setShowPoster] = useState(true)
   const posterTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined)
   const playbackStartedFiredRef = useRef(false)
+  /** The song is ready but stays silent until someone asks for it. */
+  const waitingRef = useRef(false)
+  const start = useCallback(() => {
+    if (waitingRef.current) {
+      waitingRef.current = false
+      if (startAtMsRef.current > 0) {
+        try { ytPlayerRef.current?.seekTo(startAtMsRef.current / 1000, true) } catch {}
+      }
+    }
+    const via = invoke(ytPlayerRef.current, iframeRef.current, 'playVideo')
+    console.info('[yt] play', { via, hasPlayer: Boolean(ytPlayerRef.current) })
+    if (via !== 'player') pendingPlayRef.current = true
+  }, [])
 
   /** Buffering is not playing: YouTube buffers and then reports error 150 for videos it refuses. */
   const noteBuffering = useCallback(() => {
@@ -202,7 +219,8 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
   const initialSrcRef = useRef<string | null>(null)
   if (initialSrcRef.current === null && normalizedId) {
     const startSec = Math.max(0, Math.floor(startAtMs / 1000))
-    initialSrcRef.current = buildEmbedSrc(normalizedId, startSec)
+    waitingRef.current = !mayPlay()
+    initialSrcRef.current = buildEmbedSrc(normalizedId, startSec, !waitingRef.current)
   }
 
   // Create the YT.Player wrapper once and set up long-lived listeners.
@@ -232,6 +250,8 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
         events: {
           onReady: e => {
             ytPlayerRef.current = e.target
+            // Seeking would start it.
+            if (waitingRef.current) return
             try {
               const s = e.target.getPlayerState()
               const resumeSec = Math.max(0, startAtMsRef.current / 1000)
@@ -336,6 +356,7 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
     didSeekToZeroOnPlayRef.current = false
     playbackStartedFiredRef.current = false
     pendingPlayRef.current = false
+    waitingRef.current = !mayPlay()
     setBlocked(false)
     setShowPoster(true)
     if (posterTimerRef.current) { clearTimeout(posterTimerRef.current); posterTimerRef.current = undefined }
@@ -345,11 +366,12 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
 
     if (player && typeof player.loadVideoById === 'function') {
       console.info('[yt] loadVideoById', normalizedId, { startSec, generation })
-      player.loadVideoById({ videoId: normalizedId, startSeconds: startSec })
+      if (waitingRef.current) player.cueVideoById({ videoId: normalizedId, startSeconds: startSec })
+      else player.loadVideoById({ videoId: normalizedId, startSeconds: startSec })
     } else {
       console.info('[yt] fallback: updating iframe src', normalizedId)
       if (iframeRef.current) {
-        iframeRef.current.src = buildEmbedSrc(normalizedId, startSec)
+        iframeRef.current.src = buildEmbedSrc(normalizedId, startSec, !waitingRef.current)
       }
     }
   }, [normalizedId, generation])
@@ -360,12 +382,11 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
     const since = Date.now()
     const timer = setInterval(() => {
       if (playbackStartedFiredRef.current || errorFiredRef.current) return clearInterval(timer)
-      const clicked = navigator.userActivation?.hasBeenActive ?? true
-      if (Date.now() - since < (clicked ? START_MS : START_BEFORE_FIRST_CLICK_MS)) return
+      if (!waitingRef.current && Date.now() - since < START_MS) return
       let state = -1
       try { state = ytPlayerRef.current?.getPlayerState?.() ?? -1 } catch {}
       // Still loading.
-      if (clicked && state === 3) return
+      if (!waitingRef.current && state === 3) return
       clearInterval(timer)
       setBlocked(true)
     }, 250)
@@ -393,27 +414,30 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
   useImperativeHandle(ref, () => ({
     fadeOut: async () => {},
     getCurrentTime: () => {
+      if (waitingRef.current) return startAtMsRef.current / 1000
       try { return ytPlayerRef.current?.getCurrentTime() ?? 0 } catch { return 0 }
     },
     getDuration: () => {
       try { return ytPlayerRef.current?.getDuration() ?? 0 } catch { return 0 }
     },
     getPlayerState: () => {
+      if (waitingRef.current) return -1
       try { return ytPlayerRef.current?.getPlayerState() ?? -1 } catch { return -1 }
     },
     play: () => {
-      const via = invoke(ytPlayerRef.current, iframeRef.current, 'playVideo')
-      console.info('[yt] handle.play', { via, hasPlayer: Boolean(ytPlayerRef.current) })
-      if (via !== 'player') pendingPlayRef.current = true
+      if (waitingRef.current && !mayPlay()) return
+      start()
     },
     pause: () => {
       const via = invoke(ytPlayerRef.current, iframeRef.current, 'pauseVideo')
       console.info('[yt] handle.pause', { via, hasPlayer: Boolean(ytPlayerRef.current) })
     },
     seek: (ms: number) => {
+      if (waitingRef.current && !mayPlay()) return
+      waitingRef.current = false
       try { ytPlayerRef.current?.seekTo(ms / 1000, true) } catch {}
     },
-  }), [])
+  }), [start])
 
   if (!normalizedId) {
     return (
@@ -452,8 +476,7 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
           onClick={e => {
             // The panel around the video plays and pauses too.
             e.stopPropagation()
-            const via = invoke(ytPlayerRef.current, iframeRef.current, 'playVideo')
-            if (via !== 'player') pendingPlayRef.current = true
+            start()
             setBlocked(false)
             // If that wasn't enough, uncover YouTube's own play button.
             const id = loadedVideoIdRef.current
