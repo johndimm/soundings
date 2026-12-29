@@ -24,6 +24,160 @@ export default function JournalPage() {
 const JOURNAL_CONTENT = `
 <h1>Soundings Dev Diary</h1>
 
+<h2>2026-12-28</h2>
+
+<h3>2,263 popular songs, ten new channels</h3>
+<ul>
+  <li class="problem">Only 287 of our videos had more than 100 million views, so the best-known end of the collection was thin.</li>
+  <li class="fix">Read 16 public YouTube playlists of much-watched videos and kept 2,263 songs we didn't have. The playlists already contain the video ids, so this used no YouTube searches.</li>
+  <li class="fix">Each song was filed by style, not by popularity: there is no "popular" channel. About 760 joined existing channels. The rest are in Pop, K-Pop, Latin Pop, Reggaeton, Mexican, Brazilian, Bollywood &amp; Punjabi, World Pop, EDM &amp; Eurodance and Modern Country, with new Pop and Latin groups.</li>
+  <li class="fix">DeepSeek named the artist, title, year and channel from each video's title. A second pass checked the years; the errors we were sure of were corrected by hand.</li>
+  <li class="fix">Woodstock moved from Psychedelic Underground to Classic Rock. The collection is now 8,900 songs in 682 sets and 55 channels.</li>
+  <li class="pending">Some years are still wrong, mostly for older Latin songs, and about 60 of the new songs have none.</li>
+</ul>
+
+<h3>From famous to obscure</h3>
+<ul>
+  <li class="fix">A strip under Prev and Next sorts songs by YouTube views, with a bar and a count for each range: Huge hits, Big hits, Well loved, Deep cuts, Rarely heard. The top range was first called "Everyone knows", which stopped being true once it held hits in Hindi and Spanish.</li>
+  <li class="fix">The range of years can be dragged as a whole, the counts follow while it moves, and pointing at a bar shows its year and number of songs.</li>
+  <li class="fix">The playing song shows its YouTube views. Browse now shows a song's neighbors: the other sets, channels and groups stay listed beside the ones that are ticked.</li>
+</ul>
+
+<h3>Song list built once per deploy</h3>
+<ul>
+  <li class="problem">The song list was made for every request, and Vercel limits such an answer to 4.5 MB, about 11,000 songs.</li>
+  <li class="fix"><code>/api/browse-catalog</code> and <code>/api/set-map</code> are now static, built at deploy time and served from the cache. A mistake in the data stops the deploy instead of giving an empty list.</li>
+</ul>
+
+<h3>Faster deploys</h3>
+<ul>
+  <li class="problem">Deploys went from about 30 seconds to two and a half minutes on December 25, when Vercel was told to install every package fresh so that changed patches would apply. That install alone takes nearly two minutes.</li>
+  <li class="fix">Only the patched package, <code>@johndimm/constellations</code>, is now installed fresh; the rest come from Vercel's cache.</li>
+</ul>
+
+<h3>Connections page</h3>
+<ul>
+  <li class="problem">The Constellations graph was looked up for every song played, and each lookup costs money.</li>
+  <li class="fix">Moved it from the player to its own Connections page, where it is looked up only when asked for. Connections and Map have black backgrounds and a black menu bar, like the player.</li>
+  <li class="fix">Removed Gemini, and pointed Constellations at its own server on Vercel.</li>
+</ul>
+
+<h2>2026-12-27</h2>
+
+<h3>Year, quality and favorites</h3>
+<ul>
+  <li class="fix">Songs can be limited by year, YouTube views, honors (such as the Grammy Hall of Fame and the National Recording Registry), kind of video, and favorites (♡). The limits apply to what the player picks at random and to Browse, which warns when they hide songs.</li>
+  <li class="fix">"See all choices" brings back years and qualities that the chosen channels lack.</li>
+</ul>
+
+<h3>Channels</h3>
+<ul>
+  <li class="fix">The player shows which group, channel and set a song is from, and marks the group of the playing song. Whole groups can be chosen for the next song.</li>
+  <li class="problem">Clicking All stopped the song, and some channels appeared twice.</li>
+  <li class="fix">All keeps the song playing, and doubled channels are merged. All is also back on phones.</li>
+  <li class="fix">Phones held sideways use the desktop layout. The taste profile is gone from the player.</li>
+</ul>
+
+<h3>Requests made on demand</h3>
+<ul>
+  <li class="fix">A set asked for in Browse is now made right away, with the morning job as backup when the YouTube quota is used up.</li>
+</ul>
+
+<h2>2026-12-26</h2>
+
+<h3>A map of the sets</h3>
+<ul>
+  <li class="fix">New Map page: every set is a picture on a plane, with similar sets near each other. The language model rates how each set sounds on scales such as energy, swing and rawness, and <code>scripts/build-set-map.mjs</code> arranges them with t-SNE. The daily job slips new sets in without moving the rest far. It opens on the set that is playing.</li>
+</ul>
+
+<h3>Ask for music</h3>
+<ul>
+  <li class="fix">Listeners can ask for music in Browse. Requests are kept in the database and made into sets; the owner approves them on <code>/requests</code> before they join the collection.</li>
+</ul>
+
+<h3>A bigger collection</h3>
+<ul>
+  <li class="fix">Added Field Recordings, House, three Hip-Hop channels, The Musicians' Strike (1940s records with choirs in place of bands), 42 essential albums and a set of boxed sets.</li>
+  <li class="fix">Then moved the albums and boxed sets into the channels of their genres, which added Classic Jazz, Modern Jazz, Early Music, Opera &amp; Song, Alternative Rock, Old-Time &amp; Folk and Classical Guitar.</li>
+  <li class="fix">Soundings now describes itself as a collection of music videos, not as music discovery that learns your taste.</li>
+</ul>
+
+<h3>Player and Browse</h3>
+<ul>
+  <li class="fix">Year slider, which covers only the current selection; 183 missing years filled in for A History of Rock Music.</li>
+  <li class="fix">Our own full screen, which keeps Prev and Next. No more YouTube quota checks, counter or banner.</li>
+  <li class="fix">Long titles wrap in Browse instead of being cut off, and the top menu stays in the same place on every page.</li>
+</ul>
+
+<h2>2026-12-25</h2>
+
+<h3>New channels</h3>
+<ul>
+  <li class="fix">Christmas &amp; Holidays: 18 sets, 210 songs.</li>
+  <li class="fix">World Classical: Ustad Mohammad Omar, Hamza El Din, Diga Rhythm Band.</li>
+  <li class="fix">After the Beatles, Up from the Roots, Red Clay, Swiss Movement, Elephant Mountain and Aoxomoxoa.</li>
+</ul>
+
+<h3>Constellations</h3>
+<ul>
+  <li class="problem">Nodes sometimes lost their lines, or spun forever.</li>
+  <li class="fix">A search that finishes after a newer one has started no longer replaces the graph. The spinner now stops when duplicate nodes are merged, and lookups that never answer are given up. Both are patches to <code>@johndimm/constellations</code>.</li>
+  <li class="problem">The patches had no effect on Vercel, which reused old packages.</li>
+  <li class="fix">Vercel now installs packages fresh for every deploy.</li>
+  <li class="fix">A node's menu links to the artist or song in Browse, when we have it.</li>
+</ul>
+
+<h3>Daily job</h3>
+<ul>
+  <li class="problem">19 songs had been removed by mistake.</li>
+  <li class="fix">Restored them. The job now checks that a video matches its song, replaces wrong ones, waits for the network, and never runs twice at once.</li>
+</ul>
+
+<h2>2026-12-24</h2>
+
+<h3>Browse</h3>
+<ul>
+  <li class="fix">Browse uses filterpanel: group, channel, set and artist, with text search. A click plays a song in place and continues down the list.</li>
+  <li class="problem">The filterpanel package changes its masks in place, which React 19 doesn't notice, so the counts stood still.</li>
+  <li class="fix">Replaced it with a local TypeScript copy.</li>
+</ul>
+
+<h3>Never interrupt a song</h3>
+<ul>
+  <li class="fix">The music stops only when the listener picks something else. Moving between Player and Browse keeps the song, a reload resumes it where it was, and the player's group and channel follow it.</li>
+</ul>
+
+<h3>Phones</h3>
+<ul>
+  <li class="problem">Pinching could enlarge the page but not shrink it. Several viewport widths were tried; each broke something else.</li>
+  <li class="fix">The app reads the pinch itself and changes the text size, so the page always fits the screen. A- and A+ do the same.</li>
+  <li class="fix">Channels are grouped, with larger buttons. Held sideways, the video fits beside the song and its buttons. New app icon, and the app can be installed.</li>
+</ul>
+
+<h3>"Video unavailable"</h3>
+<ul>
+  <li class="problem">YouTube gives error 150 both when a video is gone and when it is blocking us, and the player couldn't tell which.</li>
+  <li class="fix">The app now asks YouTube whether the video still exists. Every play and error is logged, with a private report for the owner. 32 dead links were cleared, and the daily job looks for more and replaces them.</li>
+  <li class="problem">A failed search (HTTP 429) was treated as "not found", which deleted the song.</li>
+  <li class="fix">Songs are no longer removed because a search failed.</li>
+</ul>
+
+<h3>Simpler</h3>
+<ul>
+  <li class="fix">Removed ratings, Settings, the Channels page, creating and deleting channels, and logout. New channels reach people who already use Soundings without clearing localStorage. Help was rewritten.</li>
+</ul>
+
+<h2>2026-12-23</h2>
+
+<h3>From discovery to a collection</h3>
+<ul>
+  <li class="problem">Searching YouTube while people listened used up the quota, and making a new player for each song set off error 150, YouTube's rate limit.</li>
+  <li class="fix">Songs now come from sets made in advance: 27 genres and 2,784 songs, 1,882 of them with videos already found. One YouTube player is reused with <code>loadVideoById()</code>.</li>
+  <li class="fix">Channels play like a shuffled deck of cards, and several can be mixed.</li>
+  <li class="fix">A daily job finds the missing videos within the quota, then commits and pushes them.</li>
+  <li class="fix">YouTube is the default, with no login. First Browse page; Laurel Canyon, Orchestral Classical and Bond, James Bond added; "500 Songs" became A History of Rock Music, with credit to Andrew Hickey.</li>
+</ul>
+
 <h2>2026-05-06</h2>
 
 <h3>YouTube ToS compliance</h3>
