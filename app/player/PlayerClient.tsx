@@ -854,6 +854,28 @@ function trySpotifyRedirect(
 /** Marks the group and channel of the song that is on. */
 const PlayingMark = () => <span role="img" aria-label="Playing now:" className="mr-1 text-emerald-300">♪</span>
 
+/** Puts a channel or a whole group in the mix, or takes it out. A dash: only some of the group's channels are in. */
+function MixBox({ name, state, onToggle }: { name: string; state: 'all' | 'some' | 'none'; onToggle: () => void }) {
+  return (
+    <button
+      type="button"
+      role="checkbox"
+      aria-checked={state === 'some' ? 'mixed' : state === 'all'}
+      aria-label={`${name} in the mix`}
+      onClick={onToggle}
+      className={`flex-none flex items-center justify-center w-[24px] h-[24px] lg:w-5 lg:h-5 rounded border transition-colors ${
+        state === 'all'
+          ? 'border-indigo-400 bg-indigo-600 text-white'
+          : state === 'some'
+          ? 'border-indigo-400 bg-zinc-800 text-indigo-200'
+          : 'border-zinc-600 bg-zinc-800 text-transparent hover:border-zinc-400'
+      }`}
+    >
+      <span className="text-xs leading-none">{state === 'some' ? '–' : '✓'}</span>
+    </button>
+  )
+}
+
 const ChannelButton = memo(function ChannelButton({
   ch, isActive, isPlaying, editingChannelId, editingChannelName,
   onEditingChannelNameChange, onRenameChannel, onFinishRename, onCancelRename,
@@ -891,18 +913,7 @@ const ChannelButton = memo(function ChannelButton({
         />
       ) : (
         <div className="flex items-center gap-1 lg:w-full">
-          <button
-            type="button"
-            onClick={(e) => { e.stopPropagation(); onSelectChannel(ch.id, true) }}
-            aria-label={`${shuffleChannelIds.has(ch.id) ? 'Remove' : 'Add'} ${ch.name} ${shuffleChannelIds.has(ch.id) ? 'from' : 'to'} mix`}
-            className={`flex-none flex items-center justify-center w-[24px] h-[24px] lg:w-5 lg:h-5 rounded border transition-colors ${
-              shuffleChannelIds.has(ch.id) || isActive
-                ? 'border-indigo-400 bg-indigo-600 text-white'
-                : 'border-zinc-600 bg-zinc-800 text-transparent hover:border-zinc-400'
-            }`}
-          >
-            <span className="text-xs leading-none">✓</span>
-          </button>
+          <MixBox name={ch.name} state={shuffleChannelIds.has(ch.id) || isActive ? 'all' : 'none'} onToggle={() => onSelectChannel(ch.id, true)} />
           <button
             type="button"
             onClick={() => {
@@ -921,7 +932,7 @@ const ChannelButton = memo(function ChannelButton({
                 ? 'border border-indigo-400 bg-indigo-950/60 text-indigo-200' /* in the mix, but not the chosen channel */
                 : isPlaying
                 ? 'border border-emerald-400 bg-zinc-900 text-emerald-300'
-                : 'border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800'
+                : 'border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800 lg:border-transparent lg:bg-transparent short:border-transparent short:bg-transparent'
             }`}
           >
             <span className="flex items-baseline justify-between gap-1.5 leading-tight">
@@ -958,8 +969,8 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
   activeChannelId: string
   /** Name of the channel the song that is on comes from. */
   playingChannel: string | undefined
-  /** Chooses these channels for the next song. */
-  onSelectGroup: (ids: string[]) => void
+  /** Chooses these channels for the next song. With `adding`, the active channel stays active if it is one of them. */
+  onSelectGroup: (ids: string[], adding?: boolean) => void
   editingChannelId: string | null
   editingChannelName: string
   onEditingChannelNameChange: (name: string) => void
@@ -982,22 +993,17 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
     fetch('/api/channel-groups').then(r => r.json()).then(setChannelGroups).catch(() => {})
   }, [])
 
-  // Auto-select the group containing the active channel
+  // Opens the group of the active channel when that changes, not with every song, so that an opened group stays open.
+  const activeName = channels.find(c => c.id === activeChannelId)?.name
   useEffect(() => {
-    if (!Object.keys(channelGroups).length) return
-    const activeCh = channels.find(c => c.id === activeChannelId)
-    if (!activeCh) return
-    if (activeCh.id === ALL_CHANNEL_ID) {
+    if (!activeName || !Object.keys(channelGroups).length) return
+    if (activeChannelId === ALL_CHANNEL_ID) {
       setSelectedGroup(null)
       return
     }
-    for (const [group, names] of Object.entries(channelGroups)) {
-      if (names.includes(activeCh.name)) {
-        setSelectedGroup(group)
-        break
-      }
-    }
-  }, [activeChannelId, channelGroups, channels])
+    const group = Object.keys(channelGroups).find(g => channelGroups[g].includes(activeName))
+    if (group) setSelectedGroup(group)
+  }, [activeChannelId, activeName, channelGroups])
 
   const channelButtonProps = {
     editingChannelId, editingChannelName, onEditingChannelNameChange,
@@ -1026,7 +1032,22 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
   const groupOrder = Object.keys(channelGroups)
   const hasGroups = groupOrder.length > 0
   const playingGroup = playingChannel && nameToGroup[playingChannel]
-  const isChosen = (group: string) => grouped[group].every(c => c.id === activeChannelId || shuffleChannelIds.has(c.id))
+  const inMix = (c: Channel) => c.id === activeChannelId || shuffleChannelIds.has(c.id)
+  const isChosen = (group: string) => grouped[group].every(inMix)
+  const groupBox = (group: string) => (
+    <MixBox
+      name={`All of ${group}`}
+      state={isChosen(group) ? 'all' : grouped[group].some(inMix) ? 'some' : 'none'}
+      onToggle={() => {
+        // All already holds every group, so a group takes its place.
+        const others = channels.filter(c => inMix(c) && c.id !== ALL_CHANNEL_ID && !grouped[group].includes(c))
+        const next = isChosen(group) ? others : [...others, ...grouped[group]]
+        if (!next.length) return
+        onSelectGroup(next.map(c => c.id), true)
+        if (!isChosen(group)) setSelectedGroup(group)
+      }}
+    />
+  )
 
   return (
     <>
@@ -1046,31 +1067,34 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
             ))}
             {groupOrder.filter(g => grouped[g]?.length).map(group => {
               const isSelected = selectedGroup === group
-              const hasActive = grouped[group].some(c => c.id === activeChannelId)
               return (
-                <button key={group} type="button" onClick={() => {
+                <div key={group} className={`flex items-center rounded-full pl-1.5 ${
+                  isChosen(group)
+                    ? 'bg-indigo-600 text-white'
+                    : group === playingGroup
+                    ? 'bg-zinc-800 text-emerald-300 ring-1 ring-inset ring-emerald-400'
+                    : isSelected ? 'bg-zinc-600 text-white' : 'bg-zinc-800 text-zinc-300'
+                }`}>
+                {groupBox(group)}
+                <button type="button" onClick={() => {
                     const opens = !isSelected || !isChosen(group)
                     if (!isChosen(group)) onSelectGroup(grouped[group].map(c => c.id))
                     setSelectedGroup(opens ? group : null)
                     // Held sideways, the channels open below the edge of the screen.
                     if (opens) setTimeout(() => groupChannelsRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50)
                   }}
-                  className={`has-[[data-none]]:opacity-45 relative min-h-[32px] rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors ${
-                    isChosen(group)
-                      ? 'bg-indigo-600 text-white'
-                      : group === playingGroup
-                      ? 'bg-zinc-800 text-emerald-300 ring-1 ring-inset ring-emerald-400'
-                      : isSelected ? 'bg-zinc-300 text-zinc-900' : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'
-                  }`}>
-                  {hasActive && !isChosen(group) && <span aria-hidden className="absolute right-0 top-0 h-[9px] w-[9px] rounded-full border border-black bg-indigo-500" />}
+                  aria-expanded={isSelected}
+                  className="has-[[data-none]]:opacity-45 min-h-[36px] pl-1.5 pr-2.5 text-[15px] font-semibold">
                   {group === playingGroup && <PlayingMark />}{group}
                   <SongCount group={group} className="ml-1 text-right" />
                 </button>
+                </div>
               )
             })}
           </div>
           {selectedGroup && grouped[selectedGroup] && (
-            <div ref={groupChannelsRef} className="flex scroll-mb-[8px] flex-wrap gap-1 px-1 py-1 ">
+            <div ref={groupChannelsRef} role="group" aria-label={selectedGroup} className="mx-1 mb-1 mt-1 flex scroll-mb-[8px] flex-wrap gap-1 rounded-xl border border-zinc-600 bg-zinc-950 p-2">
+              <p className="w-full text-[15px] font-bold text-zinc-200">{selectedGroup} channels</p>
               {grouped[selectedGroup].map(ch => (
                 <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} isPlaying={ch.name === playingChannel} {...channelButtonProps} />
               ))}
@@ -1099,25 +1123,28 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
         )}
         <div className="gap-x-4 xl:columns-2 short:columns-[170px] short:gap-x-[8px]">
           {ungrouped.length > 0 && (
-            <div className="mb-2 flex break-inside-avoid flex-wrap gap-1 lg:flex-col lg:gap-0.5">
+            <div className="mb-3 flex break-inside-avoid flex-wrap gap-1 rounded-lg border border-zinc-700 p-1 lg:flex-col lg:gap-0.5">
               {ungrouped.map(ch => (
                 <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} isPlaying={ch.name === playingChannel} {...channelButtonProps} />
               ))}
             </div>
           )}
           {groupOrder.filter(g => grouped[g]?.length).map(group => (
-            <div key={group} role="group" aria-label={group} className="mb-2 flex break-inside-avoid flex-col gap-0.5">
+            <div key={group} role="group" aria-label={group} className="mb-3 flex break-inside-avoid flex-col gap-0.5 overflow-hidden rounded-lg border border-zinc-700 bg-zinc-950 px-1 pb-1">
+              <div className="-mx-1 mb-0.5 flex items-center gap-1.5 border-b border-zinc-700 bg-zinc-800 px-1 py-1">
+              {groupBox(group)}
               <button
                 type="button"
                 onClick={() => onSelectGroup(grouped[group].map(c => c.id))}
                 title={`Play from all of ${group} next`}
-                className={`has-[[data-none]]:opacity-45 mt-1 self-start text-left text-sm font-bold hover:text-white short:min-h-[32px] ${
-                  group === playingGroup ? 'text-emerald-300' : isChosen(group) ? 'text-indigo-300' : 'text-zinc-400'
+                className={`has-[[data-none]]:opacity-45 flex min-w-0 flex-1 items-center text-left text-[17px] leading-6 font-bold hover:text-white short:min-h-[32px] ${
+                  group === playingGroup ? 'text-emerald-300' : isChosen(group) ? 'text-indigo-300' : 'text-zinc-200'
                 }`}
               >
                 {group === playingGroup && <PlayingMark />}{group}
-                <SongCount group={group} className="ml-1.5 text-left" />
+                <SongCount group={group} className="ml-auto pl-1.5 pr-1.5 text-right" />
               </button>
+              </div>
               {grouped[group].map(ch => (
                 <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} isPlaying={ch.name === playingChannel} {...channelButtonProps} />
               ))}
@@ -6249,7 +6276,7 @@ export default function PlayerClient({
                   }
                 }}
                 playingChannel={playingChannel}
-                onSelectGroup={ids => chooseForNext(ids, playingChannel)}
+                onSelectGroup={(ids, adding) => chooseForNext(ids, adding ? undefined : playingChannel)}
                 onStartRename={(id, name) => {
                   setEditingChannelId(id)
                   setEditingChannelName(name)
