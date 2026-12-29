@@ -1,4 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "rm -rf node_modules/@johndimm/constellations && npm install"
+  "installCommand": "rm -rf node_modules/@johndimm/constellations && npm install --no-audit"
 }

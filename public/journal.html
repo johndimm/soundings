@@ -47,8 +47,8 @@
 
 <h3>Faster deploys</h3>
 <ul>
-  <li class="problem">Deploys went from about 30 seconds to two and a half minutes on December 25, when Vercel was told to install every package fresh so that changed patches would apply. That install alone takes nearly two minutes.</li>
-  <li class="fix">Only the patched package, <code>@johndimm/constellations</code>, is now installed fresh; the rest come from Vercel's cache.</li>
+  <li class="problem">Deploys went from about 30 seconds to two and a half minutes on December 25, when Vercel was told to install every package fresh so that changed patches would apply. Most of the extra time was not the installing but npm's security audit, which looks up every package again and takes over a minute.</li>
+  <li class="fix">Only the patched package, <code>@johndimm/constellations</code>, is now installed fresh; the rest come from Vercel's cache. Deploys skip the audit, which never affected them; run <code>npm audit</code> by hand to see it.</li>
 </ul>
 
 <h3>Connections page</h3>
