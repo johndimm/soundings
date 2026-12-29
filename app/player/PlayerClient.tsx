@@ -19,6 +19,7 @@ import { writeNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
 import { SetList, markHeard, type SetListHandle, type PlayableSong } from './SetList'
 import { loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import LimitsPanel from './LimitsPanel'
+import SongCount from './SongCount'
 import { toggleFavorite, useFavorites } from '@/app/lib/limits'
 import AppHeader from '@/app/components/AppHeader'
 import { recordFetch, readStats } from '@/app/lib/callTracker'
@@ -913,7 +914,7 @@ const ChannelButton = memo(function ChannelButton({
             }}
             aria-pressed={isActive}
             aria-current={isActive ? 'true' : undefined}
-            className={`min-w-0 min-h-[36px] flex-1 lg:min-h-0 rounded-full py-1 pl-2 text-left text-xs font-semibold transition-colors sm:py-1.5 sm:pl-2.5 sm:text-sm lg:rounded-md lg:py-0.5 lg:pl-1.5 lg:text-[13px] lg:leading-5 pr-2.5 sm:pr-3.5 lg:pr-1.5 short:min-h-[32px] short:rounded-md short:px-[8px] short:py-[4px] short:text-xs ${
+            className={`has-[[data-none]]:opacity-45 min-w-0 min-h-[36px] flex-1 lg:min-h-0 rounded-full py-1 pl-2 text-left text-xs font-semibold transition-colors sm:py-1.5 sm:pl-2.5 sm:text-sm lg:rounded-md lg:py-0.5 lg:pl-1.5 lg:text-[13px] lg:leading-5 pr-2.5 sm:pr-3.5 lg:pr-1.5 short:min-h-[32px] short:rounded-md short:px-[8px] short:py-[4px] short:text-xs ${
               isActive
                 ? 'bg-indigo-600 text-white shadow-md'
                 : shuffleChannelIds.has(ch.id)
@@ -923,7 +924,10 @@ const ChannelButton = memo(function ChannelButton({
                 : 'border border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800'
             }`}
           >
-            <span className="block break-words leading-tight">{isPlaying && <PlayingMark />}{ch.name}</span>
+            <span className="flex items-baseline justify-between gap-1.5 leading-tight">
+              <span className="min-w-0 break-words">{isPlaying && <PlayingMark />}{ch.name}</span>
+              <SongCount channel={ch.name} />
+            </span>
           </button>
         </div>
       )}
@@ -1051,7 +1055,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
                     // Held sideways, the channels open below the edge of the screen.
                     if (opens) setTimeout(() => groupChannelsRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50)
                   }}
-                  className={`relative min-h-[32px] rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors ${
+                  className={`has-[[data-none]]:opacity-45 relative min-h-[32px] rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors ${
                     isChosen(group)
                       ? 'bg-indigo-600 text-white'
                       : group === playingGroup
@@ -1060,6 +1064,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
                   }`}>
                   {hasActive && !isChosen(group) && <span aria-hidden className="absolute right-0 top-0 h-[9px] w-[9px] rounded-full border border-black bg-indigo-500" />}
                   {group === playingGroup && <PlayingMark />}{group}
+                  <SongCount group={group} className="ml-1 text-right" />
                 </button>
               )
             })}
@@ -1106,11 +1111,12 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
                 type="button"
                 onClick={() => onSelectGroup(grouped[group].map(c => c.id))}
                 title={`Play from all of ${group} next`}
-                className={`mt-1 self-start text-left text-sm font-bold hover:text-white short:min-h-[32px] ${
+                className={`has-[[data-none]]:opacity-45 mt-1 self-start text-left text-sm font-bold hover:text-white short:min-h-[32px] ${
                   group === playingGroup ? 'text-emerald-300' : isChosen(group) ? 'text-indigo-300' : 'text-zinc-400'
                 }`}
               >
                 {group === playingGroup && <PlayingMark />}{group}
+                <SongCount group={group} className="ml-1.5 text-left" />
               </button>
               {grouped[group].map(ch => (
                 <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} isPlaying={ch.name === playingChannel} {...channelButtonProps} />
@@ -6600,7 +6606,8 @@ export default function PlayerClient({
         )}
 
         {showChannelPanel && (
-          <div className="empty:hidden w-full lg:px-1 short:col-span-2 short:row-start-5">
+          // On a phone held upright, below the channels.
+          <div className="empty:hidden w-full max-lg:order-1 lg:px-1 short:col-span-2 short:row-start-5">
             <LimitsPanel channelNames={chosenNames.join('\n')} playingId={currentCard?.track.id} onChooseAll={chooseAllForNext} />
           </div>
         )}
