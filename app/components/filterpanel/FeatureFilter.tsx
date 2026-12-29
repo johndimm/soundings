@@ -17,6 +17,8 @@ interface FeatureFilterProps {
   initialValue?: string | string[]
   /** Shown in this order instead of by how many there are. */
   values?: string[]
+  /** Also lists what the other filters leave nothing of. */
+  showEmpty?: boolean
   onChoose?: (values: string[]) => void
 }
 
@@ -26,7 +28,7 @@ export interface FeatureFilterHandle {
 }
 
 const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
-  ({ title, originalArray, field, callback, inputMasks, order, isList, initialValue, values, onChoose }, ref) => {
+  ({ title, originalArray, field, callback, inputMasks, order, isList, initialValue, values, showEmpty, onChoose }, ref) => {
     const [checkedBoxes, setCheckedBoxes] = useState<Record<string, boolean>>(
       () => Object.fromEntries([initialValue ?? []].flat().map(v => [v, true])),
     )
@@ -51,9 +53,8 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
     const updateCounts = () => {
       const c: Record<string, number> = {}
 
-      const addOne = (v: string) => {
-        if (v in c) c[v]++
-        else c[v] = 1
+      const add = (v: string, by: number) => {
+        c[v] = (c[v] ?? 0) + by
       }
 
       Object.keys(checkedBoxes).forEach((item) => {
@@ -61,17 +62,18 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
       })
 
       originalArray
-        .filter((_e, idx) => !inputMasks || inputMasks.length === 0 || inputMasks[idx])
-        .forEach((item) => {
+        .forEach((item, idx) => {
+          const left = !inputMasks || inputMasks.length === 0 || inputMasks[idx]
+          if (!left && !showEmpty) return
           if (field in item && [null, 'N/A', '', 'null'].indexOf(item[field]) === -1) {
             const v = item[field]
             if (typeof v !== 'object' && isList) {
               const parts = v.split(', ')
               parts.forEach((val: string) => {
-                addOne(truncateAt(val, ' ('))
+                add(truncateAt(val, ' ('), left ? 1 : 0)
               })
             } else {
-              addOne(v)
+              add(v, left ? 1 : 0)
             }
           }
         })

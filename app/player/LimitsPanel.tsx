@@ -65,28 +65,28 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
   }, [songs, limits, favorites])
   /** The counts beside the other choices are for the chosen part of the strip. */
   const views = limits.views.join()
-  const listed = useMemo(() => {
-    const some = songs.filter(s => !views || views.split(',').includes(s.views ?? ''))
-    return some.length ? some : songs
+  const inStrip = useMemo(() => {
+    const some = songs.map(s => !views || views.split(',').includes(s.views ?? ''))
+    return some.includes(true) ? some : undefined
   }, [songs, views])
   const playing = useMemo(() => catalog.find(s => s.videoId === playingId)?.views, [catalog, playingId])
 
-  // A lone choice that every song shares would look like a filter that can't be turned off.
+  // A lone choice that every song in these channels shares would look like a filter that can't be turned off.
   const { fields, years } = useMemo(() => {
     const now = readLimits()
-    const differ = (field: keyof (typeof listed)[number]) => new Set(listed.map(s => s[field] ?? '')).size > 1
+    const differ = (field: keyof (typeof songs)[number]) => new Set(songs.map(s => s[field] ?? '')).size > 1
     return {
-      fields: FIELDS.filter(({ field }) => now[field].length > 0 || differ(field)),
+      fields: FIELDS.filter(({ field }) => now[field].length > 0 || differ(field)).map(f => ({ ...f, showEmpty: true })),
       years: now.low !== null || now.high !== null || differ('year'),
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps -- not on every tick, only when the controls start over
-  }, [listed, limits.cleared])
+  }, [songs, limits.cleared])
 
   const leavesOut = useMemo(() => FIELDS.some(({ field }) => {
     if (field === 'favorite') return false
-    const here = new Set(listed.map(s => s[field]))
+    const here = new Set(songs.map(s => s[field]))
     return catalog.some(s => s.videoId && s[field] && !here.has(s[field]))
-  }), [catalog, listed])
+  }), [catalog, songs])
 
   if (songs.length === 0) return null
   const names = channelNames.split('\n')
@@ -125,7 +125,8 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
             // Starts again from the saved limits when the songs change or the limits were cleared.
             // So do they on coming back from the map, which has these controls too.
             key={`${channelNames}|${views}|${limits.cleared}|${favorites.size}|${pathname}`}
-            originalArray={listed}
+            originalArray={songs}
+            only={inStrip}
             callback={nothing}
             rangeField={!years ? undefined : {
               title: 'Year', field: 'year', from: 1920,
@@ -140,7 +141,7 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
           )}
           {leavesOut && onChooseAll && (
             <p className="flex flex-wrap items-center gap-x-2 px-[4px] pt-1 text-zinc-400">
-              Showing choices for {views && 'these songs in '}{names.length > 2 ? `${names.length} channels` : names.join(' and ')}.
+              Showing choices for {names.length > 2 ? `${names.length} channels` : names.join(' and ')}.
               <button type="button" onClick={onChooseAll} className="min-h-[32px] text-zinc-200 underline hover:text-white" title="Selects All. The song that is playing carries on.">
                 See all choices
               </button>

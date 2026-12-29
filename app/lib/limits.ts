@@ -26,6 +26,7 @@ const NONE: Limits = { low: null, high: null, honors: [], views: [], video: [], 
 export const SHOW_LIMITS = 'earprint-show-limits'
 const LIMITS_KEY = 'earprint-limits'
 const FAVORITES_KEY = 'earprint-favorites'
+const OLD_START_KEY = 'earprint-old-start'
 const CHANGED = 'earprint-limits-changed'
 
 /** Reads a stored value again only when it has changed, so that React sees the same object until then. */
@@ -58,10 +59,23 @@ export function saveLimits(change: Partial<Limits>) {
 }
 export const clearLimits = () => save(LIMITS_KEY, { ...NONE, cleared: Date.now() })
 
-/** A newcomer starts with honored songs that people love, in the label's own recording. Never replaces what someone chose, or cleared. */
+const START: Partial<Limits> = { honors: ['Grammy Hall of Fame'], loved: LOVED_STEPS.slice(-2), video: [VIDEO_KINDS.label] }
+
+/** A newcomer starts with honored songs that people love, in the label's or the artist's own video. Never replaces what someone chose, or cleared. */
 export function startWithTheBest() {
   try { if (localStorage.getItem(LIMITS_KEY)) return } catch { return }
-  saveLimits({ honors: ['Grammy Hall of Fame'], loved: [LOVED_STEPS[LOVED_STEPS.length - 1]], video: [VIDEO_KINDS.label] })
+  saveLimits(START)
+}
+
+/** Until December 2026 a newcomer started with Huge hits. Whoever still has just that gets the new start, once. */
+export function replaceOldStart() {
+  try {
+    if (localStorage.getItem(OLD_START_KEY)) return
+    localStorage.setItem(OLD_START_KEY, 'done')
+  } catch { return }
+  const old = { ...NONE, views: VIEW_STEPS.slice(-1) }
+  const now = readLimits()
+  if ((Object.keys(old) as (keyof Limits)[]).every(k => JSON.stringify(now[k]) === JSON.stringify(old[k])) && !now.cleared) saveLimits({ ...START, views: [] })
 }
 
 export function toggleFavorite(videoId: string) {

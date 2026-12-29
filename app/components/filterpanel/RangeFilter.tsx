@@ -99,8 +99,10 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
       !counts.length ? `${low ?? ''}–${high ?? ''}`
         : first === last ? name(first)
           : !chosen ? (shared ? 'all' : `all, from ${first} to ${last}`)
-            : shared && low === null ? `up to ${high}`
-              : `${first}–${last}`
+            // Also when what was chosen lies beyond all that is left.
+            : low === null && (shared || last < min) ? `up to ${high}`
+              : high === null && first > max ? `from ${low}`
+                : `${first}–${last}`
     const percent = (stop: number) => ((stop - min) / (max - min)) * 100
 
     return (
@@ -145,7 +147,7 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
           {pointed !== null && <rect x={pointed} y={0} width={0.8} height={100} fill="#a1a1aa" opacity={0.35} />}
           {counts.map((n, i) => {
             const h = n ? Math.max(6, Math.min(100, (n / tallest) * 100)) : 0
-            const on = i + min >= lo && i + min <= hi
+            const on = i + min >= lo && i + min <= hi && (high ?? max) >= min && (low ?? min) <= max
             return <rect key={i} x={i} y={100 - h} width={0.8} height={h} fill={on ? '#818cf8' : '#d4d4d8'} />
           })}
         </svg>

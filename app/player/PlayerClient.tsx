@@ -21,7 +21,7 @@ import { loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import { rememberSongShown } from '@/app/lib/inPlayer'
 import LimitsPanel from './LimitsPanel'
 import SongCount from './SongCount'
-import { toggleFavorite, useFavorites, startWithTheBest } from '@/app/lib/limits'
+import { toggleFavorite, useFavorites, replaceOldStart, startWithTheBest } from '@/app/lib/limits'
 import AppHeader from '@/app/components/AppHeader'
 import { recordFetch, readStats } from '@/app/lib/callTracker'
 import { getGuideDemoState } from '@/app/lib/guideDemo'
@@ -2741,6 +2741,7 @@ export default function PlayerClient({
           (oneChannel.isAutoNamed && isEmptyChannel(oneChannel))))
 
     const finalizeChannelHydration = (chsArg: Channel[], activeIdArg: string, doEnsureAllPersist: boolean) => {
+      replaceOldStart()
       let chsLocal = chsArg
       let activeIdLocal = activeIdArg
       if (doEnsureAllPersist) {

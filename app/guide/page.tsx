@@ -61,7 +61,7 @@ export default function GuidePage() {
           <img src="/soundings.png" alt="" className="h-auto w-full" />
           <h1 className="text-2xl font-semibold">Help</h1>
           <p>
-            Soundings plays hand-picked music from YouTube: about 9,000 songs in 56 channels, from A History of Rock
+            Soundings plays hand-picked music from YouTube: about 10,000 songs in 57 channels, from A History of Rock
             Music to Bebop, Bossa Nova and Romantic Piano. There is nothing to sign in to.
           </p>
           <p>
@@ -69,7 +69,7 @@ export default function GuidePage() {
             particular songs in <Link href="/browse" className={linkClass}>Browse</Link>.
           </p>
           <p>
-            Soundings is silent when it opens. Click the arrow on the picture to start. The first time, it plays from All, but only songs in the Grammy Hall of Fame that listeners adore, in the record label’s own recording. Click Clear, next to Year
+            Soundings is silent when it opens. Click the arrow on the picture to start. The first time, it plays from All, but only songs in the Grammy Hall of Fame that listeners love, in the label’s or the artist’s own video. Click Clear, next to Year
             and quality, to hear the rest too.
           </p>
           <nav aria-label="Help sections" className="flex flex-wrap gap-x-4 gap-y-1">

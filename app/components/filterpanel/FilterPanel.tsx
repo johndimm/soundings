@@ -15,6 +15,8 @@ interface FilterField {
   within?: string
   /** Shown in this order instead of by how many there are. */
   values?: string[]
+  /** Also lists what the other filters leave nothing of. */
+  showEmpty?: boolean
   onChoose?: (values: string[]) => void
 }
 
@@ -35,9 +37,11 @@ interface FilterPanelProps {
   }
   debug?: boolean
   initialSelections?: Record<string, string | string[]>
+  /** Rows that something outside the panel leaves; the others keep their choices, but don't count. */
+  only?: boolean[]
 }
 
-const FilterPanel = ({ originalArray, callback, query = '', filterFields, searchFields, rangeField, debug, initialSelections }: FilterPanelProps) => {
+const FilterPanel = ({ originalArray, callback, query = '', filterFields, searchFields, rangeField, debug, initialSelections, only }: FilterPanelProps) => {
   const numFilters = filterFields.length + 2
   const searchIdx = filterFields.length
   const rangeIdx = searchIdx + 1
@@ -58,7 +62,7 @@ const FilterPanel = ({ originalArray, callback, query = '', filterFields, search
 
   const [inputMasks, setInputMasks] = useState<boolean[][]>(() => {
     const masks: boolean[][] = []
-    for (let i = 0; i < numFilters; i++) masks.push(allIn)
+    for (let i = 0; i < numFilters; i++) masks.push(only ?? allIn)
     return masks
   })
 
@@ -70,8 +74,8 @@ const FilterPanel = ({ originalArray, callback, query = '', filterFields, search
     const masks: boolean[][] = []
     for (let i = 0; i < numFilters; i++) masks.push(allIn)
     outputMasksRef.current = masks
-    setInputMasks(masks)
-  }, [originalArray, numFilters, allIn])
+    setInputMasks(masks.map(() => only ?? allIn))
+  }, [originalArray, numFilters, allIn, only])
 
   const initialApplied = useRef(Boolean(initialSelections))
   useEffect(() => {
@@ -117,11 +121,11 @@ const FilterPanel = ({ originalArray, callback, query = '', filterFields, search
     const masks = widened(om)
     const newInputMasks = masks.map((_mask, filterIdx) => {
       const others = masks.filter((_m, i) => i !== filterIdx && !ancestors(i).includes(filterIdx))
-      return originalArray.map((_val, idx) => others.every(m => m[idx]))
+      return originalArray.map((_val, idx) => (!only || only[idx]) && others.every(m => m[idx]))
     })
     setInputMasks(newInputMasks)
 
-    const filteredData = originalArray.filter((_val, idx) => masks.every(m => m[idx]))
+    const filteredData = originalArray.filter((_val, idx) => (!only || only[idx]) && masks.every(m => m[idx]))
     callback(filteredData)
   }
 
@@ -130,7 +134,7 @@ const FilterPanel = ({ originalArray, callback, query = '', filterFields, search
     const masks: boolean[][] = []
     for (let i = 0; i < numFilters; i++) masks.push(allIn)
     outputMasksRef.current = masks
-    setInputMasks(masks)
+    setInputMasks(masks.map(() => only ?? allIn))
     refs.forEach((ref) => ref.current?.clear())
     rangeRef.current?.clear()
   }
@@ -168,6 +172,7 @@ const FilterPanel = ({ originalArray, callback, query = '', filterFields, search
           inputMasks={inputMasks[idx]}
           isList={val.isList}
           values={val.values}
+          showEmpty={val.showEmpty}
           onChoose={val.onChoose}
           initialValue={initialSelections?.[val.field]}
         />
