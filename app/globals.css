@@ -6,6 +6,14 @@
 /* A phone held sideways: too short to stack the video above everything else. */
 @custom-variant short (@media (orientation: landscape) and (max-height: 600px) and (max-width: 1023px));
 
+/* The height of the menu bar. Full screen on a computer, its items sit lower (see AppHeader). */
+:root {
+  --bar: 2.75rem;
+}
+:root.full-screen {
+  --bar: calc(2.75rem + 18px);
+}
+
 :root {
   --background: #09090b;
   --foreground: #ededed;

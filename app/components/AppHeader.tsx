@@ -27,6 +27,15 @@ export default function AppHeader() {
     return () => window.removeEventListener(TEXT_SIZE_EVENT, onChange)
   }, [])
 
+  // The green button of a Mac window: the system watches the top of the screen there, and clicks on it go wrong.
+  useEffect(() => {
+    const check = () => document.documentElement.classList.toggle(
+      'full-screen', window.innerWidth >= 1024 && window.outerHeight >= window.screen.height)
+    check()
+    window.addEventListener('resize', check)
+    return () => window.removeEventListener('resize', check)
+  }, [])
+
   const changeSize = (delta: number) => {
     const idx = TEXT_SIZES.indexOf(readTextSize())
     applyTextSize(TEXT_SIZES[Math.max(0, Math.min(TEXT_SIZES.length - 1, idx + delta))])
@@ -52,7 +61,7 @@ export default function AppHeader() {
       }`}
     >
       {/* Full width on every page, so the menu stays put when you go from one to another. */}
-      <div className="flex h-11 min-w-0 items-stretch px-1 sm:px-4 lg:px-8">
+      <div className="flex h-[var(--bar)] min-w-0 items-stretch pt-[calc(var(--bar)-2.75rem)] px-1 sm:px-4 lg:px-8">
         <div
           className={`sticky left-0 z-20 hidden shrink-0 items-center gap-1.5 self-center sm:flex border-r py-1 pr-2 sm:pr-3 ${
             isDark
@@ -76,6 +85,8 @@ export default function AppHeader() {
                 key={href}
                 href={href}
                 prefetch
+                // A click that moves a little would drag the link instead of opening it.
+                draggable={false}
                 className={`shrink-0 rounded-lg px-[5px] py-1 text-xs font-medium transition-colors sm:px-3 sm:text-sm ${linkClass(href)}`}
               >
                 {label}

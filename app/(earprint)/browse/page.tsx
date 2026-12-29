@@ -236,7 +236,7 @@ export default function BrowsePage() {
   return (
     <div className="min-h-screen bg-zinc-50 text-zinc-900 flex flex-col">
       <AppHeader />
-      <div className="max-w-[110rem] mx-auto flex flex-col sm:flex-row h-[calc(100dvh-2.75rem)] w-full min-h-0">
+      <div className="max-w-[110rem] mx-auto flex flex-col sm:flex-row h-[calc(100dvh-var(--bar))] w-full min-h-0">
         {/* FilterPanel sidebar + drag handle */}
         <div className="shrink-0 border-r border-zinc-200 bg-white sm:w-[var(--sidebar-w)] sm:max-w-[45%] [scrollbar-gutter:stable] sm:overflow-y-auto"
           ref={sidebarRef}

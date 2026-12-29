@@ -380,7 +380,7 @@ export default function ChannelsPage() {
       <AppHeader />
 
       {mounted && !hasCustomChannels && !showNew && (
-        <div className="mx-auto flex min-h-[calc(100dvh-2.75rem)] max-w-2xl flex-col justify-center px-4 py-12 sm:px-6">
+        <div className="mx-auto flex min-h-[calc(100dvh-var(--bar))] max-w-2xl flex-col justify-center px-4 py-12 sm:px-6">
           <div className="mb-8 text-center">
             <Link href="/player" className="text-sm text-zinc-500 hover:text-zinc-800 transition-colors">
               ← Player
@@ -455,7 +455,7 @@ export default function ChannelsPage() {
       )}
 
       {hasCustomChannels && (
-      <div className="max-w-4xl mx-auto flex h-[calc(100dvh-2.75rem)] sm:h-[calc(100vh-2.75rem)] flex-col sm:flex-row min-h-0 w-full">
+      <div className="max-w-4xl mx-auto flex h-[calc(100dvh-var(--bar))] sm:h-[calc(100vh-var(--bar))] flex-col sm:flex-row min-h-0 w-full">
         <div className="hidden w-44 shrink-0 flex-col border-r border-zinc-200 bg-white sm:flex">
           <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-100">
             <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Channels</span>
