@@ -100,7 +100,9 @@ function invoke(
 const IFRAME_ALLOW =
   'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
 
-const AUTOPLAY_TIMEOUT_MS = 3500
+/** How long a song may take to start before the play button shows. Browsers allow no sound before the first click. */
+const START_MS = 3500
+const START_BEFORE_FIRST_CLICK_MS = 1000
 
 interface Props {
   videoId: string
@@ -160,7 +162,6 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
   const [blocked, setBlocked] = useState(false)
   const [showPoster, setShowPoster] = useState(true)
   const posterTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined)
-  const autoplayTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined)
   const playbackStartedFiredRef = useRef(false)
 
   /** Buffering is not playing: YouTube buffers and then reports error 150 for videos it refuses. */
@@ -323,16 +324,7 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
 
     if (isFirstLoad) {
       console.info('[yt] first load', { normalizedId })
-      autoplayTimerRef.current = setTimeout(() => {
-        if (hasStartedPlayingRef.current || iframeCurrentTimeRef.current > 0) return
-        const p = ytPlayerRef.current
-        let t = 0
-        try { t = typeof p?.getCurrentTime === 'function' ? p.getCurrentTime() : 0 } catch {}
-        if (t > 0) return
-        console.info('[yt] autoplay timeout — showing tap-to-play overlay')
-        setBlocked(true)
-      }, AUTOPLAY_TIMEOUT_MS)
-      return () => { if (autoplayTimerRef.current) clearTimeout(autoplayTimerRef.current) }
+      return
     }
 
     if (isSameVideo) return
@@ -347,7 +339,6 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
     setBlocked(false)
     setShowPoster(true)
     if (posterTimerRef.current) { clearTimeout(posterTimerRef.current); posterTimerRef.current = undefined }
-    if (autoplayTimerRef.current) clearTimeout(autoplayTimerRef.current)
 
     const startSec = Math.max(0, Math.floor(startAtMsRef.current / 1000))
     const player = ytPlayerRef.current
@@ -361,18 +352,24 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
         iframeRef.current.src = buildEmbedSrc(normalizedId, startSec)
       }
     }
+  }, [normalizedId, generation])
 
-    autoplayTimerRef.current = setTimeout(() => {
-      if (hasStartedPlayingRef.current || iframeCurrentTimeRef.current > 0) return
-      const p = ytPlayerRef.current
-      let t = 0
-      try { t = typeof p?.getCurrentTime === 'function' ? p.getCurrentTime() : 0 } catch {}
-      if (t > 0) return
-      console.info('[yt] autoplay timeout — showing tap-to-play overlay')
+  // Offer a play button when the song doesn't start by itself.
+  useEffect(() => {
+    if (!normalizedId) return
+    const since = Date.now()
+    const timer = setInterval(() => {
+      if (playbackStartedFiredRef.current || errorFiredRef.current) return clearInterval(timer)
+      const clicked = navigator.userActivation?.hasBeenActive ?? true
+      if (Date.now() - since < (clicked ? START_MS : START_BEFORE_FIRST_CLICK_MS)) return
+      let state = -1
+      try { state = ytPlayerRef.current?.getPlayerState?.() ?? -1 } catch {}
+      // Still loading.
+      if (clicked && state === 3) return
+      clearInterval(timer)
       setBlocked(true)
-    }, AUTOPLAY_TIMEOUT_MS)
-
-    return () => { if (autoplayTimerRef.current) clearTimeout(autoplayTimerRef.current) }
+    }, 250)
+    return () => clearInterval(timer)
   }, [normalizedId, generation])
 
   // Tab-return recovery
@@ -450,19 +447,24 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
       {blocked && (
         <button
           type="button"
-          className="absolute inset-0 flex items-center justify-center bg-black/70 cursor-pointer z-10"
-          onClick={() => {
+          aria-label="Play"
+          className="group absolute inset-0 z-10 flex cursor-pointer items-center justify-center bg-black/30"
+          onClick={e => {
+            // The panel around the video plays and pauses too.
+            e.stopPropagation()
             const via = invoke(ytPlayerRef.current, iframeRef.current, 'playVideo')
-            console.info('[yt] tap-to-play clicked', {
-              via,
-              hasPlayer: Boolean(ytPlayerRef.current),
-              apiReady: ytApiReady,
-            })
             if (via !== 'player') pendingPlayRef.current = true
             setBlocked(false)
+            // If that wasn't enough, uncover YouTube's own play button.
+            const id = loadedVideoIdRef.current
+            setTimeout(() => {
+              if (loadedVideoIdRef.current === id && !playbackStartedFiredRef.current) setShowPoster(false)
+            }, 3000)
           }}
         >
-          <span className="text-white text-6xl leading-none">▶</span>
+          <span className="flex h-20 w-20 items-center justify-center rounded-full bg-black/70 ring-2 ring-white transition-transform group-hover:scale-110">
+            <svg viewBox="0 0 24 24" aria-hidden className="ml-1.5 h-10 w-10 fill-white"><path d="M6 4l14 8-14 8z" /></svg>
+          </span>
         </button>
       )}
     </div>
