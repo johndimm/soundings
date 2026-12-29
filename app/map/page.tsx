@@ -412,7 +412,8 @@ export default function MapPage() {
   useEffect(() => {
     refit.current = () => {
       const [v, f] = [view.current, fit.current]
-      if (!places.length || !v || !f || Math.abs(v.scale / f.scale - 1) > 0.01 || Math.hypot(v.x - f.x, v.y - f.y) * f.scale > 2) return
+      // Leaving the page takes the map away before this stops watching the panel.
+      if (!canvasRef.current || !places.length || !v || !f || Math.abs(v.scale / f.scale - 1) > 0.01 || Math.hypot(v.x - f.x, v.y - f.y) * f.scale > 2) return
       const to = fitted()
       if (Math.abs(to.scale / v.scale - 1) > 0.01 || Math.hypot(v.x - to.x, v.y - to.y) * v.scale > 2) flyTo(to)
     }
