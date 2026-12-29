@@ -10,7 +10,7 @@ type Place = { key: string; x: number; y: number; near: string[]; title: string;
 type View = { x: number; y: number; scale: number }
 
 const PLAYING = '#f59e0b'
-const SELECTED = '#4f46e5'
+const SELECTED = '#818cf8'
 const MAX_SCALE = 260
 /** Pictures this wide have room for a title below. */
 const TITLES_FROM = 64
@@ -158,10 +158,10 @@ export default function MapPage() {
         const cut = img.naturalHeight * 0.74
         ctx.drawImage(img, (img.naturalWidth - cut) / 2, (img.naturalHeight - cut) / 2, cut, cut, sx - side / 2, sy - side / 2, side, side)
       } else {
-        ctx.fillStyle = '#e4e4e7'
+        ctx.fillStyle = '#27272a'
         ctx.fillRect(sx - side / 2, sy - side / 2, side, side)
       }
-      const ring = p === selected ? SELECTED : p === playing ? PLAYING : p === hovered ? '#18181b' : null
+      const ring = p === selected ? SELECTED : p === playing ? PLAYING : p === hovered ? '#ffffff' : null
       if (ring) {
         ctx.globalAlpha = 1
         ctx.strokeStyle = ring
@@ -170,7 +170,7 @@ export default function MapPage() {
       }
       if (scale >= TITLES_FROM) {
         ctx.font = titleFont
-        ctx.fillStyle = '#27272a'
+        ctx.fillStyle = '#e4e4e7'
         twoLines(ctx, p.title, scale * 1.06).forEach((line, i) => ctx.fillText(line, sx, sy + side / 2 + 3 + i * size * 1.1))
       }
     }
@@ -294,10 +294,10 @@ export default function MapPage() {
     return names.length > 4 ? `${names.slice(0, 4).join(', ')} and ${names.length - 4} more` : names.join(', ')
   }
 
-  const control = 'flex h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-zinc-300 bg-white px-2 text-sm font-semibold text-zinc-700 shadow-sm hover:bg-zinc-100'
+  const control = 'flex h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900 px-2 text-sm font-semibold text-zinc-200 hover:bg-zinc-800'
 
   return (
-    <div className="flex h-dvh flex-col bg-white text-black">
+    <div className="flex h-dvh flex-col bg-black text-white">
       <AppHeader />
       <div className="relative min-h-0 flex-1 overflow-hidden">
         <canvas
@@ -342,7 +342,7 @@ export default function MapPage() {
         />
 
         {!places.length && (
-          <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-zinc-500">
+          <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-zinc-400">
             {failed ? 'The map could not be loaded. Reload the page to try again.' : 'Loading the map…'}
           </p>
         )}
@@ -359,7 +359,7 @@ export default function MapPage() {
         </div>
 
         {hovered && hovered !== selected && (
-          <div className="pointer-events-none absolute left-3 top-3 max-w-[60%] rounded-lg bg-zinc-900 px-3 py-1.5 text-white">
+          <div className="pointer-events-none absolute left-3 top-3 max-w-[60%] rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-white">
             <p className="text-sm font-semibold">{hovered.title}</p>
             <p className="text-xs text-zinc-300">{hovered.channel}</p>
           </div>
@@ -368,35 +368,35 @@ export default function MapPage() {
         {selected && (
           <section
             aria-label="Selected set"
-            className="absolute inset-x-0 bottom-0 max-h-[45%] overflow-y-auto border-t border-zinc-200 bg-white p-3 shadow-[0_-4px_16px_rgba(0,0,0,0.12)] sm:inset-x-auto sm:bottom-3 sm:left-3 sm:max-h-[70%] sm:w-[360px] sm:rounded-xl sm:border"
+            className="absolute inset-x-0 bottom-0 max-h-[45%] overflow-y-auto border-t border-zinc-700 bg-zinc-900 p-3 sm:inset-x-auto sm:bottom-3 sm:left-3 sm:max-h-[70%] sm:w-[360px] sm:rounded-xl sm:border"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <h1 className="font-semibold leading-snug">{selected.title}</h1>
-                <p className="text-xs text-zinc-500">
+                <p className="text-xs text-zinc-400">
                   {selected.channel} · {selected.songs.length === 1 ? '1 song' : `${selected.songs.length} songs`}
                 </p>
               </div>
-              <button type="button" aria-label="Close" onClick={() => setSelected(null)} className="-mr-1 -mt-1 h-[36px] w-[36px] shrink-0 rounded-lg text-zinc-500 hover:bg-zinc-100">✕</button>
+              <button type="button" aria-label="Close" onClick={() => setSelected(null)} className="-mr-1 -mt-1 h-[36px] w-[36px] shrink-0 rounded-lg text-zinc-400 hover:bg-zinc-800">✕</button>
             </div>
-            <p className="mt-1 text-xs text-zinc-700">{performers(selected)}</p>
+            <p className="mt-1 text-xs text-zinc-300">{performers(selected)}</p>
             <div className="mt-2 flex items-center gap-3">
               <button type="button" onClick={() => playSet(selected)} className="min-h-[40px] rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-500">
                 ▶ Play set
               </button>
               <Link
                 href={`/browse?channel=${encodeURIComponent(selected.channel)}&set=${encodeURIComponent(selected.title)}`}
-                className="flex min-h-[40px] items-center text-sm font-medium text-indigo-700 hover:underline"
+                className="flex min-h-[40px] items-center text-sm font-medium text-indigo-300 hover:underline"
               >
                 See the songs
               </Link>
             </div>
-            <h2 className="mt-3 text-xs font-semibold text-zinc-500">Most like it</h2>
+            <h2 className="mt-3 text-xs font-semibold text-zinc-400">Most like it</h2>
             <ul className="mt-1">
               {selected.near.flatMap(key => byKey.get(key) ?? []).map(p => (
                 <li key={p.key}>
-                  <button type="button" onClick={() => goTo(p)} className="min-h-[32px] w-full rounded px-1 py-1 text-left text-sm hover:bg-zinc-100">
-                    {p.title} <span className="text-xs text-zinc-500">{p.channel}</span>
+                  <button type="button" onClick={() => goTo(p)} className="min-h-[32px] w-full rounded px-1 py-1 text-left text-sm hover:bg-zinc-800">
+                    {p.title} <span className="text-xs text-zinc-400">{p.channel}</span>
                   </button>
                 </li>
               ))}

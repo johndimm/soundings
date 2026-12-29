@@ -17,7 +17,7 @@ const NAV_LINKS = [
 export default function AppHeader() {
   const pathname = usePathname()
   /** The bar has the background of the page below it. */
-  const isDark = pathname.startsWith('/player') || pathname.startsWith('/connections')
+  const isDark = ['/player', '/connections', '/map'].some(p => pathname.startsWith(p))
   const [textSize, setTextSize] = useState(DEFAULT_TEXT_SIZE)
 
   useEffect(() => {
