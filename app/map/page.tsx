@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import AppHeader from '@/app/components/AppHeader'
 import { getCachedBrowseCatalog, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
-import { SONG_SHOWN, songInPlayer } from '@/app/lib/inPlayer'
+import { SONG_SHOWN, fitsChannelOn, songInPlayer } from '@/app/lib/inPlayer'
 import { clearLimits, describeLimits, fitsLimits, useFavorites, useLimits } from '@/app/lib/limits'
 import LimitsPanel from '@/app/player/LimitsPanel'
 import { arrange } from './arrange'
@@ -95,7 +95,7 @@ export default function MapPage() {
   const view = useRef<View | null>(null)
   /** The last view that showed everything. */
   const fit = useRef<View | null>(null)
-  /** The view it opened with when there was no song yet, until something moves it. */
+  /** The view it opened with when there was no song yet from the chosen channel, until something moves it. */
   const awaitsSong = useRef<View | null>(null)
   const pictures = useRef(new Map<string, HTMLImageElement>())
   const fingers = useRef(new Map<number, { x: number; y: number }>())
@@ -140,7 +140,7 @@ export default function MapPage() {
     const opening = !view.current
     // Opens on the set that is playing. With nothing playing, a phone is too small to start with everything.
     view.current ??= playing ? { x: playing.x, y: playing.y, scale: closeUp(w) } : w < 640 ? { ...fitted(), scale: 56 } : fitted()
-    if (opening) awaitsSong.current = playing ? null : view.current
+    if (opening) awaitsSong.current = playing && fitsChannelOn(playing.channel) ? null : view.current
     const { x, y, scale } = view.current
     const dpr = window.devicePixelRatio || 1
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
@@ -441,9 +441,9 @@ export default function MapPage() {
     return () => observer.disconnect()
   }, [loaded])
 
-  // Opened before the player had a song: go to its set when it comes, unless the map was moved.
+  // Opened before the player had a song from the chosen channel: go to its set when it comes, unless the map was moved.
   useEffect(() => {
-    if (!playing || !awaitsSong.current) return
+    if (!playing || !awaitsSong.current || !fitsChannelOn(playing.channel)) return
     const still = view.current === awaitsSong.current
     awaitsSong.current = null
     if (still) flyTo({ x: playing.x, y: playing.y, scale: closeUp(canvasRef.current!.clientWidth) })

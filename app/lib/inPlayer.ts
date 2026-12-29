@@ -20,6 +20,12 @@ export function channelInPlayer(): string | undefined {
   }
 }
 
+/** False while the player still has a song from before another channel was chosen. */
+export function fitsChannelOn(channel: string): boolean {
+  const on = channelInPlayer()
+  return !on || on === 'All' || on === channel
+}
+
 /** The song in the player. It can be in several sets: the one it was picked from first, as the player shows. */
 export function songInPlayer(songs: FlatSong[]): FlatSong | undefined {
   let shown: { videoId: string; channel?: string; set?: string } | null = null

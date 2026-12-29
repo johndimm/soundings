@@ -6,7 +6,7 @@ import AppHeader from '@/app/components/AppHeader'
 import FilterPanel from '@/app/components/filterpanel/FilterPanel'
 import { MY_SETS, artistKey, getCachedBrowseCatalog, loadBrowseCatalog, refreshBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import { SHOW_LIMITS, clearLimits, describeLimits, fitsLimits, readFavorites, useLimits } from '@/app/lib/limits'
-import { channelInPlayer, songInPlayer } from '@/app/lib/inPlayer'
+import { SONG_SHOWN, channelInPlayer, fitsChannelOn, songInPlayer } from '@/app/lib/inPlayer'
 import AskForMusic from './AskForMusic'
 
 const CHANNELS_STORAGE_KEY = 'earprint-channels'
@@ -133,15 +133,22 @@ export default function BrowsePage() {
     return () => window.removeEventListener('earprint-now-playing', handler)
   }, [])
 
-  // Opened before the player had a song: show its set once it plays.
+  // Opened before the player had a song from the chosen channel: show its set when it comes.
   useEffect(() => {
-    if (touchedRef.current || !nowPlayingId || !allSongs.length || initialSelections?.set || initialSelections?.artistName) return
-    const sel = selectionsFor(allSongs, asked)
-    if (!sel?.set) return
-    setInitialSelections(sel)
-    setFilteredSongs(matching(allSongs, sel))
-    setFiltersVersion(v => v + 1)
-  }, [nowPlayingId, allSongs])
+    if (!allSongs.length || initialSelections?.artistName || asked.set) return
+    if (initialSelections?.set && fitsChannelOn(initialSelections.channel!)) return
+    const follow = () => {
+      if (touchedRef.current || !songInPlayer(allSongs)) return
+      const sel = selectionsFor(allSongs, asked)
+      if (sel?.set === initialSelections?.set && sel?.channel === initialSelections?.channel) return
+      setInitialSelections(sel)
+      setFilteredSongs(matching(allSongs, sel))
+      setFiltersVersion(v => v + 1)
+    }
+    follow()
+    window.addEventListener(SONG_SHOWN, follow)
+    return () => window.removeEventListener(SONG_SHOWN, follow)
+  }, [allSongs, initialSelections])
 
   useEffect(() => {
     playingRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
