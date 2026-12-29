@@ -39,6 +39,8 @@ interface FilterPanelProps {
 
 const FilterPanel = ({ originalArray, callback, query = '', filterFields, searchFields, rangeField, debug, initialSelections }: FilterPanelProps) => {
   const numFilters = filterFields.length + 2
+  const searchIdx = filterFields.length
+  const rangeIdx = searchIdx + 1
   const rangeRef = useRef<RangeFilterHandle>(null)
   const allIn = useMemo(() => originalArray.map(() => true), [originalArray])
 
@@ -133,6 +135,15 @@ const FilterPanel = ({ originalArray, callback, query = '', filterFields, search
     rangeRef.current?.clear()
   }
 
+  /** A new search looks through everything, not only what was ticked before it; ticks made after it narrow it. */
+  const search = (mask: boolean[]) => {
+    if (mask.includes(false)) {
+      filterFields.forEach((_f, idx) => { outputMasksRef.current[idx] = allIn })
+      refs.forEach((ref) => ref.current?.clear())
+    }
+    aggregateMasks(searchIdx, mask)
+  }
+
   const filters = filterFields.map((val, idx) => {
     const sortOrder = val.order ?? 'frequency'
 
@@ -165,9 +176,6 @@ const FilterPanel = ({ originalArray, callback, query = '', filterFields, search
     )
   })
 
-  const searchIdx = filterFields.length
-  const rangeIdx = searchIdx + 1
-
   return (
     <div className="fp_filter_panel">
       <GlobalStyles />
@@ -175,7 +183,7 @@ const FilterPanel = ({ originalArray, callback, query = '', filterFields, search
         <SearchFilter
           title="Search"
           originalArray={originalArray}
-          callback={(data) => aggregateMasks(searchIdx, data)}
+          callback={search}
           query={query}
           searchFields={searchFields}
         />

@@ -146,7 +146,7 @@ export default function GuidePage() {
               ['Play', 'Click a song. The songs after it follow in the order shown.'],
               ['Narrow the list', 'Tick any groups, channels, sets or artists, or click a name to choose just that one. Channels are those of the ticked groups, and sets those of the ticked channels. Click “more” to see the rest of a long list.'],
               ['Yellow line at the top', 'Appears when Year and quality in the player is hiding songs here. Clear shows everything again.'],
-              ['Search', 'Looks in titles, artists, albums and the notes about each song.'],
+              ['Search', 'Looks in titles, artists, albums and the notes about each song, through the whole collection. It clears your ticks; tick again to narrow what it found.'],
               ['Ask for music', 'Name an artist, a style or a moment in history. If we don’t have it, we look for it right away, and the set appears under My Sets, usually in less than a minute. On a busy day it can take until the next morning. Good ones may be added to the collection for everyone.'],
               ['Grey songs', 'These have no video yet, so they can’t be played.'],
               ['Resize', 'On a computer, drag the line between the filters and the songs. Double-click it to reset.'],
