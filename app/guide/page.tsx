@@ -68,6 +68,10 @@ export default function GuidePage() {
             Pick a channel on <Link href="/player" className={linkClass}>Player</Link> and let it run, or choose
             particular songs in <Link href="/browse" className={linkClass}>Browse</Link>.
           </p>
+          <p>
+            The first time, it plays Huge hits from All: the best-known songs of every kind. Click Clear, next to Year
+            and quality, to hear the rest too.
+          </p>
           <nav aria-label="Help sections" className="flex flex-wrap gap-x-4 gap-y-1">
             {SECTIONS.map(s => (
               <a key={s.id} href={`#${s.id}`} className={linkClass}>{s.title}</a>

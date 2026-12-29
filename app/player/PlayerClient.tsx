@@ -20,7 +20,7 @@ import { SetList, markHeard, type SetListHandle, type PlayableSong } from './Set
 import { loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import LimitsPanel from './LimitsPanel'
 import SongCount from './SongCount'
-import { toggleFavorite, useFavorites } from '@/app/lib/limits'
+import { toggleFavorite, useFavorites, startWithHugeHits } from '@/app/lib/limits'
 import AppHeader from '@/app/components/AppHeader'
 import { recordFetch, readStats } from '@/app/lib/callTracker'
 import { getGuideDemoState } from '@/app/lib/guideDemo'
@@ -2980,6 +2980,10 @@ export default function PlayerClient({
           }
         }
         if (cancelled) return
+        chs = ensureAllChannel(chs)
+        activeId = ALL_CHANNEL_ID
+        // Someone who arrives on another page came for something in particular: hide nothing there.
+        if (window.location.pathname.startsWith('/player')) startWithHugeHits()
         finalizeChannelHydration(chs, activeId, true)
         setMounted(true)
       })()

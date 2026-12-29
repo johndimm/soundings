@@ -56,6 +56,12 @@ export function saveLimits(change: Partial<Limits>) {
 }
 export const clearLimits = () => save(LIMITS_KEY, { ...NONE, cleared: Date.now() })
 
+/** A newcomer starts with the best-known songs. Never replaces what someone chose, or cleared. */
+export function startWithHugeHits() {
+  try { if (localStorage.getItem(LIMITS_KEY)) return } catch { return }
+  saveLimits({ views: [VIEW_STEPS[VIEW_STEPS.length - 1]] })
+}
+
 export function toggleFavorite(videoId: string) {
   const next = new Set(readFavorites())
   if (!next.delete(videoId)) next.add(videoId)
