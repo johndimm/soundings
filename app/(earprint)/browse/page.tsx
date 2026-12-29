@@ -221,7 +221,7 @@ export default function BrowsePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-zinc-50 text-zinc-900 flex flex-col">
+      <div className="min-h-screen scheme-dark bg-zinc-950 text-zinc-200 flex flex-col">
         <AppHeader />
         <div className="flex-1 flex items-center justify-center">
           <p className="text-zinc-400 text-sm">Loading catalog...</p>
@@ -234,11 +234,11 @@ export default function BrowsePage() {
   const totalCount = filteredSongs.length
 
   return (
-    <div className="min-h-screen bg-zinc-50 text-zinc-900 flex flex-col">
+    <div className="min-h-screen scheme-dark bg-zinc-950 text-zinc-200 flex flex-col">
       <AppHeader />
       <div className="max-w-[110rem] mx-auto flex flex-col sm:flex-row h-[calc(100dvh-var(--bar))] w-full min-h-0">
         {/* FilterPanel sidebar + drag handle */}
-        <div className="shrink-0 border-r border-zinc-200 bg-white sm:w-[var(--sidebar-w)] sm:max-w-[45%] [scrollbar-gutter:stable] sm:overflow-y-auto"
+        <div className="fp_dark shrink-0 border-r border-zinc-800 bg-zinc-950 sm:w-[var(--sidebar-w)] sm:max-w-[45%] [scrollbar-gutter:stable] sm:overflow-y-auto"
           ref={sidebarRef}
           onClickCapture={() => { touchedRef.current = true }}
           onSubmitCapture={() => { touchedRef.current = true }}
@@ -246,7 +246,7 @@ export default function BrowsePage() {
           <button
             type="button"
             onClick={() => setFiltersOpen(o => !o)}
-            className="sm:hidden w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-zinc-500 bg-zinc-50 border-b border-zinc-200"
+            className="sm:hidden w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-zinc-400 bg-zinc-950 border-b border-zinc-800"
           >
             <span>Filters {totalCount < allSongs.length ? `(${totalCount} of ${allSongs.length})` : ''}</span>
             <span>{filtersOpen ? '▲' : '▼'}</span>
@@ -278,17 +278,17 @@ export default function BrowsePage() {
             setSidebarWidth(null)
             try { localStorage.removeItem(SIDEBAR_WIDTH_KEY) } catch {}
           }}
-          className="hidden sm:flex w-1.5 touch-none cursor-col-resize items-center justify-center bg-zinc-100 hover:bg-indigo-200 active:bg-indigo-300 transition-colors shrink-0"
+          className="hidden sm:flex w-1.5 touch-none cursor-col-resize items-center justify-center bg-zinc-900 hover:bg-indigo-800 active:bg-indigo-700 transition-colors shrink-0"
           title="Drag to resize, double-click to fit"
         >
-          <div className="w-0.5 h-8 rounded-full bg-zinc-300" />
+          <div className="w-0.5 h-8 rounded-full bg-zinc-700" />
         </div>
 
         {/* Song list */}
         <div className="flex-1 min-h-0 overflow-y-auto">
-          <div className="px-2 sm:px-4 py-1.5 sm:py-3 border-b border-zinc-200 bg-white sticky top-0 z-10">
+          <div className="px-2 sm:px-4 py-1.5 sm:py-3 border-b border-zinc-800 bg-zinc-950 sticky top-0 z-10">
             {limits && (
-              <p data-guide="limits-warning" className="mb-2 flex flex-wrap items-center gap-x-3 rounded-lg border border-amber-400 bg-amber-50 px-3 py-1 text-sm text-amber-950">
+              <p data-guide="limits-warning" className="mb-2 flex flex-wrap items-center gap-x-3 rounded-lg border border-amber-700 bg-amber-950 px-3 py-1 text-sm text-amber-100">
                 <span className="min-w-0 flex-1">
                   Showing only <strong>{limits}</strong>, as chosen under Year and quality.
                 </span>
@@ -315,7 +315,7 @@ export default function BrowsePage() {
                 type="button"
                 aria-expanded={asking}
                 onClick={() => setAsking(a => !a)}
-                className="shrink-0 rounded-full border border-indigo-300 px-3 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-50"
+                className="shrink-0 rounded-full border border-indigo-700 px-3 py-1 text-xs font-medium text-indigo-300 hover:bg-indigo-950"
               >
                 {asking ? 'Close' : 'Ask for music'}
               </button>
@@ -323,20 +323,20 @@ export default function BrowsePage() {
             {asking && <AskForMusic songs={allSongs} onShow={show} />}
           </div>
           {totalCount === 0 && limits && (
-            <p className="px-4 pt-6 text-sm text-zinc-600">
+            <p className="px-4 pt-6 text-sm text-zinc-400">
               Nothing here fits {limits}.{' '}
               <button
                 type="button"
                 onClick={clearLimits}
-                className="font-medium text-indigo-700 underline"
+                className="font-medium text-indigo-300 underline"
               >
                 Clear year and quality
               </button>
             </p>
           )}
-          {totalCount === 0 && !limits && !asking && (            <p className="px-4 py-6 text-sm text-zinc-600">
+          {totalCount === 0 && !limits && !asking && (            <p className="px-4 py-6 text-sm text-zinc-400">
               Nothing here matches.{' '}
-              <button type="button" onClick={() => setAsking(true)} className="font-medium text-indigo-700 underline">
+              <button type="button" onClick={() => setAsking(true)} className="font-medium text-indigo-300 underline">
                 Ask for it
               </button>{' '}
               and we’ll look for it.
@@ -354,12 +354,12 @@ export default function BrowsePage() {
                   type="button"
                   disabled={!available}
                   onClick={available ? () => playSong(song) : undefined}
-                  className={`w-full text-left flex items-center gap-2 sm:gap-3 px-2 sm:px-4 py-1.5 sm:py-2 border-b border-b-zinc-100 transition-colors ${
+                  className={`w-full text-left flex items-center gap-2 sm:gap-3 px-2 sm:px-4 py-1.5 sm:py-2 border-b border-b-zinc-900 transition-colors ${
                     isPlaying
-                      ? 'bg-indigo-100 border-l-4 border-l-indigo-500'
+                      ? 'bg-indigo-950 border-l-4 border-l-indigo-500'
                       : available
-                        ? 'hover:bg-indigo-50 cursor-pointer'
-                        : 'bg-zinc-50 cursor-default'
+                        ? 'hover:bg-indigo-950 cursor-pointer'
+                        : 'bg-zinc-950 cursor-default'
                   }`}
                 >
                   {song.videoId ? (
@@ -370,23 +370,23 @@ export default function BrowsePage() {
                       className={`w-12 h-9 rounded object-cover shrink-0 ${isPlaying ? 'ring-2 ring-indigo-500' : ''}`}
                     />
                   ) : (
-                    <div className="w-12 h-9 rounded bg-zinc-200 shrink-0" />
+                    <div className="w-12 h-9 rounded bg-zinc-800 shrink-0" />
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline gap-1.5 min-w-0">
-                      {isPlaying && <span className="text-indigo-600 text-xs font-bold shrink-0">▶</span>}
+                      {isPlaying && <span className="text-indigo-300 text-xs font-bold shrink-0">▶</span>}
                       {/* Long titles wrap: the movement or variation is at the end. */}
-                      <p className={`min-w-0 break-words text-xs sm:text-sm ${isPlaying ? 'text-indigo-600' : available ? 'text-zinc-500' : 'text-zinc-400'}`}>
-                        <span className={isPlaying ? 'font-bold text-indigo-900' : available ? 'font-medium text-zinc-900' : 'text-zinc-500'}>
+                      <p className={`min-w-0 break-words text-xs sm:text-sm ${isPlaying ? 'text-indigo-300' : available ? 'text-zinc-400' : 'text-zinc-400'}`}>
+                        <span className={isPlaying ? 'font-bold text-indigo-100' : available ? 'font-medium text-zinc-200' : 'text-zinc-400'}>
                           {song.artist}
                         </span>{' '}
                         — {song.title}
                       </p>
-                      <span className="text-[0.625rem] sm:text-xs text-zinc-500 shrink-0 ml-auto tabular-nums">
+                      <span className="text-[0.625rem] sm:text-xs text-zinc-400 shrink-0 ml-auto tabular-nums">
                         {song.year}
                       </span>
                     </div>
-                    <p className={`text-[0.625rem] sm:text-[0.6875rem] leading-snug break-words ${isPlaying ? 'text-indigo-500' : available ? 'text-zinc-400' : 'text-zinc-300'}`}>
+                    <p className={`text-[0.625rem] sm:text-[0.6875rem] leading-snug break-words ${isPlaying ? 'text-indigo-300' : available ? 'text-zinc-400' : 'text-zinc-500'}`}>
                       {song.channel} · {song.set}
                     </p>
                   </div>

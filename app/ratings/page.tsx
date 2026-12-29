@@ -260,38 +260,38 @@ export default function RatingsPage() {
   // For map, collect history from visible channels
   if (!mounted) {
     return (
-      <div className="min-h-screen bg-white text-black flex flex-col">
+      <div className="min-h-screen scheme-dark bg-zinc-950 text-zinc-100 flex flex-col">
         <AppHeader />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-white text-black flex flex-col">
+    <div className="min-h-screen scheme-dark bg-zinc-950 text-zinc-100 flex flex-col">
       <AppHeader />
 
       <div className="flex-1 max-w-[110rem] mx-auto w-full flex flex-col">
         {/* Header */}
         <div className="px-4 pt-4 pb-2 flex items-center justify-between">
           <div>
-            <h1 className="text-sm font-semibold text-black">
+            <h1 className="text-sm font-semibold text-zinc-100">
               {isChannelView ? `Channel History — ${activeChannelName}` : 'Listening History'}
             </h1>
-            <p className="text-xs text-zinc-500 mt-0.5">{allEntries.length} tracks</p>
+            <p className="text-xs text-zinc-400 mt-0.5">{allEntries.length} tracks</p>
           </div>
           <div className="flex items-center gap-2">
             {allEntries.length > 0 && (
               <>
                 <button
                   onClick={toggleSelectAllFiltered}
-                  className="text-xs text-zinc-500 hover:text-black transition-colors"
+                  className="text-xs text-zinc-400 hover:text-zinc-100 transition-colors"
                 >
                   {allFilteredSelected ? 'Deselect all' : 'Select all'}
                 </button>
                 {totalPages > 1 && (
                   <button
                     onClick={toggleSelectAll}
-                    className="text-xs text-zinc-500 hover:text-black transition-colors"
+                    className="text-xs text-zinc-400 hover:text-zinc-100 transition-colors"
                   >
                     {allPageSelected ? 'Deselect page' : 'Select page'}
                   </button>
@@ -300,14 +300,14 @@ export default function RatingsPage() {
                   <>
                     <button
                       onClick={handlePlaySelectedKeys}
-                      className="text-xs px-3 py-1 rounded-full bg-zinc-900 text-white hover:bg-zinc-700 transition-colors"
+                      className="text-xs px-3 py-1 rounded-full bg-zinc-200 text-zinc-900 hover:bg-white transition-colors"
                       title="Queue selected tracks and play in the player, in order"
                     >
                       Play {selectedKeys.size}
                     </button>
                     <button
                       onClick={handleRemoveSelectedKeys}
-                      className="text-xs text-red-500 hover:text-red-400 transition-colors"
+                      className="text-xs text-red-400 hover:text-red-300 transition-colors"
                     >
                       Delete {selectedKeys.size}
                     </button>
@@ -330,7 +330,7 @@ export default function RatingsPage() {
               <button key={s}
                 onClick={() => { if (sortBy === s) setSortAsc(v => !v); else { setSortBy(s); setSortAsc(s === 'title'); } }}
                 className={`flex items-center gap-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-                  sortBy === s ? 'bg-zinc-900 text-white' : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900'
+                  sortBy === s ? 'bg-zinc-700 text-white' : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200'
                 }`}
               >
                 {label}
@@ -346,7 +346,7 @@ export default function RatingsPage() {
           {allEntries.length === 0 && (
             <p className="text-zinc-400 text-sm py-4">
               No history yet. Head to the{' '}
-              <a href="/player" className="underline text-zinc-500 hover:text-black">Player</a> to start listening.
+              <a href="/player" className="underline text-zinc-400 hover:text-zinc-100">Player</a> to start listening.
             </p>
           )}
 
@@ -359,7 +359,7 @@ export default function RatingsPage() {
               <div
                 key={`${channelId}-${globalIndex}-${i}`}
                 className={`flex items-center gap-2 py-1 rounded-lg px-1 transition-colors ${
-                  isSelected ? 'bg-zinc-200' : 'hover:bg-zinc-100'
+                  isSelected ? 'bg-zinc-800' : 'hover:bg-zinc-900'
                 }`}
               >
                 <input
@@ -373,8 +373,8 @@ export default function RatingsPage() {
                   disabled={!canPlay}
                   onClick={() => playList(allEntries, (page - 1) * PAGE_SIZE + i)}
                   title={canPlay ? 'Play' : undefined}
-                  className={`group flex-1 min-w-0 flex items-center gap-2 bg-zinc-100 rounded-xl px-2 py-1 text-left ${
-                    canPlay ? 'cursor-pointer hover:bg-indigo-50' : 'cursor-not-allowed'
+                  className={`group flex-1 min-w-0 flex items-center gap-2 bg-zinc-900 rounded-xl px-2 py-1 text-left ${
+                    canPlay ? 'cursor-pointer hover:bg-indigo-950' : 'cursor-not-allowed'
                   }`}
                 >
                   {entry.albumArt ? (
@@ -385,11 +385,11 @@ export default function RatingsPage() {
                       className="w-9 h-9 rounded-md object-cover flex-shrink-0 group-disabled:opacity-40"
                     />
                   ) : (
-                    <span className="w-9 h-9 flex-shrink-0 rounded-md bg-zinc-300 group-disabled:opacity-40" />
+                    <span className="w-9 h-9 flex-shrink-0 rounded-md bg-zinc-700 group-disabled:opacity-40" />
                   )}
                   <span className="flex-1 min-w-0">
-                    <span className="block text-black text-xs font-medium truncate group-enabled:group-hover:underline">{entry.track}</span>
-                    <span className="block text-zinc-500 text-xs truncate">{entry.artist}</span>
+                    <span className="block text-zinc-100 text-xs font-medium truncate group-enabled:group-hover:underline">{entry.track}</span>
+                    <span className="block text-zinc-400 text-xs truncate">{entry.artist}</span>
                   </span>
                 </button>
                 {!isChannelView && (
@@ -408,17 +408,17 @@ export default function RatingsPage() {
             <button
               onClick={() => setPage(p => Math.max(1, p - 1))}
               disabled={page === 1}
-              className="text-xs px-3 py-1 rounded border border-zinc-300 text-zinc-500 hover:text-black hover:border-zinc-500 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+              className="text-xs px-3 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-100 hover:border-zinc-500 disabled:opacity-30 disabled:pointer-events-none transition-colors"
             >
               ← Prev
             </button>
-            <span className="text-xs text-zinc-500">
+            <span className="text-xs text-zinc-400">
               {page} / {totalPages}
             </span>
             <button
               onClick={() => setPage(p => Math.min(totalPages, p + 1))}
               disabled={page === totalPages}
-              className="text-xs px-3 py-1 rounded border border-zinc-300 text-zinc-500 hover:text-black hover:border-zinc-500 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+              className="text-xs px-3 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-100 hover:border-zinc-500 disabled:opacity-30 disabled:pointer-events-none transition-colors"
             >
               Next →
             </button>

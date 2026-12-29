@@ -92,7 +92,7 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
   const names = channelNames.split('\n')
 
   return (
-    <div ref={box} data-guide="limits" className="fp_dark rounded-2xl border border-zinc-800 bg-zinc-950 text-sm text-zinc-200">
+    <div ref={box} data-guide="limits" className="fp_dark fp_wide rounded-2xl border border-zinc-800 bg-zinc-950 text-sm text-zinc-200">
       <div className="flex min-h-[36px] items-center">
         <button
           type="button"

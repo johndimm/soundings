@@ -1,13 +1,12 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-
-const LIGHT_PAGES = ['/browse', '/ratings', '/guide', '/playback-log', '/requests', '/channels', '/status', '/journal', '/prompt']
+import { isLightPage } from '@/app/lib/lightPages'
 
 /** Matches the page above it: white on the white pages, black elsewhere. */
 export default function SiteFooter() {
   const pathname = usePathname()
-  const light = LIGHT_PAGES.some(p => pathname === p || pathname.startsWith(`${p}/`))
+  const light = isLightPage(pathname)
   return (
     <footer
       className={`w-full border-t py-4 text-center text-xs text-zinc-500 ${

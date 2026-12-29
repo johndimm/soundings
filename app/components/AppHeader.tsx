@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { isLightPage } from '@/app/lib/lightPages'
 import { DEFAULT_TEXT_SIZE, TEXT_SIZES, TEXT_SIZE_EVENT, applyTextSize, readTextSize } from '@/app/lib/textSize'
 
 const NAV_LINKS = [
@@ -17,7 +18,7 @@ const NAV_LINKS = [
 export default function AppHeader() {
   const pathname = usePathname()
   /** The bar has the background of the page below it. */
-  const isDark = ['/player', '/connections', '/map'].some(p => pathname.startsWith(p))
+  const isDark = !isLightPage(pathname)
   const [textSize, setTextSize] = useState(DEFAULT_TEXT_SIZE)
 
   useEffect(() => {

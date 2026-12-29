@@ -29,6 +29,8 @@
 /* Pinching is handled by PinchTextSize. */
 html {
   touch-action: pan-x pan-y;
+  /* Otherwise a white strip beside the dark pages. */
+  scrollbar-color: #52525b var(--background);
 }
 
 body {

@@ -128,6 +128,7 @@ const GlobalStyles = () => {
   color: #71717a;
 }
 
+.fp_dark .fp_clear_button,
 .fp_dark .fp_feature_count,
 .fp_dark .fp_range_label {
   color: #a1a1aa;
@@ -151,24 +152,24 @@ const GlobalStyles = () => {
 
 /* On a computer, or a phone held sideways (the \`short\` variant in globals.css): use the width. */
 @media (min-width: 1024px), (orientation: landscape) and (max-height: 600px) and (max-width: 1023px) {
-  .fp_dark .fp_filter_panel {
+  .fp_wide .fp_filter_panel {
     display: flex;
     flex-wrap: wrap;
     column-gap: 16px;
   }
 
-  .fp_dark .fp_filter_panel > * {
+  .fp_wide .fp_filter_panel > * {
     flex: 1 1 auto;
     min-width: 0;
   }
 
-  .fp_dark .fp_filter_panel > :empty {
+  .fp_wide .fp_filter_panel > :empty {
     display: none;
   }
 
   /* The years get a line of their own, with the choices side by side below. (The first child holds these styles.) */
-  .fp_dark .fp_filter_panel > :first-child,
-  .fp_dark .fp_range {
+  .fp_wide .fp_filter_panel > :first-child,
+  .fp_wide .fp_range {
     flex-basis: 100%;
     max-width: none;
   }

@@ -34,9 +34,9 @@ function ReadySet({ request, groups, decide }: { request: MusicRequest; groups: 
     <div className="mt-2 space-y-3">
       <div>
         <h3 className="font-semibold">{set.title}</h3>
-        <p className="text-zinc-700">{set.description}</p>
+        <p className="text-zinc-300">{set.description}</p>
       </div>
-      <ol className="divide-y divide-zinc-200 border-y border-zinc-200">
+      <ol className="divide-y divide-zinc-800 border-y border-zinc-800">
         {set.songs.map((s, i) => (
           <li key={s.videoId} className="flex items-start gap-2 py-1.5">
             <input
@@ -47,11 +47,11 @@ function ReadySet({ request, groups, decide }: { request: MusicRequest; groups: 
               aria-label={`Keep ${s.title}`}
               className="mt-1"
             />
-            <button type="button" onClick={() => play(i)} className="min-w-0 flex-1 text-left hover:text-indigo-700" title="Play from here">
+            <button type="button" onClick={() => play(i)} className="min-w-0 flex-1 text-left hover:text-indigo-300" title="Play from here">
               <span className="font-medium">{s.artist}</span> — {s.title}
-              {s.year ? <span className="text-zinc-600"> {s.year}</span> : null}
+              {s.year ? <span className="text-zinc-400"> {s.year}</span> : null}
             </button>
-            <a href={`https://www.youtube.com/watch?v=${s.videoId}`} target="_blank" rel="noopener noreferrer" className="shrink-0 text-zinc-600 underline">
+            <a href={`https://www.youtube.com/watch?v=${s.videoId}`} target="_blank" rel="noopener noreferrer" className="shrink-0 text-zinc-400 underline">
               YouTube
             </a>
           </li>
@@ -60,7 +60,7 @@ function ReadySet({ request, groups, decide }: { request: MusicRequest; groups: 
       {request.decision ? (
         <p>
           {request.decision === 'add' ? `Will be added to ${request.channel} by the next morning job. ` : 'Not added. The person who asked still has it. '}
-          <button type="button" onClick={() => void decide({ decision: null })} className="text-indigo-700 underline">Change</button>
+          <button type="button" onClick={() => void decide({ decision: null })} className="text-indigo-300 underline">Change</button>
         </p>
       ) : (
         <form
@@ -78,21 +78,21 @@ function ReadySet({ request, groups, decide }: { request: MusicRequest; groups: 
               maxLength={40}
               value={channel}
               onChange={e => setChannel(e.target.value)}
-              className="rounded border border-zinc-400 px-2 py-1 text-base"
+              className="rounded border border-zinc-600 px-2 py-1 text-base"
             />
           </label>
           {isNew && (
             <label className="flex flex-col gap-1">
               Group for the new channel
-              <select value={group} onChange={e => setGroup(e.target.value)} className="rounded border border-zinc-400 px-2 py-1 text-base">
+              <select value={group} onChange={e => setGroup(e.target.value)} className="rounded border border-zinc-600 px-2 py-1 text-base">
                 {Object.keys(groups).map(g => <option key={g}>{g}</option>)}
               </select>
             </label>
           )}
-          <button type="submit" disabled={!kept.length} className="rounded bg-indigo-600 px-3 py-1.5 font-medium text-white disabled:bg-zinc-300 disabled:text-zinc-600">
+          <button type="submit" disabled={!kept.length} className="rounded bg-indigo-600 px-3 py-1.5 font-medium text-white disabled:bg-zinc-700 disabled:text-zinc-400">
             Add {kept.length} {kept.length === 1 ? 'song' : 'songs'}
           </button>
-          <button type="button" onClick={() => void decide({ decision: 'decline' })} className="rounded border border-zinc-400 px-3 py-1.5">
+          <button type="button" onClick={() => void decide({ decision: 'decline' })} className="rounded border border-zinc-600 px-3 py-1.5">
             No thanks
           </button>
         </form>
@@ -153,12 +153,12 @@ export default function RequestsPage() {
   ]
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-sm text-zinc-900">
+    <div className="flex min-h-screen scheme-dark flex-col bg-zinc-950 text-sm text-zinc-200">
       <AppHeader />
       <main className="mx-auto w-full max-w-[800px] space-y-6 p-4">
         <h1 className="text-xl font-semibold">Music requests</h1>
-        {error && <p role="alert" className="text-red-700">{error}</p>}
-        {!requests && !error && !locked && <p className="text-zinc-600">Loading…</p>}
+        {error && <p role="alert" className="text-red-400">{error}</p>}
+        {!requests && !error && !locked && <p className="text-zinc-400">Loading…</p>}
         {locked && (
           <form
             className="flex flex-wrap items-center gap-2"
@@ -174,10 +174,10 @@ export default function RequestsPage() {
               type="password"
               autoComplete="current-password"
               required
-              className="rounded border border-zinc-400 px-2 py-1 text-base"
+              className="rounded border border-zinc-600 px-2 py-1 text-base"
             />
-            <button type="submit" className="rounded bg-zinc-900 px-3 py-1.5 text-white">Open requests</button>
-            {locked === 'wrong' && <p className="w-full text-red-700" role="alert">That password didn’t work.</p>}
+            <button type="submit" className="rounded bg-zinc-200 px-3 py-1.5 text-zinc-900">Open requests</button>
+            {locked === 'wrong' && <p className="w-full text-red-400" role="alert">That password didn’t work.</p>}
           </form>
         )}
         {requests && groups && (
@@ -187,14 +187,14 @@ export default function RequestsPage() {
             {sections.filter(([, list]) => list.length > 0).map(([title, list]) => (
               <section key={title}>
                 <h2 className="font-semibold">{title} ({list.length})</h2>
-                <ul className="divide-y divide-zinc-300">
+                <ul className="divide-y divide-zinc-700">
                   {list.map(r => (
                     <li key={r.id} className="py-3">
                       <p>
-                        “{r.text}” <span className="text-zinc-600">{when(r.t)} · device {r.device}</span>
+                        “{r.text}” <span className="text-zinc-400">{when(r.t)} · device {r.device}</span>
                       </p>
-                      {r.status === 'nothing' && <p className="text-zinc-700">{r.message}</p>}
-                      {r.status === 'added' && <p className="text-emerald-800">{r.set?.title}, in {r.channel}</p>}
+                      {r.status === 'nothing' && <p className="text-zinc-300">{r.message}</p>}
+                      {r.status === 'added' && <p className="text-emerald-400">{r.set?.title}, in {r.channel}</p>}
                       {r.status === 'ready' && <ReadySet request={r} groups={groups} decide={body => decide(r.id, body)} />}
                     </li>
                   ))}

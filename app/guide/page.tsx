@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import AppHeader from '@/app/components/AppHeader'
 
-const linkClass = 'text-indigo-700 underline underline-offset-2 hover:text-indigo-900'
+const linkClass = 'text-indigo-300 underline underline-offset-2 hover:text-indigo-100'
 
 const SECTIONS = [
   { id: 'listen', title: 'Listening' },
@@ -26,11 +26,11 @@ function Section({ id, children }: { id: string; children: React.ReactNode }) {
 
 function Terms({ items }: { items: [string, React.ReactNode][] }) {
   return (
-    <dl className="divide-y divide-zinc-200 border-y border-zinc-200">
+    <dl className="divide-y divide-zinc-800 border-y border-zinc-800">
       {items.map(([term, text]) => (
         <div key={term} className="py-2 sm:flex sm:gap-4">
           <dt className="shrink-0 font-medium sm:w-44">{term}</dt>
-          <dd className="text-zinc-700">{text}</dd>
+          <dd className="text-zinc-300">{text}</dd>
         </div>
       ))}
     </dl>
@@ -44,16 +44,16 @@ function Shot({ name, width, height, alt, children }: { name: string; width: num
     <figure className="space-y-1.5 py-1">
       <a href={src} target="_blank" rel="noopener" title="See it full size">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt} width={width} height={height} loading="lazy" className="h-auto w-full rounded-lg border border-zinc-300" />
+        <img src={src} alt={alt} width={width} height={height} loading="lazy" className="h-auto w-full rounded-lg border border-zinc-700" />
       </a>
-      <figcaption className="text-sm text-zinc-600">{children}</figcaption>
+      <figcaption className="text-sm text-zinc-400">{children}</figcaption>
     </figure>
   )
 }
 
 export default function GuidePage() {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-black">
+    <div className="flex min-h-screen scheme-dark flex-col bg-zinc-950 text-zinc-100">
       <AppHeader />
       <main className="mx-auto w-full max-w-[800px] space-y-10 px-4 pb-16 pt-4 text-[0.9375rem] leading-relaxed">
         <header className="space-y-4">

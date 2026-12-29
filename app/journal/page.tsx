@@ -2,19 +2,19 @@ import AppHeader from '@/app/components/AppHeader'
 
 export default function JournalPage() {
   return (
-    <div className="min-h-screen bg-white text-black flex flex-col">
+    <div className="min-h-screen scheme-dark bg-zinc-950 text-zinc-200 flex flex-col">
       <AppHeader />
       <style>{`
-        .journal-body { font-family: monospace; max-width: 800px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #333; }
+        .journal-body { font-family: monospace; max-width: 800px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #d4d4d8; }
         .journal-body h1 { color: #1db954; }
-        .journal-body h2 { color: #111; border-bottom: 1px solid #e5e5e5; padding-bottom: 0.3rem; margin-top: 2rem; }
-        .journal-body h3 { color: #555; }
-        .journal-body code { background: #f3f4f6; padding: 0.1em 0.3em; border-radius: 3px; color: #059669; }
+        .journal-body h2 { color: #f4f4f5; border-bottom: 1px solid #27272a; padding-bottom: 0.3rem; margin-top: 2rem; }
+        .journal-body h3 { color: #a1a1aa; }
+        .journal-body code { background: #18181b; padding: 0.1em 0.3em; border-radius: 3px; color: #34d399; }
         .journal-body ul { padding-left: 1.5rem; }
-        .journal-body li { margin: 0.3rem 0; color: #444; }
-        .problem { color: #dc2626; }
-        .fix { color: #16a34a; }
-        .pending { color: #d97706; }
+        .journal-body li { margin: 0.3rem 0; color: #d4d4d8; }
+        .problem { color: #f87171; }
+        .fix { color: #4ade80; }
+        .pending { color: #fbbf24; }
       `}</style>
       <div className="journal-body" dangerouslySetInnerHTML={{ __html: JOURNAL_CONTENT }} />
     </div>
