@@ -26,6 +26,45 @@ const JOURNAL_CONTENT = `
 
 <h2>2026-12-28</h2>
 
+<h3>The Map follows Year and quality</h3>
+<ul>
+  <li class="fix">Year and quality now works on the Map too. Sets without a song that fits fade out, and the rest glide together, also while the years are being dragged. The choices are the same ones the player and Browse use.</li>
+  <li class="fix">The new arrangement is worked out in the browser (<code>app/map/arrange.ts</code>): each set starts from its home position, all move toward the middle in proportion, and pictures that overlap push each other apart. It took under 0.1 seconds in every case measured, and similar sets stay as close together as on the full map.</li>
+  <li class="fix">The panel slides off the left edge and leaves a tab to bring it back. Arrow keys pan the map, and stop at the last pictures.</li>
+  <li class="pending">Dragging the years stutters a little.</li>
+</ul>
+
+<h3>Opening the player</h3>
+<ul>
+  <li class="fix">First-time visitors start on All with Huge hits, instead of A History of Rock Music. Those who arrive on another page first get no limits, so that nothing they came for is hidden.</li>
+  <li class="problem">Browsers block sound before the first click, so the player could open silent, with a still picture and no hint of what to do. A play button existed, but didn't show in this case. Where sound was allowed, the button appeared and the song then started without a click.</li>
+  <li class="fix">Soundings now always opens silent, with a play button on the picture, and waits for a click. After a reload the song waits where it left off.</li>
+</ul>
+
+<h3>Channel list</h3>
+<ul>
+  <li class="fix">Every channel and group shows how many of its songs fit the chosen years and quality, and the numbers change as the slider moves.</li>
+  <li class="fix">Whole groups have tick boxes, to mix Rock with Soul / R&amp;B for example. Each group is framed with its channels, under a bigger name.</li>
+  <li class="fix">The list spreads over more columns in a wide window. On an upright phone it comes before Year and quality.</li>
+</ul>
+
+<h3>Browse, History and Help</h3>
+<ul>
+  <li class="fix">Browse and History show songs in as many columns as fit, read across and then down.</li>
+  <li class="fix">Unticking a group or channel in Browse no longer unticks what was chosen under it: an experiment, undoing the rule from a few days ago.</li>
+  <li class="problem">History named the channel that was on, so with All on, every song said "All".</li>
+  <li class="fix">It now names the channel each song belongs to. Clicking anywhere on a song plays it, not only its picture.</li>
+  <li class="fix">Help has seven pictures of the app.</li>
+</ul>
+
+<h3>Album covers in Connections</h3>
+<ul>
+  <li class="problem">Songs in Connections never had a cover: the look-up leaves out copyrighted pictures, and wants an exact title, while the graph calls a song "T.N.T. (AC/DC)".</li>
+  <li class="fix">Soundings now looks for the cover itself on Wikipedia (<code>app/connections/covers.ts</code>), using the name in parentheses as the artist. If there is none, it uses the album's cover, then the video's picture.</li>
+  <li class="problem">"Stand By Me (John Lennon)" got the label of Ben E. King's record.</li>
+  <li class="fix">The name in parentheses now decides whose version it is, for the picture and for the link back to Soundings.</li>
+</ul>
+
 <h3>2,263 popular songs, ten new channels</h3>
 <ul>
   <li class="problem">Only 287 of our videos had more than 100 million views, so the best-known end of the collection was thin.</li>
