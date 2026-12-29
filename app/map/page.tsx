@@ -3,7 +3,8 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import AppHeader from '@/app/components/AppHeader'
-import { loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
+import { getCachedBrowseCatalog, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
+import { SONG_SHOWN, songInPlayer } from '@/app/lib/inPlayer'
 import { clearLimits, describeLimits, fitsLimits, useFavorites, useLimits } from '@/app/lib/limits'
 import LimitsPanel from '@/app/player/LimitsPanel'
 import { arrange } from './arrange'
@@ -86,7 +87,7 @@ export default function MapPage() {
     try { localStorage.setItem(PANEL_KEY, off ? 'away' : 'here') } catch {}
   }
   const [hoveredKey, setHoveredKey] = useState<string | null>(null)
-  const [playingId, setPlayingId] = useState<string | null>(null)
+  const [inPlayer, setInPlayer] = useState<FlatSong | null>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   /** Where each picture is drawn right now, and how big, 0 to 1: they glide to new places. */
@@ -94,6 +95,8 @@ export default function MapPage() {
   const view = useRef<View | null>(null)
   /** The last view that showed everything. */
   const fit = useRef<View | null>(null)
+  /** The view it opened with when there was no song yet, until something moves it. */
+  const awaitsSong = useRef<View | null>(null)
   const pictures = useRef(new Map<string, HTMLImageElement>())
   const fingers = useRef(new Map<number, { x: number; y: number }>())
   const moved = useRef(false)
@@ -103,13 +106,8 @@ export default function MapPage() {
   const byKey = useMemo(() => new Map(places.map(p => [p.key, p])), [places])
   const selected = byKey.get(selectedKey ?? '') ?? null
   const hovered = byKey.get(hoveredKey ?? '') ?? null
-  const playing = useMemo(() => {
-    if (!playingId) return null
-    const having = places.filter(p => p.songs.some(s => s.videoId === playingId))
-    // A song can be in several sets: the selected one first, then one in the channel that is on.
-    const channel = localStorage.getItem('earprint-active-channel')
-    return having.find(p => p.key === selectedKey) ?? having.find(p => channel === `builtin-${p.songs[0].channelSlug}`) ?? having[0] ?? null
-  }, [places, playingId, selectedKey])
+  /** The set of the song in the player, also when that song doesn't fit Year and quality but others in the set do. */
+  const playing = (inPlayer && byKey.get(setKey(inPlayer))) ?? null
   /** The middle of each channel's sets, for its name. */
   const channels = useMemo(() => {
     const own = new Map<string, Place[]>()
@@ -139,8 +137,10 @@ export default function MapPage() {
     if (!canvas || !ctx || !canvas.clientWidth) return
     const [w, h] = [canvas.clientWidth, canvas.clientHeight]
     if (!places.length && !view.current) return
+    const opening = !view.current
     // Opens on the set that is playing. With nothing playing, a phone is too small to start with everything.
     view.current ??= playing ? { x: playing.x, y: playing.y, scale: closeUp(w) } : w < 640 ? { ...fitted(), scale: 56 } : fitted()
+    if (opening) awaitsSong.current = playing ? null : view.current
     const { x, y, scale } = view.current
     const dpr = window.devicePixelRatio || 1
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
@@ -252,6 +252,12 @@ export default function MapPage() {
   useEffect(() => {
     const before = new Map(drawn.current)
     const settled = new Map(places.map(p => [p.key, { place: p, x: p.x, y: p.y, size: 1 }]))
+    // The same sets where they were: nothing to follow.
+    if (before.size === settled.size && places.every(p => before.get(p.key)?.x === p.x && before.get(p.key)?.y === p.y)) {
+      drawn.current = settled
+      drawRef.current()
+      return
+    }
     if (!before.size || !view.current || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       drawn.current = settled
       if (before.size && places.length) view.current = fitted()
@@ -299,11 +305,19 @@ export default function MapPage() {
   }, [fitted, places.length])
 
   useEffect(() => {
-    loadPlaces().then(setEverything).catch(() => setFailed(true))
-    const update = () => setPlayingId(localStorage.getItem('earprint-now-playing-id'))
-    update()
-    window.addEventListener('earprint-now-playing', update)
-    return () => window.removeEventListener('earprint-now-playing', update)
+    const update = () => setInPlayer(songInPlayer(getCachedBrowseCatalog() ?? []) ?? null)
+    let gone = false
+    loadPlaces().then(all => {
+      // In development React runs this twice: arranging the sets again would move the view off the song.
+      if (gone) return
+      update()
+      setEverything(all)
+    }).catch(() => setFailed(true))
+    window.addEventListener(SONG_SHOWN, update)
+    return () => {
+      gone = true
+      window.removeEventListener(SONG_SHOWN, update)
+    }
   }, [])
 
   useEffect(() => {
@@ -427,6 +441,14 @@ export default function MapPage() {
     return () => observer.disconnect()
   }, [loaded])
 
+  // Opened before the player had a song: go to its set when it comes, unless the map was moved.
+  useEffect(() => {
+    if (!playing || !awaitsSong.current) return
+    const still = view.current === awaitsSong.current
+    awaitsSong.current = null
+    if (still) flyTo({ x: playing.x, y: playing.y, scale: closeUp(canvasRef.current!.clientWidth) })
+  }, [playing])
+
   const goTo = (p: Place) => {
     setSelectedKey(p.key)
     flyTo({ x: p.x, y: p.y, scale: Math.max(view.current?.scale ?? 0, closeUp(canvasRef.current!.clientWidth)) })
@@ -504,7 +526,7 @@ export default function MapPage() {
 
         {everything.length > 0 && (
           <div ref={panelRef} inert={away} className={`transition-transform duration-300 ${away ? '-translate-x-[calc(100%+1rem)]' : ''} absolute left-3 top-3 max-h-[50%] w-[min(360px,calc(100%-4.75rem))] overflow-y-auto rounded-2xl [&_.fp_filter_panel>*]:basis-full! sm:max-h-[calc(100%-1.5rem)]`}>
-            <LimitsPanel channelNames="All" playingId={playingId ?? undefined} onSlideAway={() => slide(true)} />
+            <LimitsPanel channelNames="All" playingId={inPlayer?.videoId ?? undefined} onSlideAway={() => slide(true)} />
           </div>
         )}
         {everything.length > 0 && away && (

@@ -18,6 +18,7 @@ import SessionPanel, { HistoryEntry } from './SessionPanel'
 import { writeNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
 import { SetList, markHeard, type SetListHandle, type PlayableSong } from './SetList'
 import { loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
+import { rememberSongShown } from '@/app/lib/inPlayer'
 import LimitsPanel from './LimitsPanel'
 import SongCount from './SongCount'
 import { toggleFavorite, useFavorites, startWithHugeHits } from '@/app/lib/limits'
@@ -3189,6 +3190,11 @@ export default function PlayerClient({
     setPlayGeneration(g => g + 1)
   }, [loadChannelIntoState])
   resumeLastHeardRef.current = resumeLastHeard
+
+  // Browse and the Map open on this song's set, also before it has started.
+  useEffect(() => {
+    if (currentCard) rememberSongShown(currentCard.track.id, currentCard.from)
+  }, [currentCard])
 
   /** Next song of the set started from Browse, then the song that was on before it. */
   const playNextFromBrowse = useCallback(() => {

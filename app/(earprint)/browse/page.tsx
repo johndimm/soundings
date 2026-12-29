@@ -6,6 +6,7 @@ import AppHeader from '@/app/components/AppHeader'
 import FilterPanel from '@/app/components/filterpanel/FilterPanel'
 import { MY_SETS, artistKey, getCachedBrowseCatalog, loadBrowseCatalog, refreshBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import { SHOW_LIMITS, clearLimits, describeLimits, fitsLimits, readFavorites, useLimits } from '@/app/lib/limits'
+import { channelInPlayer, songInPlayer } from '@/app/lib/inPlayer'
 import AskForMusic from './AskForMusic'
 
 const CHANNELS_STORAGE_KEY = 'earprint-channels'
@@ -62,14 +63,17 @@ function switchToChannel(channelId: string) {
 
 type Asked = { artist: string | null; channel: string | null; set: string | null }
 
-/** What to tick on arrival: the artist or set asked for, otherwise the playing song's set. */
-function selectionsFor(songs: FlatSong[], videoId: string | null, { artist, channel, set }: Asked): Partial<FlatSong> | undefined {
+/** What to tick on arrival: the artist or set asked for, otherwise the set of the song in the player, or just its channel. */
+function selectionsFor(songs: FlatSong[], { artist, channel, set }: Asked): Partial<FlatSong> | undefined {
   const byArtist = artist && songs.find(s => artistKey(s.artist) === artistKey(artist))
   if (byArtist) return { artistName: byArtist.artistName }
   const inSet = set && songs.find(s => s.channel === channel && s.set === set)
   if (inSet) return { channelGroup: inSet.channelGroup, channel: inSet.channel, set: inSet.set }
-  const playing = videoId ? songs.find(s => s.videoId === videoId) : undefined
-  return playing && { channelGroup: playing.channelGroup, channel: playing.channel, set: playing.set }
+  const song = songInPlayer(songs)
+  if (song) return { channelGroup: song.channelGroup, channel: song.channel, set: song.set }
+  const on = channelInPlayer()
+  const inChannel = songs.find(s => s.channel === on)
+  return inChannel && { channelGroup: inChannel.channelGroup, channel: inChannel.channel }
 }
 
 function matching(songs: FlatSong[], sel: Partial<FlatSong> | undefined) {
@@ -84,7 +88,7 @@ export default function BrowsePage() {
   const [nowPlayingId, setNowPlayingId] = useState<string | null>(() => {
     try { return localStorage.getItem('earprint-now-playing-id') } catch { return null }
   })
-  const [initialSelections, setInitialSelections] = useState(() => selectionsFor(allSongs, nowPlayingId, asked))
+  const [initialSelections, setInitialSelections] = useState(() => selectionsFor(allSongs, asked))
   const [filteredSongs, setFilteredSongs] = useState<FlatSong[]>(() => matching(allSongs, initialSelections))
   /** Counts up to rebuild the filters around a selection made outside them. */
   const [filtersVersion, setFiltersVersion] = useState(0)
@@ -104,14 +108,15 @@ export default function BrowsePage() {
   const draggingRef = useRef(false)
   const sidebarRef = useRef<HTMLDivElement>(null)
   const playingRef = useRef<HTMLButtonElement>(null)
-  const activeFilterCount = useRef(0)
+  /** Whether someone has chosen something here; from then on the ticks are theirs. */
+  const touchedRef = useRef(false)
 
   useEffect(() => {
     if (getCachedBrowseCatalog() === allSongs) return
     loadBrowseCatalog()
       .then(data => {
         setAllSongs(data)
-        const sel = selectionsFor(data, nowPlayingId, asked)
+        const sel = selectionsFor(data, asked)
         setFilteredSongs(matching(data, sel))
         setInitialSelections(sel)
       })
@@ -128,6 +133,16 @@ export default function BrowsePage() {
     return () => window.removeEventListener('earprint-now-playing', handler)
   }, [])
 
+  // Opened before the player had a song: show its set once it plays.
+  useEffect(() => {
+    if (touchedRef.current || !nowPlayingId || !allSongs.length || initialSelections?.set || initialSelections?.artistName) return
+    const sel = selectionsFor(allSongs, asked)
+    if (!sel?.set) return
+    setInitialSelections(sel)
+    setFilteredSongs(matching(allSongs, sel))
+    setFiltersVersion(v => v + 1)
+  }, [nowPlayingId, allSongs])
+
   useEffect(() => {
     playingRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }, [nowPlayingId, filteredSongs])
@@ -137,6 +152,7 @@ export default function BrowsePage() {
   }, [])
 
   const show = useCallback(async (sel: Partial<FlatSong>) => {
+    touchedRef.current = true
     let songs = allSongs
     if (!matching(songs, sel).length) {
       songs = await refreshBrowseCatalog().catch(() => allSongs)
@@ -150,6 +166,7 @@ export default function BrowsePage() {
   const playSong = useCallback(
     (song: FlatSong) => {
       if (!song.videoId) return
+      touchedRef.current = true
       // My Sets isn't a channel the player can carry on with, so whichever one is on stays.
       const channelId = song.channel === MY_SETS ? '' : ensureChannelExists(song.channel)
       if (channelId) switchToChannel(channelId)
@@ -216,6 +233,8 @@ export default function BrowsePage() {
         {/* FilterPanel sidebar + drag handle */}
         <div className="shrink-0 border-r border-zinc-200 bg-white sm:w-[var(--sidebar-w)] sm:max-w-[45%] [scrollbar-gutter:stable] sm:overflow-y-auto"
           ref={sidebarRef}
+          onClickCapture={() => { touchedRef.current = true }}
+          onSubmitCapture={() => { touchedRef.current = true }}
           style={{ '--sidebar-w': sidebarWidth ? `${sidebarWidth}px` : 'max-content' } as React.CSSProperties}>
           <button
             type="button"
