@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { VIEW_NAMES, VIEW_STEPS } from './songFactNames'
+import { LOVED_STEPS, VIDEO_KINDS, VIEW_NAMES, VIEW_STEPS } from './songFactNames'
 
 /** Years and quality chosen in the player. They limit what it picks at random, and what Browse shows. */
 export type Limits = {
@@ -58,10 +58,10 @@ export function saveLimits(change: Partial<Limits>) {
 }
 export const clearLimits = () => save(LIMITS_KEY, { ...NONE, cleared: Date.now() })
 
-/** A newcomer starts with the best-known songs. Never replaces what someone chose, or cleared. */
-export function startWithHugeHits() {
+/** A newcomer starts with honored songs that people love, in the label's own recording. Never replaces what someone chose, or cleared. */
+export function startWithTheBest() {
   try { if (localStorage.getItem(LIMITS_KEY)) return } catch { return }
-  saveLimits({ views: [VIEW_STEPS[VIEW_STEPS.length - 1]] })
+  saveLimits({ honors: ['Grammy Hall of Fame'], loved: [LOVED_STEPS[LOVED_STEPS.length - 1]], video: [VIDEO_KINDS.label] })
 }
 
 export function toggleFavorite(videoId: string) {

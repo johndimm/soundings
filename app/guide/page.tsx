@@ -69,7 +69,7 @@ export default function GuidePage() {
             particular songs in <Link href="/browse" className={linkClass}>Browse</Link>.
           </p>
           <p>
-            Soundings is silent when it opens. Click the arrow on the picture to start. The first time, it plays Huge hits from All: the best-known songs of every kind. Click Clear, next to Year
+            Soundings is silent when it opens. Click the arrow on the picture to start. The first time, it plays from All, but only songs in the Grammy Hall of Fame that listeners adore, in the record label’s own recording. Click Clear, next to Year
             and quality, to hear the rest too.
           </p>
           <nav aria-label="Help sections" className="flex flex-wrap gap-x-4 gap-y-1">
