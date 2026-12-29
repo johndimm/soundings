@@ -11,6 +11,12 @@ interface SearchFilterProps {
   searchFields: string[]
 }
 
+const LETTERS: Record<string, string> = { ø: 'o', æ: 'ae', œ: 'oe', ß: 'ss', ł: 'l', đ: 'd', ð: 'd', þ: 'th', ı: 'i', '’': "'", '‘': "'", '“': '"', '”': '"', '–': '-', '‐': '-' }
+
+/** As people type it: without accents, and with plain quotes and dashes. */
+const plain = (text: unknown) =>
+  String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[øæœßłđðþı’‘“”–‐]/g, c => LETTERS[c])
+
 const SearchFilter = ({ title, originalArray, callback, query, searchFields }: SearchFilterProps) => {
   const [queryString, setQueryString] = useState(query)
 
@@ -19,10 +25,10 @@ const SearchFilter = ({ title, originalArray, callback, query, searchFields }: S
     if (q === '') {
       searchMask = originalArray.map(() => true)
     } else {
-      const regex = new RegExp(q, 'i')
+      const wanted = plain(q).trim()
       searchMask = originalArray.map((val) => {
         for (let i = 0; i < searchFields.length; i++) {
-          if (regex.test(val[searchFields[i]])) return true
+          if (plain(val[searchFields[i]]).includes(wanted)) return true
         }
         return false
       })
