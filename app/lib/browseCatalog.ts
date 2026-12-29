@@ -18,6 +18,8 @@ export type FlatSong = {
   /** See songFacts.ts. Missing in My Sets. */
   honors?: string
   views?: string
+  /** The same as a number, rounded. */
+  viewCount?: number
   video?: string
 }
 

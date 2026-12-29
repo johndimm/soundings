@@ -5995,6 +5995,7 @@ export default function PlayerClient({
     const songYear = listings.reduce<number | undefined>((y, s) => (Number(s.year) ? Math.min(Number(s.year), y ?? Infinity) : y), undefined)
     // With one channel on, its name is already highlighted.
     const isMix = shuffleChannelIds.size > 0 || listing?.channel !== activeName
+    const viewCount = listings.find(l => l.viewCount !== undefined)?.viewCount
     const place = listing && [...new Set(isMix ? [listing.channel, listing.set] : [listing.set])].filter(Boolean)
     const ytTracks = isYt && displayMode === 'tracks'
     const wrapperClass =
@@ -6089,6 +6090,11 @@ export default function PlayerClient({
                 </span>
               ) : null
             })()}
+            {viewCount !== undefined && (
+              <span data-guide="view-count" className="ml-2 shrink-0 text-zinc-400" title="How often this video has been watched on YouTube">
+                · {viewCount.toLocaleString('en-US', { notation: 'compact' })} {viewCount === 1 ? 'view' : 'views'}
+              </span>
+            )}
             {listing && place && (
               <button
                 type="button"

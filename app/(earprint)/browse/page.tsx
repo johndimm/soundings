@@ -235,8 +235,8 @@ export default function BrowsePage() {
                 searchFields={['title', 'artist', 'album', 'note']}
                 filterFields={[
                   { title: 'Group', field: 'channelGroup' },
-                  { title: 'Channel', field: 'channel' },
-                  { title: 'Set', field: 'set' },
+                  { title: 'Channel', field: 'channel', within: 'channelGroup' },
+                  { title: 'Set', field: 'set', within: 'channel' },
                   { title: 'Artist', field: 'artistName' },
                 ]}
                 initialSelections={initialSelections as Record<string, string> | undefined}

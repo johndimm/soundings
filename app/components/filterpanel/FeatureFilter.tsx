@@ -132,6 +132,7 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
     }, [checkedBoxes])
 
     let numPopulated = 0
+    let numShown = 0
     const counts = updateCounts()
 
     const makeCheckbox = (val: string, idx: number) => {
@@ -140,7 +141,8 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
 
       if (counts[val] !== 0) numPopulated++
 
-      if (!showAll && idx >= DEFAULT_NUM_USERS) return null
+      if (!showAll && idx >= DEFAULT_NUM_USERS && !checkedBoxes[val]) return null
+      if (counts[val] !== 0) numShown++
 
       return (
         <div key={idx} className="fp_feature_row">
@@ -175,7 +177,7 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
 
     if (UI.length === 0) return null
 
-    const leftOver = numPopulated - DEFAULT_NUM_USERS
+    const leftOver = numPopulated - (showAll ? DEFAULT_NUM_USERS : numShown)
     let moreLink = null
     if (leftOver > 0 && !tooMany)
       moreLink = showAll ? (

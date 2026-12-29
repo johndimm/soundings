@@ -80,6 +80,7 @@ export default function GuidePage() {
               ['Full screen button', 'The four corners under the video. Makes the video fill the screen and keeps Prev and Next beside it. Exit or the Esc key brings the page back. On an iPhone, use YouTube’s own button in the video.'],
               ['Share button', 'Makes a link to the current channel and song.'],
               ['Back to what you were hearing', 'Appears after you start something from Browse or History. Click it to return to the earlier song. Otherwise that song comes back when your list ends.'],
+              ['1.2M views', 'After the year. About how often this video has been watched on YouTube. It is checked once a day.'],
               ['Connections', 'After the year and set. Opens the Connections page on this song.'],
             ]}
           />
@@ -109,13 +110,13 @@ export default function GuidePage() {
 
         <Section id="browse">
           <p>
-            Browse lists every song. It opens on the set that is playing now, with its group, channel and set ticked.
+            Browse lists every song. It opens on the set that is playing now, with its group, channel and set ticked among the others.
             Choose <strong>clear</strong> to see everything.
           </p>
           <Terms
             items={[
               ['Play', 'Click a song. The songs after it follow in the order shown.'],
-              ['Narrow the list', 'Tick any groups, channels, sets or artists. Click “more” to see the rest of a long list.'],
+              ['Narrow the list', 'Tick any groups, channels, sets or artists, or click a name to choose just that one. Channels are those of the ticked groups, and sets those of the ticked channels. Click “more” to see the rest of a long list.'],
               ['Yellow line at the top', 'Appears when Year and quality in the player is hiding songs here. Clear shows everything again.'],
               ['Search', 'Looks in titles, artists, albums and the notes about each song.'],
               ['Ask for music', 'Name an artist, a style or a moment in history. If we don’t have it, we look for it right away, and the set appears under My Sets, usually in less than a minute. On a busy day it can take until the next morning. Good ones may be added to the collection for everyone.'],

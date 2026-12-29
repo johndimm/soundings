@@ -3,6 +3,7 @@
  * What is known about the quality of each song, by video, for the limits in Browse and the player:
  *   honors: which of the published lists in data/honors.json it is on (from Wikipedia's pages about them)
  *   views:  how often the video has been watched on YouTube, as a step from 0 to 4
+ *   count:  the same as a number, rounded down to two digits so that it doesn't change every day
  *   video:  who put it on YouTube, or that it is a live performance
  * Asking about 6,000 videos takes about 125 of YouTube's 10,000 daily units, and none of its searches.
  *
@@ -24,6 +25,10 @@ if (!KEY) {
 
 /** Steps for `views`: at least this many. */
 const VIEWS = [0, 100_000, 1_000_000, 10_000_000, 100_000_000]
+const twoDigits = n => {
+  const unit = 10 ** Math.max(0, String(n).length - 2)
+  return Math.floor(n / unit) * unit
+}
 /** Lists and collections disagree a little about years. Further apart, it is another recording. */
 const YEARS_APART = 2
 
@@ -82,9 +87,9 @@ for (const song of songs) {
   const honors = [...new Set([...(before?.honors ?? []), ...honorsOf(song)])]
   facts.set(song.videoId, {
     ...(v
-      ? { views: VIEWS.findLastIndex(n => (Number(v.statistics.viewCount) || 0) >= n), video: before?.video === 'live' ? 'live' : kindOf(v, song) }
+      ? { views: VIEWS.findLastIndex(n => (Number(v.statistics.viewCount) || 0) >= n), count: v.statistics.viewCount && twoDigits(Number(v.statistics.viewCount)), video: before?.video === 'live' ? 'live' : kindOf(v, song) }
       // YouTube didn't answer: what was known stays.
-      : { views: old[song.videoId]?.views, video: old[song.videoId]?.video }),
+      : { views: old[song.videoId]?.views, count: old[song.videoId]?.count, video: old[song.videoId]?.video }),
     ...(honors.length ? { honors } : {}),
   })
 }

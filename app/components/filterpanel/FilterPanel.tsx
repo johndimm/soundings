@@ -11,6 +11,8 @@ interface FilterField {
   field: string
   order?: string
   isList?: boolean
+  /** The broader field its values divide up, listed before it: a list isn't narrowed by what is ticked inside it. */
+  within?: string
   /** Shown in this order instead of by how many there are. */
   values?: string[]
   onChoose?: (values: string[]) => void
@@ -87,28 +89,39 @@ const FilterPanel = ({ originalArray, callback, query = '', filterFields, search
     if (applied) initialApplied.current = true
   }, [initialSelections, originalArray, filterFields, refs])
 
+  /** The fields that a field divides up, nearest first. */
+  const ancestors = (idx: number): number[] => {
+    const parent = filterFields.findIndex(f => f.field === filterFields[idx]?.within)
+    return parent < 0 ? [] : [parent, ...ancestors(parent)]
+  }
+
+  /** Something ticked with nothing ticked inside it counts whole, also when there are ticks inside its neighbors. */
+  const widened = (masks: boolean[][]) => {
+    const wide = [...masks]
+    filterFields.forEach((_f, idx) => {
+      const above = ancestors(idx).find(a => masks[a].includes(false))
+      if (above === undefined || !masks[idx].includes(false)) return
+      const { field } = filterFields[above]
+      const divided = new Set(originalArray.filter((_r, i) => masks[idx][i]).map(r => r[field]))
+      wide[idx] = masks[idx].map((on, i) => on || (wide[above][i] && !divided.has(originalArray[i][field])))
+    })
+    return wide
+  }
+
   const aggregateMasks = (sourceIdx: number, outputMask: boolean[]) => {
     const om = outputMasksRef.current
     if (!om.length || om.length !== numFilters) return
 
     om[sourceIdx] = outputMask
 
-    const newInputMasks = om.map((_mask, filterIdx) => {
-      return originalArray.map((_val, idx) => {
-        for (let i = 0; i < om.length; i++) {
-          if (i !== filterIdx && !om[i][idx]) return false
-        }
-        return true
-      })
+    const masks = widened(om)
+    const newInputMasks = masks.map((_mask, filterIdx) => {
+      const others = masks.filter((_m, i) => i !== filterIdx && !ancestors(i).includes(filterIdx))
+      return originalArray.map((_val, idx) => others.every(m => m[idx]))
     })
     setInputMasks(newInputMasks)
 
-    const filteredData = originalArray.filter((_val, idx) => {
-      for (let i = 0; i < om.length; i++) {
-        if (!om[i][idx]) return false
-      }
-      return true
-    })
+    const filteredData = originalArray.filter((_val, idx) => masks.every(m => m[idx]))
     callback(filteredData)
   }
 
