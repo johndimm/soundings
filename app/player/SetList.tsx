@@ -14,6 +14,8 @@ type SetSong = {
   honors?: string
   views?: string
   video?: string
+  loved?: string
+  picture?: string
 }
 
 type SetDef = {

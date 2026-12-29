@@ -1,8 +1,8 @@
 import { readFileSync } from 'fs'
 import { join } from 'path'
-import { VIDEO_KINDS, VIEW_STEPS } from '@/app/lib/songFactNames'
+import { LOVED_STEPS, PICTURES, VIDEO_KINDS, VIEW_STEPS } from '@/app/lib/songFactNames'
 
-type Facts = { views?: number; count?: number; video?: keyof typeof VIDEO_KINDS; honors?: string[] }
+type Facts = { views?: number; count?: number; video?: keyof typeof VIDEO_KINDS; honors?: string[]; loved?: number; hd?: boolean }
 
 let facts: Record<string, Facts> | null = null
 
@@ -21,5 +21,7 @@ export function songFacts(videoId: string | null | undefined) {
     views: f.views === undefined ? '' : VIEW_STEPS[f.views],
     viewCount: f.count,
     video: f.video ? VIDEO_KINDS[f.video] : '',
+    loved: f.loved === undefined ? '' : LOVED_STEPS[f.loved],
+    picture: f.hd === undefined ? '' : f.hd ? PICTURES.hd : PICTURES.other,
   }
 }

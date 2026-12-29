@@ -7,12 +7,15 @@ import { MY_SETS, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatal
 import {
   FAVORITE, SHOW_LIMITS, clearLimits, describeLimits, fitsLimits, readLimits, saveLimits, useFavorites, useLimits,
 } from '@/app/lib/limits'
+import { LOVED_STEPS, PICTURES } from '@/app/lib/songFactNames'
 import FamousStrip from './FamousStrip'
 
 const FIELDS = [
   { title: 'Mine', field: 'favorite' as const, onChoose: (favorite: string[]) => saveLimits({ favorite }) },
+  { title: 'How loved', field: 'loved' as const, values: LOVED_STEPS.toReversed(), onChoose: (loved: string[]) => saveLimits({ loved }) },
   { title: 'On a published list', field: 'honors' as const, isList: true, onChoose: (honors: string[]) => saveLimits({ honors }) },
   { title: 'Video', field: 'video' as const, onChoose: (video: string[]) => saveLimits({ video }) },
+  { title: 'Picture', field: 'picture' as const, values: Object.values(PICTURES), onChoose: (picture: string[]) => saveLimits({ picture }) },
 ]
 const nothing = () => {}
 
@@ -150,6 +153,6 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
 })
 
 function chosenQuality() {
-  const { favorite, honors, video } = readLimits()
-  return { favorite, honors, video }
+  const { favorite, honors, video, loved, picture } = readLimits()
+  return { favorite, honors, video, loved, picture }
 }

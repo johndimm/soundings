@@ -5,6 +5,9 @@
  *   views:  how often the video has been watched on YouTube, as a step from 0 to 4
  *   count:  the same as a number, rounded down to two digits so that it doesn't change every day
  *   video:  who put it on YouTube, or that it is a live performance
+ *   hd:     the video is high definition
+ *   loved:  how many of those who watched it liked it, as a step from 0 to 3. Compared with songs of the same
+ *           channel, decade, fame and time on YouTube: hip-hop gets three times the likes of baroque music.
  * Asking about 6,000 videos takes about 125 of YouTube's 10,000 daily units, and none of its searches.
  *
  * Usage: node scripts/build-song-facts.mjs
@@ -34,7 +37,7 @@ const YEARS_APART = 2
 
 const read = f => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'))
 const songs = fs.readdirSync(path.join(DATA, 'sets')).filter(f => f.endsWith('.json'))
-  .flatMap(f => read(`sets/${f}`).sets.flatMap(s => s.songs)).filter(s => s.videoId)
+  .flatMap(f => read(`sets/${f}`).sets.flatMap(s => s.songs.map(song => ({ ...song, channel: f })))).filter(s => s.videoId)
 
 // ── Lists ───────────────────────────────────────────────────────────────────
 
@@ -68,7 +71,7 @@ const videos = new Map()
 const batches = Array.from({ length: Math.ceil(ids.length / 50) }, (_, i) => ids.slice(i * 50, i * 50 + 50))
 await Promise.all(Array.from({ length: 6 }, async () => {
   for (let batch; (batch = batches.shift());) {
-    const r = await fetch(`https://www.googleapis.com/youtube/v3/videos?${new URLSearchParams({ part: 'snippet,statistics', id: batch.join(','), key: KEY })}`).catch(() => null)
+    const r = await fetch(`https://www.googleapis.com/youtube/v3/videos?${new URLSearchParams({ part: 'snippet,statistics,contentDetails', id: batch.join(','), key: KEY })}`).catch(() => null)
     if (!r?.ok) continue
     for (const v of (await r.json()).items ?? []) videos.set(v.id, v)
   }
@@ -79,6 +82,49 @@ function kindOf({ snippet: s }, song) {
   return s.description.startsWith('Provided to YouTube by') || / - Topic$|vevo$/i.test(s.channelTitle) ? 'label' : 'other'
 }
 
+/** Steps for `loved`: the least loved quarter, the middle, the next quarter, and the most loved tenth. */
+const LOVED = [0, 0.25, 0.65, 0.9]
+/** A song keeps its step until it is this far past the edge, so that few change from day to day. */
+const EDGE = 0.02
+
+/** Where each video stands among all, from 0 to 1, by likes per view against what is usual for its kind. */
+function lovedRanks() {
+  const rows = [...new Map(songs.map(s => [s.videoId, s])).values()].flatMap(song => {
+    const v = videos.get(song.videoId)
+    const views = Number(v?.statistics.viewCount)
+    if (!views || v.statistics.likeCount === undefined) return []
+    const likes = Number(v.statistics.likeCount)
+    const kinds = [song.channel, Math.floor((Number(song.year) || 0) / 10), v.snippet.publishedAt.slice(0, 4), Math.round(Math.log10(views) * 2)]
+    return [{ id: song.videoId, views, likes, kinds, rate: Math.log((likes + 2.4) / (views + 300)) }]
+  })
+  if (!rows.length) return new Map()
+  // How much each channel, decade and so on adds to the usual rate, each with the others taken out.
+  const usual = rows.reduce((sum, r) => sum + r.rate, 0) / rows.length
+  const adds = rows[0].kinds.map(() => new Map())
+  const expected = r => r.kinds.reduce((sum, kind, i) => sum + (adds[i].get(kind) ?? 0), usual)
+  for (let round = 0; round < 15; round++) {
+    adds.forEach((add, i) => {
+      const sums = new Map()
+      for (const r of rows) {
+        const [sum, n] = sums.get(r.kinds[i]) ?? [0, 0]
+        sums.set(r.kinds[i], [sum + r.rate - expected(r) + (add.get(r.kinds[i]) ?? 0), n + 1])
+      }
+      for (const [kind, [sum, n]] of sums) add.set(kind, sum / (n + 10))
+    })
+  }
+  // With few views, a handful of likes says little: 3,000 usual views are added to each.
+  const score = r => { const rate = Math.exp(expected(r)); return (r.likes + rate * 3000) / (r.views + 3000) / rate }
+  return new Map(rows.map(r => [r.id, score(r)]).sort((a, b) => a[1] - b[1]).map(([id], i) => [id, i / rows.length]))
+}
+const ranks = lovedRanks()
+function lovedStep(id, before) {
+  const rank = ranks.get(id)
+  if (rank === undefined) return before
+  const step = LOVED.findLastIndex(from => rank >= from)
+  const stays = before !== undefined && rank >= LOVED[before] - EDGE && rank < (LOVED[before + 1] ?? 1) + EDGE
+  return stays ? before : step
+}
+
 const old = fs.existsSync(FILE) ? read('song-facts.json') : {}
 const facts = new Map()
 for (const song of songs) {
@@ -87,9 +133,10 @@ for (const song of songs) {
   const honors = [...new Set([...(before?.honors ?? []), ...honorsOf(song)])]
   facts.set(song.videoId, {
     ...(v
-      ? { views: VIEWS.findLastIndex(n => (Number(v.statistics.viewCount) || 0) >= n), count: v.statistics.viewCount && twoDigits(Number(v.statistics.viewCount)), video: before?.video === 'live' ? 'live' : kindOf(v, song) }
+      ? { views: VIEWS.findLastIndex(n => (Number(v.statistics.viewCount) || 0) >= n), count: v.statistics.viewCount && twoDigits(Number(v.statistics.viewCount)), video: before?.video === 'live' ? 'live' : kindOf(v, song), hd: v.contentDetails.definition === 'hd' }
       // YouTube didn't answer: what was known stays.
-      : { views: old[song.videoId]?.views, count: old[song.videoId]?.count, video: old[song.videoId]?.video }),
+      : { views: old[song.videoId]?.views, count: old[song.videoId]?.count, video: old[song.videoId]?.video, hd: old[song.videoId]?.hd }),
+    loved: lovedStep(song.videoId, old[song.videoId]?.loved),
     ...(honors.length ? { honors } : {}),
   })
 }

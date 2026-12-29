@@ -9,6 +9,8 @@ export type Limits = {
   honors: string[]
   views: string[]
   video: string[]
+  loved: string[]
+  picture: string[]
   favorite: string[]
   /** When they were last cleared, so that the controls start over. */
   cleared?: number
@@ -17,9 +19,9 @@ export type Limits = {
 export const FAVORITE = '♥ My favorites'
 
 /** What the limits look at. */
-export type Limited = { videoId?: string | null; year?: string | number; honors?: string; views?: string; video?: string }
+export type Limited = { videoId?: string | null; year?: string | number; honors?: string; views?: string; video?: string; loved?: string; picture?: string }
 
-const NONE: Limits = { low: null, high: null, honors: [], views: [], video: [], favorite: [] }
+const NONE: Limits = { low: null, high: null, honors: [], views: [], video: [], loved: [], picture: [], favorite: [] }
 /** Event: open the controls in the player. */
 export const SHOW_LIMITS = 'earprint-show-limits'
 const LIMITS_KEY = 'earprint-limits'
@@ -81,17 +83,19 @@ export const useLimits = () => useSyncExternalStore(subscribe, readLimits, () =>
 export const useFavorites = () => useSyncExternalStore(subscribe, readFavorites, () => NO_FAVORITES)
 
 /** The chosen limits in a few words, '' without any. */
-export function describeLimits({ low, high, honors, views, video, favorite }: Limits): string {
+export function describeLimits({ low, high, honors, views, video, loved, picture, favorite }: Limits): string {
   const years = low && high ? (low === high ? `${low}` : `${low}–${high}`) : low ? `${low} and later` : high ? `up to ${high}` : ''
   const seen = views.length ? `${views.map(v => VIEW_NAMES[VIEW_STEPS.indexOf(v)]).join(' or ')} (${views.join(' or ')} views)` : ''
-  return [years, favorite.join(), honors.join(' or '), seen, video.join(' or ')].filter(Boolean).join(' · ')
+  return [years, favorite.join(), honors.join(' or '), seen, loved.join(' or '), video.join(' or '), picture.join(' or ')].filter(Boolean).join(' · ')
 }
 
-export function fitsLimits(song: Limited, { low, high, honors, views, video, favorite }: Limits, favorites: Set<string>): boolean {
+export function fitsLimits(song: Limited, { low, high, honors, views, video, loved, picture, favorite }: Limits, favorites: Set<string>): boolean {
   const year = Number(song.year) || null
   if ((low || high) && (!year || year < (low ?? -Infinity) || year > (high ?? Infinity))) return false
   if (honors.length && !song.honors?.split(', ').some(h => honors.includes(h))) return false
   if (views.length && !views.includes(song.views ?? '')) return false
   if (video.length && !video.includes(song.video ?? '')) return false
+  if (loved.length && !loved.includes(song.loved ?? '')) return false
+  if (picture.length && !picture.includes(song.picture ?? '')) return false
   return !favorite.length || Boolean(song.videoId && favorites.has(song.videoId))
 }

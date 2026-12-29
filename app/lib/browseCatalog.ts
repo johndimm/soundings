@@ -21,6 +21,8 @@ export type FlatSong = {
   /** The same as a number, rounded. */
   viewCount?: number
   video?: string
+  loved?: string
+  picture?: string
 }
 
 export const artistKey = (name: string) =>
