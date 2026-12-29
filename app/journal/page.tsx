@@ -57,6 +57,11 @@ const JOURNAL_CONTENT = `
   <li class="fix">Help has seven pictures of the app.</li>
 </ul>
 
+<h3>Techno</h3>
+<ul>
+  <li class="fix">New Techno channel in the Electronic group: 11 sets, from Kraftwerk and Detroit to Berlin and now. "Detroit Calling" moved there from Deep House. 146 YouTube searches found 140 of 141 songs; every video's title was checked, and six were replaced or filled in by hand.</li>
+</ul>
+
 <h3>Album covers in Connections</h3>
 <ul>
   <li class="problem">Songs in Connections never had a cover: the look-up leaves out copyrighted pictures, and wants an exact title, while the graph calls a song "T.N.T. (AC/DC)".</li>

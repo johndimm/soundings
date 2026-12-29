@@ -61,7 +61,7 @@ export default function GuidePage() {
           <img src="/soundings.png" alt="" className="h-auto w-full" />
           <h1 className="text-2xl font-semibold">Help</h1>
           <p>
-            Soundings plays hand-picked music from YouTube: about 8,900 songs in 55 channels, from A History of Rock
+            Soundings plays hand-picked music from YouTube: about 9,000 songs in 56 channels, from A History of Rock
             Music to Bebop, Bossa Nova and Romantic Piano. There is nothing to sign in to.
           </p>
           <p>

@@ -1,0 +1,1339 @@
+{
+  "category": "Techno",
+  "slug": "techno",
+  "sets": [
+    {
+      "title": "Before Techno",
+      "description": "The machines warm up in Düsseldorf, Munich, Tokyo, Brussels and Sheffield.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Metal on Metal",
+          "artist": "Kraftwerk",
+          "album": "",
+          "year": 1977,
+          "note": "",
+          "videoId": "fyLh7vFMqL0"
+        },
+        {
+          "title": "I Feel Love",
+          "artist": "Donna Summer",
+          "album": "",
+          "year": 1977,
+          "note": "",
+          "videoId": "bHfrdQ8h2Pw"
+        },
+        {
+          "title": "The Robots",
+          "artist": "Kraftwerk",
+          "album": "",
+          "year": 1978,
+          "note": "",
+          "videoId": "-wop47G2qeY"
+        },
+        {
+          "title": "Chase",
+          "artist": "Giorgio Moroder",
+          "album": "",
+          "year": 1978,
+          "note": "",
+          "videoId": "mpW3C_k0WMY"
+        },
+        {
+          "title": "Technopolis",
+          "artist": "Yellow Magic Orchestra",
+          "album": "",
+          "year": 1979,
+          "note": "",
+          "videoId": "zFADf3CW8zI"
+        },
+        {
+          "title": "Moskow Diskow",
+          "artist": "Telex",
+          "album": "",
+          "year": 1979,
+          "note": "",
+          "videoId": "c639hksrUzU"
+        },
+        {
+          "title": "Nag Nag Nag",
+          "artist": "Cabaret Voltaire",
+          "album": "",
+          "year": 1979,
+          "note": "",
+          "videoId": "jCvTCw4dLFA"
+        },
+        {
+          "title": "Hot on the Heels of Love",
+          "artist": "Throbbing Gristle",
+          "album": "",
+          "year": 1979,
+          "note": "",
+          "videoId": "trEo8O_ZftI"
+        },
+        {
+          "title": "Riot in Lagos",
+          "artist": "Ryuichi Sakamoto",
+          "album": "",
+          "year": 1980,
+          "note": "",
+          "videoId": "GPuBOYsl--M"
+        },
+        {
+          "title": "Home Computer",
+          "artist": "Kraftwerk",
+          "album": "",
+          "year": 1981,
+          "note": "",
+          "videoId": "bu55q_3YtOY"
+        },
+        {
+          "title": "Sharevari",
+          "artist": "A Number of Names",
+          "album": "",
+          "year": 1981,
+          "note": "",
+          "videoId": "H-8BktY5eX0"
+        },
+        {
+          "title": "Der Mussolini",
+          "artist": "D.A.F.",
+          "album": "",
+          "year": 1981,
+          "note": "",
+          "videoId": "I6FoXcV8WzI"
+        },
+        {
+          "title": "Los Niños del Parque",
+          "artist": "Liaisons Dangereuses",
+          "album": "",
+          "year": 1981,
+          "note": "",
+          "videoId": "a_sAH2QGotE"
+        },
+        {
+          "title": "E2-E4: Quiet Nervousness (Ruhige Nervosität)",
+          "artist": "Manuel Göttsching",
+          "album": "",
+          "year": 1984,
+          "note": "",
+          "videoId": "m78trLlKueQ"
+        },
+        {
+          "title": "Headhunter",
+          "artist": "Front 242",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "m1cRGVaJF7Y"
+        }
+      ]
+    },
+    {
+      "title": "Detroit Calling",
+      "description": "Where techno began: Detroit's machine music with a soul.",
+      "flow": "Detroit's contribution to electronic music is profound and deeply emotional. These tracks pulse with the city's spirit — industrial, soulful, visionary.",
+      "songs": [
+        {
+          "title": "Big Fun",
+          "artist": "Inner City",
+          "album": "Paradise",
+          "year": 1988,
+          "note": "Kevin Saunderson's most accessible moment. Paris Grey's vocal is pure joy.",
+          "videoId": "Gr-zG-IXDyo"
+        },
+        {
+          "title": "Good Life",
+          "artist": "Inner City",
+          "album": "Paradise",
+          "year": 1988,
+          "note": "The sister track to Big Fun. Detroit optimism at its most infectious.",
+          "videoId": "998P6HEzCdI"
+        },
+        {
+          "title": "Nude Photo",
+          "artist": "Rhythim Is Rhythim",
+          "album": "Nude Photo",
+          "year": 1987,
+          "note": "Derrick May's stripped-back groove. Minimal but deeply funky.",
+          "videoId": "I7HiL2m63pQ"
+        },
+        {
+          "title": "The Bells",
+          "artist": "Jeff Mills",
+          "album": "The Bells",
+          "year": 1996,
+          "note": "Hypnotic repetition — the bell sound rings out over a relentless kick drum. Minimal techno perfection.",
+          "videoId": "S-BlgAQ7uRQ"
+        },
+        {
+          "title": "Cosmic Cars",
+          "artist": "Cybotron",
+          "album": "Enter",
+          "year": 1982,
+          "note": "Juan Atkins before Detroit techno had a name. Kraftwerk meets funk — the blueprint.",
+          "videoId": "aOBUqCIXXWY"
+        },
+        {
+          "title": "Clear",
+          "artist": "Cybotron",
+          "album": "Enter",
+          "year": 1983,
+          "note": "Electro-funk from the Motor City. The robotic vocals and arpeggiators predict everything.",
+          "videoId": "YT4qqZHN8no"
+        },
+        {
+          "title": "No UFO's",
+          "artist": "Model 500",
+          "album": "No UFO's",
+          "year": 1985,
+          "note": "Juan Atkins as Model 500. Sci-fi funk — Kraftwerk's influence filtered through Black American experience.",
+          "videoId": "xcdOBLH_AXs"
+        },
+        {
+          "title": "Alleys of Your Mind",
+          "artist": "Cybotron",
+          "album": "Enter",
+          "year": 1981,
+          "note": "The very first Detroit techno record. The future arriving from an unexpected direction.",
+          "videoId": "ZOwpGnV8HBM"
+        },
+        {
+          "title": "At Les",
+          "artist": "Carl Craig",
+          "album": "More Songs About Food and Revolutionary Art",
+          "year": 1997,
+          "note": "Carl Craig's jazz-techno fusion. Deep, complex, and deeply emotional.",
+          "videoId": "1lzLxbifln0"
+        },
+        {
+          "title": "Hi-Tech Jazz",
+          "artist": "Underground Resistance",
+          "album": "Galaxy 2 Galaxy",
+          "year": 1993,
+          "note": "Mad Mike Banks' Afrofuturist collective, as Galaxy 2 Galaxy. Deep space meets deep bass.",
+          "videoId": "PxH7crID5AY"
+        },
+        {
+          "title": "Strings of Life",
+          "artist": "Rhythim Is Rhythim",
+          "album": "Strings of Life",
+          "year": 1987,
+          "note": "",
+          "videoId": "rFQZndywOR4"
+        },
+        {
+          "title": "Night Drive (Thru-Babylon)",
+          "artist": "Model 500",
+          "album": "",
+          "year": 1985,
+          "note": "",
+          "videoId": "Hs5uqACOY1E"
+        },
+        {
+          "title": "It Is What It Is",
+          "artist": "Rhythim Is Rhythim",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "UBW-7uI5ABw"
+        },
+        {
+          "title": "Just Want Another Chance",
+          "artist": "Reese",
+          "album": "",
+          "year": 1988,
+          "note": "",
+          "videoId": "WJ-uXuyKMLY"
+        }
+      ]
+    },
+    {
+      "title": "Detroit: The Second Wave",
+      "description": "After the pioneers: harder, faster, and looking to the stars.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "The Final Frontier",
+          "artist": "Underground Resistance",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "4WLtJDKXMCE"
+        },
+        {
+          "title": "Jupiter Jazz",
+          "artist": "Underground Resistance",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "8aDE6rVxELE"
+        },
+        {
+          "title": "Changes of Life",
+          "artist": "Jeff Mills",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "0tFBH_BWibg"
+        },
+        {
+          "title": "Gamma Player",
+          "artist": "Jeff Mills",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "TG4b7ITlmp8"
+        },
+        {
+          "title": "Bug in the Bassbin",
+          "artist": "Innerzone Orchestra",
+          "album": "Bug in the Bass Bin",
+          "year": 1992,
+          "note": "",
+          "videoId": "mInY6_o6PCE"
+        },
+        {
+          "title": "Throw",
+          "artist": "Paperclip People",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "yMEoKv5UE2E"
+        },
+        {
+          "title": "Televised Green Smoke",
+          "artist": "Carl Craig",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "IwUQ5oKM-hE"
+        },
+        {
+          "title": "We Shall Overcome",
+          "artist": "Kenny Larkin",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "N-YMvOgT-RA"
+        },
+        {
+          "title": "Tedra",
+          "artist": "Kenny Larkin",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "WJw52sTYbX8"
+        },
+        {
+          "title": "I Believe",
+          "artist": "Octave One",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "084kuLv1JdA"
+        },
+        {
+          "title": "Blackwater",
+          "artist": "Octave One",
+          "album": "",
+          "year": 2000,
+          "note": "",
+          "videoId": "Zw1-phZQnt8"
+        },
+        {
+          "title": "Knights of the Jaguar",
+          "artist": "DJ Rolando",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "W3HHcH2oCsE"
+        }
+      ]
+    },
+    {
+      "title": "Drexciya and Detroit Electro",
+      "description": "Dispatches from an underwater civilization, and its neighbors.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Bubble Metropolis",
+          "artist": "Drexciya",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "5k6wmU8kTg4"
+        },
+        {
+          "title": "Wavejumper",
+          "artist": "Drexciya",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "dyYLBYY7ipg"
+        },
+        {
+          "title": "Andreaen Sand Dunes",
+          "artist": "Drexciya",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "tF9rKnOqWfk"
+        },
+        {
+          "title": "Digital Tsunami",
+          "artist": "Drexciya",
+          "album": "",
+          "year": 2001,
+          "note": "",
+          "videoId": "jvHDucE6vhM"
+        },
+        {
+          "title": "Song of the Green Whale",
+          "artist": "Drexciya",
+          "album": "",
+          "year": 2002,
+          "note": "",
+          "videoId": "7Blerpjfts4"
+        },
+        {
+          "title": "Scientist",
+          "artist": "Dopplereffekt",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "15X4xqFoL90"
+        },
+        {
+          "title": "Infophysix",
+          "artist": "Dopplereffekt",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "Eqd5N42gZGA"
+        },
+        {
+          "title": "Midnight Drive",
+          "artist": "Elecktroids",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "_UiJ1OgBL0U"
+        },
+        {
+          "title": "My A.U.X. Mind",
+          "artist": "Aux 88",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "B9OitGcOMPY"
+        },
+        {
+          "title": "Wireless Internet",
+          "artist": "Arpanet",
+          "album": "",
+          "year": 2002,
+          "note": "",
+          "videoId": "s1lvEVg1T9k"
+        },
+        {
+          "title": "Let Me Be Me",
+          "artist": "The Other People Place",
+          "album": "",
+          "year": 2001,
+          "note": "",
+          "videoId": "n5gfgYP2juI"
+        },
+        {
+          "title": "Moonlight Rendezvous",
+          "artist": "The Other People Place",
+          "album": "",
+          "year": 2001,
+          "note": "",
+          "videoId": "rLzZbYHdBus"
+        }
+      ]
+    },
+    {
+      "title": "Berlin: Tresor and Basic Channel",
+      "description": "The Wall comes down, a bank vault becomes a club, and techno meets dub.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Sonic Destroyer",
+          "artist": "X-101",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "VtqJdISUEtE"
+        },
+        {
+          "title": "Der Klang der Familie",
+          "artist": "3 Phase feat. Dr. Motte",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "aOdbFT8B6Xk"
+        },
+        {
+          "title": "Lyot (Maurizio Mix)",
+          "artist": "Vainqueur",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "XOiqVejo4gk"
+        },
+        {
+          "title": "Enforcement",
+          "artist": "Cyrus",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "3yfv5E5pkKU"
+        },
+        {
+          "title": "Phylyps Trak",
+          "artist": "Basic Channel",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "6a4HlgmlMuw"
+        },
+        {
+          "title": "Domina",
+          "artist": "Maurizio",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "xY4FgpoQdaE"
+        },
+        {
+          "title": "Infinition",
+          "artist": "Quadrant",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "miMZh1A9ecw"
+        },
+        {
+          "title": "Phylyps Trak II",
+          "artist": "Basic Channel",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "JU4dXv5ohbc"
+        },
+        {
+          "title": "Quadrant Dub",
+          "artist": "Basic Channel",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "Gi4vzEoJXHU"
+        },
+        {
+          "title": "Radiance",
+          "artist": "Basic Channel",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "EUV3uxg2QRg"
+        },
+        {
+          "title": "M4",
+          "artist": "Maurizio",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "0ztzEuNzeHA"
+        },
+        {
+          "title": "Port Gentil",
+          "artist": "Porter Ricks",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "uX4fdvZsNSw"
+        },
+        {
+          "title": "Cyan",
+          "artist": "Monolake",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "7cwaEWVat2Y"
+        },
+        {
+          "title": "King in My Empire",
+          "artist": "Rhythm & Sound with Cornell Campbell",
+          "album": "",
+          "year": 2001,
+          "note": "",
+          "videoId": "-RskJZOoY34"
+        },
+        {
+          "title": "Pattern 1",
+          "artist": "Moritz von Oswald Trio",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "PiZycZiWJN4"
+        }
+      ]
+    },
+    {
+      "title": "Rave and Hardcore",
+      "description": "Hoovers, bleeps and breakbeats: techno fills the fields and warehouses.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Track with No Name",
+          "artist": "Forgemasters",
+          "album": "",
+          "year": 1989,
+          "note": "",
+          "videoId": "3Ys9e2m0LTs"
+        },
+        {
+          "title": "Energy Flash",
+          "artist": "Joey Beltram",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "ALsHox5sYCk"
+        },
+        {
+          "title": "LFO",
+          "artist": "LFO",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "Md2o6ec2Gj8"
+        },
+        {
+          "title": "Aftermath",
+          "artist": "Nightmares on Wax",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "k_KSTXfXzIE"
+        },
+        {
+          "title": "Testone",
+          "artist": "Sweet Exorcist",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "ooD4plDsO60"
+        },
+        {
+          "title": "Anthem",
+          "artist": "N-Joi",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "mDURChQ7w54"
+        },
+        {
+          "title": "We Have Arrived",
+          "artist": "Mescalinum United",
+          "album": "",
+          "year": 1990,
+          "note": "",
+          "videoId": "BL5xh-wt3Vc"
+        },
+        {
+          "title": "Mentasm",
+          "artist": "Second Phase",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "1nW_rPGHTI8"
+        },
+        {
+          "title": "Dominator",
+          "artist": "Human Resource",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "Q--79iGN_t8"
+        },
+        {
+          "title": "Activ 8 (Come with Me)",
+          "artist": "Altern 8",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "2_bL0hFyslg"
+        },
+        {
+          "title": "Anasthasia",
+          "artist": "T99",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "LhGq6s-7oA8"
+        },
+        {
+          "title": "Vamp",
+          "artist": "Outlander",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "FCjJ8CdJOkE"
+        },
+        {
+          "title": "Quadrophonia",
+          "artist": "Quadrophonia",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "0PkD--DD0TM"
+        },
+        {
+          "title": "Horsepower",
+          "artist": "CJ Bolland",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "Nkbqxr4Ht7k"
+        },
+        {
+          "title": "Charly",
+          "artist": "The Prodigy",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "cSTBFZ-To2E"
+        },
+        {
+          "title": "Out of Space",
+          "artist": "The Prodigy",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "a4eav7dFvc8"
+        }
+      ]
+    },
+    {
+      "title": "Britain: Hard and Hypnotic",
+      "description": "Birmingham's hammering loops, Glasgow's slow builds, and a didgeridoo.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Digeridoo",
+          "artist": "Aphex Twin",
+          "album": "",
+          "year": 1992,
+          "note": "",
+          "videoId": "6x0MyLPB2SA"
+        },
+        {
+          "title": "Positive Education",
+          "artist": "Slam",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "td2gsObDqqA"
+        },
+        {
+          "title": "Red 1 (Protective Custody)",
+          "artist": "Dave Clarke",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "eFI2IYPw-FA"
+        },
+        {
+          "title": "Red 2 (Wisdom to the Wise)",
+          "artist": "Dave Clarke",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "SB5h5Z8peDs"
+        },
+        {
+          "title": "Magneze",
+          "artist": "Surgeon",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "fZ1xP6WXPLY"
+        },
+        {
+          "title": "Atol",
+          "artist": "Surgeon",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "OvgedNSuduY"
+        },
+        {
+          "title": "Speak to Me",
+          "artist": "Regis",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "7kfXjegZXD8"
+        },
+        {
+          "title": "Bad Boy",
+          "artist": "The Advent",
+          "album": "",
+          "year": 1995,
+          "note": "",
+          "videoId": "RuokHVeSbeI"
+        },
+        {
+          "title": "All Exhale",
+          "artist": "Luke Slater",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "TimXnbtZp2c"
+        },
+        {
+          "title": "Manipulated",
+          "artist": "Ben Sims",
+          "album": "",
+          "year": 2000,
+          "note": "",
+          "videoId": "nMK-yZVKFzs"
+        },
+        {
+          "title": "Learn Your Lesson",
+          "artist": "British Murder Boys",
+          "album": "",
+          "year": 2003,
+          "note": "",
+          "videoId": "-oEqbtgfpfo"
+        },
+        {
+          "title": "Whoodoo",
+          "artist": "Planetary Assault Systems",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "pcmIuj4uCQ4"
+        },
+        {
+          "title": "Blood Witness",
+          "artist": "Regis",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "GObKe1V3xmU"
+        }
+      ]
+    },
+    {
+      "title": "Minimal",
+      "description": "Take away everything that isn't needed, then take away some more.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Spastik",
+          "artist": "Plastikman",
+          "album": "Sheet One",
+          "year": 1993,
+          "note": "",
+          "videoId": "6TYsOMYaz6E"
+        },
+        {
+          "title": "Helikopter",
+          "artist": "Plastikman",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "XYd3yyfqinc"
+        },
+        {
+          "title": "Minus",
+          "artist": "Robert Hood",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "2pCd4b1KGys"
+        },
+        {
+          "title": "Museum",
+          "artist": "Robert Hood",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "wu3dSwwlsGc"
+        },
+        {
+          "title": "Kriket",
+          "artist": "Plastikman",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "pQKrvq7I490"
+        },
+        {
+          "title": "Losing Control",
+          "artist": "DBX",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "4nHPSUF3ZKo"
+        },
+        {
+          "title": "Twelve Miles High",
+          "artist": "Burger/Ink",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "xdhwzgh9TGY"
+        },
+        {
+          "title": "Minus Orange 1",
+          "artist": "Richie Hawtin",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "sq1ZYSuEnu8"
+        },
+        {
+          "title": "Easy Lee",
+          "artist": "Ricardo Villalobos",
+          "album": "",
+          "year": 2003,
+          "note": "",
+          "videoId": "GUDS0GhDE2U"
+        },
+        {
+          "title": "Dexter",
+          "artist": "Ricardo Villalobos",
+          "album": "",
+          "year": 2003,
+          "note": "",
+          "videoId": "h0i1Szq6GM8"
+        },
+        {
+          "title": "Wortkabular",
+          "artist": "Robag Wruhme",
+          "album": "",
+          "year": 2004,
+          "note": "",
+          "videoId": "JiXa51Q4liE"
+        },
+        {
+          "title": "Mouth to Mouth",
+          "artist": "Audion",
+          "album": "",
+          "year": 2006,
+          "note": "",
+          "videoId": "x38G5O6dQBE"
+        },
+        {
+          "title": "Baby Kate",
+          "artist": "Heartthrob",
+          "album": "",
+          "year": 2006,
+          "note": "",
+          "videoId": "I62tmyorlek"
+        },
+        {
+          "title": "Bay of Figs",
+          "artist": "Marc Houle",
+          "album": "",
+          "year": 2006,
+          "note": "",
+          "videoId": "l58-LnNoD3U"
+        },
+        {
+          "title": "Saturn Strobe",
+          "artist": "Pantha du Prince",
+          "album": "",
+          "year": 2007,
+          "note": "",
+          "videoId": "NYY4AGPJJBo"
+        }
+      ]
+    },
+    {
+      "title": "Live and Melodic",
+      "description": "Techno with tunes, played for festival fields at sunset.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Chime",
+          "artist": "Orbital",
+          "album": "",
+          "year": 1989,
+          "note": "",
+          "videoId": "HXU5Rxc3vBQ"
+        },
+        {
+          "title": "Belfast",
+          "artist": "Orbital",
+          "album": "",
+          "year": 1991,
+          "note": "",
+          "videoId": "AZzJxWlvlNg"
+        },
+        {
+          "title": "Acid Eiffel",
+          "artist": "Choice",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "gPuA-Zun4rk"
+        },
+        {
+          "title": "Rez",
+          "artist": "Underworld",
+          "album": "",
+          "year": 1993,
+          "note": "",
+          "videoId": "hu8n2tMJJyY"
+        },
+        {
+          "title": "Cowgirl",
+          "artist": "Underworld",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "feWNvGpWHLM"
+        },
+        {
+          "title": "Dark & Long (Dark Train)",
+          "artist": "Underworld",
+          "album": "",
+          "year": 1994,
+          "note": "",
+          "videoId": "sHK9usHwxSs"
+        },
+        {
+          "title": "The Box",
+          "artist": "Orbital",
+          "album": "",
+          "year": 1996,
+          "note": "",
+          "videoId": "qddG0iUSax4"
+        },
+        {
+          "title": "Crispy Bacon",
+          "artist": "Laurent Garnier",
+          "album": "",
+          "year": 1997,
+          "note": "",
+          "videoId": "ASGVULb7X6U"
+        },
+        {
+          "title": "Phat Planet",
+          "artist": "Leftfield",
+          "album": "",
+          "year": 1999,
+          "note": "",
+          "videoId": "t6NylhJ5Sa0"
+        },
+        {
+          "title": "The Man with the Red Face",
+          "artist": "Laurent Garnier",
+          "album": "",
+          "year": 2000,
+          "note": "",
+          "videoId": "J5bBCaUnPq4"
+        },
+        {
+          "title": "La Rock 01",
+          "artist": "Vitalic",
+          "album": "",
+          "year": 2001,
+          "note": "",
+          "videoId": "BTVp1E60lF0"
+        },
+        {
+          "title": "Rocker",
+          "artist": "Alter Ego",
+          "album": "",
+          "year": 2004,
+          "note": "",
+          "videoId": "Esg5bWgap94"
+        },
+        {
+          "title": "Over the Ice",
+          "artist": "The Field",
+          "album": "",
+          "year": 2007,
+          "note": "",
+          "videoId": "FQxEVhyvA0I"
+        },
+        {
+          "title": "Sky and Sand",
+          "artist": "Paul & Fritz Kalkbrenner",
+          "album": "",
+          "year": 2008,
+          "note": "",
+          "videoId": "XINlEYXA3k0"
+        },
+        {
+          "title": "Open Eye Signal",
+          "artist": "Jon Hopkins",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "Q04ILDXe3QE"
+        },
+        {
+          "title": "Singularity",
+          "artist": "Stephan Bodzin",
+          "album": "",
+          "year": 2015,
+          "note": "",
+          "videoId": "AaxFuXpcQmE"
+        }
+      ]
+    },
+    {
+      "title": "Berghain and After",
+      "description": "A Berlin power station, and the sound that came to fill it.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "My Black Sheep",
+          "artist": "Len Faki",
+          "album": "",
+          "year": 2007,
+          "note": "",
+          "videoId": "V3kfAkvB2Wc"
+        },
+        {
+          "title": "Another Wedged Chicken",
+          "artist": "Shed",
+          "album": "",
+          "year": 2008,
+          "note": "",
+          "videoId": "jYLL8Fk-xQU"
+        },
+        {
+          "title": "Subzero",
+          "artist": "Ben Klock",
+          "album": "",
+          "year": 2009,
+          "note": "",
+          "videoId": "QmY6Dh-DLRc"
+        },
+        {
+          "title": "Argon",
+          "artist": "Marcel Dettmann",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "LdM3a_stROY"
+        },
+        {
+          "title": "Immolare",
+          "artist": "Sandwell District",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "wXAPhrYaNVI"
+        },
+        {
+          "title": "Convolution",
+          "artist": "Skudge",
+          "album": "",
+          "year": 2010,
+          "note": "",
+          "videoId": "tSio9zlVnYk"
+        },
+        {
+          "title": "Black Russian",
+          "artist": "DVS1",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "q0EhhWxFdWs"
+        },
+        {
+          "title": "Why They Hide Their Bodies Under My Garage",
+          "artist": "Blawan",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "1mR6zmSTDNE"
+        },
+        {
+          "title": "Rave (Dirt Mix)",
+          "artist": "Head High",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "9dhVXLUpY4s"
+        },
+        {
+          "title": "Blindness",
+          "artist": "Rødhåd",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "fQzRiPM8huo"
+        },
+        {
+          "title": "Escape Myself",
+          "artist": "Answer Code Request",
+          "album": "",
+          "year": 2012,
+          "note": "",
+          "videoId": "4QmQofOBm-o"
+        },
+        {
+          "title": "Voiceprint",
+          "artist": "Function",
+          "album": "",
+          "year": 2013,
+          "note": "",
+          "videoId": "LAdJSypAXtA"
+        },
+        {
+          "title": "Ganzfeld",
+          "artist": "Objekt",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "7j1wyrkFXFc"
+        }
+      ]
+    },
+    {
+      "title": "Techno Now",
+      "description": "Big rooms again, and faster than ever.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Ghetto Kraviz",
+          "artist": "Nina Kraviz",
+          "album": "",
+          "year": 2011,
+          "note": "",
+          "videoId": "605bwlAz_iQ"
+        },
+        {
+          "title": "Wolves",
+          "artist": "FJAAK",
+          "album": "",
+          "year": 2014,
+          "note": "",
+          "videoId": "RCd4wsd9zgY"
+        },
+        {
+          "title": "Daydream",
+          "artist": "I Hate Models",
+          "album": "",
+          "year": 2016,
+          "note": "",
+          "videoId": "U6EjUIefwiw"
+        },
+        {
+          "title": "Astral Projection",
+          "artist": "Enrico Sangiuliano",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "KSR6DcpQcyE"
+        },
+        {
+          "title": "300000003",
+          "artist": "999999999",
+          "album": "",
+          "year": 2017,
+          "note": "",
+          "videoId": "5d5tZMN6dqk"
+        },
+        {
+          "title": "Your Mind",
+          "artist": "Adam Beyer & Bart Skils",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "aU6z-pPEmY0"
+        },
+        {
+          "title": "Hidden Beauties",
+          "artist": "ANNA",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "ZZvZfUYUaaA"
+        },
+        {
+          "title": "Follow",
+          "artist": "Amelie Lens",
+          "album": "",
+          "year": 2018,
+          "note": "",
+          "videoId": "2GZiaIxJs-c"
+        },
+        {
+          "title": "Hypnotized",
+          "artist": "Amelie Lens",
+          "album": "",
+          "year": 2019,
+          "note": "",
+          "videoId": "QW5mv0l6s0Q"
+        },
+        {
+          "title": "Sgadi Li Mi",
+          "artist": "Charlotte de Witte",
+          "album": "",
+          "year": 2020,
+          "note": "",
+          "videoId": "4qJdigju5UM"
+        },
+        {
+          "title": "Skyscrapers",
+          "artist": "Nina Kraviz",
+          "album": "",
+          "year": 2021,
+          "note": "",
+          "videoId": "gduXC9vwieE"
+        },
+        {
+          "title": "Universal Consciousness",
+          "artist": "Charlotte de Witte",
+          "album": "",
+          "year": 2022,
+          "note": "",
+          "videoId": "38L2V_eLDTI"
+        },
+        {
+          "title": "Move Your Body to the Beat",
+          "artist": "Reinier Zonneveld",
+          "album": "",
+          "year": 2022,
+          "note": "",
+          "videoId": "1NuMjbkyCcA"
+        },
+        {
+          "title": "Toter Schmetterling",
+          "artist": "Klangkuenstler",
+          "album": "",
+          "year": 2022,
+          "note": "",
+          "videoId": "dSihYdohYy0"
+        },
+        {
+          "title": "Himalaya",
+          "artist": "Indira Paganotto",
+          "album": "",
+          "year": 2022,
+          "note": "",
+          "videoId": "qubVw5fVW-U"
+        },
+        {
+          "title": "Legacy",
+          "artist": "Sara Landry",
+          "album": "",
+          "year": 2023,
+          "note": "",
+          "videoId": "xTgVgTKa2zQ"
+        }
+      ]
+    }
+  ]
+}
