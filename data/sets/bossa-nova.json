@@ -21,7 +21,7 @@
           "album": "Getz/Gilberto",
           "year": 1964,
           "note": "Quiet night of quiet stars. Getz's tenor melts into Gilberto's guitar like warm honey.",
-          "videoId": "W-YnyZG8fNU"
+          "videoId": "VEMWhrfFVDc"
         },
         {
           "title": "Desafinado",
@@ -1441,6 +1441,20 @@
           "year": 1971,
           "note": "",
           "videoId": "rs-m7DqENSM"
+        }
+      ]
+    },
+    {
+      "title": "Hall of Fame: Bossa Nova",
+      "description": "Records from this channel's music that the Grammy Hall of Fame has honored.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Desafinado",
+          "artist": "Stan Getz and Charlie Byrd",
+          "album": "",
+          "year": 1962,
+          "note": ""
         }
       ]
     }

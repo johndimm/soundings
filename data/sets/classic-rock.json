@@ -441,7 +441,7 @@
           "album": "Back in Black",
           "year": 1980,
           "note": "The Angus Young riff that launched a thousand air guitarists. Pure distilled rock energy.",
-          "videoId": "qRrElw4TSB4"
+          "videoId": "9vWNauaZAgg"
         },
         {
           "title": "Satisfaction",
@@ -457,7 +457,7 @@
           "album": "Disraeli Gears",
           "year": 1967,
           "note": "Clapton's riff is blues-rock distilled to its essence. That descending line is unforgettable.",
-          "videoId": "zt51rITH3EA"
+          "videoId": "f3y8jf01UY8"
         },
         {
           "title": "Iron Man",
@@ -536,7 +536,7 @@
           "album": "Are You Experienced",
           "year": 1967,
           "note": "Backward guitar and drums create an inverted universe. Hendrix asks the essential question.",
-          "videoId": "jGMaTnZL-eM"
+          "videoId": "XxHS9lTUN4Y"
         },
         {
           "title": "Time",
@@ -3347,7 +3347,7 @@
           "album": "",
           "year": 1965,
           "note": "",
-          "videoId": "N-aK6JnyFmk"
+          "videoId": "oU6uUEwZ8FM"
         },
         {
           "title": "These Boots Are Made for Walkin'",
@@ -3521,7 +3521,7 @@
           "album": "",
           "year": 1971,
           "note": "",
-          "videoId": "iv8GW1GaoIc"
+          "videoId": "lJZTgynPGT8"
         },
         {
           "title": "Lookin' Out My Back Door",
@@ -4786,6 +4786,946 @@
           "year": 1969,
           "note": "",
           "videoId": "_MqKttEyYKc"
+        }
+      ]
+    },
+    {
+      "title": "Rock and Roll Arrives",
+      "description": "Elvis Presley, Little Richard, Chuck Berry, Fats Domino and Buddy Holly.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Ain't It a Shame",
+          "artist": "Fats Domino",
+          "album": "",
+          "year": 1955,
+          "note": "",
+          "videoId": "I6JZW7zMDfY"
+        },
+        {
+          "title": "Don't Be Cruel",
+          "artist": "Elvis Presley",
+          "album": "",
+          "year": 1956,
+          "note": "",
+          "videoId": "CpKyFTYvhpU"
+        },
+        {
+          "title": "Hound Dog",
+          "artist": "Elvis Presley",
+          "album": "",
+          "year": 1956,
+          "note": "",
+          "videoId": "VuBDa3SpOL8"
+        },
+        {
+          "title": "Roll Over Beethoven",
+          "artist": "Chuck Berry",
+          "album": "",
+          "year": 1956,
+          "note": "",
+          "videoId": "sagmwSY-ZEY"
+        },
+        {
+          "title": "Who Do You Love?",
+          "artist": "Bo Diddley",
+          "album": "",
+          "year": 1956,
+          "note": "",
+          "videoId": "eoTPhGvawl0"
+        },
+        {
+          "title": "Long Tall Sally",
+          "artist": "Little Richard",
+          "album": "Here's Little Richard",
+          "year": 1957,
+          "note": "",
+          "videoId": "Q0cBzyYlJuo"
+        },
+        {
+          "title": "Rip It Up",
+          "artist": "Little Richard",
+          "album": "Here's Little Richard",
+          "year": 1957,
+          "note": "",
+          "videoId": "pc_F3PaYgl0"
+        },
+        {
+          "title": "I'm Walkin'",
+          "artist": "Fats Domino",
+          "album": "",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Lucille",
+          "artist": "Little Richard",
+          "album": "",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Peggy Sue",
+          "artist": "Buddy Holly",
+          "album": "",
+          "year": 1957,
+          "note": "",
+          "videoId": "_qQzuvfvBdE"
+        },
+        {
+          "title": "Raunchy",
+          "artist": "Bill Justis",
+          "album": "",
+          "year": 1957,
+          "note": "",
+          "videoId": "yfDUw3UyEkE"
+        },
+        {
+          "title": "Wake Up Little Susie",
+          "artist": "The Everly Brothers",
+          "album": "",
+          "year": 1957,
+          "note": "",
+          "videoId": "v1fImXAeS-s"
+        }
+      ]
+    },
+    {
+      "title": "Rumble, Tequila and Doo-Wop",
+      "description": "The Everly Brothers, Link Wray, Roy Orbison, Dion and the first surf guitars.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "All I Have to Do Is Dream",
+          "artist": "The Everly Brothers",
+          "album": "",
+          "year": 1958,
+          "note": "",
+          "videoId": "tbU3zdAgiX8"
+        },
+        {
+          "title": "I Wonder Why",
+          "artist": "Dion & the Belmonts",
+          "album": "",
+          "year": 1958,
+          "note": "",
+          "videoId": "igSj3hU6KkA"
+        },
+        {
+          "title": "Rumble",
+          "artist": "Link Wray",
+          "album": "",
+          "year": 1958,
+          "note": "",
+          "videoId": "ucTg6rZJCu4"
+        },
+        {
+          "title": "Summertime Blues",
+          "artist": "Eddie Cochran",
+          "album": "",
+          "year": 1958,
+          "note": "",
+          "videoId": "zdIqME_JLaU"
+        },
+        {
+          "title": "Tequila",
+          "artist": "The Champs",
+          "album": "",
+          "year": 1958,
+          "note": "",
+          "videoId": "U_JFLb1IItM"
+        },
+        {
+          "title": "Kansas City",
+          "artist": "Wilbert Harrison",
+          "album": "",
+          "year": 1959,
+          "note": "",
+          "videoId": "Oj5drFXNnEI"
+        },
+        {
+          "title": "Let's Have a Party",
+          "artist": "Wanda Jackson",
+          "album": "",
+          "year": 1960,
+          "note": "",
+          "videoId": "7ksBcV-qrgo"
+        },
+        {
+          "title": "Walk, Don't Run",
+          "artist": "The Ventures",
+          "album": "",
+          "year": 1960,
+          "note": "",
+          "videoId": "hIuIIqbyEIU"
+        },
+        {
+          "title": "Crying",
+          "artist": "Roy Orbison",
+          "album": "",
+          "year": 1961,
+          "note": "",
+          "videoId": "qLC9o_unLq4"
+        },
+        {
+          "title": "Runaround Sue",
+          "artist": "Dion",
+          "album": "",
+          "year": 1961,
+          "note": "",
+          "videoId": "nFch8vH81ks"
+        },
+        {
+          "title": "The Wanderer",
+          "artist": "Dion",
+          "album": "",
+          "year": 1961,
+          "note": "",
+          "videoId": "SbYa7NBYyRc"
+        },
+        {
+          "title": "Big Girls Don't Cry",
+          "artist": "The Four Seasons",
+          "album": "",
+          "year": 1962,
+          "note": "",
+          "videoId": "zRZpaxBMJRU"
+        },
+        {
+          "title": "Misirlou",
+          "artist": "Dick Dale",
+          "album": "",
+          "year": 1962,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Surf, Beat and Garage",
+      "description": "The Beach Boys, the Beatles, the Zombies, the Animals and Sam the Sham.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "In My Room",
+          "artist": "The Beach Boys",
+          "album": "",
+          "year": 1963,
+          "note": "",
+          "videoId": "l71pbhqnvNM"
+        },
+        {
+          "title": "Wipe Out",
+          "artist": "The Surfaris",
+          "album": "",
+          "year": 1963,
+          "note": "",
+          "videoId": "m4IfxAQ4TqQ"
+        },
+        {
+          "title": "Dead Man's Curve",
+          "artist": "Jan and Dean",
+          "album": "",
+          "year": 1964,
+          "note": "",
+          "videoId": "yrCuMPeSu9s"
+        },
+        {
+          "title": "Gloria",
+          "artist": "Them",
+          "album": "",
+          "year": 1964,
+          "note": "",
+          "videoId": "VlWiQ69DGE0"
+        },
+        {
+          "title": "Can't Buy Me Love",
+          "artist": "The Beatles",
+          "album": "A Hard Day's Night",
+          "year": 1964,
+          "note": "",
+          "videoId": "srwxJUXPHvE"
+        },
+        {
+          "title": "I Get Around",
+          "artist": "The Beach Boys",
+          "album": "",
+          "year": 1964,
+          "note": "",
+          "videoId": "BchXkabxn4A"
+        },
+        {
+          "title": "I Saw Her Standing There",
+          "artist": "The Beatles",
+          "album": "Meet the Beatles!",
+          "year": 1964,
+          "note": "",
+          "videoId": "oxwAB3SECtc"
+        },
+        {
+          "title": "All My Loving",
+          "artist": "The Beatles",
+          "album": "Meet the Beatles!",
+          "year": 1964,
+          "note": "",
+          "videoId": "TSpiwK5fig0"
+        },
+        {
+          "title": "She's Not There",
+          "artist": "The Zombies",
+          "album": "",
+          "year": 1964,
+          "note": "",
+          "videoId": "_2hXBf1DakE"
+        },
+        {
+          "title": "California Girls",
+          "artist": "The Beach Boys",
+          "album": "",
+          "year": 1965,
+          "note": "",
+          "videoId": "DR2lvcdKSdU"
+        },
+        {
+          "title": "Do You Believe in Magic",
+          "artist": "The Lovin' Spoonful",
+          "album": "",
+          "year": 1965,
+          "note": "",
+          "videoId": "JnbfuAcCqpY"
+        },
+        {
+          "title": "I Got You Babe",
+          "artist": "Sonny & Cher",
+          "album": "",
+          "year": 1965,
+          "note": "",
+          "videoId": "GRymDBTdXMI"
+        },
+        {
+          "title": "She's About a Mover",
+          "artist": "Sir Douglas Quintet",
+          "album": "",
+          "year": 1965,
+          "note": "",
+          "videoId": "XboE3_7KZ3Y"
+        },
+        {
+          "title": "We Gotta Get out of This Place",
+          "artist": "The Animals",
+          "album": "",
+          "year": 1965,
+          "note": "",
+          "videoId": "t6gcxNFc1I0"
+        },
+        {
+          "title": "Wooly Bully",
+          "artist": "Sam the Sham and The Pharaohs",
+          "album": "",
+          "year": 1965,
+          "note": "",
+          "videoId": "qCoUmMDiEhs"
+        }
+      ]
+    },
+    {
+      "title": "Late Sixties Landmarks",
+      "description": "Bob Dylan, The Band, Santana, The Who and Blood, Sweat & Tears.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Visions of Johanna",
+          "artist": "Bob Dylan",
+          "album": "Blonde on Blonde",
+          "year": 1966,
+          "note": "",
+          "videoId": "AwuCF5lYqEE"
+        },
+        {
+          "title": "Just Like a Woman",
+          "artist": "Bob Dylan",
+          "album": "Blonde on Blonde",
+          "year": 1966,
+          "note": "",
+          "videoId": "dRLXZVojdhQ"
+        },
+        {
+          "title": "Stuck Inside of Mobile with the Memphis Blues Again",
+          "artist": "Bob Dylan",
+          "album": "Blonde on Blonde",
+          "year": 1966,
+          "note": "",
+          "videoId": "3kh6K_-a0c4"
+        },
+        {
+          "title": "Gimme Some Lovin'",
+          "artist": "Spencer Davis Group",
+          "album": "",
+          "year": 1966,
+          "note": "",
+          "videoId": "W_ykpby0yag"
+        },
+        {
+          "title": "Monday, Monday",
+          "artist": "The Mamas & the Papas",
+          "album": "",
+          "year": 1966,
+          "note": "",
+          "videoId": "VsIjOKCxRSE"
+        },
+        {
+          "title": "Wild Thing",
+          "artist": "The Troggs",
+          "album": "",
+          "year": 1966,
+          "note": "",
+          "videoId": "gSWInYFVksg"
+        },
+        {
+          "title": "Groovin'",
+          "artist": "The Young Rascals",
+          "album": "",
+          "year": 1967,
+          "note": "",
+          "videoId": "4JIq8Zn0AJE"
+        },
+        {
+          "title": "The Letter",
+          "artist": "The Box Tops",
+          "album": "",
+          "year": 1967,
+          "note": "",
+          "videoId": "nZ5yLt5fh7Q"
+        },
+        {
+          "title": "I Love You More Than You'll Ever Know",
+          "artist": "Blood, Sweat & Tears",
+          "album": "Child Is Father to the Man",
+          "year": 1968,
+          "note": "",
+          "videoId": "7YZfQJVWYxY"
+        },
+        {
+          "title": "I Can't Quit Her",
+          "artist": "Blood, Sweat & Tears",
+          "album": "Child Is Father to the Man",
+          "year": 1968,
+          "note": "",
+          "videoId": "i292TuHcnec"
+        },
+        {
+          "title": "My Days Are Numbered",
+          "artist": "Blood, Sweat & Tears",
+          "album": "Child Is Father to the Man",
+          "year": 1968,
+          "note": "",
+          "videoId": "ZalyNeYZ514"
+        },
+        {
+          "title": "The Weight",
+          "artist": "The Band",
+          "album": "Music from Big Pink",
+          "year": 1968,
+          "note": "",
+          "videoId": "FFqb1I-hiHE"
+        },
+        {
+          "title": "I Shall Be Released",
+          "artist": "The Band",
+          "album": "Music from Big Pink",
+          "year": 1968,
+          "note": "",
+          "videoId": "MjtPBjEz-BA"
+        },
+        {
+          "title": "Tears of Rage",
+          "artist": "The Band",
+          "album": "Music from Big Pink",
+          "year": 1968,
+          "note": "",
+          "videoId": "6u7_xxe_6rQ"
+        },
+        {
+          "title": "The Weight",
+          "artist": "The Band",
+          "album": "The Band",
+          "year": 1969,
+          "note": "",
+          "videoId": "FFqb1I-hiHE"
+        },
+        {
+          "title": "Up on Cripple Creek",
+          "artist": "The Band",
+          "album": "The Band",
+          "year": 1969,
+          "note": "",
+          "videoId": "kBGSf9kViEY"
+        },
+        {
+          "title": "The Night They Drove Old Dixie Down",
+          "artist": "The Band",
+          "album": "The Band",
+          "year": 1969,
+          "note": ""
+        },
+        {
+          "title": "You've Made Me So Very Happy",
+          "artist": "Blood, Sweat & Tears",
+          "album": "Blood, Sweat & Tears",
+          "year": 1969,
+          "note": "",
+          "videoId": "fcvXDuBruSQ"
+        },
+        {
+          "title": "Spinning Wheel",
+          "artist": "Blood, Sweat & Tears",
+          "album": "Blood, Sweat & Tears",
+          "year": 1969,
+          "note": "",
+          "videoId": "SFEewD4EVwU"
+        },
+        {
+          "title": "And When I Die",
+          "artist": "Blood, Sweat & Tears",
+          "album": "Blood, Sweat & Tears",
+          "year": 1969,
+          "note": "",
+          "videoId": "a_ELQyfJ-yk"
+        },
+        {
+          "title": "Beginnings",
+          "artist": "Chicago",
+          "album": "The Chicago Transit Authority",
+          "year": 1969,
+          "note": "",
+          "videoId": "V0X79Www77Q"
+        },
+        {
+          "title": "Does Anybody Really Know What Time It Is?",
+          "artist": "Chicago",
+          "album": "The Chicago Transit Authority",
+          "year": 1969,
+          "note": "",
+          "videoId": "9FzCWLOHUes"
+        },
+        {
+          "title": "Questions 67 and 68",
+          "artist": "Chicago",
+          "album": "The Chicago Transit Authority",
+          "year": 1969,
+          "note": "",
+          "videoId": "iLo-B-IJyAg"
+        },
+        {
+          "title": "Honky Tonk Women",
+          "artist": "The Rolling Stones",
+          "album": "",
+          "year": 1969,
+          "note": "",
+          "videoId": "hqqkGxZ1_8I"
+        },
+        {
+          "title": "Evil Ways",
+          "artist": "Santana",
+          "album": "Santana",
+          "year": 1969,
+          "note": "",
+          "videoId": "gVPUAntzOl4"
+        },
+        {
+          "title": "Jingo",
+          "artist": "Santana",
+          "album": "Santana",
+          "year": 1969,
+          "note": "",
+          "videoId": "DgGHeT9U9g0"
+        },
+        {
+          "title": "See Me, Feel Me",
+          "artist": "The Who",
+          "album": "Tommy",
+          "year": 1969,
+          "note": "",
+          "videoId": "NzuNJod_o7g"
+        },
+        {
+          "title": "Overture",
+          "artist": "The Who",
+          "album": "Tommy",
+          "year": 1969,
+          "note": "",
+          "videoId": "MPUDqqINVXE"
+        }
+      ]
+    },
+    {
+      "title": "Early Seventies Rock Landmarks",
+      "description": "The Rolling Stones, Janis Joplin, Creedence, Big Star, Lou Reed and Alice Cooper.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Black Magic Woman",
+          "artist": "Santana",
+          "album": "Abraxas",
+          "year": 1970,
+          "note": ""
+        },
+        {
+          "title": "Oye Como Va",
+          "artist": "Santana",
+          "album": "Abraxas",
+          "year": 1970,
+          "note": "",
+          "videoId": "NJZW8U9bbmM"
+        },
+        {
+          "title": "Samba Pa Ti",
+          "artist": "Santana",
+          "album": "Abraxas",
+          "year": 1970,
+          "note": "",
+          "videoId": "j5AUm_xaE9A"
+        },
+        {
+          "title": "Up Around the Bend",
+          "artist": "Creedence Clearwater Revival",
+          "album": "Cosmo's Factory",
+          "year": 1970,
+          "note": "",
+          "videoId": "DX3o1O8ZsTw"
+        },
+        {
+          "title": "Travelin' Band",
+          "artist": "Creedence Clearwater Revival",
+          "album": "Cosmo's Factory",
+          "year": 1970,
+          "note": "",
+          "videoId": "kYw7Lc6BxBA"
+        },
+        {
+          "title": "The Letter",
+          "artist": "Joe Cocker",
+          "album": "Mad Dogs & Englishmen",
+          "year": 1970,
+          "note": "",
+          "videoId": "rY4MrmZWiAk"
+        },
+        {
+          "title": "Cry Me a River",
+          "artist": "Joe Cocker",
+          "album": "Mad Dogs & Englishmen",
+          "year": 1970,
+          "note": "",
+          "videoId": "GH10FN2RETU"
+        },
+        {
+          "title": "Feelin' Alright",
+          "artist": "Joe Cocker",
+          "album": "Mad Dogs & Englishmen",
+          "year": 1970,
+          "note": "",
+          "videoId": "1NKtrOHojvg"
+        },
+        {
+          "title": "Uncle John's Band",
+          "artist": "Grateful Dead",
+          "album": "Workingman's Dead",
+          "year": 1970,
+          "note": "",
+          "videoId": "D2zItg1sBJg"
+        },
+        {
+          "title": "Casey Jones",
+          "artist": "Grateful Dead",
+          "album": "Workingman's Dead",
+          "year": 1970,
+          "note": "",
+          "videoId": "d160GSGtPxY"
+        },
+        {
+          "title": "Cumberland Blues",
+          "artist": "Grateful Dead",
+          "album": "Workingman's Dead",
+          "year": 1970,
+          "note": "",
+          "videoId": "REM_Safq3QU"
+        },
+        {
+          "title": "Maggie May",
+          "artist": "Rod Stewart",
+          "album": "",
+          "year": 1971,
+          "note": "",
+          "videoId": "jubOWUlkxuk"
+        },
+        {
+          "title": "Mercedes Benz",
+          "artist": "Janis Joplin",
+          "album": "Pearl",
+          "year": 1971,
+          "note": "",
+          "videoId": "6dM2uzunIXs"
+        },
+        {
+          "title": "Cry Baby",
+          "artist": "Janis Joplin",
+          "album": "Pearl",
+          "year": 1971,
+          "note": "",
+          "videoId": "VfGSd-tikH4"
+        },
+        {
+          "title": "Brown Sugar",
+          "artist": "The Rolling Stones",
+          "album": "Sticky Fingers",
+          "year": 1971,
+          "note": "",
+          "videoId": "Bar7SzNLnY0"
+        },
+        {
+          "title": "Wild Horses",
+          "artist": "The Rolling Stones",
+          "album": "Sticky Fingers",
+          "year": 1971,
+          "note": "",
+          "videoId": "SQTHB4jM-KQ"
+        },
+        {
+          "title": "Can't You Hear Me Knocking",
+          "artist": "The Rolling Stones",
+          "album": "Sticky Fingers",
+          "year": 1971,
+          "note": "",
+          "videoId": "nkQ0LhcTNsY"
+        },
+        {
+          "title": "Thirteen",
+          "artist": "Big Star",
+          "album": "#1 Record",
+          "year": 1972,
+          "note": ""
+        },
+        {
+          "title": "The Ballad of El Goodo",
+          "artist": "Big Star",
+          "album": "#1 Record",
+          "year": 1972,
+          "note": "",
+          "videoId": "_9DCwmyVl38"
+        },
+        {
+          "title": "In the Street",
+          "artist": "Big Star",
+          "album": "#1 Record",
+          "year": 1972,
+          "note": "",
+          "videoId": "NpqEjOzCS6o"
+        },
+        {
+          "title": "Changes",
+          "artist": "David Bowie",
+          "album": "",
+          "year": 1972,
+          "note": "",
+          "videoId": "4BgF7Y3q-as"
+        },
+        {
+          "title": "Rocks Off",
+          "artist": "The Rolling Stones",
+          "album": "Exile on Main St.",
+          "year": 1972,
+          "note": "",
+          "videoId": "8drcUlZAQxI"
+        },
+        {
+          "title": "Tumbling Dice",
+          "artist": "The Rolling Stones",
+          "album": "Exile on Main St.",
+          "year": 1972,
+          "note": "",
+          "videoId": "0C8i6tOjt-M"
+        },
+        {
+          "title": "Happy",
+          "artist": "The Rolling Stones",
+          "album": "Exile on Main St.",
+          "year": 1972,
+          "note": "",
+          "videoId": "q-QXotF03Yc"
+        },
+        {
+          "title": "School's Out",
+          "artist": "Alice Cooper",
+          "album": "",
+          "year": 1972,
+          "note": "",
+          "videoId": "RWgTD_0jxeE"
+        },
+        {
+          "title": "Walk on the Wild Side",
+          "artist": "Lou Reed",
+          "album": "",
+          "year": 1972,
+          "note": "",
+          "videoId": "oG6fayQBm9w"
+        },
+        {
+          "title": "Blinded by the Light",
+          "artist": "Bruce Springsteen",
+          "album": "Greetings from Asbury Park, N.J.",
+          "year": 1973,
+          "note": "",
+          "videoId": "xPy82OO6vRg"
+        },
+        {
+          "title": "Spirit in the Night",
+          "artist": "Bruce Springsteen",
+          "album": "Greetings from Asbury Park, N.J.",
+          "year": 1973,
+          "note": "",
+          "videoId": "w3quyLpUuhk"
+        },
+        {
+          "title": "Growin' Up",
+          "artist": "Bruce Springsteen",
+          "album": "Greetings from Asbury Park, N.J.",
+          "year": 1973,
+          "note": "",
+          "videoId": "Bw_sYSOBepk"
+        }
+      ]
+    },
+    {
+      "title": "Arena to MTV",
+      "description": "Peter Frampton, The Cars, The Police, Joan Jett, Bruce Springsteen and Tom Petty.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Crazy on You",
+          "artist": "Heart",
+          "album": "Dreamboat Annie",
+          "year": 1975,
+          "note": "",
+          "videoId": "EZ7inhwScSQ"
+        },
+        {
+          "title": "Magic Man",
+          "artist": "Heart",
+          "album": "Dreamboat Annie",
+          "year": 1975,
+          "note": "",
+          "videoId": "A99bkAcLIas"
+        },
+        {
+          "title": "Dreamboat Annie",
+          "artist": "Heart",
+          "album": "Dreamboat Annie",
+          "year": 1975,
+          "note": "",
+          "videoId": "Z5YTF26mkiU"
+        },
+        {
+          "title": "Show Me the Way",
+          "artist": "Peter Frampton",
+          "album": "Frampton Comes Alive!",
+          "year": 1976,
+          "note": "",
+          "videoId": "o6xGqi5itxs"
+        },
+        {
+          "title": "Baby, I Love Your Way",
+          "artist": "Peter Frampton",
+          "album": "Frampton Comes Alive!",
+          "year": 1976,
+          "note": "",
+          "videoId": "m0nc-hh9viQ"
+        },
+        {
+          "title": "Do You Feel Like We Do",
+          "artist": "Peter Frampton",
+          "album": "Frampton Comes Alive!",
+          "year": 1976,
+          "note": "",
+          "videoId": "hUioud7Qtsw"
+        },
+        {
+          "title": "Just What I Needed",
+          "artist": "The Cars",
+          "album": "The Cars",
+          "year": 1978,
+          "note": "",
+          "videoId": "TB4gJ7shVD0"
+        },
+        {
+          "title": "My Best Friend's Girl",
+          "artist": "The Cars",
+          "album": "The Cars",
+          "year": 1978,
+          "note": "",
+          "videoId": "j-dfrHkaXuE"
+        },
+        {
+          "title": "Good Times Roll",
+          "artist": "The Cars",
+          "album": "The Cars",
+          "year": 1978,
+          "note": "",
+          "videoId": "7BDBzgHXf64"
+        },
+        {
+          "title": "What a Fool Believes",
+          "artist": "The Doobie Brothers",
+          "album": "",
+          "year": 1978,
+          "note": "",
+          "videoId": "qKYQNtF11eg"
+        },
+        {
+          "title": "I Love Rock 'n' Roll",
+          "artist": "Joan Jett & the Blackhearts",
+          "album": "",
+          "year": 1981,
+          "note": "",
+          "videoId": "wMsazR6Tnf8"
+        },
+        {
+          "title": "Synchronicity II",
+          "artist": "The Police",
+          "album": "Synchronicity",
+          "year": 1983,
+          "note": "",
+          "videoId": "o5FPPoLqkCk"
+        },
+        {
+          "title": "King of Pain",
+          "artist": "The Police",
+          "album": "Synchronicity",
+          "year": 1983,
+          "note": "",
+          "videoId": "tFN5DveQH0o"
+        },
+        {
+          "title": "I'm on Fire",
+          "artist": "Bruce Springsteen",
+          "album": "Born in the U.S.A.",
+          "year": 1984,
+          "note": "",
+          "videoId": "lrpXArn3hII"
+        },
+        {
+          "title": "I Won't Back Down",
+          "artist": "Tom Petty",
+          "album": "Full Moon Fever",
+          "year": 1989,
+          "note": "",
+          "videoId": "nvlTJrNJ5lA"
+        },
+        {
+          "title": "Runnin' Down a Dream",
+          "artist": "Tom Petty",
+          "album": "Full Moon Fever",
+          "year": 1989,
+          "note": "",
+          "videoId": "Y1D3a5eDJIs"
         }
       ]
     }

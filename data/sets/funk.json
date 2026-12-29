@@ -1371,6 +1371,62 @@
           "videoId": "sTJ1XwGDcA4"
         }
       ]
+    },
+    {
+      "title": "Hall of Fame: Funk",
+      "description": "Records from this channel's music that the Grammy Hall of Fame has honored.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Dance to the Music",
+          "artist": "Sly and the Family Stone",
+          "album": "",
+          "year": 1968,
+          "note": ""
+        },
+        {
+          "title": "Get Up (I Feel Like Being a) Sex Machine",
+          "artist": "James Brown",
+          "album": "",
+          "year": 1970,
+          "note": ""
+        },
+        {
+          "title": "Right Place Wrong Time",
+          "artist": "Dr. John",
+          "album": "In the Right Place",
+          "year": 1973,
+          "note": ""
+        },
+        {
+          "title": "Such a Night",
+          "artist": "Dr. John",
+          "album": "In the Right Place",
+          "year": 1973,
+          "note": ""
+        },
+        {
+          "title": "Qualified",
+          "artist": "Dr. John",
+          "album": "In the Right Place",
+          "year": 1973,
+          "note": ""
+        },
+        {
+          "title": "Low Rider",
+          "artist": "War",
+          "album": "",
+          "year": 1975,
+          "note": ""
+        },
+        {
+          "title": "Le Freak",
+          "artist": "Chic",
+          "album": "",
+          "year": 1978,
+          "note": ""
+        }
+      ]
     }
   ]
 }

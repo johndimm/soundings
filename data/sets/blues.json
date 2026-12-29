@@ -164,7 +164,7 @@
           "album": "Hoodoo Man Blues",
           "year": 1965,
           "note": "One of the great blues albums, recorded in a day. Raw and real.",
-          "videoId": "47djAb6jVJk"
+          "videoId": "DdKRWaIaZ14"
         },
         {
           "title": "Born Under a Bad Sign",
@@ -290,7 +290,7 @@
           "album": "At Last!",
           "year": 1960,
           "note": "The wedding song everyone knows. Etta's voice is rich, warm, and impossibly romantic.",
-          "videoId": "S-cbOl96RFM"
+          "videoId": "1qJU8G7gR_g"
         },
         {
           "title": "Downhearted Blues",
@@ -314,7 +314,7 @@
           "album": "Single",
           "year": 1952,
           "note": "Before Elvis, Big Mama sang it first. Her version is rawer, meaner, and arguably better.",
-          "videoId": "BmpwvxW0gW0"
+          "videoId": "pam1eUkWfFM"
         },
         {
           "title": "Ball 'n' Chain",
@@ -567,7 +567,7 @@
           "album": "The Wicked Pickett",
           "year": 1966,
           "note": "Every bar band in America plays this. Pickett's vocal has the authority they're all chasing.",
-          "videoId": "16u6w0cjjrU"
+          "videoId": "7WaS7wPe6zs"
         },
         {
           "title": "Let the Good Times Roll",
@@ -1362,6 +1362,342 @@
           "year": 0,
           "note": "",
           "videoId": "1vT5rd3w7XM"
+        }
+      ]
+    },
+    {
+      "title": "Blues of the Twenties",
+      "description": "Mamie Smith, Ma Rainey, Blind Lemon Jefferson, Leroy Carr, Son House and Geeshie Wiley.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Crazy Blues",
+          "artist": "Mamie Smith",
+          "album": "",
+          "year": 1920,
+          "note": ""
+        },
+        {
+          "title": "St. Louis Blues",
+          "artist": "W. C. Handy",
+          "album": "",
+          "year": 1923,
+          "note": ""
+        },
+        {
+          "title": "See See Rider Blues",
+          "artist": "Ma Rainey",
+          "album": "",
+          "year": 1924,
+          "note": ""
+        },
+        {
+          "title": "Trouble in Mind",
+          "artist": "Bertha Chippie Hill",
+          "album": "",
+          "year": 1926,
+          "note": ""
+        },
+        {
+          "title": "Dark Was the Night, Cold Was the Ground",
+          "artist": "Blind Willie Johnson",
+          "album": "",
+          "year": 1927,
+          "note": ""
+        },
+        {
+          "title": "Match Box Blues",
+          "artist": "Blind Lemon Jefferson",
+          "album": "",
+          "year": 1927,
+          "note": ""
+        },
+        {
+          "title": "Pan American Blues",
+          "artist": "DeFord Bailey",
+          "album": "",
+          "year": 1927,
+          "note": ""
+        },
+        {
+          "title": "Empty Bed Blues",
+          "artist": "Bessie Smith",
+          "album": "",
+          "year": 1928,
+          "note": ""
+        },
+        {
+          "title": "How Long, How Long Blues",
+          "artist": "Leroy Carr",
+          "album": "",
+          "year": 1928,
+          "note": ""
+        },
+        {
+          "title": "Pine-Top's Boogie Woogie",
+          "artist": "Pine Top Smith",
+          "album": "",
+          "year": 1928,
+          "note": ""
+        },
+        {
+          "title": "Statesboro Blues",
+          "artist": "Blind Willie McTell",
+          "album": "",
+          "year": 1928,
+          "note": ""
+        },
+        {
+          "title": "Stealin' Stealin'",
+          "artist": "Memphis Jug Band",
+          "album": "",
+          "year": 1928,
+          "note": ""
+        },
+        {
+          "title": "When the Levee Breaks",
+          "artist": "Kansas Joe and Memphis Minnie",
+          "album": "",
+          "year": 1929,
+          "note": ""
+        },
+        {
+          "title": "Last Kind Words Blues",
+          "artist": "Geeshie Wiley",
+          "album": "",
+          "year": 1930,
+          "note": ""
+        },
+        {
+          "title": "My Black Mama (parts 1 & 2)",
+          "artist": "Son House",
+          "album": "",
+          "year": 1930,
+          "note": ""
+        },
+        {
+          "title": "Sitting on Top of the World",
+          "artist": "Mississippi Sheiks",
+          "album": "",
+          "year": 1930,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Delta to Chicago",
+      "description": "Skip James, Bukka White, Big Bill Broonzy, John Lee Hooker and Muddy Waters.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Devil Got My Woman",
+          "artist": "Skip James",
+          "album": "",
+          "year": 1931,
+          "note": ""
+        },
+        {
+          "title": "Goodnight Irene",
+          "artist": "Lead Belly",
+          "album": "",
+          "year": 1936,
+          "note": ""
+        },
+        {
+          "title": "I Miss You So",
+          "artist": "The Cats and the Fiddle",
+          "album": "",
+          "year": 1939,
+          "note": ""
+        },
+        {
+          "title": "Fixin' to Die Blues",
+          "artist": "Bukka White",
+          "album": "",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Key to the Highway",
+          "artist": "Big Bill Broonzy",
+          "album": "",
+          "year": 1941,
+          "note": ""
+        },
+        {
+          "title": "Worried Life Blues",
+          "artist": "Big Maceo Merriweather",
+          "album": "",
+          "year": 1941,
+          "note": ""
+        },
+        {
+          "title": "That's All Right",
+          "artist": "Arthur Crudup",
+          "album": "",
+          "year": 1947,
+          "note": ""
+        },
+        {
+          "title": "Boogie Chillen'",
+          "artist": "John Lee Hooker",
+          "album": "",
+          "year": 1948,
+          "note": ""
+        },
+        {
+          "title": "Good Rocking Tonight",
+          "artist": "Wynonie Harris",
+          "album": "",
+          "year": 1948,
+          "note": ""
+        },
+        {
+          "title": "I Feel Like Going Home",
+          "artist": "Muddy Waters",
+          "album": "",
+          "year": 1948,
+          "note": ""
+        },
+        {
+          "title": "Please Send Me Someone to Love",
+          "artist": "Percy Mayfield",
+          "album": "",
+          "year": 1950,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Electric Blues and Its Children",
+      "description": "Howlin' Wolf, B.B. King, Freddy King, John Mayall, Taj Mahal and Clifton Chenier.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "3 O'Clock Blues",
+          "artist": "B.B. King",
+          "album": "",
+          "year": 1951,
+          "note": ""
+        },
+        {
+          "title": "Rocket 88",
+          "artist": "Jackie Brenston",
+          "album": "",
+          "year": 1951,
+          "note": ""
+        },
+        {
+          "title": "Tipitina",
+          "artist": "Professor Longhair",
+          "album": "",
+          "year": 1953,
+          "note": ""
+        },
+        {
+          "title": "Shake, Rattle and Roll",
+          "artist": "Big Joe Turner",
+          "album": "",
+          "year": 1954,
+          "note": ""
+        },
+        {
+          "title": "Smokestack Lightning",
+          "artist": "Howlin' Wolf",
+          "album": "",
+          "year": 1956,
+          "note": ""
+        },
+        {
+          "title": "Got My Mojo Workin'",
+          "artist": "Muddy Waters",
+          "album": "",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "I'm a King Bee",
+          "artist": "Slim Harpo",
+          "album": "",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Hide Away",
+          "artist": "Freddy King",
+          "album": "",
+          "year": 1961,
+          "note": ""
+        },
+        {
+          "title": "Hide Away",
+          "artist": "John Mayall with Eric Clapton",
+          "album": "Blues Breakers with Eric Clapton",
+          "year": 1966,
+          "note": ""
+        },
+        {
+          "title": "All Your Love",
+          "artist": "John Mayall with Eric Clapton",
+          "album": "Blues Breakers with Eric Clapton",
+          "year": 1966,
+          "note": ""
+        },
+        {
+          "title": "Have You Heard",
+          "artist": "John Mayall with Eric Clapton",
+          "album": "Blues Breakers with Eric Clapton",
+          "year": 1966,
+          "note": ""
+        },
+        {
+          "title": "East-West",
+          "artist": "The Paul Butterfield Blues Band",
+          "album": "",
+          "year": 1966,
+          "note": ""
+        },
+        {
+          "title": "Statesboro Blues",
+          "artist": "Taj Mahal",
+          "album": "Taj Mahal",
+          "year": 1968,
+          "note": ""
+        },
+        {
+          "title": "Leaving Trunk",
+          "artist": "Taj Mahal",
+          "album": "Taj Mahal",
+          "year": 1968,
+          "note": ""
+        },
+        {
+          "title": "Everybody's Got to Change Sometime",
+          "artist": "Taj Mahal",
+          "album": "Taj Mahal",
+          "year": 1968,
+          "note": ""
+        },
+        {
+          "title": "Bogalusa Boogie",
+          "artist": "Clifton Chenier",
+          "album": "Bogalusa Boogie",
+          "year": 1976,
+          "note": ""
+        },
+        {
+          "title": "One Room Country Shack",
+          "artist": "Clifton Chenier",
+          "album": "Bogalusa Boogie",
+          "year": 1976,
+          "note": ""
+        },
+        {
+          "title": "I'm a Hog for You Baby",
+          "artist": "Clifton Chenier",
+          "album": "Bogalusa Boogie",
+          "year": 1976,
+          "note": ""
         }
       ]
     }

@@ -784,6 +784,141 @@
           "videoId": "-xh6hECCots"
         }
       ]
+    },
+    {
+      "title": "Hall of Fame: Psychedelic Underground",
+      "description": "Records from this channel's music that the Grammy Hall of Fame has honored.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Break On Through (To the Other Side)",
+          "artist": "The Doors",
+          "album": "The Doors",
+          "year": 1967,
+          "note": "",
+          "videoId": "NFeUko-lQHg"
+        },
+        {
+          "title": "The End",
+          "artist": "The Doors",
+          "album": "The Doors",
+          "year": 1967,
+          "note": "",
+          "videoId": "9pRGoSbYHQE"
+        },
+        {
+          "title": "Who Are the Brain Police?",
+          "artist": "The Mothers of Invention",
+          "album": "Freak Out!",
+          "year": 1967,
+          "note": "",
+          "videoId": "sM9nx3rUdSg"
+        },
+        {
+          "title": "Hungry Freaks, Daddy",
+          "artist": "The Mothers of Invention",
+          "album": "Freak Out!",
+          "year": 1967,
+          "note": "",
+          "videoId": "s0JTNVkhyS8"
+        },
+        {
+          "title": "Dear Mr. Fantasy",
+          "artist": "Traffic",
+          "album": "Mr. Fantasy",
+          "year": 1967,
+          "note": "",
+          "videoId": "hYwDL8UXCjc"
+        },
+        {
+          "title": "Heaven Is in Your Mind",
+          "artist": "Traffic",
+          "album": "Mr. Fantasy",
+          "year": 1967,
+          "note": "",
+          "videoId": "PAIywSUAq4o"
+        },
+        {
+          "title": "Coloured Rain",
+          "artist": "Traffic",
+          "album": "Mr. Fantasy",
+          "year": 1967,
+          "note": "",
+          "videoId": "YJmQrfc6jGc"
+        },
+        {
+          "title": "Summertime",
+          "artist": "Big Brother and the Holding Company",
+          "album": "Cheap Thrills",
+          "year": 1968,
+          "note": "",
+          "videoId": "A24JZkgvNv4"
+        },
+        {
+          "title": "Ball and Chain",
+          "artist": "Big Brother and the Holding Company",
+          "album": "Cheap Thrills",
+          "year": 1968,
+          "note": "",
+          "videoId": "mrF_nM9pknU"
+        },
+        {
+          "title": "Box of Rain",
+          "artist": "Grateful Dead",
+          "album": "American Beauty",
+          "year": 1970,
+          "note": "",
+          "videoId": "9r8aycpHmY0"
+        },
+        {
+          "title": "Friend of the Devil",
+          "artist": "Grateful Dead",
+          "album": "American Beauty",
+          "year": 1970,
+          "note": "",
+          "videoId": "XacvydVrhuI"
+        },
+        {
+          "title": "Ripple",
+          "artist": "Grateful Dead",
+          "album": "American Beauty",
+          "year": 1970,
+          "note": "",
+          "videoId": "QmMjY6tXaEo"
+        },
+        {
+          "title": "Who Knows",
+          "artist": "Jimi Hendrix",
+          "album": "Band of Gypsys",
+          "year": 1970,
+          "note": "",
+          "videoId": "kYm3dSXKloA"
+        },
+        {
+          "title": "Machine Gun",
+          "artist": "Jimi Hendrix",
+          "album": "Band of Gypsys",
+          "year": 1970,
+          "note": "",
+          "videoId": "Lw2L_vGUMtE"
+        },
+        {
+          "title": "Changes",
+          "artist": "Jimi Hendrix",
+          "album": "Band of Gypsys",
+          "year": 1970,
+          "note": "",
+          "videoId": "BHU5Le-2d6k"
+        },
+        {
+          "title": "The Star-Spangled Banner",
+          "artist": "Jimi Hendrix",
+          "album": "",
+          "year": 1970,
+          "note": "",
+          "videoId": "1CcWlKtBzgs"
+        }
+      ]
     }
   ]
 }

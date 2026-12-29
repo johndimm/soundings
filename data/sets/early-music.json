@@ -719,6 +719,34 @@
           "videoId": "vxdfKWJ6xfg"
         }
       ]
+    },
+    {
+      "title": "Hall of Fame: Early Music",
+      "description": "Records from this channel's music that the Grammy Hall of Fame has honored.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "The Play of Daniel: Processional",
+          "artist": "New York Pro Musica",
+          "album": "Play of Daniel",
+          "year": 1958,
+          "note": ""
+        },
+        {
+          "title": "The Play of Daniel: Daniel in the Lions' Den",
+          "artist": "New York Pro Musica",
+          "album": "Play of Daniel",
+          "year": 1958,
+          "note": ""
+        },
+        {
+          "title": "The Play of Daniel: The Feast of Belshazzar",
+          "artist": "New York Pro Musica",
+          "album": "Play of Daniel",
+          "year": 1958,
+          "note": ""
+        }
+      ]
     }
   ]
 }

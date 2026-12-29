@@ -4059,6 +4059,288 @@
           "videoId": "Oa_RSwwpPaA"
         }
       ]
+    },
+    {
+      "title": "Easy Listening Landmarks",
+      "description": "Doris Day, Johnny Mathis, Andy Williams, Dionne Warwick and Petula Clark.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Vaya Con Dios",
+          "artist": "Les Paul and Mary Ford",
+          "album": "",
+          "year": 1953,
+          "note": "",
+          "videoId": "QqZ0Sdz_V40"
+        },
+        {
+          "title": "Que Sera, Sera (Whatever Will Be, Will Be)",
+          "artist": "Doris Day",
+          "album": "",
+          "year": 1956,
+          "note": "",
+          "videoId": "SdhAfMor9BM"
+        },
+        {
+          "title": "Chances Are",
+          "artist": "Johnny Mathis",
+          "album": "",
+          "year": 1957,
+          "note": "",
+          "videoId": "NEH3uqbpsm8"
+        },
+        {
+          "title": "It's Not for Me to Say",
+          "artist": "Johnny Mathis",
+          "album": "",
+          "year": 1957,
+          "note": "",
+          "videoId": "YZ84XJzxQWg"
+        },
+        {
+          "title": "Misty",
+          "artist": "Johnny Mathis",
+          "album": "",
+          "year": 1959,
+          "note": "",
+          "videoId": "DkC9bCuahC8"
+        },
+        {
+          "title": "Theme from A Summer Place",
+          "artist": "Percy Faith",
+          "album": "",
+          "year": 1959,
+          "note": "",
+          "videoId": "tSsiS-v6_6M"
+        },
+        {
+          "title": "I'm Sorry",
+          "artist": "Brenda Lee",
+          "album": "",
+          "year": 1960,
+          "note": "",
+          "videoId": "BGLR25EJtfE"
+        },
+        {
+          "title": "Don't Make Me Over",
+          "artist": "Dionne Warwick",
+          "album": "",
+          "year": 1962,
+          "note": "",
+          "videoId": "5MMTyIPF9qM"
+        },
+        {
+          "title": "The Lonely Bull",
+          "artist": "Herb Alpert and The Tijuana Brass",
+          "album": "",
+          "year": 1962,
+          "note": "",
+          "videoId": "UYJtU6WV_J4"
+        },
+        {
+          "title": "Moon River",
+          "artist": "Andy Williams",
+          "album": "",
+          "year": 1962,
+          "note": ""
+        },
+        {
+          "title": "Happy Days Are Here Again",
+          "artist": "Barbra Streisand",
+          "album": "The Barbra Streisand Album",
+          "year": 1963,
+          "note": ""
+        },
+        {
+          "title": "Cry Me a River",
+          "artist": "Barbra Streisand",
+          "album": "The Barbra Streisand Album",
+          "year": 1963,
+          "note": ""
+        },
+        {
+          "title": "A Sleepin' Bee",
+          "artist": "Barbra Streisand",
+          "album": "The Barbra Streisand Album",
+          "year": 1963,
+          "note": ""
+        },
+        {
+          "title": "You Don't Own Me",
+          "artist": "Lesley Gore",
+          "album": "",
+          "year": 1963,
+          "note": ""
+        },
+        {
+          "title": "Downtown",
+          "artist": "Petula Clark",
+          "album": "",
+          "year": 1964,
+          "note": ""
+        },
+        {
+          "title": "Everybody Loves Somebody",
+          "artist": "Dean Martin",
+          "album": "",
+          "year": 1964,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Sophisticated Pop",
+      "description": "The Righteous Brothers, Dusty Springfield, the Carpenters, Elton John and Peter Gabriel.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "A Taste of Honey",
+          "artist": "Herb Alpert & the Tijuana Brass",
+          "album": "",
+          "year": 1965,
+          "note": ""
+        },
+        {
+          "title": "Unchained Melody",
+          "artist": "The Righteous Brothers",
+          "album": "",
+          "year": 1965,
+          "note": ""
+        },
+        {
+          "title": "What the World Needs Now Is Love",
+          "artist": "Jackie DeShannon",
+          "album": "",
+          "year": 1965,
+          "note": ""
+        },
+        {
+          "title": "Alfie",
+          "artist": "Dionne Warwick",
+          "album": "",
+          "year": 1967,
+          "note": ""
+        },
+        {
+          "title": "The Look of Love",
+          "artist": "Dusty Springfield",
+          "album": "",
+          "year": 1967,
+          "note": ""
+        },
+        {
+          "title": "Up Up and Away",
+          "artist": "The 5th Dimension",
+          "album": "",
+          "year": 1967,
+          "note": ""
+        },
+        {
+          "title": "Aquarius/Let the Sunshine In (The Flesh Failures)",
+          "artist": "5th Dimension",
+          "album": "",
+          "year": 1969,
+          "note": ""
+        },
+        {
+          "title": "Is That All There Is?",
+          "artist": "Peggy Lee",
+          "album": "",
+          "year": 1969,
+          "note": ""
+        },
+        {
+          "title": "Raindrops Keep Fallin' on My Head",
+          "artist": "B. J. Thomas",
+          "album": "",
+          "year": 1969,
+          "note": ""
+        },
+        {
+          "title": "(They Long to Be) Close to You",
+          "artist": "The Carpenters",
+          "album": "",
+          "year": 1970,
+          "note": ""
+        },
+        {
+          "title": "We've Only Just Begun",
+          "artist": "The Carpenters",
+          "album": "",
+          "year": 1970,
+          "note": ""
+        },
+        {
+          "title": "Goodbye Yellow Brick Road",
+          "artist": "Elton John",
+          "album": "Goodbye Yellow Brick Road",
+          "year": 1973,
+          "note": ""
+        },
+        {
+          "title": "Candle in the Wind",
+          "artist": "Elton John",
+          "album": "Goodbye Yellow Brick Road",
+          "year": 1973,
+          "note": ""
+        },
+        {
+          "title": "Bennie and the Jets",
+          "artist": "Elton John",
+          "album": "Goodbye Yellow Brick Road",
+          "year": 1973,
+          "note": ""
+        },
+        {
+          "title": "The Way We Were",
+          "artist": "Barbra Streisand",
+          "album": "",
+          "year": 1973,
+          "note": ""
+        },
+        {
+          "title": "You Are So Beautiful",
+          "artist": "Joe Cocker",
+          "album": "",
+          "year": 1974,
+          "note": ""
+        },
+        {
+          "title": "Just the Way You Are",
+          "artist": "Billy Joel",
+          "album": "",
+          "year": 1977,
+          "note": ""
+        },
+        {
+          "title": "Theme from New York, New York",
+          "artist": "Frank Sinatra",
+          "album": "",
+          "year": 1980,
+          "note": ""
+        },
+        {
+          "title": "Sledgehammer",
+          "artist": "Peter Gabriel",
+          "album": "So",
+          "year": 1986,
+          "note": ""
+        },
+        {
+          "title": "In Your Eyes",
+          "artist": "Peter Gabriel",
+          "album": "So",
+          "year": 1986,
+          "note": ""
+        },
+        {
+          "title": "Big Time",
+          "artist": "Peter Gabriel",
+          "album": "So",
+          "year": 1986,
+          "note": ""
+        }
+      ]
     }
   ]
 }

@@ -1204,6 +1204,34 @@
           "videoId": "dQWt2o08qh8"
         }
       ]
+    },
+    {
+      "title": "Hall of Fame: Motown",
+      "description": "Records from this channel's music that the Grammy Hall of Fame has honored.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "You Keep Me Hangin' On",
+          "artist": "The Supremes",
+          "album": "",
+          "year": 1966,
+          "note": ""
+        },
+        {
+          "title": "I Heard It Through the Grapevine",
+          "artist": "Gladys Knight & the Pips",
+          "album": "",
+          "year": 1967,
+          "note": ""
+        },
+        {
+          "title": "The Tears of a Clown",
+          "artist": "Smokey Robinson & the Miracles",
+          "album": "",
+          "year": 1967,
+          "note": ""
+        }
+      ]
     }
   ]
 }

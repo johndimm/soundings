@@ -1854,6 +1854,27 @@
           "videoId": "gset79KMmt0"
         }
       ]
+    },
+    {
+      "title": "Hall of Fame: Christmas & Holidays",
+      "description": "Records from this channel's music that the Grammy Hall of Fame has honored.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "All I Want for Christmas (Is My Two Front Teeth)",
+          "artist": "Spike Jones",
+          "album": "",
+          "year": 1948,
+          "note": ""
+        },
+        {
+          "title": "Frosty the Snowman",
+          "artist": "The Ronettes",
+          "album": "A Christmas Gift for You from Phil Spector",
+          "year": 1963,
+          "note": ""
+        }
+      ]
     }
   ]
 }

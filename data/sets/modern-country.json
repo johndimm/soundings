@@ -159,6 +159,45 @@
           "videoId": "r7qovpFAGrQ"
         }
       ]
+    },
+    {
+      "title": "Hall of Fame: Modern Country",
+      "description": "Records from this channel's music that the Grammy Hall of Fame has honored.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "On the Road Again",
+          "artist": "Willie Nelson",
+          "album": "",
+          "year": 1980,
+          "note": "",
+          "videoId": "dBN86y30Ufc"
+        },
+        {
+          "title": "To Know Him Is to Love Him",
+          "artist": "Dolly Parton, Linda Ronstadt and Emmylou Harris",
+          "album": "Trio",
+          "year": 1987,
+          "note": "",
+          "videoId": "WH4pBwR-rfA"
+        },
+        {
+          "title": "Telling Me Lies",
+          "artist": "Dolly Parton, Linda Ronstadt and Emmylou Harris",
+          "album": "Trio",
+          "year": 1987,
+          "note": "",
+          "videoId": "3lfhmSLQVCs"
+        },
+        {
+          "title": "Those Memories of You",
+          "artist": "Dolly Parton, Linda Ronstadt and Emmylou Harris",
+          "album": "Trio",
+          "year": 1987,
+          "note": "",
+          "videoId": "HRqOcPBLR7g"
+        }
+      ]
     }
   ]
 }

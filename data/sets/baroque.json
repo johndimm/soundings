@@ -2489,6 +2489,97 @@
           "videoId": "Q87PoCcKW8I"
         }
       ]
+    },
+    {
+      "title": "Hall of Fame: Baroque",
+      "description": "Records from this channel's music that the Grammy Hall of Fame has honored.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Bach: Sonata No. 1 in G minor, BWV 1001 — Adagio",
+          "artist": "Joseph Szigeti",
+          "album": "Bach: Sonata No. 1 for Unaccompanied Violin, BWV 1001",
+          "year": 1931,
+          "note": ""
+        },
+        {
+          "title": "Bach: Sonata No. 1 in G minor, BWV 1001 — Fuga",
+          "artist": "Joseph Szigeti",
+          "album": "Bach: Sonata No. 1 for Unaccompanied Violin, BWV 1001",
+          "year": 1931,
+          "note": ""
+        },
+        {
+          "title": "Bach: Sonata No. 1 in G minor, BWV 1001 — Presto",
+          "artist": "Joseph Szigeti",
+          "album": "Bach: Sonata No. 1 for Unaccompanied Violin, BWV 1001",
+          "year": 1931,
+          "note": ""
+        },
+        {
+          "title": "Bach: Goldberg Variations, BWV 988 — Aria",
+          "artist": "Wanda Landowska",
+          "album": "Bach: Goldberg Variations for Harpsichord",
+          "year": 1945,
+          "note": ""
+        },
+        {
+          "title": "Bach: Goldberg Variations, BWV 988 — Variation 1",
+          "artist": "Wanda Landowska",
+          "album": "Bach: Goldberg Variations for Harpsichord",
+          "year": 1945,
+          "note": ""
+        },
+        {
+          "title": "Bach: Goldberg Variations, BWV 988 — Variation 25",
+          "artist": "Wanda Landowska",
+          "album": "Bach: Goldberg Variations for Harpsichord",
+          "year": 1945,
+          "note": ""
+        },
+        {
+          "title": "Spring: Allegro",
+          "artist": "Louis Kaufman",
+          "album": "Vivaldi: The Four Seasons",
+          "year": 1947,
+          "note": ""
+        },
+        {
+          "title": "Summer: Presto",
+          "artist": "Louis Kaufman",
+          "album": "Vivaldi: The Four Seasons",
+          "year": 1947,
+          "note": ""
+        },
+        {
+          "title": "Winter: Allegro non molto",
+          "artist": "Louis Kaufman",
+          "album": "Vivaldi: The Four Seasons",
+          "year": 1947,
+          "note": ""
+        },
+        {
+          "title": "Bach: The Well-Tempered Clavier, Book I — Prelude and Fugue in C major, BWV 846",
+          "artist": "Wanda Landowska",
+          "album": "Bach: The Well-Tempered Clavier (Complete)",
+          "year": 1949,
+          "note": ""
+        },
+        {
+          "title": "Bach: The Well-Tempered Clavier, Book I — Prelude and Fugue in C minor, BWV 847",
+          "artist": "Wanda Landowska",
+          "album": "Bach: The Well-Tempered Clavier (Complete)",
+          "year": 1949,
+          "note": ""
+        },
+        {
+          "title": "Bach: The Well-Tempered Clavier, Book II — Prelude and Fugue in C major, BWV 870",
+          "artist": "Wanda Landowska",
+          "album": "Bach: The Well-Tempered Clavier (Complete)",
+          "year": 1949,
+          "note": ""
+        }
+      ]
     }
   ]
 }

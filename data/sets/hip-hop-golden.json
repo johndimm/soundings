@@ -298,7 +298,7 @@
           "album": "All Eyez on Me",
           "year": 1996,
           "note": "Roger Troutman's talk box and Dre's production. The ultimate California anthem.",
-          "videoId": "zFQRASp9efM"
+          "videoId": "LRt6TdSvHag"
         },
         {
           "title": "Gin and Juice",
@@ -1138,6 +1138,20 @@
           "year": 1999,
           "note": "",
           "videoId": "-Ubyt7iWJ8Q"
+        }
+      ]
+    },
+    {
+      "title": "Hall of Fame: Golden Age Hip-Hop",
+      "description": "Records from this channel's music that the Grammy Hall of Fame has honored.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Walk This Way",
+          "artist": "Run-D.M.C.",
+          "album": "",
+          "year": 1986,
+          "note": ""
         }
       ]
     }

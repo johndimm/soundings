@@ -1619,6 +1619,146 @@
           "videoId": "9yiC82XBa3c"
         }
       ]
+    },
+    {
+      "title": "Hall of Fame: Romantic Piano",
+      "description": "Records from this channel's music that the Grammy Hall of Fame has honored.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Schumann: Carnaval, Op. 9: Préambule",
+          "artist": "Sergei Rachmaninoff",
+          "album": "Schumann: Carnaval Op. 9",
+          "year": 1929,
+          "note": ""
+        },
+        {
+          "title": "Schumann: Carnaval, Op. 9: Chopin",
+          "artist": "Sergei Rachmaninoff",
+          "album": "Schumann: Carnaval Op. 9",
+          "year": 1929,
+          "note": ""
+        },
+        {
+          "title": "Liszt: Sonata in B minor, S. 178",
+          "artist": "Vladimir Horowitz",
+          "album": "Liszt: Sonata in B minor",
+          "year": 1932,
+          "note": ""
+        },
+        {
+          "title": "Mussorgsky: Pictures at an Exhibition — Promenade",
+          "artist": "Vladimir Horowitz",
+          "album": "Mussorgsky: Pictures at an Exhibition",
+          "year": 1947,
+          "note": ""
+        },
+        {
+          "title": "Mussorgsky: Pictures at an Exhibition — The Great Gate of Kiev",
+          "artist": "Vladimir Horowitz",
+          "album": "Mussorgsky: Pictures at an Exhibition",
+          "year": 1947,
+          "note": ""
+        },
+        {
+          "title": "Chopin: Waltz in D-flat major, Op. 64 No. 1",
+          "artist": "Dinu Lipatti",
+          "album": "Chopin: 14 Waltzes",
+          "year": 1952,
+          "note": ""
+        },
+        {
+          "title": "Chopin: Waltz in C-sharp minor, Op. 64 No. 2",
+          "artist": "Dinu Lipatti",
+          "album": "Chopin: 14 Waltzes",
+          "year": 1952,
+          "note": ""
+        },
+        {
+          "title": "Chopin: Waltz in A-flat major, Op. 34 No. 1",
+          "artist": "Dinu Lipatti",
+          "album": "Chopin: 14 Waltzes",
+          "year": 1952,
+          "note": ""
+        },
+        {
+          "title": "Debussy: La fille aux cheveux de lin",
+          "artist": "Walter Gieseking",
+          "album": "Debussy: Preludes, Book I and II",
+          "year": 1953,
+          "note": ""
+        },
+        {
+          "title": "Debussy: La cathédrale engloutie",
+          "artist": "Walter Gieseking",
+          "album": "Debussy: Preludes, Book I and II",
+          "year": 1953,
+          "note": ""
+        },
+        {
+          "title": "Chopin: Mazurka in B-flat major, Op. 7 No. 1",
+          "artist": "Arthur Rubinstein",
+          "album": "Chopin: Mazurkas (Complete)",
+          "year": 1965,
+          "note": ""
+        },
+        {
+          "title": "Chopin: Mazurka in A minor, Op. 17 No. 4",
+          "artist": "Arthur Rubinstein",
+          "album": "Chopin: Mazurkas (Complete)",
+          "year": 1965,
+          "note": ""
+        },
+        {
+          "title": "Chopin: Mazurka in C-sharp minor, Op. 50 No. 3",
+          "artist": "Arthur Rubinstein",
+          "album": "Chopin: Mazurkas (Complete)",
+          "year": 1965,
+          "note": ""
+        },
+        {
+          "title": "Chopin: Ballade No. 1 in G minor",
+          "artist": "Vladimir Horowitz",
+          "album": "Horowitz at Carnegie Hall: An Historic Return",
+          "year": 1965,
+          "note": ""
+        },
+        {
+          "title": "Schumann: Träumerei",
+          "artist": "Vladimir Horowitz",
+          "album": "Horowitz at Carnegie Hall: An Historic Return",
+          "year": 1965,
+          "note": ""
+        },
+        {
+          "title": "Scriabin: Piano Sonata No. 9",
+          "artist": "Vladimir Horowitz",
+          "album": "Horowitz at Carnegie Hall: An Historic Return",
+          "year": 1965,
+          "note": ""
+        },
+        {
+          "title": "The Entertainer (Scott Joplin)",
+          "artist": "Joshua Rifkin",
+          "album": "Piano Rags by Scott Joplin",
+          "year": 1970,
+          "note": ""
+        },
+        {
+          "title": "Maple Leaf Rag (Scott Joplin)",
+          "artist": "Joshua Rifkin",
+          "album": "Piano Rags by Scott Joplin",
+          "year": 1970,
+          "note": ""
+        },
+        {
+          "title": "Solace (Scott Joplin)",
+          "artist": "Joshua Rifkin",
+          "album": "Piano Rags by Scott Joplin",
+          "year": 1970,
+          "note": ""
+        }
+      ]
     }
   ]
 }

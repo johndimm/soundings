@@ -589,6 +589,335 @@
           "videoId": "qt_OkgSOrkU"
         }
       ]
+    },
+    {
+      "title": "Hall of Fame: Opera & Song",
+      "description": "Records from this channel's music that the Grammy Hall of Fame has honored.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Leoncavallo: Pagliacci Act I: Vesti la Giubba",
+          "artist": "Enrico Caruso",
+          "album": "",
+          "year": 1907,
+          "note": ""
+        },
+        {
+          "title": "Verdi: Celeste Aida",
+          "artist": "Enrico Caruso",
+          "album": "",
+          "year": 1908,
+          "note": ""
+        },
+        {
+          "title": "Mussorgsky: Song of the Flea",
+          "artist": "Feodor Chaliapin",
+          "album": "",
+          "year": 1926,
+          "note": ""
+        },
+        {
+          "title": "Bellini: Casta Diva (from Norma)",
+          "artist": "Rosa Ponselle",
+          "album": "",
+          "year": 1929,
+          "note": ""
+        },
+        {
+          "title": "Richard Strauss: Der Rosenkavalier — Act I trio",
+          "artist": "Vienna Philharmonic Orchestra",
+          "album": "Strauss: Also Der Rosenkavalier Op. 59, TrV 227 (abridged version)",
+          "year": 1933,
+          "note": ""
+        },
+        {
+          "title": "Richard Strauss: Der Rosenkavalier — Act II presentation of the rose",
+          "artist": "Vienna Philharmonic Orchestra",
+          "album": "Strauss: Also Der Rosenkavalier Op. 59, TrV 227 (abridged version)",
+          "year": 1933,
+          "note": ""
+        },
+        {
+          "title": "Gershwin: Porgy and Bess, Act I: Summertime",
+          "artist": "Lawrence Tibbett",
+          "album": "Gershwin: Porgy and Bess",
+          "year": 1935,
+          "note": ""
+        },
+        {
+          "title": "Gershwin: Porgy and Bess, Act II: Bess, You Is My Woman Now",
+          "artist": "Lawrence Tibbett",
+          "album": "Gershwin: Porgy and Bess",
+          "year": 1935,
+          "note": ""
+        },
+        {
+          "title": "Gershwin: Porgy and Bess, Act III: I Got Plenty o' Nuttin'",
+          "artist": "Lawrence Tibbett",
+          "album": "Gershwin: Porgy and Bess",
+          "year": 1935,
+          "note": ""
+        },
+        {
+          "title": "Indian Love Call",
+          "artist": "Nelson Eddy and Jeanette MacDonald",
+          "album": "",
+          "year": 1936,
+          "note": ""
+        },
+        {
+          "title": "Schubert: Ave Maria",
+          "artist": "Marian Anderson",
+          "album": "",
+          "year": 1936,
+          "note": ""
+        },
+        {
+          "title": "Mozart: Die Zauberflöte, K. 620: Overture",
+          "artist": "Thomas Beecham",
+          "album": "Mozart: Die Zauberflöte",
+          "year": 1938,
+          "note": ""
+        },
+        {
+          "title": "Mozart: Die Zauberflöte, K. 620: Der Hölle Rache",
+          "artist": "Thomas Beecham",
+          "album": "Mozart: Die Zauberflöte",
+          "year": 1938,
+          "note": ""
+        },
+        {
+          "title": "Mozart: Die Zauberflöte, K. 620: Papageno's aria",
+          "artist": "Thomas Beecham",
+          "album": "Mozart: Die Zauberflöte",
+          "year": 1938,
+          "note": ""
+        },
+        {
+          "title": "My Country 'Tis of Thee",
+          "artist": "Marian Anderson",
+          "album": "",
+          "year": 1939,
+          "note": ""
+        },
+        {
+          "title": "Gershwin: Porgy and Bess: Summertime",
+          "artist": "Todd Duncan",
+          "album": "Gershwin: Porgy and Bess Highlights, Volumes 1 and 2",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Gershwin: Porgy and Bess: Bess, You Is My Woman Now",
+          "artist": "Todd Duncan",
+          "album": "Gershwin: Porgy and Bess Highlights, Volumes 1 and 2",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Gershwin: Porgy and Bess: It Ain't Necessarily So",
+          "artist": "Todd Duncan",
+          "album": "Gershwin: Porgy and Bess Highlights, Volumes 1 and 2",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Villa-Lobos: Bachianas Brasileiras No. 5 – Aria",
+          "artist": "Bidu Sayão",
+          "album": "",
+          "year": 1945,
+          "note": ""
+        },
+        {
+          "title": "Già nella notte densa",
+          "artist": "Arturo Toscanini",
+          "album": "Verdi: Otello",
+          "year": 1947,
+          "note": ""
+        },
+        {
+          "title": "Credo in un Dio crudel",
+          "artist": "Arturo Toscanini",
+          "album": "Verdi: Otello",
+          "year": 1947,
+          "note": ""
+        },
+        {
+          "title": "Ave Maria",
+          "artist": "Arturo Toscanini",
+          "album": "Verdi: Otello",
+          "year": 1947,
+          "note": ""
+        },
+        {
+          "title": "Berg: Wozzeck, Act I",
+          "artist": "Dimitri Mitropoulos",
+          "album": "Berg: Wozzeck",
+          "year": 1951,
+          "note": ""
+        },
+        {
+          "title": "Berg: Wozzeck, Act II",
+          "artist": "Dimitri Mitropoulos",
+          "album": "Berg: Wozzeck",
+          "year": 1951,
+          "note": ""
+        },
+        {
+          "title": "Berg: Wozzeck, Act III",
+          "artist": "Dimitri Mitropoulos",
+          "album": "Berg: Wozzeck",
+          "year": 1951,
+          "note": ""
+        },
+        {
+          "title": "Bizet: Carmen, Habanera",
+          "artist": "Fritz Reiner",
+          "album": "Bizet: Carmen",
+          "year": 1951,
+          "note": ""
+        },
+        {
+          "title": "Bizet: Carmen, Toreador Song",
+          "artist": "Fritz Reiner",
+          "album": "Bizet: Carmen",
+          "year": 1951,
+          "note": ""
+        },
+        {
+          "title": "Bizet: Carmen, Seguidilla",
+          "artist": "Fritz Reiner",
+          "album": "Bizet: Carmen",
+          "year": 1951,
+          "note": ""
+        },
+        {
+          "title": "Summertime",
+          "artist": "Lehman Engel",
+          "album": "Gershwin: Porgy and Bess (Complete Opera)",
+          "year": 1951,
+          "note": ""
+        },
+        {
+          "title": "Bess, You Is My Woman Now",
+          "artist": "Lehman Engel",
+          "album": "Gershwin: Porgy and Bess (Complete Opera)",
+          "year": 1951,
+          "note": ""
+        },
+        {
+          "title": "It Ain't Necessarily So",
+          "artist": "Lehman Engel",
+          "album": "Gershwin: Porgy and Bess (Complete Opera)",
+          "year": 1951,
+          "note": ""
+        },
+        {
+          "title": "Prelude to Act I",
+          "artist": "Wilhelm Furtwängler",
+          "album": "Wagner: Tristan und Isolde (Complete)",
+          "year": 1952,
+          "note": ""
+        },
+        {
+          "title": "Liebestod",
+          "artist": "Wilhelm Furtwängler",
+          "album": "Wagner: Tristan und Isolde (Complete)",
+          "year": 1952,
+          "note": ""
+        },
+        {
+          "title": "O sink hernieder",
+          "artist": "Wilhelm Furtwängler",
+          "album": "Wagner: Tristan und Isolde (Complete)",
+          "year": 1952,
+          "note": ""
+        },
+        {
+          "title": "Puccini: Tosca: Recondita armonia",
+          "artist": "Maria Callas",
+          "album": "Puccini: Tosca",
+          "year": 1953,
+          "note": ""
+        },
+        {
+          "title": "Puccini: Tosca: Vissi d'arte",
+          "artist": "Maria Callas",
+          "album": "Puccini: Tosca",
+          "year": 1953,
+          "note": ""
+        },
+        {
+          "title": "Puccini: Tosca: E lucevan le stelle",
+          "artist": "Maria Callas",
+          "album": "Puccini: Tosca",
+          "year": 1953,
+          "note": ""
+        },
+        {
+          "title": "Puccini: La bohème: Che gelida manina",
+          "artist": "Victoria de los Angeles",
+          "album": "Puccini: La bohème",
+          "year": 1956,
+          "note": ""
+        },
+        {
+          "title": "Puccini: La bohème: Sì, mi chiamano Mimì",
+          "artist": "Victoria de los Angeles",
+          "album": "Puccini: La bohème",
+          "year": 1956,
+          "note": ""
+        },
+        {
+          "title": "Puccini: La bohème: O soave fanciulla",
+          "artist": "Victoria de los Angeles",
+          "album": "Puccini: La bohème",
+          "year": 1956,
+          "note": ""
+        },
+        {
+          "title": "Act I: Introduction",
+          "artist": "Herbert von Karajan",
+          "album": "Strauss: Der Rosenkavalier",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Act II: Presentation of the Rose",
+          "artist": "Herbert von Karajan",
+          "album": "Strauss: Der Rosenkavalier",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Act III: Final Trio",
+          "artist": "Herbert von Karajan",
+          "album": "Strauss: Der Rosenkavalier",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Ride of the Valkyries",
+          "artist": "Georg Solti",
+          "album": "Wagner: Der Ring des Nibelungen",
+          "year": 1958,
+          "note": ""
+        },
+        {
+          "title": "Wotan's Farewell",
+          "artist": "Georg Solti",
+          "album": "Wagner: Der Ring des Nibelungen",
+          "year": 1958,
+          "note": ""
+        },
+        {
+          "title": "Brünnhilde's Immolation",
+          "artist": "Georg Solti",
+          "album": "Wagner: Der Ring des Nibelungen",
+          "year": 1958,
+          "note": ""
+        }
+      ]
     }
   ]
 }

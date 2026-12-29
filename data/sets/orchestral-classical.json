@@ -1146,6 +1146,783 @@
           "videoId": "uOPfDdb31uo"
         }
       ]
+    },
+    {
+      "title": "Landmark Recordings: 1913 to 1935",
+      "description": "Early orchestral records, with Gershwin, Rachmaninoff, Kreisler and Stokowski themselves.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Beethoven: Symphony No. 5 in C Minor, Op. 67: I. Allegro con brio",
+          "artist": "Berlin Philharmonic",
+          "album": "Beethoven: Symphony No. 5",
+          "year": 1913,
+          "note": ""
+        },
+        {
+          "title": "Beethoven: Symphony No. 5 in C Minor, Op. 67: IV. Allegro",
+          "artist": "Berlin Philharmonic",
+          "album": "Beethoven: Symphony No. 5",
+          "year": 1913,
+          "note": ""
+        },
+        {
+          "title": "Gershwin: Rhapsody in Blue",
+          "artist": "George Gershwin",
+          "album": "",
+          "year": 1924,
+          "note": ""
+        },
+        {
+          "title": "Mendelssohn: Violin Concerto in E minor, Op. 64 – I. Allegro molto appassionato",
+          "artist": "Fritz Kreisler",
+          "album": "Mendelssohn: Violin Concerto in E-Minor, Op. 64",
+          "year": 1926,
+          "note": ""
+        },
+        {
+          "title": "Mendelssohn: Violin Concerto in E minor, Op. 64 – II. Andante",
+          "artist": "Fritz Kreisler",
+          "album": "Mendelssohn: Violin Concerto in E-Minor, Op. 64",
+          "year": 1926,
+          "note": ""
+        },
+        {
+          "title": "Bach-Stokowski: Toccata & Fugue in D Minor",
+          "artist": "Leopold Stokowski",
+          "album": "",
+          "year": 1927,
+          "note": ""
+        },
+        {
+          "title": "Gershwin: An American in Paris",
+          "artist": "George Gershwin",
+          "album": "",
+          "year": 1929,
+          "note": ""
+        },
+        {
+          "title": "Rachmaninoff: Piano Concerto No. 2 in C minor, Op. 18: I. Moderato",
+          "artist": "Sergei Rachmaninoff",
+          "album": "Rachmaninoff: Piano Concerto No. 2 in C Minor",
+          "year": 1929,
+          "note": ""
+        },
+        {
+          "title": "Rachmaninoff: Piano Concerto No. 2 in C minor, Op. 18: II. Adagio sostenuto",
+          "artist": "Sergei Rachmaninoff",
+          "album": "Rachmaninoff: Piano Concerto No. 2 in C Minor",
+          "year": 1929,
+          "note": ""
+        },
+        {
+          "title": "Rachmaninoff: Piano Concerto No. 2 in C minor, Op. 18: III. Allegro scherzando",
+          "artist": "Sergei Rachmaninoff",
+          "album": "Rachmaninoff: Piano Concerto No. 2 in C Minor",
+          "year": 1929,
+          "note": ""
+        },
+        {
+          "title": "Beethoven: Piano Concerto No. 4 in G Major, Op. 58: II. Andante con moto",
+          "artist": "Artur Schnabel",
+          "album": "Beethoven: Concerto for Piano Numbers 1–5",
+          "year": 1932,
+          "note": ""
+        },
+        {
+          "title": "Beethoven: Piano Concerto No. 5 in E-flat Major, Op. 73: I. Allegro",
+          "artist": "Artur Schnabel",
+          "album": "Beethoven: Concerto for Piano Numbers 1–5",
+          "year": 1932,
+          "note": ""
+        },
+        {
+          "title": "Elgar: Violin Concerto in B minor, Op. 61, I. Allegro",
+          "artist": "Yehudi Menuhin",
+          "album": "Elgar: Violin Concerto",
+          "year": 1932,
+          "note": ""
+        },
+        {
+          "title": "Elgar: Violin Concerto in B minor, Op. 61, II. Andante",
+          "artist": "Yehudi Menuhin",
+          "album": "Elgar: Violin Concerto",
+          "year": 1932,
+          "note": ""
+        },
+        {
+          "title": "Prokofiev: Piano Concerto No. 3 in C major, Op. 26: I. Andante – Allegro",
+          "artist": "Sergei Prokofiev",
+          "album": "Prokofiev: Piano Concerto no. 3 in C major, op. 26",
+          "year": 1932,
+          "note": ""
+        },
+        {
+          "title": "Prokofiev: Piano Concerto No. 3 in C major, Op. 26: II. Tema con variazioni",
+          "artist": "Sergei Prokofiev",
+          "album": "Prokofiev: Piano Concerto no. 3 in C major, op. 26",
+          "year": 1932,
+          "note": ""
+        },
+        {
+          "title": "Prokofiev: Piano Concerto No. 3 in C major, Op. 26: III. Allegro ma non troppo",
+          "artist": "Sergei Prokofiev",
+          "album": "Prokofiev: Piano Concerto no. 3 in C major, op. 26",
+          "year": 1932,
+          "note": ""
+        },
+        {
+          "title": "Schoenberg: Gurre-Lieder, Part I",
+          "artist": "Leopold Stokowski",
+          "album": "Schoenberg: Gurre-Lieder",
+          "year": 1932,
+          "note": ""
+        },
+        {
+          "title": "Schoenberg: Gurre-Lieder, Part III",
+          "artist": "Leopold Stokowski",
+          "album": "Schoenberg: Gurre-Lieder",
+          "year": 1932,
+          "note": ""
+        },
+        {
+          "title": "Rachmaninoff: Rhapsody on a Theme of Paganini, Variation 18",
+          "artist": "Sergei Rachmaninoff",
+          "album": "Rachmaninoff: Rhapsody on a Theme of Paganini",
+          "year": 1934,
+          "note": ""
+        },
+        {
+          "title": "Rachmaninoff: Rhapsody on a Theme of Paganini, Introduction",
+          "artist": "Sergei Rachmaninoff",
+          "album": "Rachmaninoff: Rhapsody on a Theme of Paganini",
+          "year": 1934,
+          "note": ""
+        },
+        {
+          "title": "Gade: Jalousie 'Tango Tzigane'",
+          "artist": "Arthur Fiedler",
+          "album": "",
+          "year": 1935,
+          "note": ""
+        },
+        {
+          "title": "Richard Strauss: Also sprach Zarathustra, Op. 30 — Sunrise",
+          "artist": "Boston Symphony Orchestra",
+          "album": "Strauss: Also Sprach Zarathustra, Op. 30",
+          "year": 1935,
+          "note": ""
+        },
+        {
+          "title": "Richard Strauss: Also sprach Zarathustra, Op. 30 — Of the Backworldsmen",
+          "artist": "Boston Symphony Orchestra",
+          "album": "Strauss: Also Sprach Zarathustra, Op. 30",
+          "year": 1935,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Landmark Recordings: 1936 to 1949",
+      "description": "Casals, Heifetz, Horowitz, Kapell, Toscanini and Koussevitzky.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Beethoven: Symphony No. 7 in A Major, Op. 92: II. Allegretto",
+          "artist": "New York Philharmonic",
+          "album": "Beethoven: Symphony No. 7 in A-Major Op. 92",
+          "year": 1936,
+          "note": ""
+        },
+        {
+          "title": "Beethoven: Symphony No. 7 in A Major, Op. 92: IV. Allegro con brio",
+          "artist": "New York Philharmonic",
+          "album": "Beethoven: Symphony No. 7 in A-Major Op. 92",
+          "year": 1936,
+          "note": ""
+        },
+        {
+          "title": "Dvořák: Cello Concerto in B minor, Op. 104, I. Allegro",
+          "artist": "Pablo Casals",
+          "album": "Dvořák: Concerto in B Minor for Cello and Orchestra",
+          "year": 1938,
+          "note": ""
+        },
+        {
+          "title": "Dvořák: Cello Concerto in B minor, Op. 104, II. Adagio ma non troppo",
+          "artist": "Pablo Casals",
+          "album": "Dvořák: Concerto in B Minor for Cello and Orchestra",
+          "year": 1938,
+          "note": ""
+        },
+        {
+          "title": "Prokofiev: Peter and the Wolf, Op. 67: Peter",
+          "artist": "Boston Symphony Orchestra",
+          "album": "Prokofiev: Peter and the Wolf",
+          "year": 1939,
+          "note": ""
+        },
+        {
+          "title": "Prokofiev: Peter and the Wolf, Op. 67: The Wolf",
+          "artist": "Boston Symphony Orchestra",
+          "album": "Prokofiev: Peter and the Wolf",
+          "year": 1939,
+          "note": ""
+        },
+        {
+          "title": "Prokofiev: Peter and the Wolf, Op. 67: The Hunters",
+          "artist": "Boston Symphony Orchestra",
+          "album": "Prokofiev: Peter and the Wolf",
+          "year": 1939,
+          "note": ""
+        },
+        {
+          "title": "Ballad for Americans",
+          "artist": "Paul Robeson",
+          "album": "Ballad for Americans",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Beethoven: Violin Concerto in D Major, Op. 61: I. Allegro ma non troppo",
+          "artist": "Jascha Heifetz",
+          "album": "Beethoven: Concerto in D Major for Violin and Orchestra",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Beethoven: Violin Concerto in D Major, Op. 61: III. Rondo",
+          "artist": "Jascha Heifetz",
+          "album": "Beethoven: Concerto in D Major for Violin and Orchestra",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Bloch: Schelomo, Lento moderato",
+          "artist": "Emanuel Feuermann",
+          "album": "Bloch: Schelomo",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Bloch: Schelomo, Allegro moderato",
+          "artist": "Emanuel Feuermann",
+          "album": "Bloch: Schelomo",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Bloch: Schelomo, Andante moderato",
+          "artist": "Emanuel Feuermann",
+          "album": "Bloch: Schelomo",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Harris: Symphony No. 3, I. Andante moderato",
+          "artist": "Serge Koussevitzky",
+          "album": "Harris: Symphony No. 3",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Harris: Symphony No. 3, II. Allegro",
+          "artist": "Serge Koussevitzky",
+          "album": "Harris: Symphony No. 3",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Mahler: Symphony No. 1, I. Langsam. Schleppend",
+          "artist": "Minneapolis Symphony Orchestra",
+          "album": "Mahler: Symphony No 1 in D major",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Mahler: Symphony No. 1, IV. Stürmisch bewegt",
+          "artist": "Minneapolis Symphony Orchestra",
+          "album": "Mahler: Symphony No 1 in D major",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Holiday for Strings",
+          "artist": "David Rose",
+          "album": "",
+          "year": 1942,
+          "note": ""
+        },
+        {
+          "title": "Khachaturian: Piano Concerto, I. Allegro maestoso",
+          "artist": "William Kapell",
+          "album": "Khachaturian: Piano Concerto in D-Flat Major",
+          "year": 1943,
+          "note": ""
+        },
+        {
+          "title": "Khachaturian: Piano Concerto, II. Andante con anima",
+          "artist": "William Kapell",
+          "album": "Khachaturian: Piano Concerto in D-Flat Major",
+          "year": 1943,
+          "note": ""
+        },
+        {
+          "title": "Khachaturian: Piano Concerto, III. Allegro brillante",
+          "artist": "William Kapell",
+          "album": "Khachaturian: Piano Concerto in D-Flat Major",
+          "year": 1943,
+          "note": ""
+        },
+        {
+          "title": "Tchaikovsky: Piano Concerto No. 1 in B-flat minor, Op. 23: I. Allegro non troppo e molto maestoso",
+          "artist": "Vladimir Horowitz",
+          "album": "Tchaikovsky: Concerto No. 1 in B-Flat Minor Op. 23 for piano and orchestra (live performance)",
+          "year": 1943,
+          "note": ""
+        },
+        {
+          "title": "Tchaikovsky: Piano Concerto No. 1 in B-flat minor, Op. 23: II. Andantino semplice",
+          "artist": "Vladimir Horowitz",
+          "album": "Tchaikovsky: Concerto No. 1 in B-Flat Minor Op. 23 for piano and orchestra (live performance)",
+          "year": 1943,
+          "note": ""
+        },
+        {
+          "title": "Tchaikovsky: Piano Concerto No. 1 in B-flat minor, Op. 23: III. Allegro con fuoco",
+          "artist": "Vladimir Horowitz",
+          "album": "Tchaikovsky: Concerto No. 1 in B-Flat Minor Op. 23 for piano and orchestra (live performance)",
+          "year": 1943,
+          "note": ""
+        },
+        {
+          "title": "Rhapsody in Blue",
+          "artist": "Oscar Levant",
+          "album": "Gershwin: Rhapsody in Blue",
+          "year": 1945,
+          "note": ""
+        },
+        {
+          "title": "An American in Paris",
+          "artist": "Oscar Levant",
+          "album": "Gershwin: Rhapsody in Blue",
+          "year": 1945,
+          "note": ""
+        },
+        {
+          "title": "Concerto in F",
+          "artist": "Oscar Levant",
+          "album": "Gershwin: Rhapsody in Blue",
+          "year": 1945,
+          "note": ""
+        },
+        {
+          "title": "Ravel: Piano Concerto in G Major, Adagio assai",
+          "artist": "Leonard Bernstein",
+          "album": "Ravel: Piano Concerto in G Major",
+          "year": 1948,
+          "note": ""
+        },
+        {
+          "title": "Ravel: Piano Concerto in G Major, Allegramente",
+          "artist": "Leonard Bernstein",
+          "album": "Ravel: Piano Concerto in G Major",
+          "year": 1948,
+          "note": ""
+        },
+        {
+          "title": "Korngold: Violin Concerto, I. Moderato nobile",
+          "artist": "Jascha Heifetz",
+          "album": "Korngold: Violin Concerto",
+          "year": 1949,
+          "note": ""
+        },
+        {
+          "title": "Korngold: Violin Concerto, II. Romanze",
+          "artist": "Jascha Heifetz",
+          "album": "Korngold: Violin Concerto",
+          "year": 1949,
+          "note": ""
+        },
+        {
+          "title": "Korngold: Violin Concerto, III. Finale",
+          "artist": "Jascha Heifetz",
+          "album": "Korngold: Violin Concerto",
+          "year": 1949,
+          "note": ""
+        },
+        {
+          "title": "Scene I: The Shrovetide Fair",
+          "artist": "Ernest Ansermet",
+          "album": "Stravinsky: Petrouchka",
+          "year": 1949,
+          "note": ""
+        },
+        {
+          "title": "Scene II: Petrushka's Room",
+          "artist": "Ernest Ansermet",
+          "album": "Stravinsky: Petrouchka",
+          "year": 1949,
+          "note": ""
+        },
+        {
+          "title": "Scene IV: The Shrovetide Fair",
+          "artist": "Ernest Ansermet",
+          "album": "Stravinsky: Petrouchka",
+          "year": 1949,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Landmark Recordings: 1950 to 1957",
+      "description": "Toscanini, Reiner, Monteux, Munch, Ferrier and Oistrakh.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Beethoven: Symphony No. 3 in E-flat Major, Op. 55: I. Allegro con brio",
+          "artist": "NBC Symphony Orchestra",
+          "album": "Beethoven: Symphonies",
+          "year": 1950,
+          "note": ""
+        },
+        {
+          "title": "Beethoven: Symphony No. 7 in A Major, Op. 92: II. Allegretto",
+          "artist": "NBC Symphony Orchestra",
+          "album": "Beethoven: Symphonies",
+          "year": 1950,
+          "note": ""
+        },
+        {
+          "title": "Copland: Symphony No. 3, Molto moderato",
+          "artist": "Minneapolis Symphony Orchestra",
+          "album": "Copland: Symphony No. 3",
+          "year": 1951,
+          "note": ""
+        },
+        {
+          "title": "Copland: Symphony No. 3, Allegro molto",
+          "artist": "Minneapolis Symphony Orchestra",
+          "album": "Copland: Symphony No. 3",
+          "year": 1951,
+          "note": ""
+        },
+        {
+          "title": "Mussorgsky: Pictures at an Exhibition — Promenade",
+          "artist": "Chicago Symphony Orchestra",
+          "album": "Mussorgsky: Pictures at an Exhibition",
+          "year": 1951,
+          "note": ""
+        },
+        {
+          "title": "Mussorgsky: Pictures at an Exhibition — The Great Gate of Kiev",
+          "artist": "Chicago Symphony Orchestra",
+          "album": "Mussorgsky: Pictures at an Exhibition",
+          "year": 1951,
+          "note": ""
+        },
+        {
+          "title": "Part I: Adoration of the Earth",
+          "artist": "Pierre Monteux",
+          "album": "Stravinsky: Le Sacre du Printemps",
+          "year": 1951,
+          "note": ""
+        },
+        {
+          "title": "Part II: The Sacrifice",
+          "artist": "Pierre Monteux",
+          "album": "Stravinsky: Le Sacre du Printemps",
+          "year": 1951,
+          "note": ""
+        },
+        {
+          "title": "Danse sacrale",
+          "artist": "Pierre Monteux",
+          "album": "Stravinsky: Le Sacre du Printemps",
+          "year": 1951,
+          "note": ""
+        },
+        {
+          "title": "Mahler: Das Lied von der Erde, I. Das Trinklied vom Jammer der Erde",
+          "artist": "Kathleen Ferrier",
+          "album": "Mahler: Das Lied von der Erde",
+          "year": 1952,
+          "note": ""
+        },
+        {
+          "title": "Mahler: Das Lied von der Erde, VI. Der Abschied",
+          "artist": "Kathleen Ferrier",
+          "album": "Mahler: Das Lied von der Erde",
+          "year": 1952,
+          "note": ""
+        },
+        {
+          "title": "Tchaikovsky: 1812 Overture, Op. 49",
+          "artist": "Minneapolis Symphony Orchestra",
+          "album": "Tchaikovsky: 1812 Overture/Capriccio Italien",
+          "year": 1954,
+          "note": ""
+        },
+        {
+          "title": "Tchaikovsky: Capriccio Italien, Op. 45",
+          "artist": "Minneapolis Symphony Orchestra",
+          "album": "Tchaikovsky: 1812 Overture/Capriccio Italien",
+          "year": 1954,
+          "note": ""
+        },
+        {
+          "title": "Ravel: Daphnis et Chloé, Lever du jour",
+          "artist": "Charles Munch",
+          "album": "Ravel: Daphnis et Chloe",
+          "year": 1955,
+          "note": ""
+        },
+        {
+          "title": "Ravel: Daphnis et Chloé, Danse générale",
+          "artist": "Charles Munch",
+          "album": "Ravel: Daphnis et Chloe",
+          "year": 1955,
+          "note": ""
+        },
+        {
+          "title": "Bartók: Concerto for Orchestra, Sz. 116: I. Introduzione",
+          "artist": "Chicago Symphony Orchestra",
+          "album": "Bartók: Concerto for Orchestra",
+          "year": 1956,
+          "note": ""
+        },
+        {
+          "title": "Bartók: Concerto for Orchestra, Sz. 116: V. Finale",
+          "artist": "Chicago Symphony Orchestra",
+          "album": "Bartók: Concerto for Orchestra",
+          "year": 1956,
+          "note": ""
+        },
+        {
+          "title": "Shostakovich: Violin Concerto No. 1, Op. 99: I. Nocturne",
+          "artist": "David Oistrakh",
+          "album": "Shostakovich: Violin Concerto No. 1 in A Minor Op. 99",
+          "year": 1956,
+          "note": ""
+        },
+        {
+          "title": "Shostakovich: Violin Concerto No. 1, Op. 99: IV. Burlesque",
+          "artist": "David Oistrakh",
+          "album": "Shostakovich: Violin Concerto No. 1 in A Minor Op. 99",
+          "year": 1956,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Landmark Recordings: 1958 to 1971",
+      "description": "Van Cliburn, Bernstein, Rostropovich, Fleisher, Britten and Solti.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Symphony No. 2: I. Andante moderato",
+          "artist": "New York Philharmonic",
+          "album": "Ives: Symphony No. 2",
+          "year": 1958,
+          "note": ""
+        },
+        {
+          "title": "Symphony No. 2: II. Allegro",
+          "artist": "New York Philharmonic",
+          "album": "Ives: Symphony No. 2",
+          "year": 1958,
+          "note": ""
+        },
+        {
+          "title": "Symphony No. 2: V. Finale",
+          "artist": "New York Philharmonic",
+          "album": "Ives: Symphony No. 2",
+          "year": 1958,
+          "note": ""
+        },
+        {
+          "title": "Tchaikovsky: Piano Concerto No. 1 in B-flat minor, Op. 23: I. Allegro non troppo e molto maestoso",
+          "artist": "Van Cliburn",
+          "album": "Tchaikovsky: Piano Concerto No. 1 in B-Flat Minor Op. 23",
+          "year": 1958,
+          "note": ""
+        },
+        {
+          "title": "Tchaikovsky: Piano Concerto No. 1 in B-flat minor, Op. 23: II. Andantino semplice",
+          "artist": "Van Cliburn",
+          "album": "Tchaikovsky: Piano Concerto No. 1 in B-Flat Minor Op. 23",
+          "year": 1958,
+          "note": ""
+        },
+        {
+          "title": "Tchaikovsky: Piano Concerto No. 1 in B-flat minor, Op. 23: III. Allegro con fuoco",
+          "artist": "Van Cliburn",
+          "album": "Tchaikovsky: Piano Concerto No. 1 in B-Flat Minor Op. 23",
+          "year": 1958,
+          "note": ""
+        },
+        {
+          "title": "Beethoven: Piano Concerto No. 4 in G Major, Op. 58: II. Andante con moto",
+          "artist": "Leon Fleisher",
+          "album": "Beethoven: The Five Piano Concerti (Complete)",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Beethoven: Piano Concerto No. 5 in E-flat Major, Op. 73: I. Allegro",
+          "artist": "Leon Fleisher",
+          "album": "Beethoven: The Five Piano Concerti (Complete)",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Copland: Appalachian Spring, ballet suite",
+          "artist": "Boston Symphony Orchestra",
+          "album": "Copland: Appalachian Spring",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Copland: Appalachian Spring, Doppio movimento",
+          "artist": "Boston Symphony Orchestra",
+          "album": "Copland: Appalachian Spring",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Shostakovich: Symphony No. 5, Op. 47: I. Moderato",
+          "artist": "Leonard Bernstein",
+          "album": "Shostakovich: Symphony No. 5",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Shostakovich: Symphony No. 5, Op. 47: IV. Allegro non troppo",
+          "artist": "Leonard Bernstein",
+          "album": "Shostakovich: Symphony No. 5",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Shostakovich: Cello Concerto No. 1, Op. 107: I. Allegretto",
+          "artist": "Mstislav Rostropovich",
+          "album": "Shostakovich: Cello Concerto No. 1 in E-Flat Op. 107",
+          "year": 1960,
+          "note": ""
+        },
+        {
+          "title": "Shostakovich: Cello Concerto No. 1, Op. 107: IV. Allegro",
+          "artist": "Mstislav Rostropovich",
+          "album": "Shostakovich: Cello Concerto No. 1 in E-Flat Op. 107",
+          "year": 1960,
+          "note": ""
+        },
+        {
+          "title": "Stravinsky: Petrouchka",
+          "artist": "Igor Stravinsky",
+          "album": "Stravinsky: Petrouchka: Le Sacre du Printemps",
+          "year": 1960,
+          "note": ""
+        },
+        {
+          "title": "Stravinsky: Le Sacre du Printemps",
+          "artist": "Igor Stravinsky",
+          "album": "Stravinsky: Petrouchka: Le Sacre du Printemps",
+          "year": 1960,
+          "note": ""
+        },
+        {
+          "title": "Copland: Appalachian Spring",
+          "artist": "New York Philharmonic",
+          "album": "",
+          "year": 1961,
+          "note": ""
+        },
+        {
+          "title": "Britten: War Requiem, Op. 66: Requiem aeternam",
+          "artist": "Benjamin Britten",
+          "album": "Britten: War Requiem Op. 66",
+          "year": 1963,
+          "note": ""
+        },
+        {
+          "title": "Britten: War Requiem, Op. 66: Dies irae",
+          "artist": "Benjamin Britten",
+          "album": "Britten: War Requiem Op. 66",
+          "year": 1963,
+          "note": ""
+        },
+        {
+          "title": "Mahler: Symphony No. 2, I. Allegro maestoso",
+          "artist": "Philharmonia Orchestra",
+          "album": "Mahler: Symphony No 2 in D major",
+          "year": 1963,
+          "note": ""
+        },
+        {
+          "title": "Mahler: Symphony No. 2, V. Im Tempo des Scherzos",
+          "artist": "Philharmonia Orchestra",
+          "album": "Mahler: Symphony No 2 in D major",
+          "year": 1963,
+          "note": ""
+        },
+        {
+          "title": "Barber: Violin Concerto, Op. 14: I. Allegro",
+          "artist": "Isaac Stern",
+          "album": "Barber: Violin Concerto",
+          "year": 1964,
+          "note": ""
+        },
+        {
+          "title": "Barber: Violin Concerto, Op. 14: II. Andante",
+          "artist": "Isaac Stern",
+          "album": "Barber: Violin Concerto",
+          "year": 1964,
+          "note": ""
+        },
+        {
+          "title": "Copland: Fanfare for the Common Man",
+          "artist": "London Symphony Orchestra",
+          "album": "",
+          "year": 1968,
+          "note": ""
+        },
+        {
+          "title": "Bernstein: Mass, Kyrie",
+          "artist": "Leonard Bernstein",
+          "album": "Bernstein: Mass – A Theatre Piece for Singers, Players and Dancers",
+          "year": 1971,
+          "note": ""
+        },
+        {
+          "title": "Bernstein: Mass, Gloria",
+          "artist": "Leonard Bernstein",
+          "album": "Bernstein: Mass – A Theatre Piece for Singers, Players and Dancers",
+          "year": 1971,
+          "note": ""
+        },
+        {
+          "title": "Bernstein: Mass, Sanctus",
+          "artist": "Leonard Bernstein",
+          "album": "Bernstein: Mass – A Theatre Piece for Singers, Players and Dancers",
+          "year": 1971,
+          "note": ""
+        },
+        {
+          "title": "Mahler: Symphony No. 8, I. Veni, creator spiritus",
+          "artist": "Chicago Symphony Orchestra",
+          "album": "Mahler: Symphony No 8 in E flat major (The Symphony of a Thousand)",
+          "year": 1971,
+          "note": ""
+        },
+        {
+          "title": "Mahler: Symphony No. 8, II. Finale",
+          "artist": "Chicago Symphony Orchestra",
+          "album": "Mahler: Symphony No 8 in E flat major (The Symphony of a Thousand)",
+          "year": 1971,
+          "note": ""
+        }
+      ]
     }
   ]
 }

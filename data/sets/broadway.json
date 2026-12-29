@@ -1,0 +1,731 @@
+{
+  "category": "Broadway",
+  "slug": "broadway",
+  "sets": [
+    {
+      "title": "Broadway: Show Boat to Kiss Me, Kate",
+      "description": "Songs from Oklahoma!, Carousel, Annie Get Your Gun and other shows of the 1930s and 1940s, sung by their first casts.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "The Cradle Will Rock",
+          "artist": "The Cradle Will Rock Original Broadway Cast",
+          "album": "The Cradle Will Rock",
+          "year": 1938,
+          "note": "",
+          "videoId": "m7GbYaAcMo8"
+        },
+        {
+          "title": "Nickel Under the Foot",
+          "artist": "The Cradle Will Rock Original Broadway Cast",
+          "album": "The Cradle Will Rock",
+          "year": 1938,
+          "note": "",
+          "videoId": "SMF_i7OBWW4"
+        },
+        {
+          "title": "Joe Worker",
+          "artist": "The Cradle Will Rock Original Broadway Cast",
+          "album": "The Cradle Will Rock",
+          "year": 1938,
+          "note": "",
+          "videoId": "8oH4NNAsRKo"
+        },
+        {
+          "title": "Oh, What a Beautiful Mornin'",
+          "artist": "Alfred Drake",
+          "album": "Oklahoma! Original Broadway Cast Recording",
+          "year": 1943,
+          "note": "",
+          "videoId": "E2qSlQcJ4wk"
+        },
+        {
+          "title": "People Will Say We're in Love",
+          "artist": "Alfred Drake",
+          "album": "Oklahoma! Original Broadway Cast Recording",
+          "year": 1943,
+          "note": "",
+          "videoId": "asaZc-cUiMA"
+        },
+        {
+          "title": "Oklahoma!",
+          "artist": "Alfred Drake",
+          "album": "Oklahoma! Original Broadway Cast Recording",
+          "year": 1943,
+          "note": "",
+          "videoId": "fYRNZ6ybvjc"
+        },
+        {
+          "title": "If I Loved You",
+          "artist": "Carousel Original Broadway Cast",
+          "album": "Carousel",
+          "year": 1945,
+          "note": "",
+          "videoId": "mc4_6z8JsrQ"
+        },
+        {
+          "title": "You'll Never Walk Alone",
+          "artist": "Carousel Original Broadway Cast",
+          "album": "Carousel",
+          "year": 1945,
+          "note": "",
+          "videoId": "J-Cu5R94Ybg"
+        },
+        {
+          "title": "Soliloquy",
+          "artist": "Carousel Original Broadway Cast",
+          "album": "Carousel",
+          "year": 1945,
+          "note": "",
+          "videoId": "i3cmZxPfk6o"
+        },
+        {
+          "title": "There's No Business Like Show Business",
+          "artist": "Annie Get Your Gun Original Broadway Cast",
+          "album": "Annie Get Your Gun",
+          "year": 1946,
+          "note": "",
+          "videoId": "6gVa8W7ibuc"
+        },
+        {
+          "title": "Anything You Can Do",
+          "artist": "Annie Get Your Gun Original Broadway Cast",
+          "album": "Annie Get Your Gun",
+          "year": 1946,
+          "note": "",
+          "videoId": "WO23WBji_Z0"
+        },
+        {
+          "title": "They Say It's Wonderful",
+          "artist": "Annie Get Your Gun Original Broadway Cast",
+          "album": "Annie Get Your Gun",
+          "year": 1946,
+          "note": "",
+          "videoId": "SwqPJizb_rU"
+        },
+        {
+          "title": "Come Rain or Come Shine",
+          "artist": "St. Louis Woman Original Broadway Cast",
+          "album": "St. Louis Woman Original Broadway Cast Recording",
+          "year": 1946,
+          "note": "",
+          "videoId": "INDBla72t3A"
+        },
+        {
+          "title": "Any Place I Hang My Hat Is Home",
+          "artist": "St. Louis Woman Original Broadway Cast",
+          "album": "St. Louis Woman Original Broadway Cast Recording",
+          "year": 1946,
+          "note": ""
+        },
+        {
+          "title": "I Had Myself a True Love",
+          "artist": "St. Louis Woman Original Broadway Cast",
+          "album": "St. Louis Woman Original Broadway Cast Recording",
+          "year": 1946,
+          "note": ""
+        },
+        {
+          "title": "Almost Like Being in Love",
+          "artist": "Brigadoon Original Broadway Cast",
+          "album": "Brigadoon",
+          "year": 1947,
+          "note": "",
+          "videoId": "qOAnwojVOCI"
+        },
+        {
+          "title": "The Heather on the Hill",
+          "artist": "Brigadoon Original Broadway Cast",
+          "album": "Brigadoon",
+          "year": 1947,
+          "note": "",
+          "videoId": "NbwGhO1s6lo"
+        },
+        {
+          "title": "Come to Me, Bend to Me",
+          "artist": "Brigadoon Original Broadway Cast",
+          "album": "Brigadoon",
+          "year": 1947,
+          "note": "",
+          "videoId": "8bDJU_TixRk"
+        },
+        {
+          "title": "How Are Things in Glocca Morra?",
+          "artist": "Ella Logan",
+          "album": "Finian's Rainbow Original Broadway Cast Recording",
+          "year": 1947,
+          "note": "",
+          "videoId": "Wq37BZllpvI"
+        },
+        {
+          "title": "Old Devil Moon",
+          "artist": "Ella Logan",
+          "album": "Finian's Rainbow Original Broadway Cast Recording",
+          "year": 1947,
+          "note": "",
+          "videoId": "HE5daZS-m3g"
+        },
+        {
+          "title": "Look to the Rainbow",
+          "artist": "Ella Logan",
+          "album": "Finian's Rainbow Original Broadway Cast Recording",
+          "year": 1947,
+          "note": "",
+          "videoId": "2-dkpQtlv6o"
+        },
+        {
+          "title": "Another Op'nin', Another Show",
+          "artist": "Kiss Me, Kate Original Broadway Cast",
+          "album": "Kiss Me, Kate Original Broadway Cast Recording",
+          "year": 1948,
+          "note": "",
+          "videoId": "LQHFv8CvzhM"
+        },
+        {
+          "title": "So in Love",
+          "artist": "Kiss Me, Kate Original Broadway Cast",
+          "album": "Kiss Me, Kate Original Broadway Cast Recording",
+          "year": 1948,
+          "note": "",
+          "videoId": "m9ps89PCFbI"
+        },
+        {
+          "title": "Too Darn Hot",
+          "artist": "Kiss Me, Kate Original Broadway Cast",
+          "album": "Kiss Me, Kate Original Broadway Cast Recording",
+          "year": 1948,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Broadway: South Pacific to My Fair Lady",
+      "description": "Guys and Dolls, The King and I, The Threepenny Opera, Candide and My Fair Lady.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Lost in the Stars",
+          "artist": "Lost in the Stars Original Broadway Cast",
+          "album": "Lost in the Stars Original Broadway Cast Album",
+          "year": 1949,
+          "note": ""
+        },
+        {
+          "title": "Stay Well",
+          "artist": "Lost in the Stars Original Broadway Cast",
+          "album": "Lost in the Stars Original Broadway Cast Album",
+          "year": 1949,
+          "note": "",
+          "videoId": "hfYKFLrBDMs"
+        },
+        {
+          "title": "Cry, the Beloved Country",
+          "artist": "Lost in the Stars Original Broadway Cast",
+          "album": "Lost in the Stars Original Broadway Cast Album",
+          "year": 1949,
+          "note": "",
+          "videoId": "IVAqgykzJCc"
+        },
+        {
+          "title": "Some Enchanted Evening",
+          "artist": "South Pacific Original Broadway Cast",
+          "album": "South Pacific Original Broadway Cast Recording",
+          "year": 1949,
+          "note": "",
+          "videoId": "E5dPtkVCRsg"
+        },
+        {
+          "title": "I'm Gonna Wash That Man Right Outa My Hair",
+          "artist": "South Pacific Original Broadway Cast",
+          "album": "South Pacific Original Broadway Cast Recording",
+          "year": 1949,
+          "note": "",
+          "videoId": "HkDGWusBDCA"
+        },
+        {
+          "title": "Bali Ha'i",
+          "artist": "South Pacific Original Broadway Cast",
+          "album": "South Pacific Original Broadway Cast Recording",
+          "year": 1949,
+          "note": "",
+          "videoId": "RwYvWF5j0a8"
+        },
+        {
+          "title": "Luck Be a Lady",
+          "artist": "Guys and Dolls Original Broadway Cast",
+          "album": "Guys and Dolls: Original Broadway Cast Album",
+          "year": 1950,
+          "note": "",
+          "videoId": "yI4cfgoawwA"
+        },
+        {
+          "title": "Sit Down, You're Rockin' the Boat",
+          "artist": "Guys and Dolls Original Broadway Cast",
+          "album": "Guys and Dolls: Original Broadway Cast Album",
+          "year": 1950,
+          "note": "",
+          "videoId": "_Nru75Ho8V8"
+        },
+        {
+          "title": "Adelaide's Lament",
+          "artist": "Guys and Dolls Original Broadway Cast",
+          "album": "Guys and Dolls: Original Broadway Cast Album",
+          "year": 1950,
+          "note": "",
+          "videoId": "3peRhL90gEs"
+        },
+        {
+          "title": "Shall We Dance?",
+          "artist": "The King and I Original Broadway Cast",
+          "album": "The King and I Original Broadway Cast Recording",
+          "year": 1951,
+          "note": "",
+          "videoId": "QgVPnWmUqd4"
+        },
+        {
+          "title": "Hello, Young Lovers",
+          "artist": "The King and I Original Broadway Cast",
+          "album": "The King and I Original Broadway Cast Recording",
+          "year": 1951,
+          "note": "",
+          "videoId": "kxVzpgN-NhE"
+        },
+        {
+          "title": "Getting to Know You",
+          "artist": "The King and I Original Broadway Cast",
+          "album": "The King and I Original Broadway Cast Recording",
+          "year": 1951,
+          "note": "",
+          "videoId": "Vlx6gQWfjp0"
+        },
+        {
+          "title": "Mack the Knife",
+          "artist": "Lotte Lenya",
+          "album": "Weill: The Threepenny Opera",
+          "year": 1954,
+          "note": "",
+          "videoId": "aPG9GcykPIY"
+        },
+        {
+          "title": "Pirate Jenny",
+          "artist": "Lotte Lenya",
+          "album": "Weill: The Threepenny Opera",
+          "year": 1954,
+          "note": "",
+          "videoId": "oZecKsm0Mfw"
+        },
+        {
+          "title": "The Ballad of the Easy Life",
+          "artist": "Lotte Lenya",
+          "album": "Weill: The Threepenny Opera",
+          "year": 1954,
+          "note": "",
+          "videoId": "Favoim2b5eM"
+        },
+        {
+          "title": "The Party's Over",
+          "artist": "Judy Holliday",
+          "album": "Bells Are Ringing",
+          "year": 1956,
+          "note": "",
+          "videoId": "K4GUiSQ0qnY"
+        },
+        {
+          "title": "Just in Time",
+          "artist": "Judy Holliday",
+          "album": "Bells Are Ringing",
+          "year": 1956,
+          "note": "",
+          "videoId": "-ri93L95Egk"
+        },
+        {
+          "title": "Long Before I Knew You",
+          "artist": "Judy Holliday",
+          "album": "Bells Are Ringing",
+          "year": 1956,
+          "note": "",
+          "videoId": "CfqgpZ3g3yU"
+        },
+        {
+          "title": "Overture",
+          "artist": "Candide Original Broadway Cast",
+          "album": "Candide",
+          "year": 1956,
+          "note": "",
+          "videoId": "v6UrGtpkZfk"
+        },
+        {
+          "title": "Glitter and Be Gay",
+          "artist": "Candide Original Broadway Cast",
+          "album": "Candide",
+          "year": 1956,
+          "note": "",
+          "videoId": "YCxJ05-pjKA"
+        },
+        {
+          "title": "Make Our Garden Grow",
+          "artist": "Candide Original Broadway Cast",
+          "album": "Candide",
+          "year": 1956,
+          "note": "",
+          "videoId": "DLDFZgTva7Q"
+        },
+        {
+          "title": "I Could Have Danced All Night",
+          "artist": "My Fair Lady Original Broadway Cast",
+          "album": "My Fair Lady",
+          "year": 1956,
+          "note": "",
+          "videoId": "cZBHzz2IxHg"
+        },
+        {
+          "title": "The Rain in Spain",
+          "artist": "My Fair Lady Original Broadway Cast",
+          "album": "My Fair Lady",
+          "year": 1956,
+          "note": "",
+          "videoId": "KJzmY7FpSGA"
+        },
+        {
+          "title": "Wouldn't It Be Loverly",
+          "artist": "My Fair Lady Original Broadway Cast",
+          "album": "My Fair Lady",
+          "year": 1956,
+          "note": "",
+          "videoId": "ibayKwOHbfk"
+        }
+      ]
+    },
+    {
+      "title": "Broadway: West Side Story to Oliver!",
+      "description": "The Music Man, West Side Story, Gypsy, Camelot and Oliver!",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Seventy-Six Trombones",
+          "artist": "Robert Preston",
+          "album": "The Music Man Original Broadway Cast Album",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Trouble",
+          "artist": "Robert Preston",
+          "album": "The Music Man Original Broadway Cast Album",
+          "year": 1957,
+          "note": "",
+          "videoId": "ESQI-UsUNJA"
+        },
+        {
+          "title": "Till There Was You",
+          "artist": "Robert Preston",
+          "album": "The Music Man Original Broadway Cast Album",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Maria",
+          "artist": "West Side Story Original Broadway Cast",
+          "album": "West Side Story: Original Broadway Cast Recording",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Tonight",
+          "artist": "West Side Story Original Broadway Cast",
+          "album": "West Side Story: Original Broadway Cast Recording",
+          "year": 1957,
+          "note": "",
+          "videoId": "87bFLB_b4ig"
+        },
+        {
+          "title": "America",
+          "artist": "West Side Story Original Broadway Cast",
+          "album": "West Side Story: Original Broadway Cast Recording",
+          "year": 1957,
+          "note": "",
+          "videoId": "zI5c8qCff2w"
+        },
+        {
+          "title": "Everything's Coming Up Roses",
+          "artist": "Ethel Merman",
+          "album": "Gypsy: Original Broadway Cast Album",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Rose's Turn",
+          "artist": "Ethel Merman",
+          "album": "Gypsy: Original Broadway Cast Album",
+          "year": 1959,
+          "note": "",
+          "videoId": "byDPXhYETZI"
+        },
+        {
+          "title": "Some People",
+          "artist": "Ethel Merman",
+          "album": "Gypsy: Original Broadway Cast Album",
+          "year": 1959,
+          "note": "",
+          "videoId": "09MEpAE0C8Y"
+        },
+        {
+          "title": "Camelot",
+          "artist": "Camelot Original Broadway Cast",
+          "album": "Camelot",
+          "year": 1960,
+          "note": "",
+          "videoId": "jihycjN0VjU"
+        },
+        {
+          "title": "If Ever I Would Leave You",
+          "artist": "Camelot Original Broadway Cast",
+          "album": "Camelot",
+          "year": 1960,
+          "note": "",
+          "videoId": "Rr3qWU6V3H0"
+        },
+        {
+          "title": "How to Handle a Woman",
+          "artist": "Camelot Original Broadway Cast",
+          "album": "Camelot",
+          "year": 1960,
+          "note": "",
+          "videoId": "3iLk3zakV1Y"
+        },
+        {
+          "title": "Consider Yourself",
+          "artist": "Oliver! Original Broadway Cast",
+          "album": "Oliver! Original Broadway Cast Recording",
+          "year": 1962,
+          "note": ""
+        },
+        {
+          "title": "Where Is Love?",
+          "artist": "Oliver! Original Broadway Cast",
+          "album": "Oliver! Original Broadway Cast Recording",
+          "year": 1962,
+          "note": ""
+        },
+        {
+          "title": "As Long as He Needs Me",
+          "artist": "Oliver! Original Broadway Cast",
+          "album": "Oliver! Original Broadway Cast Recording",
+          "year": 1962,
+          "note": ""
+        },
+        {
+          "title": "What Kind of Fool Am I?",
+          "artist": "Sammy Davis Jr.",
+          "album": "",
+          "year": 1962,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Broadway: Fiddler to A Chorus Line",
+      "description": "Hello, Dolly!, Funny Girl, Fiddler on the Roof, Man of La Mancha, Hair, Company and A Chorus Line.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "If I Were a Rich Man",
+          "artist": "Zero Mostel",
+          "album": "Fiddler on the Roof Original Broadway Cast Album",
+          "year": 1964,
+          "note": "",
+          "videoId": "nbJEpcteKg4"
+        },
+        {
+          "title": "Tradition",
+          "artist": "Zero Mostel",
+          "album": "Fiddler on the Roof Original Broadway Cast Album",
+          "year": 1964,
+          "note": "",
+          "videoId": "va0UBPt7Z1E"
+        },
+        {
+          "title": "Sunrise, Sunset",
+          "artist": "Zero Mostel",
+          "album": "Fiddler on the Roof Original Broadway Cast Album",
+          "year": 1964,
+          "note": "",
+          "videoId": "-aB-rdH4nnM"
+        },
+        {
+          "title": "People",
+          "artist": "Barbra Streisand",
+          "album": "Funny Girl Original Broadway Cast Album",
+          "year": 1964,
+          "note": "",
+          "videoId": "fPlQ6EtArSc"
+        },
+        {
+          "title": "Don't Rain on My Parade",
+          "artist": "Barbra Streisand",
+          "album": "Funny Girl Original Broadway Cast Album",
+          "year": 1964,
+          "note": ""
+        },
+        {
+          "title": "I'm the Greatest Star",
+          "artist": "Barbra Streisand",
+          "album": "Funny Girl Original Broadway Cast Album",
+          "year": 1964,
+          "note": "",
+          "videoId": "Ldke1KU2yd0"
+        },
+        {
+          "title": "Hello, Dolly!",
+          "artist": "Carol Channing",
+          "album": "Hello, Dolly! Original Broadway Cast Recording",
+          "year": 1964,
+          "note": "",
+          "videoId": "mknDZ88-zfg"
+        },
+        {
+          "title": "Before the Parade Passes By",
+          "artist": "Carol Channing",
+          "album": "Hello, Dolly! Original Broadway Cast Recording",
+          "year": 1964,
+          "note": "",
+          "videoId": "AX3I8eznsAo"
+        },
+        {
+          "title": "Put On Your Sunday Clothes",
+          "artist": "Carol Channing",
+          "album": "Hello, Dolly! Original Broadway Cast Recording",
+          "year": 1964,
+          "note": ""
+        },
+        {
+          "title": "The Impossible Dream",
+          "artist": "Man of La Mancha Original Broadway Cast",
+          "album": "Man of La Mancha",
+          "year": 1965,
+          "note": "",
+          "videoId": "cxbjFjsxUPo"
+        },
+        {
+          "title": "Dulcinea",
+          "artist": "Man of La Mancha Original Broadway Cast",
+          "album": "Man of La Mancha",
+          "year": 1965,
+          "note": "",
+          "videoId": "OLXbV9iNUDk"
+        },
+        {
+          "title": "Man of La Mancha (I, Don Quixote)",
+          "artist": "Man of La Mancha Original Broadway Cast",
+          "album": "Man of La Mancha",
+          "year": 1965,
+          "note": "",
+          "videoId": "bt6RYf5ocfo"
+        },
+        {
+          "title": "Aquarius",
+          "artist": "Hair Original Broadway Cast",
+          "album": "Hair",
+          "year": 1968,
+          "note": "",
+          "videoId": "CZEoHzQ1o7o"
+        },
+        {
+          "title": "Let the Sunshine In",
+          "artist": "Hair Original Broadway Cast",
+          "album": "Hair",
+          "year": 1968,
+          "note": "",
+          "videoId": "fAjkokafomM"
+        },
+        {
+          "title": "Good Morning Starshine",
+          "artist": "Hair Original Broadway Cast",
+          "album": "Hair",
+          "year": 1968,
+          "note": "",
+          "videoId": "t3XewsVnx9E"
+        },
+        {
+          "title": "Being Alive",
+          "artist": "Company Original Broadway Cast",
+          "album": "Company",
+          "year": 1970,
+          "note": "",
+          "videoId": "am8qrrZAtP4"
+        },
+        {
+          "title": "Ladies Who Lunch",
+          "artist": "Company Original Broadway Cast",
+          "album": "Company",
+          "year": 1970,
+          "note": "",
+          "videoId": "fvL32UCYTKQ"
+        },
+        {
+          "title": "Another Hundred People",
+          "artist": "Company Original Broadway Cast",
+          "album": "Company",
+          "year": 1970,
+          "note": "",
+          "videoId": "07bgbi_gO2U"
+        },
+        {
+          "title": "What I Did for Love",
+          "artist": "A Chorus Line Original Broadway Cast",
+          "album": "A Chorus Line",
+          "year": 1975,
+          "note": "",
+          "videoId": "6kg3Z-ZEuYI"
+        },
+        {
+          "title": "One",
+          "artist": "A Chorus Line Original Broadway Cast",
+          "album": "A Chorus Line",
+          "year": 1975,
+          "note": "",
+          "videoId": "CC92B0hV_XU"
+        },
+        {
+          "title": "At the Ballet",
+          "artist": "A Chorus Line Original Broadway Cast",
+          "album": "A Chorus Line",
+          "year": 1975,
+          "note": "",
+          "videoId": "USZipy6VzgA"
+        }
+      ]
+    },
+    {
+      "title": "Hall of Fame: Bluegrass",
+      "description": "Records from this channel's music that the Grammy Hall of Fame has honored.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Old Home Place",
+          "artist": "J. D. Crowe and The New South",
+          "album": "J. D. Crowe & The New South",
+          "year": 1975,
+          "note": "",
+          "videoId": "UChaXhy26Fc"
+        },
+        {
+          "title": "Nashville Blues",
+          "artist": "J. D. Crowe and The New South",
+          "album": "J. D. Crowe & The New South",
+          "year": 1975,
+          "note": "",
+          "videoId": "tg577uU7djw"
+        },
+        {
+          "title": "Somehow Tonight",
+          "artist": "J. D. Crowe and The New South",
+          "album": "J. D. Crowe & The New South",
+          "year": 1975,
+          "note": "",
+          "videoId": "dO1eIGZx4dg"
+        }
+      ]
+    }
+  ]
+}

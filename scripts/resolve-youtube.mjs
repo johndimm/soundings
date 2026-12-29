@@ -112,6 +112,13 @@ function isTheSong(video, song) {
     overlap(song.artist, `${title} ${channelTitle} ${description}`) >= 0.5
 }
 
+/** Did the record label or the artist put this video on YouTube? */
+function isOfficial({ snippet: { channelTitle, description } }, song) {
+  const name = s => words(s.replace(/\b(official|music|channel|tv)\b/gi, ' ')).join(' ')
+  return description.startsWith('Provided to YouTube by') || / - Topic$|vevo$/i.test(channelTitle) ||
+    (name(channelTitle) !== '' && name(channelTitle) === name(song.artist))
+}
+
 /** Search YouTube for a song. Returns videoId or null. */
 async function searchYouTube(query, song) {
   const params = new URLSearchParams({
@@ -150,7 +157,11 @@ async function searchYouTube(query, song) {
     part: 'snippet,contentDetails', id: items.map(i => i.id?.videoId).filter(Boolean).join(','), key: API_KEY,
   })}`)
   if (!details.ok) return { videoId: null, reason: `details_http_${details.status}` }
-  const matching = new Set(((await details.json()).items ?? []).filter(v => isTheSong(v, song)).map(v => v.id))
+  const videos = ((await details.json()).items ?? []).filter(v => isTheSong(v, song))
+  const matching = new Set(videos.map(v => v.id))
+  // The label's or the artist's own video first; otherwise YouTube's order.
+  const official = new Set(videos.filter(v => isOfficial(v, song)).map(v => v.id))
+  items.sort((a, b) => official.has(b.id?.videoId) - official.has(a.id?.videoId))
   if (matching.size === 0) return { videoId: null, reason: 'no_match' }
 
   // Try each result, verify with oEmbed

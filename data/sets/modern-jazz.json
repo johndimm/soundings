@@ -730,6 +730,244 @@
           "videoId": "hcvb5muPPNA"
         }
       ]
+    },
+    {
+      "title": "Hall of Fame: Modern Jazz",
+      "description": "Records from this channel's music that the Grammy Hall of Fame has honored.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Four on Six",
+          "artist": "Wes Montgomery",
+          "album": "The Incredible Jazz Guitar of Wes Montgomery",
+          "year": 1960,
+          "note": ""
+        },
+        {
+          "title": "West Coast Blues",
+          "artist": "Wes Montgomery",
+          "album": "The Incredible Jazz Guitar of Wes Montgomery",
+          "year": 1960,
+          "note": ""
+        },
+        {
+          "title": "D-Natural Blues",
+          "artist": "Wes Montgomery",
+          "album": "The Incredible Jazz Guitar of Wes Montgomery",
+          "year": 1960,
+          "note": ""
+        },
+        {
+          "title": "Slop",
+          "artist": "Charles Mingus",
+          "album": "Mingus Dynasty",
+          "year": 1960,
+          "note": ""
+        },
+        {
+          "title": "Diane",
+          "artist": "Charles Mingus",
+          "album": "Mingus Dynasty",
+          "year": 1960,
+          "note": ""
+        },
+        {
+          "title": "Song with Orange",
+          "artist": "Charles Mingus",
+          "album": "Mingus Dynasty",
+          "year": 1960,
+          "note": ""
+        },
+        {
+          "title": "Lush Life",
+          "artist": "John Coltrane",
+          "album": "Lush Life",
+          "year": 1961,
+          "note": ""
+        },
+        {
+          "title": "Like Someone in Love",
+          "artist": "John Coltrane",
+          "album": "Lush Life",
+          "year": 1961,
+          "note": ""
+        },
+        {
+          "title": "I Love You",
+          "artist": "John Coltrane",
+          "album": "Lush Life",
+          "year": 1961,
+          "note": ""
+        },
+        {
+          "title": "Trinkle, Tinkle",
+          "artist": "Thelonious Monk and John Coltrane",
+          "album": "Thelonious Monk with John Coltrane",
+          "year": 1961,
+          "note": ""
+        },
+        {
+          "title": "Nutty",
+          "artist": "Thelonious Monk and John Coltrane",
+          "album": "Thelonious Monk with John Coltrane",
+          "year": 1961,
+          "note": ""
+        },
+        {
+          "title": "Say It (Over and Over Again)",
+          "artist": "John Coltrane Quartet",
+          "album": "Ballads",
+          "year": 1962,
+          "note": ""
+        },
+        {
+          "title": "You Don't Know What Love Is",
+          "artist": "John Coltrane Quartet",
+          "album": "Ballads",
+          "year": 1962,
+          "note": ""
+        },
+        {
+          "title": "It's Easy to Remember",
+          "artist": "John Coltrane Quartet",
+          "album": "Ballads",
+          "year": 1962,
+          "note": ""
+        },
+        {
+          "title": "The 'In' Crowd",
+          "artist": "Ramsey Lewis Trio",
+          "album": "",
+          "year": 1965,
+          "note": ""
+        },
+        {
+          "title": "Footprints",
+          "artist": "Miles Davis Quintet",
+          "album": "Miles Smiles",
+          "year": 1967,
+          "note": ""
+        },
+        {
+          "title": "Orbits",
+          "artist": "Miles Davis Quintet",
+          "album": "Miles Smiles",
+          "year": 1967,
+          "note": ""
+        },
+        {
+          "title": "Freedom Jazz Dance",
+          "artist": "Miles Davis Quintet",
+          "album": "Miles Smiles",
+          "year": 1967,
+          "note": ""
+        },
+        {
+          "title": "Now He Sings, Now He Sobs",
+          "artist": "Chick Corea",
+          "album": "",
+          "year": 1968,
+          "note": ""
+        },
+        {
+          "title": "In a Silent Way/It's About That Time",
+          "artist": "Miles Davis",
+          "album": "In a Silent Way",
+          "year": 1969,
+          "note": ""
+        },
+        {
+          "title": "Shhh/Peaceful",
+          "artist": "Miles Davis",
+          "album": "In a Silent Way",
+          "year": 1969,
+          "note": ""
+        },
+        {
+          "title": "Journey in Satchidananda",
+          "artist": "Alice Coltrane",
+          "album": "Journey In Satchidananda",
+          "year": 1971,
+          "note": ""
+        },
+        {
+          "title": "Shiva-Loka",
+          "artist": "Alice Coltrane",
+          "album": "Journey In Satchidananda",
+          "year": 1971,
+          "note": ""
+        },
+        {
+          "title": "Stopover Bombay",
+          "artist": "Alice Coltrane",
+          "album": "Journey In Satchidananda",
+          "year": 1971,
+          "note": ""
+        },
+        {
+          "title": "Part I",
+          "artist": "Keith Jarrett",
+          "album": "The Köln Concert",
+          "year": 1975,
+          "note": ""
+        },
+        {
+          "title": "Part IIa",
+          "artist": "Keith Jarrett",
+          "album": "The Köln Concert",
+          "year": 1975,
+          "note": ""
+        },
+        {
+          "title": "Part IIc",
+          "artist": "Keith Jarrett",
+          "album": "The Köln Concert",
+          "year": 1975,
+          "note": ""
+        },
+        {
+          "title": "Portrait of Tracy",
+          "artist": "Jaco Pastorius",
+          "album": "Jaco Pastorius",
+          "year": 1976,
+          "note": ""
+        },
+        {
+          "title": "Come On, Come Over",
+          "artist": "Jaco Pastorius",
+          "album": "Jaco Pastorius",
+          "year": 1976,
+          "note": ""
+        },
+        {
+          "title": "Donna Lee",
+          "artist": "Jaco Pastorius",
+          "album": "Jaco Pastorius",
+          "year": 1976,
+          "note": ""
+        },
+        {
+          "title": "Birdland",
+          "artist": "Weather Report",
+          "album": "",
+          "year": 1977,
+          "note": ""
+        },
+        {
+          "title": "Teen Town",
+          "artist": "Weather Report",
+          "album": "Heavy Weather",
+          "year": 1977,
+          "note": ""
+        },
+        {
+          "title": "A Remark You Made",
+          "artist": "Weather Report",
+          "album": "Heavy Weather",
+          "year": 1977,
+          "note": ""
+        }
+      ]
     }
   ]
 }

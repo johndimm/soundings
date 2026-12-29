@@ -1442,6 +1442,34 @@
           "videoId": "LNBjMRvOB5M"
         }
       ]
+    },
+    {
+      "title": "Hall of Fame: Punk & Post-Punk",
+      "description": "Records from this channel's music that the Grammy Hall of Fame has honored.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Brass in Pocket",
+          "artist": "The Pretenders",
+          "album": "Pretenders",
+          "year": 1980,
+          "note": ""
+        },
+        {
+          "title": "Precious",
+          "artist": "The Pretenders",
+          "album": "Pretenders",
+          "year": 1980,
+          "note": ""
+        },
+        {
+          "title": "Kid",
+          "artist": "The Pretenders",
+          "album": "Pretenders",
+          "year": 1980,
+          "note": ""
+        }
+      ]
     }
   ]
 }

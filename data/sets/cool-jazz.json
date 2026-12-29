@@ -140,7 +140,7 @@
           "album": "Time Out",
           "year": 1959,
           "note": "The 5/4 groove you know by heart, but Paul Desmond's solo still surprises every time.",
-          "videoId": "tT9Eh8wNMkw"
+          "videoId": "ryA6eHZNnXY"
         },
         {
           "title": "Opus de Funk",
@@ -251,7 +251,7 @@
           "album": "Chet Baker Sings",
           "year": 1954,
           "note": "Baker again, because no one else sounds this fragile and this sure at the same time.",
-          "videoId": "3zrSoHgAAWo"
+          "videoId": "IY32YgSJ8Cw"
         },
         {
           "title": "Everything Happens to Me",
@@ -338,7 +338,7 @@
           "album": "Chet Baker Sings",
           "year": 1954,
           "note": "Baker strips everything back to melody and emotion. No fireworks needed.",
-          "videoId": "G_rX_Nm0Ubo"
+          "videoId": "s4-Osj48HsM"
         },
         {
           "title": "Flamenco Sketches",
@@ -725,7 +725,7 @@
           "album": "Getz/Gilberto",
           "year": 1964,
           "note": "Staying in that bossa world — Getz's solo is warm butter melting over Gilberto's guitar.",
-          "videoId": "W-YnyZG8fNU"
+          "videoId": "VEMWhrfFVDc"
         },
         {
           "title": "Undecided",
@@ -804,7 +804,7 @@
           "album": "Chet Baker Sings",
           "year": 1954,
           "note": "Baker's most devastating vocal performance. Every word sounds like it costs him something.",
-          "videoId": "MDsaQhxvXS4"
+          "videoId": "7PBJLFOCUm0"
         },
         {
           "title": "I Loves You Porgy",
@@ -1034,6 +1034,132 @@
           "year": 1962,
           "note": "",
           "videoId": "g7bdeSK2JYA"
+        }
+      ]
+    },
+    {
+      "title": "Hall of Fame: Cool Jazz",
+      "description": "Records from this channel's music that the Grammy Hall of Fame has honored.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Early Autumn",
+          "artist": "Woody Herman",
+          "album": "",
+          "year": 1949,
+          "note": ""
+        },
+        {
+          "title": "Springsville",
+          "artist": "Miles Davis",
+          "album": "Miles Ahead",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Miles Ahead",
+          "artist": "Miles Davis",
+          "album": "Miles Ahead",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "The Duke",
+          "artist": "Miles Davis",
+          "album": "Miles Ahead",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Fascinating Rhythm",
+          "artist": "The Hi-Lo's",
+          "album": "The Hi-Lo's and All That Jazz",
+          "year": 1958,
+          "note": ""
+        },
+        {
+          "title": "Small Fry",
+          "artist": "The Hi-Lo's",
+          "album": "The Hi-Lo's and All That Jazz",
+          "year": 1958,
+          "note": ""
+        },
+        {
+          "title": "My Sugar Is So Refined",
+          "artist": "The Hi-Lo's",
+          "album": "The Hi-Lo's and All That Jazz",
+          "year": 1958,
+          "note": ""
+        },
+        {
+          "title": "You're My Everything",
+          "artist": "Miles Davis",
+          "album": "Relaxin' with the Miles Davis Quintet",
+          "year": 1958,
+          "note": ""
+        },
+        {
+          "title": "Concierto de Aranjuez",
+          "artist": "Miles Davis",
+          "album": "Sketches of Spain",
+          "year": 1960,
+          "note": ""
+        },
+        {
+          "title": "Will o' the Wisp",
+          "artist": "Miles Davis",
+          "album": "Sketches of Spain",
+          "year": 1960,
+          "note": ""
+        },
+        {
+          "title": "Saeta",
+          "artist": "Miles Davis",
+          "album": "Sketches of Spain",
+          "year": 1960,
+          "note": ""
+        },
+        {
+          "title": "Gloria's Step",
+          "artist": "Bill Evans Trio",
+          "album": "Sunday at the Village Vanguard",
+          "year": 1961,
+          "note": ""
+        },
+        {
+          "title": "My Man's Gone Now",
+          "artist": "Bill Evans Trio",
+          "album": "Sunday at the Village Vanguard",
+          "year": 1961,
+          "note": ""
+        },
+        {
+          "title": "Solar",
+          "artist": "Bill Evans Trio",
+          "album": "Sunday at the Village Vanguard",
+          "year": 1961,
+          "note": ""
+        },
+        {
+          "title": "'Round Midnight",
+          "artist": "Bill Evans",
+          "album": "Conversations with Myself",
+          "year": 1963,
+          "note": ""
+        },
+        {
+          "title": "N.Y.C.'s No Lark",
+          "artist": "Bill Evans",
+          "album": "Conversations with Myself",
+          "year": 1963,
+          "note": ""
+        },
+        {
+          "title": "Blue Monk",
+          "artist": "Bill Evans",
+          "album": "Conversations with Myself",
+          "year": 1963,
+          "note": ""
         }
       ]
     }

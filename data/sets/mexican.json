@@ -705,6 +705,41 @@
           "videoId": "3inw26U-os4"
         }
       ]
+    },
+    {
+      "title": "Hall of Fame: Mexican",
+      "description": "Records from this channel's music that the Grammy Hall of Fame has honored.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "La Bamba",
+          "artist": "El Jarocho",
+          "album": "",
+          "year": 1939,
+          "note": ""
+        },
+        {
+          "title": "Por Un Amor",
+          "artist": "Linda Ronstadt",
+          "album": "Canciones de Mi Padre",
+          "year": 1987,
+          "note": ""
+        },
+        {
+          "title": "Los Laureles",
+          "artist": "Linda Ronstadt",
+          "album": "Canciones de Mi Padre",
+          "year": 1987,
+          "note": ""
+        },
+        {
+          "title": "Hay Unos Ojos",
+          "artist": "Linda Ronstadt",
+          "album": "Canciones de Mi Padre",
+          "year": 1987,
+          "note": ""
+        }
+      ]
     }
   ]
 }

@@ -1251,6 +1251,286 @@
           "videoId": "bo_efYhYU2A"
         }
       ]
+    },
+    {
+      "title": "Hollywood Soundtracks: Snow White to An American in Paris",
+      "description": "Disney films, Gone with the Wind and The Third Man.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Someday My Prince Will Come",
+          "artist": "Adriana Caselotti",
+          "album": "Snow White and the Seven Dwarfs Motion Picture Soundtrack",
+          "year": 1937,
+          "note": ""
+        },
+        {
+          "title": "Heigh-Ho",
+          "artist": "Adriana Caselotti",
+          "album": "Snow White and the Seven Dwarfs Motion Picture Soundtrack",
+          "year": 1937,
+          "note": ""
+        },
+        {
+          "title": "Whistle While You Work",
+          "artist": "Adriana Caselotti",
+          "album": "Snow White and the Seven Dwarfs Motion Picture Soundtrack",
+          "year": 1937,
+          "note": ""
+        },
+        {
+          "title": "Tara's Theme",
+          "artist": "Max Steiner",
+          "album": "Gone with the Wind Film Soundtrack",
+          "year": 1939,
+          "note": ""
+        },
+        {
+          "title": "When You Wish Upon a Star",
+          "artist": "Cliff Edwards",
+          "album": "Pinocchio: Motion Picture Soundtrack",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Give a Little Whistle",
+          "artist": "Cliff Edwards",
+          "album": "Pinocchio: Motion Picture Soundtrack",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "I've Got No Strings",
+          "artist": "Cliff Edwards",
+          "album": "Pinocchio: Motion Picture Soundtrack",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "The Sorcerer's Apprentice",
+          "artist": "Leopold Stokowski",
+          "album": "Walt Disney's Fantasia Soundtrack",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Night on Bald Mountain",
+          "artist": "Leopold Stokowski",
+          "album": "Walt Disney's Fantasia Soundtrack",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "The Rite of Spring",
+          "artist": "Leopold Stokowski",
+          "album": "Walt Disney's Fantasia Soundtrack",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Zip-a-Dee-Doo-Dah",
+          "artist": "Johnny Mercer",
+          "album": "",
+          "year": 1946,
+          "note": ""
+        },
+        {
+          "title": "The Third Man Theme",
+          "artist": "Anton Karas",
+          "album": "",
+          "year": 1949,
+          "note": ""
+        },
+        {
+          "title": "I Got Rhythm",
+          "artist": "Gene Kelly",
+          "album": "An American in Paris — Soundtrack",
+          "year": 1951,
+          "note": ""
+        },
+        {
+          "title": "S Wonderful",
+          "artist": "Gene Kelly",
+          "album": "An American in Paris — Soundtrack",
+          "year": 1951,
+          "note": ""
+        },
+        {
+          "title": "Love Is Here to Stay",
+          "artist": "Gene Kelly",
+          "album": "An American in Paris — Soundtrack",
+          "year": 1951,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Hollywood Soundtracks: Oz to Star Wars",
+      "description": "The Wizard of Oz, Gigi, West Side Story, Mary Poppins, Cabaret and Star Wars.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Follow the Yellow Brick Road/We're Off to See the Wizard",
+          "artist": "Judy Garland",
+          "album": "The Wizard of Oz: Technicolor Film Soundtrack",
+          "year": 1956,
+          "note": ""
+        },
+        {
+          "title": "Ding-Dong! The Witch Is Dead",
+          "artist": "Judy Garland",
+          "album": "The Wizard of Oz: Technicolor Film Soundtrack",
+          "year": 1956,
+          "note": ""
+        },
+        {
+          "title": "Thank Heaven for Little Girls",
+          "artist": "Maurice Chevalier",
+          "album": "Gigi: Motion Picture Soundtrack",
+          "year": 1958,
+          "note": ""
+        },
+        {
+          "title": "Gigi",
+          "artist": "Maurice Chevalier",
+          "album": "Gigi: Motion Picture Soundtrack",
+          "year": 1958,
+          "note": ""
+        },
+        {
+          "title": "I Remember It Well",
+          "artist": "Maurice Chevalier",
+          "album": "Gigi: Motion Picture Soundtrack",
+          "year": 1958,
+          "note": ""
+        },
+        {
+          "title": "Peter Gunn",
+          "artist": "Henry Mancini",
+          "album": "The Music from Peter Gunn",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Dreamsville",
+          "artist": "Henry Mancini",
+          "album": "The Music from Peter Gunn",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Fallout",
+          "artist": "Henry Mancini",
+          "album": "The Music from Peter Gunn",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Days of Wine and Roses",
+          "artist": "Henry Mancini",
+          "album": "",
+          "year": 1962,
+          "note": ""
+        },
+        {
+          "title": "James Bond Theme",
+          "artist": "John Barry",
+          "album": "",
+          "year": 1962,
+          "note": ""
+        },
+        {
+          "title": "Supercalifragilisticexpialidocious",
+          "artist": "Julie Andrews",
+          "album": "Mary Poppins: Original Film Soundtrack",
+          "year": 1964,
+          "note": ""
+        },
+        {
+          "title": "A Spoonful of Sugar",
+          "artist": "Julie Andrews",
+          "album": "Mary Poppins: Original Film Soundtrack",
+          "year": 1964,
+          "note": ""
+        },
+        {
+          "title": "Chim Chim Cher-ee",
+          "artist": "Julie Andrews",
+          "album": "Mary Poppins: Original Film Soundtrack",
+          "year": 1964,
+          "note": ""
+        },
+        {
+          "title": "The Sound of Music",
+          "artist": "Julie Andrews",
+          "album": "The Sound of Music Motion Picture Soundtrack",
+          "year": 1965,
+          "note": ""
+        },
+        {
+          "title": "My Favorite Things",
+          "artist": "Julie Andrews",
+          "album": "The Sound of Music Motion Picture Soundtrack",
+          "year": 1965,
+          "note": ""
+        },
+        {
+          "title": "Do-Re-Mi",
+          "artist": "Julie Andrews",
+          "album": "The Sound of Music Motion Picture Soundtrack",
+          "year": 1965,
+          "note": ""
+        },
+        {
+          "title": "Cabaret",
+          "artist": "Liza Minnelli",
+          "album": "Cabaret: Original Motion Picture Soundtrack",
+          "year": 1972,
+          "note": ""
+        },
+        {
+          "title": "Maybe This Time",
+          "artist": "Liza Minnelli",
+          "album": "Cabaret: Original Motion Picture Soundtrack",
+          "year": 1972,
+          "note": ""
+        },
+        {
+          "title": "Money, Money",
+          "artist": "Liza Minnelli",
+          "album": "Cabaret: Original Motion Picture Soundtrack",
+          "year": 1972,
+          "note": ""
+        },
+        {
+          "title": "Love Theme from The Godfather",
+          "artist": "Carlo Savina",
+          "album": "",
+          "year": 1972,
+          "note": ""
+        },
+        {
+          "title": "Main Title",
+          "artist": "John Williams",
+          "album": "Star Wars Film Soundtrack",
+          "year": 1977,
+          "note": ""
+        },
+        {
+          "title": "Princess Leia's Theme",
+          "artist": "John Williams",
+          "album": "Star Wars Film Soundtrack",
+          "year": 1977,
+          "note": ""
+        },
+        {
+          "title": "The Throne Room and End Title",
+          "artist": "John Williams",
+          "album": "Star Wars Film Soundtrack",
+          "year": 1977,
+          "note": ""
+        }
+      ]
     }
   ]
 }

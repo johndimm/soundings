@@ -694,6 +694,377 @@
           "videoId": "Q_P7OjYHFPA"
         }
       ]
+    },
+    {
+      "title": "First Country and Folk Records",
+      "description": "Fiddlin' John Carson, Uncle Dave Macon, Charlie Poole, the Carter Family and Lead Belly.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "The Little Old Log Cabin in the Lane",
+          "artist": "Fiddlin' John Carson",
+          "album": "",
+          "year": 1923,
+          "note": ""
+        },
+        {
+          "title": "Keep My Skillet Good and Greasy",
+          "artist": "Uncle Dave Macon",
+          "album": "",
+          "year": 1924,
+          "note": ""
+        },
+        {
+          "title": "The Prisoner's Song",
+          "artist": "Vernon Dalhart",
+          "album": "",
+          "year": 1924,
+          "note": ""
+        },
+        {
+          "title": "The Titanic",
+          "artist": "Ernest Stoneman",
+          "album": "",
+          "year": 1924,
+          "note": ""
+        },
+        {
+          "title": "Wreck of the Old 97",
+          "artist": "Vernon Dalhart",
+          "album": "",
+          "year": 1924,
+          "note": ""
+        },
+        {
+          "title": "Don't Let Your Deal Go Down Blues",
+          "artist": "Charlie Poole",
+          "album": "",
+          "year": 1925,
+          "note": ""
+        },
+        {
+          "title": "Allons à Lafayette (Lafayette)",
+          "artist": "Joe Falcon",
+          "album": "",
+          "year": 1928,
+          "note": ""
+        },
+        {
+          "title": "Keep on the Sunny Side",
+          "artist": "The Carter Family",
+          "album": "",
+          "year": 1928,
+          "note": ""
+        },
+        {
+          "title": "Stack O' Lee Blues",
+          "artist": "Mississippi John Hurt",
+          "album": "",
+          "year": 1928,
+          "note": ""
+        },
+        {
+          "title": "Wildwood Flower",
+          "artist": "The Carter Family",
+          "album": "",
+          "year": 1928,
+          "note": ""
+        },
+        {
+          "title": "Walk Right In",
+          "artist": "Cannon's Jug Stompers",
+          "album": "",
+          "year": 1929,
+          "note": ""
+        },
+        {
+          "title": "How Can a Poor Man Stand Such Times and Live?",
+          "artist": "Blind Alfred Reed",
+          "album": "",
+          "year": 1930,
+          "note": ""
+        },
+        {
+          "title": "Tumbling Tumbleweeds",
+          "artist": "Sons of the Pioneers",
+          "album": "",
+          "year": 1934,
+          "note": ""
+        },
+        {
+          "title": "Can the Circle Be Unbroken (By and By)",
+          "artist": "The Carter Family",
+          "album": "",
+          "year": 1935,
+          "note": ""
+        },
+        {
+          "title": "Bonaparte's Retreat",
+          "artist": "William Hamilton Stepp",
+          "album": "",
+          "year": 1937,
+          "note": ""
+        },
+        {
+          "title": "The Bourgeois Blues",
+          "artist": "Lead Belly",
+          "album": "Negro Sinful Songs",
+          "year": 1939,
+          "note": ""
+        },
+        {
+          "title": "Orange Blossom Special",
+          "artist": "The Rouse Brothers",
+          "album": "",
+          "year": 1939,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Dust Bowl to Folk Revival",
+      "description": "Woody Guthrie, the Stanley Brothers, the Weavers, Elizabeth Cotten, Joan Baez and Pete Seeger.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Tom Joad",
+          "artist": "Woody Guthrie",
+          "album": "Dust Bowl Ballads, Volumes 1 & 2",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Do Re Mi",
+          "artist": "Woody Guthrie",
+          "album": "Dust Bowl Ballads, Volumes 1 & 2",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "I Ain't Got No Home",
+          "artist": "Woody Guthrie",
+          "album": "Dust Bowl Ballads, Volumes 1 & 2",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Midnight Special",
+          "artist": "Lead Belly",
+          "album": "Midnight Special",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Mule Skinner Blues",
+          "artist": "Bill Monroe",
+          "album": "",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Rock Island Line",
+          "artist": "Lead Belly",
+          "album": "",
+          "year": 1942,
+          "note": ""
+        },
+        {
+          "title": "This Land Is Your Land",
+          "artist": "Woody Guthrie",
+          "album": "",
+          "year": 1945,
+          "note": ""
+        },
+        {
+          "title": "Just Because",
+          "artist": "Frankie Yankovic",
+          "album": "",
+          "year": 1948,
+          "note": ""
+        },
+        {
+          "title": "Blues Stay Away from Me",
+          "artist": "The Delmore Brothers",
+          "album": "",
+          "year": 1949,
+          "note": ""
+        },
+        {
+          "title": "I Am a Man of Constant Sorrow",
+          "artist": "The Stanley Brothers",
+          "album": "",
+          "year": 1951,
+          "note": ""
+        },
+        {
+          "title": "Earl's Breakdown",
+          "artist": "Lester Flatt & Earl Scruggs",
+          "album": "Foggy Mountain Jamboree",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Flint Hill Special",
+          "artist": "Lester Flatt & Earl Scruggs",
+          "album": "Foggy Mountain Jamboree",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Goodnight Irene",
+          "artist": "The Weavers",
+          "album": "The Weavers at Carnegie Hall",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "On Top of Old Smoky",
+          "artist": "The Weavers",
+          "album": "The Weavers at Carnegie Hall",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Kisses Sweeter Than Wine",
+          "artist": "The Weavers",
+          "album": "The Weavers at Carnegie Hall",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Freight Train",
+          "artist": "Elizabeth Cotten",
+          "album": "",
+          "year": 1958,
+          "note": ""
+        },
+        {
+          "title": "Tom Dooley",
+          "artist": "The Kingston Trio",
+          "album": "",
+          "year": 1958,
+          "note": ""
+        },
+        {
+          "title": "Day-O (The Banana Boat Song)",
+          "artist": "Harry Belafonte",
+          "album": "Belafonte at Carnegie Hall",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Jamaica Farewell",
+          "artist": "Harry Belafonte",
+          "album": "Belafonte at Carnegie Hall",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Matilda",
+          "artist": "Harry Belafonte",
+          "album": "Belafonte at Carnegie Hall",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Silver Dagger",
+          "artist": "Joan Baez",
+          "album": "Joan Baez",
+          "year": 1960,
+          "note": ""
+        },
+        {
+          "title": "East Virginia",
+          "artist": "Joan Baez",
+          "album": "Joan Baez",
+          "year": 1960,
+          "note": ""
+        },
+        {
+          "title": "House of the Rising Sun",
+          "artist": "Joan Baez",
+          "album": "Joan Baez",
+          "year": 1960,
+          "note": ""
+        },
+        {
+          "title": "Where Have All the Flowers Gone?",
+          "artist": "Pete Seeger",
+          "album": "",
+          "year": 1960,
+          "note": ""
+        },
+        {
+          "title": "Ground Speed",
+          "artist": "Lester Flatt & Earl Scruggs",
+          "album": "Foggy Mountain Banjo",
+          "year": 1961,
+          "note": ""
+        },
+        {
+          "title": "Cumberland Gap",
+          "artist": "Lester Flatt & Earl Scruggs",
+          "album": "Foggy Mountain Banjo",
+          "year": 1961,
+          "note": ""
+        },
+        {
+          "title": "Home Sweet Home",
+          "artist": "Lester Flatt & Earl Scruggs",
+          "album": "Foggy Mountain Banjo",
+          "year": 1961,
+          "note": ""
+        },
+        {
+          "title": "We Shall Overcome",
+          "artist": "Pete Seeger",
+          "album": "We Shall Overcome",
+          "year": 1963,
+          "note": ""
+        },
+        {
+          "title": "Little Boxes",
+          "artist": "Pete Seeger",
+          "album": "We Shall Overcome",
+          "year": 1963,
+          "note": ""
+        },
+        {
+          "title": "Guantanamera",
+          "artist": "Pete Seeger",
+          "album": "We Shall Overcome",
+          "year": 1963,
+          "note": ""
+        },
+        {
+          "title": "Black Mountain Rag",
+          "artist": "Doc Watson",
+          "album": "",
+          "year": 1964,
+          "note": ""
+        },
+        {
+          "title": "You'll Sing a Song and I'll Sing a Song",
+          "artist": "Ella Jenkins",
+          "album": "You'll Sing a Song and I'll Sing a Song",
+          "year": 1966,
+          "note": ""
+        },
+        {
+          "title": "Did You Feed My Cow?",
+          "artist": "Ella Jenkins",
+          "album": "You'll Sing a Song and I'll Sing a Song",
+          "year": 1966,
+          "note": ""
+        },
+        {
+          "title": "I Know a Little Girl",
+          "artist": "Ella Jenkins",
+          "album": "You'll Sing a Song and I'll Sing a Song",
+          "year": 1966,
+          "note": ""
+        }
+      ]
     }
   ]
 }

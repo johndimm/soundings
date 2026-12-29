@@ -2162,6 +2162,34 @@
           "videoId": "TiM_TFpT_DE"
         }
       ]
+    },
+    {
+      "title": "Hall of Fame: Latin Pop",
+      "description": "Records from this channel's music that the Grammy Hall of Fame has honored.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Sin Ti",
+          "artist": "Los Panchos",
+          "album": "Mexicantos",
+          "year": 1945,
+          "note": ""
+        },
+        {
+          "title": "Rayito de Luna",
+          "artist": "Los Panchos",
+          "album": "Mexicantos",
+          "year": 1945,
+          "note": ""
+        },
+        {
+          "title": "Conga",
+          "artist": "Gloria Estefan & Miami Sound Machine",
+          "album": "",
+          "year": 1985,
+          "note": ""
+        }
+      ]
     }
   ]
 }

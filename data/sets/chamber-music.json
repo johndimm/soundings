@@ -2186,6 +2186,83 @@
           "videoId": "Wtt7qO9160I"
         }
       ]
+    },
+    {
+      "title": "Hall of Fame: Chamber Music",
+      "description": "Records from this channel's music that the Grammy Hall of Fame has honored.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Schoenberg: String Quartet No. 1, Op. 7",
+          "artist": "Kolisch String Quartet",
+          "album": "Schoenberg: The Four String Quartets",
+          "year": 1937,
+          "note": ""
+        },
+        {
+          "title": "Schoenberg: String Quartet No. 4, Op. 37",
+          "artist": "Kolisch String Quartet",
+          "album": "Schoenberg: The Four String Quartets",
+          "year": 1937,
+          "note": ""
+        },
+        {
+          "title": "Bartók: Contrasts, Sz. 111: I. Verbunkos",
+          "artist": "Béla Bartók",
+          "album": "Bartók: Contrasts for Violin, Clarinet & Piano",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Bartók: Contrasts, Sz. 111: III. Sebes",
+          "artist": "Béla Bartók",
+          "album": "Bartók: Contrasts for Violin, Clarinet & Piano",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Brahms: Piano Trio No. 1 in B major, Op. 8 — I. Allegro con brio",
+          "artist": "Jascha Heifetz, Emanuel Feuermann, Arthur Rubinstein",
+          "album": "Brahms: Trio No. 1 in B Major",
+          "year": 1941,
+          "note": ""
+        },
+        {
+          "title": "Brahms: Piano Trio No. 1 in B major, Op. 8 — II. Scherzo: Allegro molto",
+          "artist": "Jascha Heifetz, Emanuel Feuermann, Arthur Rubinstein",
+          "album": "Brahms: Trio No. 1 in B Major",
+          "year": 1941,
+          "note": ""
+        },
+        {
+          "title": "Bartók: String Quartet No. 4, Sz. 91: I. Allegro",
+          "artist": "Juilliard Quartet",
+          "album": "Bartók: Quartets",
+          "year": 1950,
+          "note": ""
+        },
+        {
+          "title": "Bartók: String Quartet No. 5, Sz. 102: I. Allegro",
+          "artist": "Juilliard Quartet",
+          "album": "Bartók: Quartets",
+          "year": 1950,
+          "note": ""
+        },
+        {
+          "title": "Beethoven: String Quartet No. 14 in C-sharp Minor, Op. 131: I. Adagio ma non troppo",
+          "artist": "Budapest String Quartet",
+          "album": "Beethoven: Quartets for Strings",
+          "year": 1952,
+          "note": ""
+        },
+        {
+          "title": "Beethoven: String Quartet No. 15 in A Minor, Op. 132: III. Heiliger Dankgesang",
+          "artist": "Budapest String Quartet",
+          "album": "Beethoven: Quartets for Strings",
+          "year": 1952,
+          "note": ""
+        }
+      ]
     }
   ]
 }

@@ -124,7 +124,7 @@
           "album": "Dizzy Gillespie at Newport",
           "year": 1957,
           "note": "The first real Afro-Cuban jazz record. Chano Pozo's conga rhythms meet Dizzy's harmonies.",
-          "videoId": "A5tRGMHfKrE"
+          "videoId": "W_XqcH7A8Bc"
         },
         {
           "title": "Tin Tin Deo",
@@ -274,7 +274,7 @@
           "album": "Moanin'",
           "year": 1958,
           "note": "Bobby Timmons' gospel piano intro is one of jazz's most recognizable openings. The whole band shouts.",
-          "videoId": "Cv9NSR-2DwM"
+          "videoId": "fsJ3JjpZyoA"
         },
         {
           "title": "The Sidewinder",
@@ -828,7 +828,7 @@
           "album": "Ella in Berlin: Mack the Knife",
           "year": 1960,
           "note": "She quotes a dozen songs mid-scat and the audience goes wild. Pure genius improvisation.",
-          "videoId": "JyARr0cefMM"
+          "videoId": "DVvN5CB-lms"
         },
         {
           "title": "Cloudburst",
@@ -1336,6 +1336,167 @@
           "year": 1958,
           "note": "",
           "videoId": "MX4Rf1r9yFk"
+        }
+      ]
+    },
+    {
+      "title": "Hall of Fame: Bebop",
+      "description": "Records from this channel's music that the Grammy Hall of Fame has honored.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "One O'Clock Jump",
+          "artist": "Count Basie",
+          "album": "",
+          "year": 1937,
+          "note": ""
+        },
+        {
+          "title": "Seven, Come Eleven",
+          "artist": "Benny Goodman Sextet",
+          "album": "",
+          "year": 1939,
+          "note": ""
+        },
+        {
+          "title": "Flying Home",
+          "artist": "Lionel Hampton",
+          "album": "",
+          "year": 1942,
+          "note": ""
+        },
+        {
+          "title": "Just You, Just Me",
+          "artist": "Lester Young",
+          "album": "",
+          "year": 1943,
+          "note": ""
+        },
+        {
+          "title": "Artistry in Rhythm",
+          "artist": "Stan Kenton",
+          "album": "",
+          "year": 1945,
+          "note": ""
+        },
+        {
+          "title": "Aries",
+          "artist": "Mary Lou Williams",
+          "album": "The Zodiac Suite",
+          "year": 1945,
+          "note": ""
+        },
+        {
+          "title": "Leo",
+          "artist": "Mary Lou Williams",
+          "album": "The Zodiac Suite",
+          "year": 1945,
+          "note": ""
+        },
+        {
+          "title": "Scorpio",
+          "artist": "Mary Lou Williams",
+          "album": "The Zodiac Suite",
+          "year": 1945,
+          "note": ""
+        },
+        {
+          "title": "Moody's Mood for Love",
+          "artist": "James Moody",
+          "album": "",
+          "year": 1952,
+          "note": ""
+        },
+        {
+          "title": "Salt Peanuts",
+          "artist": "The Quintet",
+          "album": "Jazz at Massey Hall",
+          "year": 1953,
+          "note": ""
+        },
+        {
+          "title": "A Night in Tunisia",
+          "artist": "The Quintet",
+          "album": "Jazz at Massey Hall",
+          "year": 1953,
+          "note": ""
+        },
+        {
+          "title": "Hot House",
+          "artist": "The Quintet",
+          "album": "Jazz at Massey Hall",
+          "year": 1953,
+          "note": ""
+        },
+        {
+          "title": "Split Kick",
+          "artist": "Art Blakey & his Quintet",
+          "album": "A Night at Birdland Vol. 1, A Night at Birdland Vol. 2, A Night at Birdland Vol. 3",
+          "year": 1954,
+          "note": ""
+        },
+        {
+          "title": "Once in a While",
+          "artist": "Art Blakey & his Quintet",
+          "album": "A Night at Birdland Vol. 1, A Night at Birdland Vol. 2, A Night at Birdland Vol. 3",
+          "year": 1954,
+          "note": ""
+        },
+        {
+          "title": "Quicksilver",
+          "artist": "Art Blakey & his Quintet",
+          "album": "A Night at Birdland Vol. 1, A Night at Birdland Vol. 2, A Night at Birdland Vol. 3",
+          "year": 1954,
+          "note": ""
+        },
+        {
+          "title": "Billy Boy",
+          "artist": "Miles Davis",
+          "album": "Milestones",
+          "year": 1958,
+          "note": ""
+        },
+        {
+          "title": "Straight, No Chaser",
+          "artist": "Miles Davis",
+          "album": "Milestones",
+          "year": 1958,
+          "note": ""
+        },
+        {
+          "title": "Lonely Woman",
+          "artist": "Ornette Coleman",
+          "album": "The Shape of Jazz to Come",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Congeniality",
+          "artist": "Ornette Coleman",
+          "album": "The Shape of Jazz to Come",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Peace",
+          "artist": "Ornette Coleman",
+          "album": "The Shape of Jazz to Come",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Without a Song",
+          "artist": "Sonny Rollins",
+          "album": "The Bridge",
+          "year": 1962,
+          "note": ""
+        },
+        {
+          "title": "The Bridge",
+          "artist": "Sonny Rollins",
+          "album": "The Bridge",
+          "year": 1962,
+          "note": ""
         }
       ]
     }

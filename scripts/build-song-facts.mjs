@@ -79,7 +79,10 @@ await Promise.all(Array.from({ length: 6 }, async () => {
 
 function kindOf({ snippet: s }, song) {
   if (/\blive\b|\bin concert\b/i.test(`${s.title} ${song.album}`)) return 'live'
-  return s.description.startsWith('Provided to YouTube by') || / - Topic$|vevo$/i.test(s.channelTitle) ? 'label' : 'other'
+  if (s.description.startsWith('Provided to YouTube by') || / - Topic$|vevo$/i.test(s.channelTitle)) return 'label'
+  // The artist's own channel, such as "Queen Official": the official video, or the label's audio.
+  const own = plain(s.channelTitle.replace(/\b(official|music|channel|tv)\b/gi, ' '))
+  return own && own === plain(song.artist) ? 'label' : 'other'
 }
 
 /** Steps for `loved`: the least loved quarter, the middle, the next quarter, and the most loved tenth. */

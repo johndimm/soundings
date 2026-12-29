@@ -656,6 +656,41 @@
           "videoId": "wq7aujGADS0"
         }
       ]
+    },
+    {
+      "title": "Hall of Fame: Classical Guitar",
+      "description": "Records from this channel's music that the Grammy Hall of Fame has honored.",
+      "flow": "Play in order, or shuffle the channel.",
+      "songs": [
+        {
+          "title": "Albéniz: Sevilla",
+          "artist": "Andrés Segovia",
+          "album": "Music of Albéniz & Granados",
+          "year": 1944,
+          "note": ""
+        },
+        {
+          "title": "Bach: Chaconne in D minor",
+          "artist": "Andrés Segovia",
+          "album": "An Evening with Andres Segovia",
+          "year": 1954,
+          "note": ""
+        },
+        {
+          "title": "Albéniz: Asturias",
+          "artist": "Andrés Segovia",
+          "album": "An Evening with Andres Segovia",
+          "year": 1954,
+          "note": ""
+        },
+        {
+          "title": "Granados: Spanish Dance No. 5",
+          "artist": "Andrés Segovia",
+          "album": "An Evening with Andres Segovia",
+          "year": 1954,
+          "note": ""
+        }
+      ]
     }
   ]
 }
