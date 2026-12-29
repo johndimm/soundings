@@ -98,8 +98,9 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
     const label =
       !counts.length ? `${low ?? ''}–${high ?? ''}`
         : first === last ? name(first)
-          : shared && low === null ? (high === null ? 'all' : `up to ${high}`)
-            : `${first}–${last}`
+          : !chosen ? (shared ? 'all' : `all, from ${first} to ${last}`)
+            : shared && low === null ? `up to ${high}`
+              : `${first}–${last}`
     const percent = (stop: number) => ((stop - min) / (max - min)) * 100
 
     return (
