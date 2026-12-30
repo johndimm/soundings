@@ -68,6 +68,23 @@ export function startWithTheBest() {
   saveLimits(START)
 }
 
+const NEWCOMER_KEY = 'earprint-newcomer'
+
+/** For someone whose first page isn't the player: they came for something in particular, so nothing is hidden yet. */
+export function awaitFirstPlayer() {
+  try { localStorage.setItem(NEWCOMER_KEY, '1') } catch {}
+}
+
+/** Their first time in the player. True once. */
+export function firstPlayer(): boolean {
+  try {
+    if (!localStorage.getItem(NEWCOMER_KEY)) return false
+    localStorage.removeItem(NEWCOMER_KEY)
+  } catch { return false }
+  startWithTheBest()
+  return true
+}
+
 /** Until December 2026 a newcomer started with Huge hits. Whoever still has just that gets the new start, once. */
 export function replaceOldStart() {
   try {

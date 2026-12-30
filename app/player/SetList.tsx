@@ -1,6 +1,6 @@
 'use client'
 
-import { loadBrowseCatalog } from '@/app/lib/browseCatalog'
+import { getCachedBrowseCatalog, loadBrowseCatalog } from '@/app/lib/browseCatalog'
 import { markHeard, pickFrom, unheard } from '@/app/lib/heard'
 import { fitsLimits, readFavorites, readLimits, type Limited } from '@/app/lib/limits'
 import { useCallback, useEffect, useImperativeHandle, forwardRef, useState, useMemo } from 'react'
@@ -37,6 +37,8 @@ export type PlayableSong = { artist: string; title: string; videoId: string; not
 export type SetListHandle = {
   pickNextUnheard: () => PlayableSong | null
   hasSet: () => boolean
+  /** The song doesn't fit Views, though others here do. Undefined while that isn't known. */
+  isOutside: (videoId: string) => boolean | undefined
   markHeardByVideoId: (videoId: string) => void
   markFailed: (videoId: string) => void
 }
@@ -153,6 +155,12 @@ export const SetList = forwardRef<SetListHandle, {
   useImperativeHandle(ref, () => ({
     pickNextUnheard,
     hasSet: () => allPlayable.length > 0,
+    isOutside: videoId => {
+      const song = allPlayable.find(s => s.videoId === videoId) ?? getCachedBrowseCatalog()?.find(s => s.videoId === videoId)
+      if (!song) return undefined
+      const fits = (s: Limited) => fitsLimits(s, readLimits(), readFavorites())
+      return !fits(song) && allPlayable.some(fits)
+    },
     markHeardByVideoId,
     markFailed,
   }), [pickNextUnheard, allPlayable, markHeardByVideoId, markFailed])

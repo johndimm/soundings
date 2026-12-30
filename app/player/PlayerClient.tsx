@@ -23,7 +23,7 @@ import { loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import { rememberSongShown } from '@/app/lib/inPlayer'
 import LimitsPanel from './LimitsPanel'
 import SongCount from './SongCount'
-import { toggleFavorite, useFavorites, replaceOldStart, startWithTheBest } from '@/app/lib/limits'
+import { toggleFavorite, useFavorites, awaitFirstPlayer, firstPlayer, replaceOldStart, startWithTheBest } from '@/app/lib/limits'
 import AppHeader from '@/app/components/AppHeader'
 import { recordFetch, readStats } from '@/app/lib/callTracker'
 import { getGuideDemoState } from '@/app/lib/guideDemo'
@@ -81,7 +81,8 @@ const ACTIVE_CHANNEL_KEY = 'earprint-active-channel'
 
 /** What was playing and where, so a reload picks up from there. Kept apart from channels because it is written every few seconds. */
 const RESUME_KEY = 'earprint-resume'
-type ResumePoint = { channelId: string; card: CardState; positionMs: number }
+/** `outside` when the song doesn't fit Views: then the player opens on another one. */
+type ResumePoint = { channelId: string; card: CardState; positionMs: number; outside?: boolean }
 
 function readResumePoint(): ResumePoint | null {
   try {
@@ -1368,6 +1369,8 @@ export default function PlayerClient({
   const playerRef = useRef<SpotifyPlayer | null>(null)
   const youtubePlayerRef = useRef<YoutubePlayerHandle | null>(null)
   const setListRef = useRef<SetListHandle | null>(null)
+  /** The song the player opened on by itself, not one that someone picked. */
+  const openedOnRef = useRef<CardState | null>(null)
   /** True only after the user picks a channel; otherwise a set list may not replace a song that is already on. */
   const channelPickedRef = useRef(false)
   /** What the player was on before the user started something from Browse; resumes when that finishes. */
@@ -2758,7 +2761,10 @@ export default function PlayerClient({
 
       const active = chsLocal.find(c => c.id === activeIdLocal)!
       const resume = readResumePoint()
-      if (resume?.channelId === active.id) {
+      if (resume?.outside) {
+        active.currentCard = null
+        active.queue = []
+      } else if (resume?.channelId === active.id) {
         active.currentCard = resume.card
         active.playbackTrackUri = trackPlayKey(resume.card.track)
         active.playbackPositionMs = resume.positionMs
@@ -2988,6 +2994,7 @@ export default function PlayerClient({
         activeId = ALL_CHANNEL_ID
         // Someone who arrives on another page came for something in particular: hide nothing there.
         if (window.location.pathname.startsWith('/player')) startWithTheBest()
+        else awaitFirstPlayer()
         finalizeChannelHydration(chs, activeId, true)
         setMounted(true)
       })()
@@ -3096,6 +3103,21 @@ export default function PlayerClient({
     }
 
   }, [pathname, historyReady, isGuideDemo, loadChannelIntoState])
+
+  // A newcomer who started on another page: the song waiting here was picked before there was anything to fit.
+  useEffect(() => {
+    if (isGuideDemo || !historyReady || !pathname.startsWith('/player') || !firstPlayer()) return
+    const cur = currentCardRef.current
+    if (!cur?.track.videoId || cur !== openedOnRef.current || startedRef.current.key === trackPlayKey(cur.track)) return
+    const next = setListRef.current?.isOutside(cur.track.videoId) && setListRef.current.pickNextUnheard()
+    if (!next) return
+    const card = cardFromSetSong(next)
+    currentCardRef.current = card
+    setCurrentCard(card)
+    setSongConfirmed(false)
+    setPlayGeneration(g => g + 1)
+    lastPlayedUriRef.current = null
+  }, [pathname, historyReady, isGuideDemo])
 
   // ── Browse-play: listen for custom events from the Browse page ──
   const browsePlaylistRef = useRef<BrowseSong[]>([])
@@ -3470,12 +3492,17 @@ export default function PlayerClient({
       const channelId = localStorage.getItem(ACTIVE_CHANNEL_KEY)
       if (!card || !channelId) return
       const key = trackPlayKey(card.track)
+      const outside = card.track.videoId ? setListRef.current?.isOutside(card.track.videoId) : undefined
       // Until the song really starts the player reports 0, which would lose the saved position.
       if (startedRef.current.key !== key) {
         const saved = readResumePoint()
-        if (saved && saved.channelId === channelId && trackPlayKey(saved.card.track) === key) return
+        if (saved && saved.channelId === channelId && trackPlayKey(saved.card.track) === key) {
+          if (outside === undefined || outside === Boolean(saved.outside)) return
+          try { localStorage.setItem(RESUME_KEY, JSON.stringify({ ...saved, outside })) } catch {}
+          return
+        }
       }
-      const point: ResumePoint = { channelId, card, positionMs: sliderRef.current }
+      const point: ResumePoint = { channelId, card, positionMs: sliderRef.current, outside }
       try { localStorage.setItem(RESUME_KEY, JSON.stringify(point)) } catch {}
     }
     const onHidden = () => { if (document.visibilityState === 'hidden') save() }
@@ -6739,6 +6766,7 @@ export default function PlayerClient({
           onAutoPlay={(song) => {
             channelPickedRef.current = false
             const card = cardFromSetSong(song)
+            openedOnRef.current = card
             setCurrentCard(card)
             currentCardRef.current = card
             setSongConfirmed(false)
