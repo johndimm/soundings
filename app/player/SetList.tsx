@@ -16,6 +16,7 @@ type SetSong = {
   views?: string
   video?: string
   loved?: string
+  moves?: string
   picture?: string
 }
 

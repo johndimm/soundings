@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import AppHeader from '@/app/components/AppHeader'
 import { getCachedBrowseCatalog, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
-import { SONG_SHOWN, fitsChannelOn, songInPlayer } from '@/app/lib/inPlayer'
+import { SONG_SHOWN, songInPlayer } from '@/app/lib/inPlayer'
 import { clearLimits, describeLimits, fitsLimits, useFavorites, useLimits } from '@/app/lib/limits'
 import LimitsPanel from '@/app/player/LimitsPanel'
 import { arrange } from './arrange'
@@ -67,14 +67,19 @@ export default function MapPage() {
   const [everything, setEverything] = useState<Place[]>([])
   const limits = useLimits()
   const favorites = useFavorites()
-  /** The sets with a song that fits Views, moved together, with only those songs. */
+  const [inPlayer, setInPlayer] = useState<FlatSong | null>(null)
+  /** The sets with a song that fits Views, with only those songs. */
+  const fitting = useMemo(() => everything.flatMap(p => {
+    const songs = p.songs.filter(s => fitsLimits(s, limits, favorites))
+    return songs.length ? [{ ...p, songs, of: p.songs.length }] : []
+  }), [everything, limits, favorites])
+  /** The set of the song in the player is on the map even if nothing in it fits, so that it can be found. */
+  const alsoKey = inPlayer && !fitting.some(p => p.key === setKey(inPlayer)) ? setKey(inPlayer) : null
+  /** The same, moved together. */
   const places = useMemo(() => {
-    const fitting = everything.flatMap(p => {
-      const songs = p.songs.filter(s => fitsLimits(s, limits, favorites))
-      return songs.length ? [{ ...p, songs, of: p.songs.length }] : []
-    })
-    return arrange(fitting, everything.length)
-  }, [everything, limits, favorites])
+    const also = everything.find(p => p.key === alsoKey)
+    return arrange(also ? [...fitting, also] : fitting, everything.length)
+  }, [everything, fitting, alsoKey])
   const [failed, setFailed] = useState(false)
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
   /** The Views panel is off the screen. A phone starts without it. */
@@ -88,7 +93,6 @@ export default function MapPage() {
     try { localStorage.setItem(PANEL_KEY, off ? 'away' : 'here') } catch {}
   }
   const [hoveredKey, setHoveredKey] = useState<string | null>(null)
-  const [inPlayer, setInPlayer] = useState<FlatSong | null>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   /** Where each picture is drawn right now, and how big, 0 to 1: they glide to new places. */
@@ -96,8 +100,8 @@ export default function MapPage() {
   const view = useRef<View | null>(null)
   /** The last view that showed everything. */
   const fit = useRef<View | null>(null)
-  /** The view it opened with when there was no song yet from the chosen channel, until something moves it. */
-  const awaitsSong = useRef<View | null>(null)
+  /** The view goes to the set of each new song, until someone looks elsewhere. */
+  const follows = useRef(true)
   const pictures = useRef(new Map<string, HTMLImageElement>())
   const fingers = useRef(new Map<number, { x: number; y: number }>())
   const moved = useRef(false)
@@ -107,7 +111,7 @@ export default function MapPage() {
   const byKey = useMemo(() => new Map(places.map(p => [p.key, p])), [places])
   const selected = byKey.get(selectedKey ?? '') ?? null
   const hovered = byKey.get(hoveredKey ?? '') ?? null
-  /** The set of the song in the player, also when that song doesn't fit Views but others in the set do. */
+  /** The set of the song in the player, also when that song doesn't fit Views. */
   const playing = (inPlayer && byKey.get(setKey(inPlayer))) ?? null
   /** The middle of each channel's sets, for its name. */
   const channels = useMemo(() => {
@@ -138,10 +142,8 @@ export default function MapPage() {
     if (!canvas || !ctx || !canvas.clientWidth) return
     const [w, h] = [canvas.clientWidth, canvas.clientHeight]
     if (!places.length && !view.current) return
-    const opening = !view.current
     // Opens on the set that is playing. With nothing playing, a phone is too small to start with everything.
     view.current ??= playing ? { x: playing.x, y: playing.y, scale: closeUp(w) } : w < 640 ? { ...fitted(), scale: 56 } : fitted()
-    if (opening) awaitsSong.current = playing && fitsChannelOn(playing.channel) ? null : view.current
     const { x, y, scale } = view.current
     const dpr = window.devicePixelRatio || 1
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
@@ -249,7 +251,14 @@ export default function MapPage() {
     draw()
   }, [draw])
 
-  // When Year or quality changes, the pictures glide to their new places, and the view follows.
+  // Other choices are a reason to look at all that fits.
+  const chosen = useRef(limits)
+  useEffect(() => {
+    if (chosen.current !== limits) follows.current = false
+    chosen.current = limits
+  }, [limits])
+
+  // When Views changes, the pictures glide to their new places, and the view follows.
   useEffect(() => {
     const before = new Map(drawn.current)
     const settled = new Map(places.map(p => [p.key, { place: p, x: p.x, y: p.y, size: 1 }]))
@@ -261,12 +270,12 @@ export default function MapPage() {
     }
     if (!before.size || !view.current || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       drawn.current = settled
-      if (before.size && places.length) view.current = fitted()
+      if (before.size && places.length && !follows.current) view.current = fitted()
       drawRef.current()
       return
     }
     const from = view.current
-    const to = places.length ? fitted() : from
+    const to = places.length && !follows.current ? fitted() : from
     const start = performance.now()
     cancelAnimationFrame(flight.current)
     const step = (now: number) => {
@@ -279,7 +288,7 @@ export default function MapPage() {
         next.set(key, b ? { ...s, x: b.x + (s.x - b.x) * e, y: b.y + (s.y - b.y) * e, size: b.size + (1 - b.size) * e } : { ...s, size: e })
       }
       drawn.current = next
-      view.current = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, scale: from.scale * (to.scale / from.scale) ** e }
+      if (to !== from) view.current = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, scale: from.scale * (to.scale / from.scale) ** e }
       drawRef.current()
       if (t < 1) gliding = requestAnimationFrame(step)
     }
@@ -297,6 +306,7 @@ export default function MapPage() {
     const canvas = canvasRef.current
     const v = view.current
     if (!canvas || !v || !places.length) return
+    follows.current = false
     cancelAnimationFrame(flight.current)
     const [dx, dy] = [(sx ?? canvas.clientWidth / 2) - canvas.clientWidth / 2, (sy ?? canvas.clientHeight / 2) - canvas.clientHeight / 2]
     const scale = Math.max(Math.min(fitted().scale, 20) * 0.8, Math.min(MAX_SCALE, v.scale * factor))
@@ -380,6 +390,7 @@ export default function MapPage() {
       // The year slider has its own use for them.
       if (panelRef.current?.contains(e.target as Node)) return
       e.preventDefault()
+      follows.current = false
       if (held.has(e.key)) return
       cancelAnimationFrame(flight.current)
       setHoveredKey(null)
@@ -442,12 +453,11 @@ export default function MapPage() {
     return () => observer.disconnect()
   }, [loaded])
 
-  // Opened before the player had a song from the chosen channel: go to its set when it comes, unless the map was moved.
   useEffect(() => {
-    if (!playing || !awaitsSong.current || !fitsChannelOn(playing.channel)) return
-    const still = view.current === awaitsSong.current
-    awaitsSong.current = null
-    if (still) flyTo({ x: playing.x, y: playing.y, scale: closeUp(canvasRef.current!.clientWidth) })
+    const v = view.current
+    if (!playing || !v || !follows.current) return
+    const to = { x: playing.x, y: playing.y, scale: closeUp(canvasRef.current!.clientWidth) }
+    if (Math.abs(to.scale / v.scale - 1) > 0.01 || Math.hypot(v.x - to.x, v.y - to.y) * v.scale > 2) flyTo(to)
   }, [playing])
 
   const goTo = (p: Place) => {
@@ -491,6 +501,7 @@ export default function MapPage() {
           className={`block h-full w-full touch-none ${hovered ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing'}`}
           onPointerDown={e => {
             e.currentTarget.setPointerCapture(e.pointerId)
+            follows.current = false
             cancelAnimationFrame(flight.current)
             if (fingers.current.size === 0) moved.current = false
             fingers.current.set(e.pointerId, point(e))
@@ -542,7 +553,7 @@ export default function MapPage() {
             {describeLimits(limits) && <span className="font-normal text-amber-300"> {describeLimits(limits)}</span>}
           </button>
         )}
-        {everything.length > 0 && !places.length && (
+        {everything.length > 0 && !fitting.length && (
           <p className="absolute inset-x-0 top-1/2 text-center text-sm text-zinc-300">
             No set has a song like that.{' '}
             <button type="button" onClick={clearLimits} className="min-h-[36px] underline">Clear Views</button>
@@ -558,9 +569,9 @@ export default function MapPage() {
         <div className="absolute right-3 top-3 flex flex-col gap-1.5">
           <button type="button" aria-label="Zoom in" onClick={() => zoom(1.5)} className={control}>+</button>
           <button type="button" aria-label="Zoom out" onClick={() => zoom(1 / 1.5)} className={control}>−</button>
-          <button type="button" onClick={() => { if (places.length) flyTo(fitted()) }} className={control}>Fit</button>
+          <button type="button" onClick={() => { follows.current = false; if (places.length) flyTo(fitted()) }} className={control}>Fit</button>
           {playing && (
-            <button type="button" aria-label="Go to the set that is playing" title="Go to the set that is playing" onClick={() => goTo(playing)} className={control}>
+            <button type="button" aria-label="Go to the set that is playing" title="Go to the set that is playing" onClick={() => { goTo(playing); follows.current = true }} className={control}>
               <span aria-hidden className="h-4 w-4 border-[3px]" style={{ borderColor: PLAYING }} />
             </button>
           )}

@@ -8,6 +8,8 @@
  *   hd:     the video is high definition
  *   loved:  how many of those who watched it liked it, as a step from 0 to 3. Compared with songs of the same
  *           channel, decade, fame and time on YouTube: hip-hop gets three times the likes of baroque music.
+ *   moves:  the picture changes, instead of an album cover from start to end. YouTube keeps three small pictures from
+ *           different moments of each video, and they are compared once, the first time a video is seen here.
  * Asking about 6,000 videos takes about 125 of YouTube's 10,000 daily units, and none of its searches.
  *
  * Usage: node scripts/build-song-facts.mjs
@@ -15,6 +17,7 @@
 
 import fs from 'fs'
 import path from 'path'
+import sharp from 'sharp'
 
 const ROOT = path.join(import.meta.dirname, '..')
 const DATA = process.env.SOUNDINGS_DATA_DIR || path.join(ROOT, 'data')
@@ -129,6 +132,33 @@ function lovedStep(id, before) {
 }
 
 const old = fs.existsSync(FILE) ? read('song-facts.json') : {}
+
+// ── Moving or still ─────────────────────────────────────────────────────────
+
+/** Average difference in brightness, of 255, between two of the three pictures. Covers stay below 8, films are above 15. */
+const MOVES = 12
+async function moves(id) {
+  try {
+    const frames = await Promise.all([1, 2, 3].map(async n => {
+      const r = await fetch(`https://i.ytimg.com/vi/${id}/${n}.jpg`, { signal: AbortSignal.timeout(15_000) })
+      if (!r.ok) throw new Error(`${r.status}`)
+      return sharp(Buffer.from(await r.arrayBuffer())).greyscale().resize(120, 90, { fit: 'fill' }).raw().toBuffer()
+    }))
+    const apart = (a, b) => a.reduce((sum, x, i) => sum + Math.abs(x - b[i]), 0) / a.length
+    return Math.max(apart(frames[0], frames[1]), apart(frames[1], frames[2]), apart(frames[0], frames[2])) > MOVES
+  } catch {
+    // Not known; it is tried again next time.
+  }
+}
+const moving = new Map(ids.flatMap(id => (old[id]?.moves === undefined ? [] : [[id, old[id].moves]])))
+const unseen = ids.filter(id => !moving.has(id))
+await Promise.all(Array.from({ length: 8 }, async () => {
+  for (let id; (id = unseen.shift());) {
+    const m = await moves(id)
+    if (m !== undefined) moving.set(id, m)
+  }
+}))
+
 const facts = new Map()
 for (const song of songs) {
   const v = videos.get(song.videoId)
@@ -140,8 +170,9 @@ for (const song of songs) {
       // YouTube didn't answer: what was known stays.
       : { views: old[song.videoId]?.views, count: old[song.videoId]?.count, video: old[song.videoId]?.video, hd: old[song.videoId]?.hd }),
     loved: lovedStep(song.videoId, old[song.videoId]?.loved),
+    moves: moving.get(song.videoId),
     ...(honors.length ? { honors } : {}),
   })
 }
 fs.writeFileSync(FILE, `{\n${ids.map(id => `${JSON.stringify(id)}:${JSON.stringify(facts.get(id))}`).join(',\n')}\n}\n`)
-console.log(`Song facts: ${ids.length} videos, ${videos.size} answered, ${[...facts.values()].filter(f => f.honors).length} on a list.`)
+console.log(`Song facts: ${ids.length} videos, ${videos.size} answered, ${[...facts.values()].filter(f => f.honors).length} on a list, ${[...moving.values()].filter(Boolean).length} of ${moving.size} with a moving picture.`)

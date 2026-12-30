@@ -15,6 +15,9 @@ import { about, findSong, leadsOn, names, ourSource, partOn, players } from './o
 /** Songs added by one click, each with a few of its people: more would be hard to read. A song's menu shows them all. */
 const AT_ONCE = 6
 const FEW = 3
+/** Opening the leaves: songs for each artist, and how many leaves at a time. */
+const PER_LEAF = 2
+const LEAVES = 30
 /** Milliseconds between one song and the next, before its people leave it, and for each to glide to its place. */
 const NEXT = 380
 const FOLLOW = 300
@@ -56,9 +59,9 @@ function hide(box: Element | null, waiting: Set<string>) {
     .style('visibility', d => (waiting.has(endOf(d.source)) || waiting.has(endOf(d.target)) ? 'hidden' : null))
 }
 
-/** Marks the one that is being opened. */
-function busy(nodes: GraphNode[], id: string | null): GraphNode[] {
-  for (const n of nodes) n.isLoading = String(n.id) === id
+/** Marks those that are being opened. */
+function busy(nodes: GraphNode[], ids: string[]): GraphNode[] {
+  for (const n of nodes) n.isLoading = ids.includes(String(n.id))
   return [...nodes]
 }
 
@@ -251,22 +254,25 @@ export default function CollabMap() {
 
   /** The latest click: an earlier one stops adding. */
   const turn = useRef(0)
-  /** The dashed circle that turns around the one being opened. */
-  const opening = useCallback((id: string | null) => {
+  /** The dashed circle that turns around those being opened. */
+  const opening = useCallback((ids: string[]) => {
     const { nodes, links } = latest.current
-    update({ nodes: busy(nodes, id), links })
+    update({ nodes: busy(nodes, ids), links })
   }, [update])
-  const expand = useCallback(async (id: string, start = false) => {
+  /** Opens one artist or song, or a little of each of several leaves. */
+  const expand = useCallback(async (what: string | string[], start = false) => {
+    const leaves = Array.isArray(what) ? what : null
+    const id = leaves ? leaves[0] : (what as string)
     if (!start) used.current = true
     const mine = ++turn.current
     setLitId(null)
     setMenu(null)
-    opening(id)
+    opening(leaves ?? [id])
     const wait = (ms: number) => new Promise(done => setTimeout(done, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms))
     // Everything that will be added, before any of it is.
     const known = new Set(latest.current.nodes.map(n => String(n.id)))
     const root = source.node(id)
-    const first = await source.expand(id, known, root?.is_person || start ? AT_ONCE : Infinity)
+    const first = leaves ? null : await source.expand(id, known, root?.is_person || start ? AT_ONCE : Infinity)
     const steps: { piece: Shown; pause: number }[] = []
     const parent = new Map<string, string>()
     /** What isn't known yet of a piece, with its links to everything that is. */
@@ -289,7 +295,14 @@ export default function CollabMap() {
         steps.push({ piece: { nodes: [...theirs.nodes, ...one.nodes], links: [...one.links, ...theirs.links] }, pause: people ? NEXT : NEXT / 3 })
       }
     }
-    if (root?.is_person) await addSongs(id, first, FEW)
+    if (!first) {
+      for (const leaf of leaves!) {
+        if (source.node(leaf)?.is_person) await addSongs(leaf, await source.expand(leaf, known, PER_LEAF), 0)
+        else steps.push({ piece: news(leaf, await source.expand(leaf, known, FEW)), pause: NEXT / 3 })
+      }
+      // However many there are, it's done in a few seconds.
+      for (const s of steps) s.pause = Math.min(s.pause, 2500 / steps.length)
+    } else if (root?.is_person) await addSongs(id, first, FEW)
     else {
       steps.push({ piece: news(id, first), pause: start ? NEXT : 0 })
       // A new graph also shows where the people on the song lead: far if there is only one, otherwise a little for each.
@@ -298,7 +311,7 @@ export default function CollabMap() {
       else for (const p of people.slice(0, 5)) await addSongs(p, await source.expand(p, known, 2), 0)
     }
     if (turn.current !== mine) return
-    setMore(first.more)
+    if (first) setMore(first.more)
 
     const links = new Map(latest.current.links.map(l => [l.id, [endOf(l.source), endOf(l.target)] as [string, string]]))
     for (const s of steps) for (const l of s.piece.links) links.set(l.id, [String(l.source), String(l.target)])
@@ -343,7 +356,7 @@ export default function CollabMap() {
     }
     fit(1500)
     await wait(at + FOLLOW + GLIDE)
-    if (turn.current === mine) opening(null)
+    if (turn.current === mine) opening([])
   }, [source, update, fit, arranged, opening])
 
   /** A click lights up its connections and offers what can be done with it; it doesn't change the graph. */
@@ -361,6 +374,19 @@ export default function CollabMap() {
     const rest = await source.expand(String(node.id), known, node.is_person ? 0 : Infinity)
     setMore(node.is_person ? rest.more : rest.nodes.filter(n => !known.has(String(n.id))).length)
   }, [source])
+  /** The leaves, joined to only one other, that have more to show. */
+  const [leaves, setLeaves] = useState<string[]>([])
+  useEffect(() => {
+    let current = true
+    const joined = new Map<string, number>()
+    for (const l of shown.links) for (const end of [endOf(l.source), endOf(l.target)]) joined.set(end, (joined.get(end) ?? 0) + 1)
+    const known = new Set(shown.nodes.map(n => String(n.id)))
+    void Promise.all(shown.nodes.filter(n => joined.get(String(n.id)) === 1).map(async n => {
+      const piece = await source.expand(String(n.id), known, 1)
+      return piece.nodes.some(m => !known.has(String(m.id))) ? [String(n.id)] : []
+    })).then(found => { if (current) setLeaves(found.flat()) })
+    return () => { current = false }
+  }, [shown, source])
   const lit = useMemo(() => {
     if (!litId) return undefined
     return new Set(shown.links.flatMap(l => (endOf(l.source) === litId ? [endOf(l.target)] : endOf(l.target) === litId ? [endOf(l.source)] : [])))
@@ -406,7 +432,7 @@ export default function CollabMap() {
   useEffect(() => () => {
     turn.current++
     const { nodes, links } = latest.current
-    if (nodes.length > 1) saved = { used: used.current, view: view.current, shown: { nodes: busy(nodes, null), links }, places: places.current, ...leaving.current }
+    if (nodes.length > 1) saved = { used: used.current, view: view.current, shown: { nodes: busy(nodes, []), links }, places: places.current, ...leaving.current }
   }, [])
   // The circle around the one being opened has to stay in front of the songs that leave it.
   useEffect(() => {
@@ -472,6 +498,10 @@ export default function CollabMap() {
       .sort((a, b) => a.song.title.localeCompare(b.song.title))
   }, [shown])
   const listing = inWords.filter(s => !selected || (selected.is_person ? s.people.some(p => p.id === selected.id) : s.song.id === selected.id))
+  const itsLeaves = selected ? leaves.filter(l => shown.links.some(({ source: a, target: b }) => {
+    const ends = [endOf(a), endOf(b)]
+    return ends.includes(l) && ends.includes(String(selected.id)) && l !== String(selected.id)
+  })) : []
   const linked = !!selected && leadsOn(String(selected.id), covers)
   const inBrowse = details && 'name' in details ? catalog.find(s => artistKey(s.artist) === artistKey(details.name!))?.artistName : undefined
   const playingTitle = playing && playing !== centerId ? source.node(playing)?.title : null
@@ -511,12 +541,24 @@ export default function CollabMap() {
           />
           Compact
         </label>
+        <button
+          type="button"
+          disabled={!leaves.length}
+          onClick={() => {
+            void select(null)
+            void expand(leaves.slice(0, LEAVES))
+          }}
+          title="Open every artist and song at the edge of the graph"
+          className="min-h-[36px] rounded-lg border border-slate-500 px-3 text-slate-100 enabled:hover:bg-slate-800 disabled:opacity-50"
+        >
+          Expand leaf nodes
+        </button>
         {playing && playingTitle && (
           <button
             type="button"
             onClick={() => go(playing)}
             title="Show the connections of the song that is playing"
-            className="min-h-[36px] max-w-full truncate rounded-lg border border-emerald-400 px-3 text-emerald-300 hover:bg-slate-800 max-sm:w-full"
+            className="min-h-[36px] min-w-0 max-w-full truncate rounded-lg border border-emerald-400 px-3 text-emerald-300 hover:bg-slate-800 max-sm:flex-1"
           >
             ♪ Show {playingTitle}
           </button>
@@ -560,8 +602,8 @@ export default function CollabMap() {
           <div
             data-menu
             aria-label={selected.title}
-            className="fixed z-50 flex max-h-[50dvh] w-60 flex-col overflow-y-auto rounded-lg border border-slate-600 bg-slate-900 py-1 text-sm text-slate-100 shadow-xl"
-            style={{ left: Math.max(8, Math.min(menu.x + 14, innerWidth - 248)), top: Math.max(8, Math.min(menu.y + 14, innerHeight - 220)) }}
+            className="fixed z-50 flex max-h-[calc(50dvh-20px)] w-60 flex-col overflow-y-auto rounded-lg border border-slate-600 bg-slate-900 py-1 text-sm text-slate-100 shadow-xl"
+            style={{ left: Math.max(8, Math.min(menu.x + 14, innerWidth - 248)), ...(menu.y < innerHeight / 2 ? { top: menu.y + 14 } : { bottom: innerHeight - menu.y + 14 }) }}
           >
             {'versions' in details && details.versions!.filter(v => v.video && catalog.length).slice(0, 6).map((v, i) => (
               <button key={i} type="button" className={MENU_ITEM} onClick={() => { play(v.video); setMenu(null) }}>
@@ -570,6 +612,11 @@ export default function CollabMap() {
             ))}
             {more > 0 && (
               <button type="button" className={MENU_ITEM} onClick={() => void expand(String(selected.id))}>{moreLabel}</button>
+            )}
+            {itsLeaves.length > 0 && (
+              <button type="button" className={MENU_ITEM} onClick={() => void expand(itsLeaves.slice(0, LEAVES))}>
+                Expand its leaf nodes ({itsLeaves.length})
+              </button>
             )}
             <button type="button" className={MENU_ITEM} onClick={() => go(String(selected.id))}>Start a new graph here</button>
             {inBrowse && <Link href="/browse" onClick={() => askPage('/browse', { artist: inBrowse })} className={MENU_ITEM}>Find in Browse</Link>}

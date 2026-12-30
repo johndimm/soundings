@@ -22,6 +22,7 @@ export type FlatSong = {
   viewCount?: number
   video?: string
   loved?: string
+  moves?: string
   picture?: string
 }
 

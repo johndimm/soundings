@@ -125,7 +125,8 @@ export default function GuidePage() {
               ['On a published list', 'Records in the Grammy Hall of Fame or the Library of Congress’s National Recording Registry. If an album is on the list, all its songs count.'],
               ['Huge hits … Rarely heard', 'The colored strip under Views sorts songs by how often their videos have been watched, anywhere in the world. The bars and numbers show how many songs of each kind the channels you have chosen have. Click one part to hear only that kind, and click it again for everything. ♪ marks where the song that is playing belongs. The views are for our video: a famous song can land in Rarely heard when a record label’s own upload has few.'],
               ['How loved', 'How many of the people who watched a song’s video liked it, compared with other songs from the same channel and decade that are about as well known. Adored is the top tenth, Loved the quarter after it. Choose it with Rarely heard to find little-known songs that people treasure.'],
-              ['Picture', 'HD videos are the sharper ones. Many of them show only an album cover: also tick From someone else or Live performance to see more of the musicians.'],
+              ['Picture', 'Moving video has something to watch, such as a music video or a concert. Still picture shows one picture from start to end, usually the album cover. A few slideshows and turning records count as moving.'],
+              ['Sharpness', 'HD videos are the sharper ones. An album cover can be HD too.'],
               ['♥ My favorites', 'To hear only the songs you marked with ♡, choose All, open Views, and tick it. It is there once the channels you have chosen have a favorite in them. Clear goes back to everything.'],
               ['Sets', 'Below the song. Open it and untick the sets you want left out. Your choice is remembered.'],
             ]}
@@ -173,7 +174,7 @@ export default function GuidePage() {
               ['Views', 'Shows only the sets with songs that fit, moved close together. Drag the years to watch the map change. Click its title to slide the panel off the screen, and the tab at the left edge to bring it back. These are the same choices as on Player, so they also limit what it picks and what Browse shows, until you clear them.'],
               ['Click a picture', 'Shows what is in the set, with lines to the sets most like it. The song that is playing carries on.'],
               ['Play set', 'Plays its songs in order.'],
-              ['Orange frame', 'The set the current song is from.'],
+              ['Orange frame', 'The set the current song is from. The map goes to it when a new song starts, until you move the map yourself. The orange square button takes you back to it.'],
             ]}
           />
         </Section>
@@ -192,6 +193,7 @@ export default function GuidePage() {
               ['Click a picture', 'Lights up what it is connected to and opens a small menu. Click an empty place to bring everything back.'],
               ['▶ Play', 'In a song’s menu. If several artists recorded the song, you can choose whose version to hear. The panel beside the picture, or below it on a phone, lists the versions and who played on them.'],
               ['Show more songs', 'In an artist’s menu. Adds six more of their songs, with some of the people on each. A song’s menu has “Show everyone on it” when some are missing.'],
+              ['Expand leaf nodes', 'The button above the picture opens every artist and song at the edge of the graph: two songs for each artist, and up to three more people for each song. Click it again to go further. In a node’s menu, “Expand its leaf nodes” does the same for what is joined to that one.'],
               ['Start a new graph here', 'Clears the picture and starts again from that artist or song.'],
               ['Point at a line', 'Tells what the artist did on the song, such as which instrument they played.'],
               ['Drag a picture', 'Moves it, and the others make room.'],
