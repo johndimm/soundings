@@ -1,7 +1,7 @@
 'use client'
 
 import { loadBrowseCatalog } from '@/app/lib/browseCatalog'
-import { markHeard, unheard } from '@/app/lib/heard'
+import { markHeard, pickFrom, unheard } from '@/app/lib/heard'
 import { fitsLimits, readFavorites, readLimits, type Limited } from '@/app/lib/limits'
 import { useCallback, useEffect, useImperativeHandle, forwardRef, useState, useMemo } from 'react'
 
@@ -38,15 +38,6 @@ export type SetListHandle = {
   hasSet: () => boolean
   markHeardByVideoId: (videoId: string) => void
   markFailed: (videoId: string) => void
-}
-
-/** Every channel in the mix gets an equal turn, and so does every set in it, however many songs they have. */
-function pickFrom<T extends { channelSlug: string; setTitle: string }>(songs: T[]): T | undefined {
-  const any = <V,>(list: V[]) => list[Math.floor(Math.random() * list.length)]
-  const slug = any([...new Set(songs.map(s => s.channelSlug))])
-  const channel = songs.filter(s => s.channelSlug === slug)
-  const set = any([...new Set(channel.map(s => s.setTitle))])
-  return any(channel.filter(s => s.setTitle === set))
 }
 
 const SKIPPED_SETS_KEY = 'earprint-skipped-sets'

@@ -9,8 +9,8 @@ import type { GraphLink, GraphNode } from '@johndimm/constellations/types'
 import Graph from '@/node_modules/@johndimm/constellations/components/Graph'
 import { artistKey, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import { readNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
-import { arrange, type Point } from './arrange'
-import { about, findSong, leadsOn, names, ourSource, players } from './ourSource'
+import { arrange, sizeOf, type Point } from './arrange'
+import { about, findSong, leadsOn, names, ourSource, partOn, players } from './ourSource'
 
 /** Songs added by one click, each with a few of its people: more would be hard to read. A song's menu shows them all. */
 const AT_ONCE = 6
@@ -66,7 +66,7 @@ type Shown = { nodes: GraphNode[]; links: GraphLink[] }
 const endOf = (end: GraphLink['source']) => String(typeof end === 'object' ? end.id : end)
 
 /** The graph as it was left, for coming back to this page. `used` tells whether the user did anything with it. */
-let saved: { used: boolean; view: { size: string; to: ZoomTransform } | null; shown: Shown; places: Map<string, Point>; centerId: string; covers: boolean; selected: GraphNode | null; more: number } | null = null
+let saved: { used: boolean; view: { size: string; to: ZoomTransform } | null; shown: Shown; places: Map<string, Point>; centerId: string; covers: boolean; selected: GraphNode | null; more: number; listed: boolean } | null = null
 
 export default function CollabMap() {
   // The player's button asks for its song; the menu goes back to the graph as it was.
@@ -91,6 +91,8 @@ export default function CollabMap() {
   /** The one whose connections are lit up while the rest is dimmed. */
   const [litId, setLitId] = useState<string | null>(null)
   const [menu, setMenu] = useState<Point | null>(null)
+  /** The panel stays closed once the user has closed it, until they pick something. */
+  const [listed, setListed] = useState(restored?.listed ?? true)
   const [draft, setDraft] = useState('')
   const [playing, setPlaying] = useState(playingNow)
   const [playingVideo, setPlayingVideo] = useState(() => localStorage.getItem('earprint-now-playing-id'))
@@ -208,7 +210,7 @@ export default function CollabMap() {
     // Meanwhile everything stays where it is now.
     for (const [id, p] of at) if (!moves.current.has(id)) places.current.set(id, p)
     hold()
-    const goal = await arranged([...at.keys()], links.map(l => [endOf(l.source), endOf(l.target)]), at, new Map(), shape(), true, packedNow.current)
+    const goal = await arranged([...at.keys()], nodes.map(n => sizeOf(n, packedNow.current)), links.map(l => [endOf(l.source), endOf(l.target)]), at, new Map(), shape(), true, packedNow.current)
     if (settling.current !== mine) return
     const now = performance.now()
     for (const n of latest.current.nodes) {
@@ -303,7 +305,7 @@ export default function CollabMap() {
     const here = new Set(latest.current.nodes.map(n => String(n.id)))
     for (const key of places.current.keys()) if (!here.has(key)) places.current.delete(key)
     settling.current++
-    const goal = await arranged([...known], [...links.values()], places.current, parent, shape(), false, packedNow.current)
+    const goal = await arranged([...known], [...known].map(k => sizeOf(source.node(k)!, packedNow.current)), [...links.values()], places.current, parent, shape(), false, packedNow.current)
     if (turn.current !== mine) return
     // Nothing moves until it has all been drawn, or the first steps would be missed.
     const later = new Map<string, number>()
@@ -346,6 +348,10 @@ export default function CollabMap() {
 
   /** A click lights up its connections and offers what can be done with it; it doesn't change the graph. */
   const select = useCallback(async (node: GraphNode | null, event?: MouseEvent) => {
+    if (node) {
+      used.current = true
+      setListed(true)
+    }
     setSelected(node)
     setLitId(node && String(node.id))
     setMenu(node && event ? { x: event.clientX, y: event.clientY } : null)
@@ -395,8 +401,8 @@ export default function CollabMap() {
     }
   }, [ready, size])
   const asLeft = useRef(!!restored)
-  const leaving = useRef({ centerId, covers, selected, more })
-  useEffect(() => { leaving.current = { centerId, covers, selected, more } }, [centerId, covers, selected, more])
+  const leaving = useRef({ centerId, covers, selected, more, listed })
+  useEffect(() => { leaving.current = { centerId, covers, selected, more, listed } }, [centerId, covers, selected, more, listed])
   useEffect(() => () => {
     turn.current++
     const { nodes, links } = latest.current
@@ -454,6 +460,18 @@ export default function CollabMap() {
   const moreLabel = selected?.is_person
     ? more === 1 ? 'Show 1 more song' : `Show more songs (${more} left)`
     : more === 1 ? 'Show 1 more person on it' : `Show everyone on it (${more} more)`
+  /** The graph in words: its songs, each with the people it connects. With an artist selected, only theirs. */
+  const inWords = useMemo(() => {
+    const byId = new Map(shown.nodes.map(n => [String(n.id), n]))
+    const on = new Map<string, GraphNode[]>()
+    for (const l of shown.links) {
+      const person = byId.get(endOf(l.source))
+      if (person) on.set(endOf(l.target), [...(on.get(endOf(l.target)) ?? []), person])
+    }
+    return shown.nodes.filter(n => !n.is_person).map(song => ({ song, people: on.get(String(song.id)) ?? [] }))
+      .sort((a, b) => a.song.title.localeCompare(b.song.title))
+  }, [shown])
+  const listing = inWords.filter(s => !selected || (selected.is_person ? s.people.some(p => p.id === selected.id) : s.song.id === selected.id))
   const linked = !!selected && leadsOn(String(selected.id), covers)
   const inBrowse = details && 'name' in details ? catalog.find(s => artistKey(s.artist) === artistKey(details.name!))?.artistName : undefined
   const playingTitle = playing && playing !== centerId ? source.node(playing)?.title : null
@@ -557,19 +575,23 @@ export default function CollabMap() {
             {inBrowse && <Link href={`/browse?artist=${encodeURIComponent(inBrowse)}`} className={MENU_ITEM}>Find in Browse</Link>}
           </div>
         )}
-        {selected && details && (
+        {listed && shown.nodes.length > 0 && (
           <section
-            aria-label="Selected"
+            aria-label="Connections in words"
             className="relative max-h-[40%] shrink-0 overflow-y-auto border-t border-slate-700 bg-slate-900 p-3 pr-12 text-sm text-slate-100 sm:max-h-none sm:w-[300px] sm:border-l sm:border-t-0 short:max-h-none short:w-[240px] short:border-l short:border-t-0"
           >
             <button
               type="button"
               aria-label="Close"
-              onClick={() => void select(null)}
+              onClick={() => {
+                setListed(false)
+                void select(null)
+              }}
               className="absolute right-1 top-1 flex size-[40px] items-center justify-center text-lg text-slate-300 hover:text-white"
             >
               ×
             </button>
+            {selected && details && <>
             <h1 className="font-semibold">{selected.title}</h1>
             {'versions' in details && (
               <ul className="mt-1">
@@ -618,6 +640,41 @@ export default function CollabMap() {
               <a href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(details.photo)}`} target="_blank" rel="noopener noreferrer" className="text-xs text-slate-400 underline hover:text-white">
                 Photo: Wikimedia Commons
               </a>
+            )}
+            </>}
+            <h2 className={`font-semibold ${selected ? 'mt-3 border-t border-slate-700 pt-3' : ''}`}>
+              {!selected ? 'In this graph' : selected.is_person ? 'Connected through' : 'Connects'}
+            </h2>
+            <ul>
+              {listing.map(({ song, people }) => {
+                const others = people.filter(p => p.id !== selected?.id)
+                return (
+                  <li key={song.id} className="mt-1">
+                    {song.id !== selected?.id && (
+                      <button type="button" onClick={() => void select(song)} className="min-h-[32px] text-left font-medium text-white hover:underline">
+                        {song.title}{song.year ? <span className="font-normal text-slate-300"> {song.year}</span> : null}
+                      </button>
+                    )}
+                    <ul className="border-l border-slate-600 pl-2">
+                      {others.map(p => {
+                        const part = partOn(String(song.id), String(p.id))
+                        return (
+                          <li key={p.id}>
+                            <button type="button" onClick={() => void select(p)} className="min-h-[28px] text-left text-indigo-300 hover:text-white hover:underline">
+                              {p.title}{part && <span className="text-slate-300"> {part}</span>}
+                            </button>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </li>
+                )
+              })}
+            </ul>
+            {selected && (
+              <button type="button" onClick={() => void select(null)} className="mt-2 min-h-[36px] text-indigo-300 underline hover:text-white">
+                List the whole graph ({inWords.length === 1 ? '1 song' : `${inWords.length} songs`})
+              </button>
             )}
           </section>
         )}

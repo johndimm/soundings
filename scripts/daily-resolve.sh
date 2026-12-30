@@ -26,13 +26,16 @@ node scripts/build-set-map.mjs 2>&1
 # Published lists, YouTube views and kind of video, for the limits in Browse.
 node scripts/build-song-facts.mjs 2>&1
 
-# Commit and push if any sets changed
-if [ -z "$(git status --porcelain data/)" ]; then
+# New songs get their place on the Connections page.
+node scripts/build-collab.mjs 2>&1
+
+# Commit and push if anything was found: only these files, whatever else is being worked on.
+FOUND=(data app/collab/links.json app/collab/answers.json)
+if [ -z "$(git status --porcelain -- "${FOUND[@]}")" ]; then
   echo "$(date): No new resolutions."
 else
-  count=$(git diff --numstat data/ | awk '{s+=$1+$2} END {print s}')
-  git add data/
-  git commit -m "Resolve YouTube videoIds (automated daily batch)"
+  git add -- "${FOUND[@]}"
+  git commit -m "Resolve YouTube videoIds (automated daily batch)" -- "${FOUND[@]}"
   git push
   echo "$(date): Committed and pushed changes."
 fi

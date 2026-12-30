@@ -49,3 +49,26 @@ export function unheard<T extends Song>(pool: T[], known: Song[]): T[] {
   const rested = without(pool, lately, known)
   return rested.length > 0 ? rested : pool
 }
+
+/** The most songs one channel puts in the hat, so that a few big ones don't dominate the mix. */
+const FROM_EACH = 20
+
+/** Draws one song from a hat with some songs of every channel. */
+export function pickFrom<T extends { channelSlug: string }>(songs: T[]): T | undefined {
+  const count = new Map<string, number>()
+  const hat = shuffled(songs).filter(s => {
+    const n = (count.get(s.channelSlug) ?? 0) + 1
+    count.set(s.channelSlug, n)
+    return n <= FROM_EACH
+  })
+  return hat[Math.floor(Math.random() * hat.length)]
+}
+
+function shuffled<T>(list: T[]): T[] {
+  const out = [...list]
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[out[i], out[j]] = [out[j], out[i]]
+  }
+  return out
+}

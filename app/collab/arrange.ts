@@ -1,8 +1,23 @@
 export type Point = { x: number; y: number }
 
-/** How long one line is, how near two may come, how far lines keep from a picture, and its size with year and name. */
-const RELAXED = { STEP: 135, ROOM: 105, CLEAR: 55, WIDE: 92, HIGH: 116 }
-const PACKED = { STEP: 70, ROOM: 76, CLEAR: 30, WIDE: 70, HIGH: 88 }
+/** How far a picture with its title and year reaches from its middle: to either side, up and down. */
+export type Size = { side: number; up: number; down: number }
+
+/** The size of a node as the graph draws it: it breaks a title at the same places, and leaves out the years when packed. */
+export function sizeOf({ title, is_person, year }: { title: string; is_person?: boolean; year?: number }, packed: boolean): Size {
+  const lines = [0]
+  for (const word of title.split(/\s+/)) {
+    const joined = lines[lines.length - 1] + 1 + word.length
+    if (lines[0] && joined * 7 >= (is_person ? 90 : 100)) lines.push(word.length)
+    else lines[lines.length - 1] = lines[0] ? joined : word.length
+  }
+  const picture = is_person ? 25 : 32
+  return { side: Math.max(picture, Math.max(...lines) * 2.8), up: year && !is_person && !packed ? 52 : picture, down: (is_person ? 43 : 49) + 12 * (lines.length - 1) }
+}
+
+/** How long one line is, how near two may come, how far lines keep from a picture, and the space between two with their titles. */
+const RELAXED = { STEP: 135, ROOM: 105, CLEAR: 55, GAP: 14 }
+const PACKED = { STEP: 70, ROOM: 76, CLEAR: 30, GAP: 5 }
 /** How bad a crossing is, compared with being at a wrong distance. */
 const CROSSING = 2.5
 /** How many milliseconds to look for something better. */
@@ -53,10 +68,10 @@ function align(xs: number[], ys: number[], old: (Point | undefined)[]) {
  * then single ones are moved for as long as that takes away crossings, lines through pictures, and crowding.
  * With `gently` it keeps to the arrangement in `before`, only easing what is too far, too near or in the way.
  * `before` has the places of those on screen, `parent` what each new one grows out of; `wide` is the shape of the screen,
- * `packed` puts everything as close together as the names allow.
+ * `packed` puts everything as close together as the titles allow, whose sizes are in `sizes`.
  */
-export function arrange(ids: string[], links: [string, string][], before: Map<string, Point>, parent: Map<string, string>, wide = 1, gently = false, packed = false): Map<string, Point> {
-  const { STEP, ROOM, CLEAR, WIDE, HIGH } = packed ? PACKED : RELAXED
+export function arrange(ids: string[], sizes: Size[], links: [string, string][], before: Map<string, Point>, parent: Map<string, string>, wide = 1, gently = false, packed = false): Map<string, Point> {
+  const { STEP, ROOM, CLEAR, GAP } = packed ? PACKED : RELAXED
   const n = ids.length
   if (n < 2) return new Map(ids.map(id => [id, before.get(id) ?? { x: 0, y: 0 }]))
   const index = new Map(ids.map((id, i) => [id, i]))
@@ -103,6 +118,11 @@ export function arrange(ids: string[], links: [string, string][], before: Map<st
     const t = Math.max(0, Math.min(1, ((xs[i] - xs[a]) * dx + (ys[i] - ys[a]) * dy) / (dx * dx + dy * dy || 1)))
     return Math.max(0, 1 - Math.hypot(xs[i] - xs[a] - t * dx, ys[i] - ys[a] - t * dy) / CLEAR)
   }
+  /** How far `i` and `j` with their titles reach into each other, sideways and up or down. */
+  const overlap = (xs: number[], ys: number[], i: number, j: number) => {
+    const [high, low] = ys[i] < ys[j] ? [i, j] : [j, i]
+    return [sizes[i].side + sizes[j].side + GAP - Math.abs(xs[i] - xs[j]), sizes[high].down + sizes[low].up + GAP - ys[low] + ys[high]]
+  }
   /** What is wrong around `i`: the same measure for every place it could have. */
   const wrong = (xs: number[], ys: number[], i: number) => {
     let cost = 0
@@ -110,6 +130,8 @@ export function arrange(ids: string[], links: [string, string][], before: Map<st
       const d = Math.hypot(xs[i] - xs[j], ys[i] - ys[j])
       cost += 1.5 * (d / apart[i][j] - 1) ** 2
       if (d < ROOM) cost += 15 * (1 - d / ROOM)
+      const [x, y] = overlap(xs, ys, i, j)
+      if (x > 0 && y > 0) cost += Math.min(x, y) / 10
     }
     for (const k of mine[i]) {
       const [a, b] = lines[k]
@@ -172,7 +194,7 @@ export function arrange(ids: string[], links: [string, string][], before: Map<st
     touching = false
     for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) {
       const [dx, dy] = [xs[i] - xs[j], ys[i] - ys[j]]
-      const [x, y] = [WIDE - Math.abs(dx), HIGH - Math.abs(dy)]
+      const [x, y] = overlap(xs, ys, i, j)
       if (x < 0.5 || y < 0.5) continue
       touching = true
       if (x < y) {

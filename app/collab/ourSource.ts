@@ -33,6 +33,14 @@ export function about(id: string) {
   return kind === 'artist' ? { name: artists[n], photo: photos[n] } : { versions: songs[n].versions }
 }
 
+/** What an artist plays on a song, when it isn't their own recording. */
+export function partOn(song: string, artist: string): string {
+  const a = read(artist).n
+  const versions = songs[read(song).n].versions
+  if (versions.some(v => v.by.includes(a))) return ''
+  return versions.flatMap(v => v.with).find(([b]) => b === a)?.[1].split(', ')[0] ?? ''
+}
+
 /** Whether a song has several artists, or an artist shares any song with others. */
 export function leadsOn(id: string, covers: boolean): boolean {
   const { kind, n } = read(id)
