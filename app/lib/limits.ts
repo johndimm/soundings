@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { LOVED_STEPS, VIDEO_KINDS, VIEW_NAMES, VIEW_STEPS } from './songFactNames'
+import { LOVED_STEPS, MOVES, VIEW_NAMES, VIEW_STEPS } from './songFactNames'
 
 /** Years and quality chosen in the player. They limit what it picks at random, and what Browse shows. */
 export type Limits = {
@@ -60,9 +60,9 @@ export function saveLimits(change: Partial<Limits>) {
 }
 export const clearLimits = () => save(LIMITS_KEY, { ...NONE, cleared: Date.now() })
 
-const START: Partial<Limits> = { honors: ['Grammy Hall of Fame'], loved: LOVED_STEPS.slice(-2), video: [VIDEO_KINDS.label] }
+const START: Partial<Limits> = { loved: LOVED_STEPS.slice(-2), moves: [MOVES.yes] }
 
-/** A newcomer starts with honored songs that people love, in the label's or the artist's own video. Never replaces what someone chose, or cleared. */
+/** A newcomer starts with songs that people love and a video worth watching. Never replaces what someone chose, or cleared. */
 export function startWithTheBest() {
   try { if (localStorage.getItem(LIMITS_KEY)) return } catch { return }
   saveLimits(START)

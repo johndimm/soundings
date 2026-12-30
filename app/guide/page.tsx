@@ -69,8 +69,8 @@ export default function GuidePage() {
             particular songs in <Link href="/browse" className={linkClass}>Browse</Link>.
           </p>
           <p>
-            Soundings is silent when it opens. Click the arrow on the picture to start. The first time, it plays from All, but only songs in the Grammy Hall of Fame that listeners love, in the label’s or the artist’s own video. Click Clear, next to Year
-            and quality, to hear the rest too.
+            Soundings is silent when it opens. Click the arrow on the picture to start. The first time, it plays from All, but only songs that listeners love and that have a moving video, not just an album cover. Click Clear, next to
+            Views, to hear the rest too.
           </p>
           <nav aria-label="Help sections" className="flex flex-wrap gap-x-4 gap-y-1">
             {SECTIONS.map(s => (
