@@ -1865,14 +1865,16 @@
           "artist": "Spike Jones",
           "album": "",
           "year": 1948,
-          "note": ""
+          "note": "",
+          "videoId": "UeA4p8kQ0bE"
         },
         {
           "title": "Frosty the Snowman",
           "artist": "The Ronettes",
           "album": "A Christmas Gift for You from Phil Spector",
           "year": 1963,
-          "note": ""
+          "note": "",
+          "videoId": "PQ-ULzAAb20"
         }
       ]
     }

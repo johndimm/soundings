@@ -174,44 +174,44 @@
           "videoId": "TQuzRC70ECo"
         },
         {
-          "title": "Piazzolla: Cinco Piezas - Campero",
+          "title": "Piazzolla: Five Pieces - Campero",
           "artist": "Manuel Barrueco",
           "album": "Solo Piazzolla",
           "year": 2007,
           "note": "",
-          "videoId": null
+          "videoId": "jCzKcWqF2FY"
         },
         {
-          "title": "Piazzolla: Cinco Piezas - Romántico",
+          "title": "Piazzolla: Five Pieces - Romántico",
           "artist": "Manuel Barrueco",
           "album": "Solo Piazzolla",
           "year": 2007,
           "note": "",
-          "videoId": null
+          "videoId": "CO64w3FgQCA"
         },
         {
-          "title": "Piazzolla: Cinco Piezas - Acentuado",
+          "title": "Piazzolla: Five Pieces - Acentuado",
           "artist": "Manuel Barrueco",
           "album": "Solo Piazzolla",
           "year": 2007,
           "note": "",
-          "videoId": null
+          "videoId": "ZQrxpJHBYlE"
         },
         {
-          "title": "Piazzolla: Cinco Piezas - Tristón",
+          "title": "Piazzolla: Five Pieces - Tristón",
           "artist": "Manuel Barrueco",
           "album": "Solo Piazzolla",
           "year": 2007,
           "note": "",
-          "videoId": null
+          "videoId": "O_nshAyXPPU"
         },
         {
-          "title": "Piazzolla: Cinco Piezas - Compadre",
+          "title": "Piazzolla: Five Pieces - Compadre",
           "artist": "Manuel Barrueco",
           "album": "Solo Piazzolla",
           "year": 2007,
           "note": "",
-          "videoId": null
+          "videoId": "O6Ltan2jPOY"
         },
         {
           "title": "Eleanor Rigby",
@@ -1034,7 +1034,7 @@
           "album": "Noctuary",
           "year": 2023,
           "note": "",
-          "videoId": null
+          "videoId": "KGMWa2g2Y18"
         },
         {
           "title": "Distant Light",
@@ -1050,7 +1050,7 @@
           "album": "Noctuary",
           "year": 2023,
           "note": "",
-          "videoId": null
+          "videoId": "av_sZdZoEdE"
         },
         {
           "title": "Ode to a Northern Sky",
@@ -1058,7 +1058,7 @@
           "album": "Noctuary",
           "year": 2023,
           "note": "",
-          "videoId": null
+          "videoId": "O5tuAJZmEcQ"
         },
         {
           "title": "Night Terrors",
@@ -1082,7 +1082,7 @@
           "album": "Noctuary",
           "year": 2023,
           "note": "",
-          "videoId": null
+          "videoId": "xpHcIS2E33o"
         },
         {
           "title": "...And from Darkness Comes Light",
@@ -1104,28 +1104,32 @@
           "artist": "Andrés Segovia",
           "album": "Music of Albéniz & Granados",
           "year": 1944,
-          "note": ""
+          "note": "",
+          "videoId": "36FHYDQHHgw"
         },
         {
           "title": "Bach: Chaconne in D minor",
           "artist": "Andrés Segovia",
           "album": "An Evening with Andres Segovia",
           "year": 1954,
-          "note": ""
+          "note": "",
+          "videoId": "IDJiKL6sHAY"
         },
         {
           "title": "Albéniz: Asturias",
           "artist": "Andrés Segovia",
           "album": "An Evening with Andres Segovia",
           "year": 1954,
-          "note": ""
+          "note": "",
+          "videoId": "v-BR3BK8l1E"
         },
         {
           "title": "Granados: Spanish Dance No. 5",
           "artist": "Andrés Segovia",
           "album": "An Evening with Andres Segovia",
           "year": 1954,
-          "note": ""
+          "note": "",
+          "videoId": "gbxAJyM0UjQ"
         }
       ]
     }
