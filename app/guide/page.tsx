@@ -85,7 +85,7 @@ export default function GuidePage() {
             The music keeps playing while you look around the other pages. A song stops only when it ends or you choose
             another one. If you reload the page, the same song waits where it left off: click the arrow to go on.
           </p>
-          <Shot name="player" width={1600} height={1009} alt="The player on a computer: channels on the left, the video, song and controls on the right">
+          <Shot name="player" width={1584} height={1009} alt="The player on a computer: channels on the left, the video, song and controls on the right">
             The player on a computer. Channels are on the left, and the song and its controls on the right.
           </Shot>
           <Terms
@@ -120,18 +120,18 @@ export default function GuidePage() {
               ['The number', 'How many songs the channel or group has within the years and quality you have chosen. It changes as you drag the years. A faded channel has none.'],
               ['Click a group', 'Chooses all of its channels for the next song. The song that is playing carries on.'],
               ['Tick a box', 'Adds that channel, or the whole group, to what you have chosen. To hear Rock and Soul / R&B, click Rock, then tick Soul / R&B. Untick it to take it out. A dash means only some of the group is chosen. The song that is playing carries on.'],
-              ['Year and quality', 'Under Prev and Next, or under the channels on a phone held upright. Limits what the player picks at random, and what Browse shows, until you clear it: only certain years, honored records, popular or well-loved videos, or your favorites. The song that is playing carries on, and a list you start from Browse plays as shown. The choices listed are those the chosen channels have; “See all choices” selects All.'],
-              ['Year', 'Drag either end to choose a range of years, then drag the part between them to move the whole range, say from one decade to the next. The numbers above change as you go. With a mouse, point at a bar to see its year and how many songs it has. The slider covers the years of the channels you have chosen. A few songs have no year, and only play when you haven’t chosen any.'],
+              ['Views', 'Under Prev and Next, or under the channels on a phone held upright. Limits what the player picks at random, and what Browse shows, until you clear it: only certain years, honored records, popular or well-loved videos, or your favorites. The song that is playing carries on, and a list you start from Browse plays as shown. The choices listed are those the chosen channels have; “See all choices” selects All.'],
+              ['Year', 'Click a year to choose the five years before and after it. Drag either end to change the range, or drag the part between them to move all of it, say from one decade to the next. The numbers above change as you go. With a mouse, point at a bar to see its year and how many songs it has. The slider covers the years of the channels you have chosen. A few songs have no year, and only play when you haven’t chosen any.'],
               ['On a published list', 'Records in the Grammy Hall of Fame or the Library of Congress’s National Recording Registry. If an album is on the list, all its songs count.'],
-              ['Huge hits … Rarely heard', 'The colored strip under Year and quality sorts songs by how often their videos have been watched, anywhere in the world. The bars and numbers show how many songs of each kind the channels you have chosen have. Click one part to hear only that kind, and click it again for everything. ♪ marks where the song that is playing belongs. The views are for our video: a famous song can land in Rarely heard when a record label’s own upload has few.'],
+              ['Huge hits … Rarely heard', 'The colored strip under Views sorts songs by how often their videos have been watched, anywhere in the world. The bars and numbers show how many songs of each kind the channels you have chosen have. Click one part to hear only that kind, and click it again for everything. ♪ marks where the song that is playing belongs. The views are for our video: a famous song can land in Rarely heard when a record label’s own upload has few.'],
               ['How loved', 'How many of the people who watched a song’s video liked it, compared with other songs from the same channel and decade that are about as well known. Adored is the top tenth, Loved the quarter after it. Choose it with Rarely heard to find little-known songs that people treasure.'],
               ['Picture', 'HD videos are the sharper ones. Many of them show only an album cover: also tick From someone else or Live performance to see more of the musicians.'],
-              ['♥ My favorites', 'To hear only the songs you marked with ♡, choose All, open Year and quality, and tick it. It is there once the channels you have chosen have a favorite in them. Clear goes back to everything.'],
+              ['♥ My favorites', 'To hear only the songs you marked with ♡, choose All, open Views, and tick it. It is there once the channels you have chosen have a favorite in them. Clear goes back to everything.'],
               ['Sets', 'Below the song. Open it and untick the sets you want left out. Your choice is remembered.'],
             ]}
           />
-          <Shot name="year-and-quality" width={1600} height={720} alt="The Year and quality panel with Huge hits chosen">
-            Year and quality, with only Huge hits chosen: 2,550 of the 8,490 songs. Clear goes back to everything.
+          <Shot name="views" width={1536} height={773} alt="The Views panel with Huge hits chosen">
+            Views, with only Huge hits chosen: 2,552 of the 9,077 songs. Clear goes back to everything.
           </Shot>
         </Section>
 
@@ -147,7 +147,7 @@ export default function GuidePage() {
             items={[
               ['Play', 'Click a song. The songs after it follow in the order shown.'],
               ['Narrow the list', 'Tick any groups, channels, sets or artists, or click a name to choose just that one. Channels are those of the ticked groups, and sets those of the ticked channels. Click “more” to see the rest of a long list.'],
-              ['Yellow line at the top', 'Appears when Year and quality in the player is hiding songs here. Clear shows everything again.'],
+              ['Yellow line at the top', 'Appears when Views in the player is hiding songs here. Clear shows everything again.'],
               ['Search', 'Looks in titles, artists, albums and the notes about each song, through the whole collection. It clears your ticks; tick again to narrow what it found.'],
               ['Ask for music', 'Name an artist, a style or a moment in history. If we don’t have it, we look for it right away, and the set appears under My Sets, usually in less than a minute. On a busy day it can take until the next morning. Good ones may be added to the collection for everyone.'],
               ['Grey songs', 'These have no video yet, so they can’t be played.'],
@@ -170,7 +170,7 @@ export default function GuidePage() {
           <Terms
             items={[
               ['Move around', 'Drag to move, or hold an arrow key. Turn the mouse wheel, pinch, or use + and − to zoom. Fit shows everything.'],
-              ['Year and quality', 'Shows only the sets with songs that fit, moved close together. Drag the years to watch the map change. Click its title to slide the panel off the screen, and the tab at the left edge to bring it back. These are the same choices as on Player, so they also limit what it picks and what Browse shows, until you clear them.'],
+              ['Views', 'Shows only the sets with songs that fit, moved close together. Drag the years to watch the map change. Click its title to slide the panel off the screen, and the tab at the left edge to bring it back. These are the same choices as on Player, so they also limit what it picks and what Browse shows, until you clear them.'],
               ['Click a picture', 'Shows what is in the set, with lines to the sets most like it. The song that is playing carries on.'],
               ['Play set', 'Plays its songs in order.'],
               ['Orange frame', 'The set the current song is from.'],

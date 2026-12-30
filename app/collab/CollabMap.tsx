@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
+import { askPage, useAsked } from '@/app/lib/ask'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { easeSinInOut, select as pick, zoom, zoomIdentity, zoomTransform, type ZoomTransform } from 'd3'
 import type { GraphLink, GraphNode } from '@johndimm/constellations/types'
@@ -70,7 +70,7 @@ let saved: { used: boolean; view: { size: string; to: ZoomTransform } | null; sh
 
 export default function CollabMap() {
   // The player's button asks for its song; the menu goes back to the graph as it was.
-  const params = useSearchParams()
+  const params = useAsked('/connections')
   const [restored] = useState(() => {
     const now = playingNow()
     return saved && (saved.centerId === now || (params.get('now') !== '1' && (saved.used || !now))) ? saved : null
@@ -572,7 +572,7 @@ export default function CollabMap() {
               <button type="button" className={MENU_ITEM} onClick={() => void expand(String(selected.id))}>{moreLabel}</button>
             )}
             <button type="button" className={MENU_ITEM} onClick={() => go(String(selected.id))}>Start a new graph here</button>
-            {inBrowse && <Link href={`/browse?artist=${encodeURIComponent(inBrowse)}`} className={MENU_ITEM}>Find in Browse</Link>}
+            {inBrowse && <Link href="/browse" onClick={() => askPage('/browse', { artist: inBrowse })} className={MENU_ITEM}>Find in Browse</Link>}
           </div>
         )}
         {listed && shown.nodes.length > 0 && (
@@ -621,15 +621,17 @@ export default function CollabMap() {
                 </button>
               )}
               {inBrowse && (
-                <Link href={`/browse?artist=${encodeURIComponent(inBrowse)}`} className="flex min-h-[36px] items-center text-indigo-300 underline hover:text-white">
+                <Link href="/browse" onClick={() => askPage('/browse', { artist: inBrowse })} className="flex min-h-[36px] items-center text-indigo-300 underline hover:text-white">
                   In Browse
                 </Link>
               )}
               {!linked && (
                 // It costs money, so only where our own collection has nothing, and only when asked for.
                 <Link
+                  // Fetched at the start, by AppHeader.
                   prefetch={false}
-                  href={`/connections/ai?about=${encodeURIComponent('name' in details ? selected.title : `${selected.title} (${names(details.versions![0].by)})`)}`}
+                  href="/connections/ai"
+                  onClick={() => askPage('/connections/ai', { about: 'name' in details ? selected.title : `${selected.title} (${names(details.versions![0].by)})` })}
                   className="flex min-h-[36px] items-center text-indigo-300 underline hover:text-white"
                 >
                   Look further with AI

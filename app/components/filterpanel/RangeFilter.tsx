@@ -4,6 +4,10 @@ import React, { useState, useEffect, useRef, useMemo, forwardRef, useImperativeH
 
 /** Dragging moves the handles at once; the list follows at most this often. */
 const FOLLOW_MS = 100
+/** A click on the graph chooses this many years before and after. */
+const AROUND = 5
+/** A press that moves less than this many pixels is a click. */
+const STILL = 4
 
 interface RangeFilterProps {
   title: string
@@ -46,6 +50,8 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
     const [pointed, setPointed] = useState<number | null>(null)
     const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
     const pending = useRef<[number | null, number | null]>([null, null])
+    /** Where the pointer was pressed on the graph, until it moves away. */
+    const pressed = useRef<number | null>(null)
     /** Where a drag of the whole range began. */
     const grabbed = useRef<{ x: number; lo: number; hi: number; perPixel: number } | null>(null)
     const maskFor = (l: number | null, h: number | null) =>
@@ -88,6 +94,11 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
       if (a !== lo || b !== hi) move(a <= min ? null : a, b >= max ? null : b)
     }
 
+    const barAt = (e: React.PointerEvent) => {
+      const box = e.currentTarget.getBoundingClientRect()
+      return Math.max(0, Math.min(counts.length - 1, Math.floor(((e.clientX - box.left) / box.width) * counts.length)))
+    }
+
     const chosen = low !== null || high !== null
     if (!counts.length && !chosen) return null
 
@@ -113,11 +124,21 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
         {counts.length > 1 && <div
           className="fp_range_area"
           onPointerMove={e => {
+            if (pressed.current !== null && Math.abs(e.clientX - pressed.current) >= STILL) pressed.current = null
             if (e.pointerType === 'touch' || e.buttons) return setPointed(null)
-            const box = e.currentTarget.getBoundingClientRect()
-            setPointed(Math.max(0, Math.min(counts.length - 1, Math.floor(((e.clientX - box.left) / box.width) * counts.length))))
+            setPointed(barAt(e))
           }}
-          onPointerDown={() => setPointed(null)}
+          onPointerDown={e => {
+            setPointed(null)
+            // The handles have clicks of their own.
+            pressed.current = e.button === 0 && !(e.target instanceof HTMLInputElement) ? e.clientX : null
+          }}
+          onPointerUp={e => {
+            if (pressed.current === null) return
+            pressed.current = null
+            const year = min + barAt(e)
+            move(year - AROUND <= min ? null : year - AROUND, year + AROUND >= max ? null : year + AROUND)
+          }}
           onPointerLeave={() => setPointed(null)}
         >
         {pointed !== null && pointed < counts.length && (

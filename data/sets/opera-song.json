@@ -628,19 +628,12 @@
           "videoId": "8p-JOYcem9Y"
         },
         {
-          "title": "Richard Strauss: Der Rosenkavalier — Act I trio",
-          "artist": "Vienna Philharmonic Orchestra",
-          "album": "Strauss: Also Der Rosenkavalier Op. 59, TrV 227 (abridged version)",
-          "year": 1933,
-          "note": ""
-        },
-        {
-          "title": "Richard Strauss: Der Rosenkavalier — Act II presentation of the rose",
+          "title": "Richard Strauss: Der Rosenkavalier — Act II",
           "artist": "Vienna Philharmonic Orchestra",
           "album": "Strauss: Also Der Rosenkavalier Op. 59, TrV 227 (abridged version)",
           "year": 1933,
           "note": "",
-          "videoId": "PVyjl97w4YU"
+          "videoId": "PcC_-AXMWJQ"
         },
         {
           "title": "Gershwin: Porgy and Bess, Act I: Summertime",
@@ -695,7 +688,8 @@
           "artist": "Thomas Beecham",
           "album": "Mozart: Die Zauberflöte",
           "year": 1938,
-          "note": ""
+          "note": "",
+          "videoId": "mOfrWLODjDo"
         },
         {
           "title": "Mozart: Die Zauberflöte, K. 620: Papageno's aria",
@@ -914,11 +908,12 @@
           "videoId": "fQf6wZPdtP4"
         },
         {
-          "title": "Act I: Introduction",
+          "title": "Der Rosenkavalier, Act I: Wie du warst! Wie du bist!",
           "artist": "Herbert von Karajan",
           "album": "Strauss: Der Rosenkavalier",
           "year": 1957,
-          "note": ""
+          "note": "",
+          "videoId": "BfV4Q65pjq4"
         },
         {
           "title": "Act II: Presentation of the Rose",

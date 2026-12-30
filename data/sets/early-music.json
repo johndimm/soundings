@@ -726,11 +726,12 @@
       "flow": "Play in order, or shuffle the channel.",
       "songs": [
         {
-          "title": "The Play of Daniel: Processional",
+          "title": "The Play of Daniel: Prelude, Incipit",
           "artist": "New York Pro Musica",
           "album": "Play of Daniel",
           "year": 1958,
-          "note": ""
+          "note": "",
+          "videoId": "6RpTZvaC-f8"
         },
         {
           "title": "The Play of Daniel: Daniel in the Lions' Den",
@@ -741,11 +742,12 @@
           "videoId": "rpuBIptG-2s"
         },
         {
-          "title": "The Play of Daniel: The Feast of Belshazzar",
+          "title": "The Play of Daniel: The Prophecy, Te deum laudamus",
           "artist": "New York Pro Musica",
           "album": "Play of Daniel",
           "year": 1958,
-          "note": ""
+          "note": "",
+          "videoId": "0qacQDwMVYQ"
         }
       ]
     }

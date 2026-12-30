@@ -81,6 +81,8 @@ export default function AppHeader() {
 
         <div className="min-w-0 flex-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           <div className="flex w-max min-h-11 items-center sm:gap-1 sm:pl-2 sm:pr-1">
+            {/* Only opened from Connections, but fetched with the others: after a deploy it would reload the page and stop the song. */}
+            <Link href="/connections/ai" prefetch className="sr-only" aria-hidden tabIndex={-1} />
             {NAV_LINKS.map(({ href, label }) => (
               <Link
                 key={href}

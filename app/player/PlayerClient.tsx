@@ -16,6 +16,7 @@ import {
 import { normalizeCategoryTree, type CategoryTree } from '@/app/lib/categoryTree'
 import SessionPanel, { HistoryEntry } from './SessionPanel'
 import { writeNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
+import { askPage } from '@/app/lib/ask'
 import { markHeard } from '@/app/lib/heard'
 import { SetList, type SetListHandle, type PlayableSong } from './SetList'
 import { loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
@@ -6120,7 +6121,7 @@ export default function PlayerClient({
           <p className="flex flex-wrap text-zinc-300 text-sm">
             <button
               type="button"
-              onClick={() => router.push(`/browse?artist=${encodeURIComponent(currentCard.track.artist)}`)}
+              onClick={() => { askPage('/browse', { artist: currentCard.track.artist }); router.push('/browse') }}
               className="min-w-0 truncate hover:text-indigo-300 transition-colors"
               title={`See ${currentCard.track.artist} in Browse`}
             >
@@ -6146,7 +6147,7 @@ export default function PlayerClient({
             {listing && place && (
               <button
                 type="button"
-                onClick={() => router.push(`/browse?channel=${encodeURIComponent(listing.channel)}&set=${encodeURIComponent(listing.set)}`)}
+                onClick={() => { askPage('/browse', { channel: listing.channel, set: listing.set }); router.push('/browse') }}
                 className="ml-2 min-w-0 text-left text-zinc-400 hover:text-indigo-300 transition-colors"
                 title="See this set in Browse"
                 data-guide="song-place"
@@ -6156,7 +6157,7 @@ export default function PlayerClient({
             )}
             <button
               type="button"
-              onClick={() => router.push('/connections?now=1')}
+              onClick={() => { askPage('/connections', { now: '1' }); router.push('/connections') }}
               className="ml-2 shrink-0 text-indigo-300 underline hover:text-white transition-colors"
               title="See the people and works this song is connected to"
             >

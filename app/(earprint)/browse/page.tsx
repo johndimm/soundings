@@ -1,7 +1,8 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useRouter } from 'next/navigation'
+import { useAsked } from '@/app/lib/ask'
 import AppHeader from '@/app/components/AppHeader'
 import FilterPanel from '@/app/components/filterpanel/FilterPanel'
 import { MY_SETS, artistKey, getCachedBrowseCatalog, loadBrowseCatalog, refreshBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
@@ -81,7 +82,7 @@ function matching(songs: FlatSong[], sel: Partial<FlatSong> | undefined) {
 }
 
 export default function BrowsePage() {
-  const params = useSearchParams()
+  const params = useAsked('/browse')
   const asked = { artist: params.get('artist'), channel: params.get('channel'), set: params.get('set') }
   const [allSongs, setAllSongs] = useState<FlatSong[]>(() => getCachedBrowseCatalog() ?? [])
   const [loading, setLoading] = useState(() => !getCachedBrowseCatalog())
@@ -290,7 +291,7 @@ export default function BrowsePage() {
             {limits && (
               <p data-guide="limits-warning" className="mb-2 flex flex-wrap items-center gap-x-3 rounded-lg border border-amber-700 bg-amber-950 px-3 py-1 text-sm text-amber-100">
                 <span className="min-w-0 flex-1">
-                  Showing only <strong>{limits}</strong>, as chosen under Year and quality.
+                  Showing only <strong>{limits}</strong>, as chosen under Views.
                 </span>
                 <span className="flex shrink-0">
                   <button
@@ -330,7 +331,7 @@ export default function BrowsePage() {
                 onClick={clearLimits}
                 className="font-medium text-indigo-300 underline"
               >
-                Clear year and quality
+                Clear Views
               </button>
             </p>
           )}

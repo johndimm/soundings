@@ -202,6 +202,7 @@ const GlobalStyles = () => {
 
 .fp_range_area {
   position: relative;
+  cursor: pointer;
 }
 
 .fp_range_tip {

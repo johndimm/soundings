@@ -102,7 +102,7 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
           className="flex min-h-[36px] min-w-0 flex-1 items-center justify-between gap-2 px-[16px] py-1.5 text-left"
         >
           <span className="min-w-0">
-            <span className="font-semibold">Year and quality</span>{' '}
+            <span className="font-semibold">Views</span>{' '}
             <span className="text-zinc-400">
               {!chosen ? 'any' : `${chosen} (${fitting.toLocaleString()} of ${songs.length.toLocaleString()} songs)`}
             </span>

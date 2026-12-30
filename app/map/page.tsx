@@ -1,5 +1,6 @@
 'use client'
 
+import { askPage } from '@/app/lib/ask'
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import AppHeader from '@/app/components/AppHeader'
@@ -66,7 +67,7 @@ export default function MapPage() {
   const [everything, setEverything] = useState<Place[]>([])
   const limits = useLimits()
   const favorites = useFavorites()
-  /** The sets with a song that fits Year and quality, moved together, with only those songs. */
+  /** The sets with a song that fits Views, moved together, with only those songs. */
   const places = useMemo(() => {
     const fitting = everything.flatMap(p => {
       const songs = p.songs.filter(s => fitsLimits(s, limits, favorites))
@@ -76,7 +77,7 @@ export default function MapPage() {
   }, [everything, limits, favorites])
   const [failed, setFailed] = useState(false)
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
-  /** The Year and quality panel is off the screen. A phone starts without it. */
+  /** The Views panel is off the screen. A phone starts without it. */
   const [away, setAway] = useState(() => {
     if (typeof window === 'undefined') return true
     const last = localStorage.getItem(PANEL_KEY)
@@ -106,7 +107,7 @@ export default function MapPage() {
   const byKey = useMemo(() => new Map(places.map(p => [p.key, p])), [places])
   const selected = byKey.get(selectedKey ?? '') ?? null
   const hovered = byKey.get(hoveredKey ?? '') ?? null
-  /** The set of the song in the player, also when that song doesn't fit Year and quality but others in the set do. */
+  /** The set of the song in the player, also when that song doesn't fit Views but others in the set do. */
   const playing = (inPlayer && byKey.get(setKey(inPlayer))) ?? null
   /** The middle of each channel's sets, for its name. */
   const channels = useMemo(() => {
@@ -533,18 +534,18 @@ export default function MapPage() {
           <button
             type="button"
             onClick={() => slide(false)}
-            title="Show Year and quality"
+            title="Show Views"
             className="absolute left-0 top-3 min-h-[40px] max-w-[calc(100%-4.5rem)] rounded-r-lg border border-l-0 border-zinc-700 bg-zinc-900 px-3 py-1.5 text-left text-sm font-semibold text-zinc-200 hover:bg-zinc-800"
           >
             <span aria-hidden className="mr-1.5 text-zinc-400">▶</span>
-            Year and quality
+            Views
             {describeLimits(limits) && <span className="font-normal text-amber-300"> {describeLimits(limits)}</span>}
           </button>
         )}
         {everything.length > 0 && !places.length && (
           <p className="absolute inset-x-0 top-1/2 text-center text-sm text-zinc-300">
             No set has a song like that.{' '}
-            <button type="button" onClick={clearLimits} className="min-h-[36px] underline">Clear year and quality</button>
+            <button type="button" onClick={clearLimits} className="min-h-[36px] underline">Clear Views</button>
           </p>
         )}
 
@@ -592,7 +593,8 @@ export default function MapPage() {
                 ▶ Play set
               </button>
               <Link
-                href={`/browse?channel=${encodeURIComponent(selected.channel)}&set=${encodeURIComponent(selected.title)}`}
+                href="/browse"
+                onClick={() => askPage('/browse', { channel: selected.channel, set: selected.title })}
                 className="flex min-h-[40px] items-center text-sm font-medium text-indigo-300 hover:underline"
               >
                 See the songs

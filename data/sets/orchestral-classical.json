@@ -1432,25 +1432,12 @@
           "videoId": "DgzqvMS2bZc"
         },
         {
-          "title": "Bloch: Schelomo, Lento moderato",
+          "title": "Bloch: Schelomo",
           "artist": "Emanuel Feuermann",
           "album": "Bloch: Schelomo",
           "year": 1940,
-          "note": ""
-        },
-        {
-          "title": "Bloch: Schelomo, Allegro moderato",
-          "artist": "Emanuel Feuermann",
-          "album": "Bloch: Schelomo",
-          "year": 1940,
-          "note": ""
-        },
-        {
-          "title": "Bloch: Schelomo, Andante moderato",
-          "artist": "Emanuel Feuermann",
-          "album": "Bloch: Schelomo",
-          "year": 1940,
-          "note": ""
+          "note": "",
+          "videoId": "KUznJU-j3Lo"
         },
         {
           "title": "Harris: Symphony No. 3, I. Andante moderato",
@@ -1907,19 +1894,20 @@
           "videoId": "hdL3DpnIGFU"
         },
         {
-          "title": "Stravinsky: Petrouchka",
+          "title": "Stravinsky: Petrushka - Russian Dance",
           "artist": "Igor Stravinsky",
           "album": "Stravinsky: Petrouchka: Le Sacre du Printemps",
           "year": 1960,
           "note": "",
-          "videoId": "KYp2C25tZaU"
+          "videoId": "CkMkSIVYxZA"
         },
         {
-          "title": "Stravinsky: Le Sacre du Printemps",
+          "title": "Stravinsky: Le Sacre du printemps - Sacrificial Dance",
           "artist": "Igor Stravinsky",
           "album": "Stravinsky: Petrouchka: Le Sacre du Printemps",
           "year": 1960,
-          "note": ""
+          "note": "",
+          "videoId": "COE1oJpd2_o"
         },
         {
           "title": "Copland: Appalachian Spring",

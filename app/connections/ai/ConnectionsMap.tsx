@@ -1,7 +1,8 @@
 'use client'
 
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useRouter } from 'next/navigation'
+import { askPage, useAsked } from '@/app/lib/ask'
 import type { ConstellationsSessionHandoffV1 } from '@johndimm/constellations/sessionHandoff'
 import type { GraphLink, GraphNode } from '@johndimm/constellations/types'
 import { readNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
@@ -87,7 +88,7 @@ let saved: { session: ConstellationsSessionHandoffV1; term: string } | null = nu
  * asked for: by a link that says what it is about, or on this page.
  */
 export default function ConnectionsMap() {
-  const params = useSearchParams()
+  const params = useAsked('/connections/ai')
   const asked = params.get('about')
   const [restored] = useState(() => (saved && (!asked || saved.term === asked) ? saved : null))
   const [song, setSong] = useState(readSong)
@@ -166,7 +167,10 @@ export default function ConnectionsMap() {
     const count = catalog.filter(s => s.artistName === first.artistName).length
     return {
       label: `${first.artistName}: ${count === 1 ? '1 song' : `${count} songs`} in Browse ›`,
-      run: () => router.push(`/browse?artist=${encodeURIComponent(first.artistName)}`),
+      run: () => {
+        askPage('/browse', { artist: first.artistName })
+        router.push('/browse')
+      },
     }
   }
   const clickedAction = clicked && getNodeAction(clicked)
