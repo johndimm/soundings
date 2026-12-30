@@ -1,6 +1,7 @@
 'use client'
 
 import { loadBrowseCatalog } from '@/app/lib/browseCatalog'
+import { markHeard, unheard } from '@/app/lib/heard'
 import { fitsLimits, readFavorites, readLimits, type Limited } from '@/app/lib/limits'
 import { useCallback, useEffect, useImperativeHandle, forwardRef, useState, useMemo } from 'react'
 
@@ -47,33 +48,6 @@ function pickFrom<T extends { channelSlug: string; setTitle: string }>(songs: T[
   const set = any([...new Set(channel.map(s => s.setTitle))])
   return any(channel.filter(s => s.setTitle === set))
 }
-
-function heardKey(slug: string) {
-  return `earprint-heard-${slug}`
-}
-
-function getHeard(slug: string): Set<string> {
-  try {
-    const raw = localStorage.getItem(heardKey(slug))
-    if (!raw) return new Set()
-    return new Set(JSON.parse(raw))
-  } catch { return new Set() }
-}
-
-function getHeardMulti(slugs: string[]): Set<string> {
-  const all = new Set<string>()
-  for (const slug of slugs) {
-    for (const id of getHeard(slug)) all.add(id)
-  }
-  return all
-}
-
-export function markHeard(slug: string, videoId: string) {
-  const heard = getHeard(slug)
-  heard.add(videoId)
-  localStorage.setItem(heardKey(slug), JSON.stringify([...heard]))
-}
-
 
 const SKIPPED_SETS_KEY = 'earprint-skipped-sets'
 
@@ -153,10 +127,8 @@ export const SetList = forwardRef<SetListHandle, {
       setChannels(loaded)
 
       if (loaded.length > 0 && shouldAutoPlay()) {
-        const heard = getHeardMulti([...new Set(loaded.flatMap(ch => ch.allPlayable.map(s => s.channelSlug)))])
         const pool = withinLimits(inChosenSets(loaded.flatMap(ch => ch.allPlayable), readSkippedSets()))
-        const unheard = pool.filter(s => !heard.has(s.videoId))
-        const pick = pickFrom(unheard.length > 0 ? unheard : pool)
+        const pick = pickFrom(unheard(pool, loaded.flatMap(ch => ch.allPlayable)))
         if (pick) {
           markHeard(pick.channelSlug, pick.videoId)
           console.info('[SET] auto-play:', pick.artist, '—', pick.title)
@@ -170,19 +142,7 @@ export const SetList = forwardRef<SetListHandle, {
 
   const pickNextUnheard = useCallback((): PlayableSong | null => {
     const pool = withinLimits(inChosenSets(allPlayable, skippedSets))
-    const slugs = [...new Set(pool.map(s => s.channelSlug))]
-    const heard = getHeardMulti(slugs)
-    let candidates = pool.filter(s => !heard.has(s.videoId))
-    if (candidates.length === 0) {
-      // Only these start over: what was heard outside the limits stays heard.
-      const again = new Set(pool.map(s => s.videoId))
-      for (const slug of slugs) {
-        localStorage.setItem(heardKey(slug), JSON.stringify([...getHeard(slug)].filter(id => !again.has(id))))
-      }
-      console.info('[SET] all songs heard, resetting deck for', slugs.join(', '))
-      candidates = pool
-    }
-    const pick = pickFrom(candidates)
+    const pick = pickFrom(unheard(pool, allPlayable))
     if (!pick) return null
     markHeard(pick.channelSlug, pick.videoId)
     return { artist: pick.artist, title: pick.title, videoId: pick.videoId, note: pick.note, channel: pick.channel, setTitle: pick.setTitle }

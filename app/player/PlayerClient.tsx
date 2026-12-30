@@ -16,7 +16,8 @@ import {
 import { normalizeCategoryTree, type CategoryTree } from '@/app/lib/categoryTree'
 import SessionPanel, { HistoryEntry } from './SessionPanel'
 import { writeNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
-import { SetList, markHeard, type SetListHandle, type PlayableSong } from './SetList'
+import { markHeard } from '@/app/lib/heard'
+import { SetList, type SetListHandle, type PlayableSong } from './SetList'
 import { loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import { rememberSongShown } from '@/app/lib/inPlayer'
 import LimitsPanel from './LimitsPanel'
@@ -3882,6 +3883,9 @@ export default function PlayerClient({
     const stripEditionSuffix = (s: string) =>
       s.replace(/\s*[-–—]\s*(remaster(?:ed)?(?:\s*\d{4})?|deluxe(?: edition)?|expanded(?: edition)?|special edition)\b.*$/i, '').trim()
     const cleanTitle = (s: string) => stripEditionSuffix(stripBrackets(s))
+    // Before the announcement, because whoever hears it reads this.
+    const video = currentCard.track.videoId ?? currentCard.track.id
+    try { if (video) localStorage.setItem('earprint-now-playing-id', video) } catch {}
     writeNowPlayingSnapshot({
       artist: currentCard.track.artist,
       track: cleanTitle(currentCard.track.name),

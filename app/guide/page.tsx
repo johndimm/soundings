@@ -102,7 +102,7 @@ export default function GuidePage() {
               ['Share button', 'Makes a link to the current channel and song.'],
               ['Back to what you were hearing', 'Appears after you start something from Browse or History. Click it to return to the earlier song. Otherwise that song comes back when your list ends.'],
               ['1.2M views', 'After the year. About how often this video has been watched on YouTube. It is checked once a day.'],
-              ['Connections', 'After the year and set. Opens the Connections page on this song.'],
+              ['Connections', 'After the year and set. Opens the Connections page on this song, to see who made it and what else they were on.'],
             ]}
           />
         </Section>
@@ -180,20 +180,30 @@ export default function GuidePage() {
 
         <Section id="connections">
           <p>
-            Shows the people and works a song is connected to: who wrote it, who played on it, what else they made. It
-            starts with the song that is playing, and stays as you left it when you visit other pages.
+            Shows who made music with whom. Circles are artists and squares are songs. A line means that the artist
+            recorded the song or played on it. It follows the song that is playing. Once you do something with the
+            graph, it stays as you left it, also when you visit other pages.
           </p>
-          <Shot name="connections" width={1344} height={1426} alt="John Lennon’s Stand By Me, joined by lines to the musicians and songwriters behind it">
-            John Lennon’s Stand By Me, with the people who wrote it and played on it.
+          <Shot name="connections" width={1328} height={834} alt="James Brown in the middle of his songs, with the musicians who played on them around them">
+            James Brown, some of his songs, and the people on them.
           </Shot>
           <Terms
             items={[
-              ['Click a picture', 'Shows more connections from there, with a short description at the bottom. If we have music by that artist, a purple button leads to their songs in Browse. If it is a song we have, the button plays it.'],
-              ['Click a line', 'Explains how the two things it joins are connected.'],
-              ['Look up', 'Starts over from any person, song or album you type.'],
-              ['♪ Show', 'Appears when another song is playing. Click it to see that song’s connections.'],
+              ['Click a picture', 'Lights up what it is connected to and opens a small menu. Click an empty place to bring everything back.'],
+              ['▶ Play', 'In a song’s menu. If several artists recorded the song, you can choose whose version to hear. The panel beside the picture, or below it on a phone, lists the versions and who played on them.'],
+              ['Show more songs', 'In an artist’s menu. Adds six more of their songs, with some of the people on each. A song’s menu has “Show everyone on it” when some are missing.'],
+              ['Start a new graph here', 'Clears the picture and starts again from that artist or song.'],
+              ['Point at a line', 'Tells what the artist did on the song, such as which instrument they played.'],
+              ['Drag a picture', 'Moves it, and the others make room.'],
+              ['Cover versions', 'Tick it to also join artists who recorded the same song separately. Untick it to see only people who worked on the same recording.'],
+              ['Compact', 'Packs everything closely together.'],
+              ['Look further with AI', 'Appears when nobody else in the collection is connected. It asks an AI model who wrote the song, who played on it, and what else they made.'],
             ]}
           />
+          <p>
+            Who played on what comes from <a href="https://www.discogs.com" target="_blank" rel="noopener noreferrer" className={linkClass}>Discogs</a>, which
+            its users write, so some people are missing and a few are wrong. Photos of artists come from Wikimedia Commons.
+          </p>
         </Section>
 
         <Section id="history">

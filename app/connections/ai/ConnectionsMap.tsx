@@ -84,16 +84,15 @@ let saved: { session: ConstellationsSessionHandoffV1; term: string } | null = nu
 
 /**
  * People and works connected to a song or anything else. Every look-up costs AI calls, so it happens only when
- * asked for: this page opens on the song that is playing, and stays put when the song changes.
+ * asked for: by a link that says what it is about, or on this page.
  */
 export default function ConnectionsMap() {
   const params = useSearchParams()
-  // The player's button asks for its song; the menu goes back to the map as it was.
-  const [restored] = useState(() =>
-    saved && (params.get('now') !== '1' || saved.term === readSong()?.term) ? saved : null)
+  const asked = params.get('about')
+  const [restored] = useState(() => (saved && (!asked || saved.term === asked) ? saved : null))
   const [song, setSong] = useState(readSong)
   /** What the map is about. `id` is 0 for a restored map, which needs no look-up. */
-  const [shown, setShown] = useState(() => (restored ? { term: restored.term, id: 0 } : null))
+  const [shown, setShown] = useState(() => (restored ? { term: restored.term, id: 0 } : asked ? { term: asked, id: 1 } : null))
   const [draft, setDraft] = useState('')
   const [clicked, setClicked] = useState<GraphNode | null>(null)
 
@@ -101,7 +100,6 @@ export default function ConnectionsMap() {
     setShown(prev => ({ term, id: (prev?.id ?? 0) + 1 }))
     setClicked(null)
   }
-  if (!shown && song) show(song.term)
 
   useEffect(() => {
     const onSong = () => setSong(readSong())
@@ -237,7 +235,7 @@ export default function ConnectionsMap() {
         )}
         {!shown && (
           <p className="absolute inset-x-0 top-1/3 px-6 text-center text-slate-300">
-            Play a song or look someone up to see who and what they are connected to.
+            Look someone up to see who and what they are connected to.
           </p>
         )}
         {/* z-index: above the sheet that the map's node menu lays over everything (999998). */}
