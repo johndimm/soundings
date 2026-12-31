@@ -64,12 +64,14 @@ function switchToChannel(channelId: string) {
 
 type Asked = { artist: string | null; channel: string | null; set: string | null }
 
-/** What to tick on arrival: the artist or set asked for, otherwise the set of the song in the player, or just its channel. */
+/** What to tick on arrival: the artist, set or channel asked for (/browse?channel=Field+Recordings), otherwise the set of the song in the player, or just its channel. */
 function selectionsFor(songs: FlatSong[], { artist, channel, set }: Asked): Partial<FlatSong> | undefined {
   const byArtist = artist && songs.find(s => artistKey(s.artist) === artistKey(artist))
   if (byArtist) return { artistName: byArtist.artistName }
   const inSet = set && songs.find(s => s.channel === channel && s.set === set)
   if (inSet) return { channelGroup: inSet.channelGroup, channel: inSet.channel, set: inSet.set }
+  const whole = channel && songs.find(s => s.channel.toLowerCase() === channel.trim().toLowerCase())
+  if (whole) return { channelGroup: whole.channelGroup, channel: whole.channel }
   const song = songInPlayer(songs)
   if (song) return { channelGroup: song.channelGroup, channel: song.channel, set: song.set }
   const on = channelInPlayer()
@@ -137,6 +139,7 @@ export default function BrowsePage() {
   // Opened before the player had a song from the chosen channel: show its set when it comes.
   useEffect(() => {
     if (!allSongs.length || initialSelections?.artistName || asked.set) return
+    if (asked.channel && initialSelections?.channel?.toLowerCase() === asked.channel.trim().toLowerCase()) return
     if (initialSelections?.set && fitsChannelOn(initialSelections.channel!)) return
     const follow = () => {
       if (touchedRef.current || !songInPlayer(allSongs)) return

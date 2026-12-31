@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { askPage, useAsked } from '@/app/lib/ask'
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { easeSinInOut, select as pick, zoom, zoomIdentity, zoomTransform, type ZoomTransform } from 'd3'
 import type { GraphLink, GraphNode } from '@johndimm/constellations/types'
 // The package draws whatever it is given, but doesn't offer its drawing separately yet.
@@ -10,7 +10,7 @@ import Graph from '@/node_modules/@johndimm/constellations/components/Graph'
 import { artistKey, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import { readNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
 import { arrange, sizeOf, type Point } from './arrange'
-import { about, findSong, leadsOn, names, ourSource, partOn, players } from './ourSource'
+import { about, findSong, leadsOn, names, ourSource, players, recordingsOf } from './ourSource'
 
 /** Songs added by one click, each with a few of its people: more would be hard to read. A song's menu shows them all. */
 const AT_ONCE = 6
@@ -486,7 +486,7 @@ export default function CollabMap() {
   const moreLabel = selected?.is_person
     ? more === 1 ? 'Show 1 more song' : `Show more songs (${more} left)`
     : more === 1 ? 'Show 1 more person on it' : `Show everyone on it (${more} more)`
-  /** The graph in words: its songs, each with the people it connects. With an artist selected, only theirs. */
+  /** The graph in words: its songs, each with the people it connects. */
   const inWords = useMemo(() => {
     const byId = new Map(shown.nodes.map(n => [String(n.id), n]))
     const on = new Map<string, GraphNode[]>()
@@ -497,7 +497,7 @@ export default function CollabMap() {
     return shown.nodes.filter(n => !n.is_person).map(song => ({ song, people: on.get(String(song.id)) ?? [] }))
       .sort((a, b) => a.song.title.localeCompare(b.song.title))
   }, [shown])
-  const listing = inWords.filter(s => !selected || (selected.is_person ? s.people.some(p => p.id === selected.id) : s.song.id === selected.id))
+  const listing = inWords.filter(s => !selected || s.people.some(p => p.id === selected.id))
   const itsLeaves = selected ? leaves.filter(l => shown.links.some(({ source: a, target: b }) => {
     const ends = [endOf(a), endOf(b)]
     return ends.includes(l) && ends.includes(String(selected.id)) && l !== String(selected.id)
@@ -679,35 +679,42 @@ export default function CollabMap() {
               </a>
             )}
             </>}
+            {/* A song's recordings are listed above. */}
+            {(!selected || selected.is_person) && <>
             <h2 className={`font-semibold ${selected ? 'mt-3 border-t border-slate-700 pt-3' : ''}`}>
-              {!selected ? 'In this graph' : selected.is_person ? 'Connected through' : 'Connects'}
+              {selected ? 'Connected through' : 'How they are connected'}
             </h2>
             <ul>
               {listing.map(({ song, people }) => {
-                const others = people.filter(p => p.id !== selected?.id)
+                const shownIds = new Set(people.map(p => String(p.id)))
+                const name = ({ id, name }: { id: string; name: string }) => {
+                  const person = people.find(p => p.id === id)
+                  if (!person || id === selected?.id) return <span className="font-medium text-white">{name}</span>
+                  return <button type="button" onClick={() => void select(person)} className="inline py-1 text-left text-indigo-300 hover:text-white hover:underline">{name}</button>
+                }
                 return (
-                  <li key={song.id} className="mt-1">
-                    {song.id !== selected?.id && (
-                      <button type="button" onClick={() => void select(song)} className="min-h-[32px] text-left font-medium text-white hover:underline">
-                        {song.title}{song.year ? <span className="font-normal text-slate-300"> {song.year}</span> : null}
-                      </button>
-                    )}
+                  <li key={song.id} className="mt-2">
+                    <button type="button" onClick={() => void select(song)} className="min-h-[32px] text-left font-medium text-white hover:underline">
+                      {song.title}
+                    </button>
                     <ul className="border-l border-slate-600 pl-2">
-                      {others.map(p => {
-                        const part = partOn(String(song.id), String(p.id))
-                        return (
-                          <li key={p.id}>
-                            <button type="button" onClick={() => void select(p)} className="min-h-[28px] text-left text-indigo-300 hover:text-white hover:underline">
-                              {p.title}{part && <span className="text-slate-300"> {part}</span>}
-                            </button>
-                          </li>
-                        )
-                      })}
+                      {recordingsOf(String(song.id), shownIds).map((r, i) => (
+                        <li key={i} className="py-1.5 leading-snug text-slate-300">
+                          {r.by.map((p, n) => <Fragment key={p.id}>{n > 0 && (n === r.by.length - 1 ? ' and ' : ', ')}{name(p)}</Fragment>)}
+                          {' recorded it'}{r.by.length > 1 && ' together'}{r.year ? ` in ${r.year}` : ''}
+                          {r.with.map((p, n) => (
+                            <Fragment key={p.id}>
+                              {n === 0 ? ' with ' : n === r.with.length - 1 ? ' and ' : ', '}{name(p)}{p.part && ` (${p.part})`}
+                            </Fragment>
+                          ))}
+                        </li>
+                      ))}
                     </ul>
                   </li>
                 )
               })}
             </ul>
+            </>}
             {selected && (
               <button type="button" onClick={() => void select(null)} className="mt-2 min-h-[36px] text-indigo-300 underline hover:text-white">
                 List the whole graph ({inWords.length === 1 ? '1 song' : `${inWords.length} songs`})

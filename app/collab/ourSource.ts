@@ -33,12 +33,26 @@ export function about(id: string) {
   return kind === 'artist' ? { name: artists[n], photo: photos[n] } : { versions: songs[n].versions }
 }
 
-/** What an artist plays on a song, when it isn't their own recording. */
-export function partOn(song: string, artist: string): string {
-  const a = read(artist).n
-  const versions = songs[read(song).n].versions
-  if (versions.some(v => v.by.includes(a))) return ''
-  return versions.flatMap(v => v.with).find(([b]) => b === a)?.[1].split(', ')[0] ?? ''
+/** A recording of a song: whose it is, and who else among those shown is heard on it, with what they play. */
+export type Recording = { by: { id: string; name: string }[]; with: { id: string; name: string; part: string }[]; year: number }
+
+/** Credits that don't say what someone did. */
+const VAGUE = ['performer', 'musician', 'featuring', 'instruments']
+
+/** The recordings of a song that connect these artists to it, oldest first. */
+export function recordingsOf(song: string, shown: Set<string>): Recording[] {
+  const person = (a: number) => ({ id: artistId(a), name: artists[a] })
+  const all = songs[read(song).n].versions
+    .filter(v => everyone(v).some(a => shown.has(artistId(a))))
+    .map(v => ({
+      by: v.by.map(person),
+      with: v.with.filter(([a]) => shown.has(artistId(a))).map(([a, role]) => ({ ...person(a), part: role.split(', ').find(p => !VAGUE.includes(p)) ?? '' })),
+      year: v.year,
+    }))
+    .sort((a, b) => (a.year || 9999) - (b.year || 9999))
+  // Made again by the same people: once is enough.
+  const key = (r: Recording) => [...r.by, ...r.with].map(p => p.id).join()
+  return all.filter((r, i) => all.findIndex(x => key(x) === key(r)) === i)
 }
 
 /** Whether a song has several artists, or an artist shares any song with others. */
