@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { kvGet, kvSet } from '@/app/lib/kvStore'
+import { sharedLimits } from '@/app/lib/sharedLimits'
 
 /**
  * Share API.
  *
  *   POST /api/share
- *     body: { channel: ChannelMeta, track: CardState, source: 'spotify' | 'youtube' }
+ *     body: { channel: ChannelMeta, track: CardState, source: 'spotify' | 'youtube', limits?: Limits }
  *     → { ok: true, id } on success; share persists in Redis REST (Marketplace KV) for ~90 days.
  *
  *   GET  /api/share?id=<id>
@@ -18,6 +19,7 @@ import { kvGet, kvSet } from '@/app/lib/kvStore'
  *     history and queued tracks are NOT included — the queue belongs to the
  *     sender's session, and history is personal.
  *   - the **current track** only (one CardState).
+ *   - the **limits** under "Views" (years, how loved, moving video…), without favorites.
  *
  * On the recipient side (see PlayerClient), if the channel's id is already
  * present we just switch to it; otherwise we insert a fresh copy (empty
@@ -130,7 +132,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error: 'invalid_json' }, { status: 400 })
   }
 
-  const b = body as { channel?: unknown; track?: unknown; source?: unknown }
+  const b = body as { channel?: unknown; track?: unknown; source?: unknown; limits?: unknown }
   const channel = sanitizeChannel(b.channel)
   const track = sanitizeTrack(b.track)
   const source = b.source === 'youtube' ? 'youtube' : b.source === 'spotify' ? 'spotify' : null
@@ -146,6 +148,7 @@ export async function POST(request: NextRequest) {
     source,
     channel,
     track,
+    limits: sharedLimits(b.limits),
   }
 
   const ok = await kvSet(SHARE_KEY_PREFIX + id, payload, SHARE_TTL_SEC)

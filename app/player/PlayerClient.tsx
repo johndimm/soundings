@@ -23,7 +23,8 @@ import { loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import { rememberSongShown } from '@/app/lib/inPlayer'
 import LimitsPanel from './LimitsPanel'
 import SongCount from './SongCount'
-import { toggleFavorite, useFavorites, awaitFirstPlayer, firstPlayer, replaceOldStart, startWithTheBest } from '@/app/lib/limits'
+import { toggleFavorite, useFavorites, awaitFirstPlayer, firstPlayer, readLimits, replaceLimits, replaceOldStart, startWithTheBest } from '@/app/lib/limits'
+import { sharedLimits } from '@/app/lib/sharedLimits'
 import AppHeader from '@/app/components/AppHeader'
 import { recordFetch, readStats } from '@/app/lib/callTracker'
 import { getGuideDemoState } from '@/app/lib/guideDemo'
@@ -2110,6 +2111,7 @@ export default function PlayerClient({
           },
           track: cur,
           source: srcForShare,
+          limits: readLimits(),
         }),
       })
       const data = (await r.json().catch(() => ({}))) as { ok?: boolean; id?: string; error?: string; hint?: string }
@@ -2238,6 +2240,7 @@ export default function PlayerClient({
       channel: Record<string, unknown>
       track: CardState
       source: PlaybackSource
+      limits?: unknown
     }
 
     void (async () => {
@@ -2374,6 +2377,10 @@ export default function PlayerClient({
         stripShareParam()
         return
       }
+
+      // Before the channel loads, so that the songs after this one fit too.
+      const limits = sharedLimits(payload.limits)
+      if (limits) replaceLimits(limits)
 
       // Feed the shared track straight to loadChannelIntoState via the channel's currentCard
       // slot. That way the single setCurrentCard happens inside loadChannelIntoState itself —
@@ -4784,8 +4791,8 @@ export default function PlayerClient({
               type="button"
               onClick={handleShare}
               disabled={sharingInFlight}
-              title="Share current channel and track"
-              aria-label="Share current channel and track"
+              title="Share the song, channel and Views filters"
+              aria-label="Share the song, channel and Views filters"
               aria-busy={sharingInFlight}
               className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-2xl border border-zinc-700 px-3 text-zinc-200 hover:text-white hover:border-zinc-500 hover:bg-zinc-900 active:bg-zinc-800 disabled:opacity-60 disabled:cursor-wait transition-colors"
             >

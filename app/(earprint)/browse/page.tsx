@@ -114,7 +114,9 @@ export default function BrowsePage() {
   })
   const draggingRef = useRef(false)
   const sidebarRef = useRef<HTMLDivElement>(null)
-  const playingRef = useRef<HTMLButtonElement>(null)
+  const playingRef = useRef<HTMLDivElement>(null)
+  /** Where on the screen the mouse went down on a song. */
+  const pressedAt = useRef({ x: 0, y: 0 })
   /** Whether someone has chosen something here; from then on the ticks are theirs. */
   const touchedRef = useRef(false)
 
@@ -366,12 +368,25 @@ export default function BrowsePage() {
               const available = Boolean(song.videoId)
               const isPlaying = available && song.videoId === nowPlayingId
               return (
-                <button
+                // Not a <button>: text inside one can't be selected to copy it.
+                <div
                   key={i}
                   ref={isPlaying ? playingRef : undefined}
-                  type="button"
-                  disabled={!available}
-                  onClick={available ? () => playSong(song) : undefined}
+                  {...(available && {
+                    role: 'button',
+                    tabIndex: 0,
+                    onPointerDown: (e: React.PointerEvent) => { pressedAt.current = { x: e.clientX, y: e.clientY } },
+                    // A drag that selected some text ends in a click too.
+                    onClick: (e: React.MouseEvent) => {
+                      const dragged = Math.hypot(e.clientX - pressedAt.current.x, e.clientY - pressedAt.current.y) > 3
+                      if (!dragged || window.getSelection()?.type !== 'Range') playSong(song)
+                    },
+                    onKeyDown: (e: React.KeyboardEvent) => {
+                      if (e.key !== 'Enter' && e.key !== ' ') return
+                      e.preventDefault()
+                      playSong(song)
+                    },
+                  })}
                   className={`w-full text-left flex items-center gap-2 sm:gap-3 px-2 sm:px-4 py-1.5 sm:py-2 border-b border-b-zinc-900 transition-colors ${
                     isPlaying
                       ? 'bg-indigo-950 border-l-4 border-l-indigo-500'
@@ -408,7 +423,7 @@ export default function BrowsePage() {
                       {song.channel} · {song.set}
                     </p>
                   </div>
-                </button>
+                </div>
               )
             })}
           </div>

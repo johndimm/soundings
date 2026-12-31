@@ -57,6 +57,8 @@ export function saveLimits(change: Partial<Limits>) {
   if (JSON.stringify(next) !== JSON.stringify(readLimits())) save(LIMITS_KEY, next)
 }
 export const clearLimits = () => save(LIMITS_KEY, { ...NONE, cleared: Date.now() })
+/** Puts these in place of all that was chosen, and makes the controls start over from them. */
+export const replaceLimits = (limits: Partial<Limits>) => save(LIMITS_KEY, { ...NONE, ...limits, cleared: Date.now() })
 
 const START: Partial<Limits> = { loved: LOVED_STEPS.slice(-2), moves: [MOVES.yes] }
 

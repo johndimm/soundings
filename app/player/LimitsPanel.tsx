@@ -99,7 +99,7 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
           onClick={onClose ?? (() => setOpen(o => !o))}
           aria-expanded={open}
           title={slides ? 'Slide off the screen' : undefined}
-          className="flex min-h-[36px] min-w-0 flex-1 items-center justify-between gap-2 px-[16px] py-1.5 text-left"
+          className="group flex min-h-[36px] min-w-0 flex-1 items-center justify-between gap-2 px-[16px] py-1.5 text-left"
         >
           <span className="min-w-0">
             <span className="font-semibold">Views</span>{' '}
@@ -107,7 +107,11 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
               {!chosen ? 'any' : `${chosen} (${fitting.toLocaleString()} of ${songs.length.toLocaleString()} songs)`}
             </span>
           </span>
-          <span aria-hidden className="text-zinc-500">{slides ? '◀' : open ? '▲' : '▼'}</span>
+          <span aria-hidden className="flex size-7 shrink-0 items-center justify-center rounded-full border border-zinc-500 bg-zinc-700 text-white group-hover:bg-zinc-600">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" className={`size-4 ${slides ? 'rotate-90' : open ? 'rotate-180' : ''}`}>
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
         </button>
         {chosen && (
           <button type="button" onClick={clearLimits} className="min-h-[36px] shrink-0 pl-1 pr-[16px] text-zinc-300 underline hover:text-white">
