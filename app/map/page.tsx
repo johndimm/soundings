@@ -538,7 +538,7 @@ export default function MapPage() {
 
         {everything.length > 0 && (
           <div ref={panelRef} inert={away} className={`transition-transform duration-300 ${away ? '-translate-x-[calc(100%+1rem)]' : ''} absolute left-3 top-3 max-h-[50%] w-[min(360px,calc(100%-4.75rem))] overflow-y-auto rounded-2xl [&_.fp_filter_panel>*]:basis-full! sm:max-h-[calc(100%-1.5rem)]`}>
-            <LimitsPanel channelNames="All" playingId={inPlayer?.videoId ?? undefined} onSlideAway={() => slide(true)} />
+            <LimitsPanel channelNames="All" playingId={inPlayer?.videoId ?? undefined} slides onClose={() => slide(true)} />
           </div>
         )}
         {everything.length > 0 && away && (

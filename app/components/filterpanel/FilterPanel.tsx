@@ -68,10 +68,12 @@ const FilterPanel = ({ originalArray, callback, query = '', filterFields, search
   })
 
   const masksForArray = useRef(originalArray)
+  const shownOnly = useRef(only)
   useEffect(() => {
     // Filters report their initial selection before this runs; resetting on mount would discard it.
     if (masksForArray.current === originalArray) return
     masksForArray.current = originalArray
+    shownOnly.current = only
     const masks: boolean[][] = []
     for (let i = 0; i < numFilters; i++) masks.push(allIn)
     outputMasksRef.current = masks
@@ -129,6 +131,14 @@ const FilterPanel = ({ originalArray, callback, query = '', filterFields, search
     const filteredData = originalArray.filter((_val, idx) => (!only || only[idx]) && masks.every(m => m[idx]))
     callback(filteredData)
   }
+
+  // What is left outside the panel has changed: the same choices, applied again.
+  useEffect(() => {
+    if (shownOnly.current === only) return
+    shownOnly.current = only
+    aggregateMasks(0, outputMasksRef.current[0])
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- the filters report their own changes
+  }, [only])
 
   const clearInterface = (e: React.MouseEvent) => {
     e.preventDefault()

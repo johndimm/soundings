@@ -1,11 +1,11 @@
 'use client'
 
-import { memo, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useEffect, useMemo, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import FilterPanel from '@/app/components/filterpanel/FilterPanel'
 import { MY_SETS, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import {
-  FAVORITE, SHOW_LIMITS, clearLimits, describeLimits, fitsLimits, readLimits, saveLimits, useFavorites, useLimits,
+  FAVORITE, clearLimits, describeLimits, fitsLimits, readLimits, saveLimits, useFavorites, useLimits,
 } from '@/app/lib/limits'
 import { LOVED_STEPS, MOVES, PICTURES } from '@/app/lib/songFactNames'
 import FamousStrip from './FamousStrip'
@@ -21,34 +21,28 @@ const FIELDS = [
 const nothing = () => {}
 
 /** Years and quality, for the songs the player picks and for Browse. Counts are for the chosen channels. */
-export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll, onSlideAway }: {
+export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll, onClose, slides }: {
   /** Joined with line breaks, so that the same channels are the same prop. */
   channelNames: string
   /** YouTube id of the song that is playing. */
   playingId?: string
   /** Chooses the All channel for the next song. */
   onChooseAll?: () => void
-  /** On the map, where it slides off the screen instead of closing, and there is no Next to press. */
-  onSlideAway?: () => void
+  /** Away from the player, where it closes altogether and there is no Next to press. */
+  onClose?: () => void
+  /** On the map, where closing it slides it off the screen. */
+  slides?: boolean
 }) {
   const pathname = usePathname()
   const [catalog, setCatalog] = useState<FlatSong[]>([])
   const [unfolded, setOpen] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches)
-  const open = unfolded || Boolean(onSlideAway)
-  const box = useRef<HTMLDivElement>(null)
+  const open = unfolded || Boolean(onClose)
   const limits = useLimits()
   const favorites = useFavorites()
   const chosen = describeLimits(limits)
 
   useEffect(() => {
     loadBrowseCatalog().then(setCatalog).catch(() => {})
-    const show = () => {
-      setOpen(true)
-      // Once the player is on the screen.
-      setTimeout(() => box.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 400)
-    }
-    window.addEventListener(SHOW_LIMITS, show)
-    return () => window.removeEventListener(SHOW_LIMITS, show)
   }, [])
 
   const songs = useMemo(() => {
@@ -98,13 +92,13 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
   const names = channelNames.split('\n')
 
   return (
-    <div ref={box} data-guide="limits" className="fp_dark fp_wide rounded-2xl border border-zinc-800 bg-zinc-950 text-sm text-zinc-200">
+    <div data-guide="limits" className="fp_dark fp_wide rounded-2xl border border-zinc-800 bg-zinc-950 text-sm text-zinc-200">
       <div className="flex min-h-[36px] items-center">
         <button
           type="button"
-          onClick={onSlideAway ?? (() => setOpen(o => !o))}
+          onClick={onClose ?? (() => setOpen(o => !o))}
           aria-expanded={open}
-          title={onSlideAway && 'Slide off the screen'}
+          title={slides ? 'Slide off the screen' : undefined}
           className="flex min-h-[36px] min-w-0 flex-1 items-center justify-between gap-2 px-[16px] py-1.5 text-left"
         >
           <span className="min-w-0">
@@ -113,7 +107,7 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
               {!chosen ? 'any' : `${chosen} (${fitting.toLocaleString()} of ${songs.length.toLocaleString()} songs)`}
             </span>
           </span>
-          <span aria-hidden className="text-zinc-500">{onSlideAway ? '◀' : open ? '▲' : '▼'}</span>
+          <span aria-hidden className="text-zinc-500">{slides ? '◀' : open ? '▲' : '▼'}</span>
         </button>
         {chosen && (
           <button type="button" onClick={clearLimits} className="min-h-[36px] shrink-0 pl-1 pr-[16px] text-zinc-300 underline hover:text-white">
@@ -121,10 +115,10 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
           </button>
         )}
       </div>
-      {chosen && fitting === 0 && (
+      {chosen && fitting === 0 && !onClose && (
         <p className="px-[16px] pb-2 text-zinc-300">No song in these channels fits, so all of them can play.</p>
       )}
-      <FamousStrip chosen={limits.views} counts={counts} playing={playing?.views} playingViews={playing?.count} noNext={Boolean(onSlideAway)} />
+      <FamousStrip chosen={limits.views} counts={counts} playing={playing?.views} playingViews={playing?.count} noNext={Boolean(onClose)} />
       {open && (
         <div className="border-t border-zinc-800 px-[12px] pb-2">
           <FilterPanel

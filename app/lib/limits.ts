@@ -23,8 +23,6 @@ export const FAVORITE = '♥ My favorites'
 export type Limited = { videoId?: string | null; year?: string | number; honors?: string; views?: string; video?: string; loved?: string; moves?: string; picture?: string }
 
 const NONE: Limits = { low: null, high: null, honors: [], views: [], video: [], loved: [], moves: [], picture: [], favorite: [] }
-/** Event: open the controls in the player. */
-export const SHOW_LIMITS = 'earprint-show-limits'
 const LIMITS_KEY = 'earprint-limits'
 const FAVORITES_KEY = 'earprint-favorites'
 const OLD_START_KEY = 'earprint-old-start'
@@ -117,7 +115,7 @@ export const useFavorites = () => useSyncExternalStore(subscribe, readFavorites,
 /** The chosen limits in a few words, '' without any. */
 export function describeLimits({ low, high, honors, views, video, loved, moves, picture, favorite }: Limits): string {
   const years = low && high ? (low === high ? `${low}` : `${low}–${high}`) : low ? `${low} and later` : high ? `up to ${high}` : ''
-  const seen = views.length ? `${views.map(v => VIEW_NAMES[VIEW_STEPS.indexOf(v)]).join(' or ')} (${views.join(' or ')} views)` : ''
+  const seen = views.map(v => VIEW_NAMES[VIEW_STEPS.indexOf(v)]).join(' or ')
   return [years, favorite.join(), honors.join(' or '), seen, loved.join(' or '), video.join(' or '), moves.join(' or '), picture.join(' or ')].filter(Boolean).join(' · ')
 }
 
