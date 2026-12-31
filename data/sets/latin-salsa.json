@@ -192,10 +192,10 @@
         },
         {
           "title": "Lagrimas Negras",
-          "artist": "Bebo Valdes",
+          "artist": "Bebo Valdés & Diego El Cigala",
           "album": "Lagrimas Negras",
           "year": 2003,
-          "note": "Bebo Valdes and Diego El Cigala — Cuban piano meets flamenco voice. Magic.",
+          "note": "Bebo Valdés and Diego El Cigala — Cuban piano meets flamenco voice. Magic.",
           "videoId": "Bnc7Bz57CME"
         },
         {
@@ -1060,6 +1060,234 @@
           "year": 1972,
           "note": "Written by Marty Sheller.",
           "videoId": "pcRVpdogjr0"
+        }
+      ]
+    },
+    {
+      "title": "Chucho Valdés: From Irakere to Jazz Batá",
+      "description": "The Cuban pianist from his band Irakere in the 1970s to his own groups: jazz piano over batá drums, son and danzón.",
+      "flow": "Three with Irakere, then his own albums from 1998 to 2018.",
+      "songs": [
+        {
+          "title": "Bacalao con pan",
+          "artist": "Chucho Valdés & Irakere",
+          "album": "Irakere 30 Años",
+          "year": 1974,
+          "note": "The band's first big hit, with batá drums beside electric guitar and horns.",
+          "videoId": "IsjRmUZp6rQ"
+        },
+        {
+          "title": "Juana 1600",
+          "artist": "Chucho Valdés & Irakere",
+          "album": "Irakere",
+          "note": "Also on the live album that brought the band a Grammy.",
+          "videoId": "bdLR3zRo0l0"
+        },
+        {
+          "title": "Misa negra",
+          "artist": "Chucho Valdés & Irakere",
+          "album": "Irakere",
+          "note": "Chucho Valdés's “black mass”, built on Yoruba sacred music.",
+          "videoId": "q-Eq4cYEuw8"
+        },
+        {
+          "title": "Son Montuno",
+          "artist": "Chucho Valdés",
+          "album": "Bele Bele en La Habana",
+          "year": 1998,
+          "note": "A quartet, with Chucho at the front.",
+          "videoId": "Hxo-M_mY2_k"
+        },
+        {
+          "title": "Tres Lindas Cubanas",
+          "artist": "Chucho Valdés",
+          "album": "Bele Bele en La Habana",
+          "year": 1998,
+          "note": "The old danzón, taken apart at the piano.",
+          "videoId": "99dPvB27V68"
+        },
+        {
+          "title": "But Not for Me",
+          "artist": "Chucho Valdés",
+          "album": "Bele Bele en La Habana",
+          "year": 1998,
+          "note": "Gershwin in Havana.",
+          "videoId": "GGUrzLcOoHk"
+        },
+        {
+          "title": "Los Caminos",
+          "artist": "Chucho Valdés",
+          "album": "Bele Bele en La Habana",
+          "year": 1998,
+          "note": "“The Pathways”.",
+          "videoId": "LsX7Njx0R_A"
+        },
+        {
+          "title": "El Rumbón (The Party)",
+          "artist": "Chucho Valdés",
+          "album": "Briyumba Palo Congo",
+          "year": 1999,
+          "note": "A rumba for piano and drums.",
+          "videoId": "g_S_I7y2TLs"
+        },
+        {
+          "title": "Briyumba Palo Congo",
+          "artist": "Chucho Valdés",
+          "album": "Briyumba Palo Congo",
+          "year": 1999,
+          "note": "Named for a religion that came to Cuba from the Congo.",
+          "videoId": "rba3vkk1LrQ"
+        },
+        {
+          "title": "Rhapsody in Blue",
+          "artist": "Chucho Valdés",
+          "album": "Briyumba Palo Congo",
+          "year": 1999,
+          "note": "Gershwin again, over Cuban percussion.",
+          "videoId": "aFldzg4FIFM"
+        },
+        {
+          "title": "Embraceable You",
+          "artist": "Chucho Valdés",
+          "album": "Briyumba Palo Congo",
+          "year": 1999,
+          "note": "A ballad.",
+          "videoId": "q8T_sMjtrAU"
+        },
+        {
+          "title": "Punto Cubano",
+          "artist": "Chucho Valdés",
+          "album": "Live at the Village Vanguard",
+          "year": 2000,
+          "note": "Live in New York. The album won a Grammy.",
+          "videoId": "rwuJinRMAxo"
+        },
+        {
+          "title": "Ponle la Clave",
+          "artist": "Chucho Valdés",
+          "album": "Live at the Village Vanguard",
+          "year": 2000,
+          "note": "“Put the clave on it.”",
+          "videoId": "Au6bc6u9gTA"
+        },
+        {
+          "title": "To Bud Powell",
+          "artist": "Chucho Valdés",
+          "album": "Live at the Village Vanguard",
+          "year": 2000,
+          "note": "For the bebop pianist.",
+          "videoId": "H6jpPLb7i1w"
+        },
+        {
+          "title": "Lorraine's Habanera",
+          "artist": "Chucho Valdés",
+          "album": "Live at the Village Vanguard",
+          "year": 2000,
+          "note": "The encore.",
+          "videoId": "pdODYa4yPAE"
+        },
+        {
+          "title": "Chucho's Steps",
+          "artist": "Chucho Valdés",
+          "album": "Chucho's Steps",
+          "year": 2010,
+          "note": "With the Afro-Cuban Messengers. The title nods to Coltrane's Giant Steps.",
+          "videoId": "ZJ_6zKvFdu8"
+        },
+        {
+          "title": "Tabú",
+          "artist": "Chucho Valdés",
+          "album": "Border-Free",
+          "year": 2013,
+          "note": "Margarita Lecuona's song, with Branford Marsalis on tenor saxophone.",
+          "videoId": "K1aFdxSUiiA"
+        },
+        {
+          "title": "Pilar",
+          "artist": "Chucho Valdés",
+          "album": "Border-Free",
+          "year": 2013,
+          "note": "For his mother.",
+          "videoId": "ZjeXFIpNi9I"
+        },
+        {
+          "title": "Bebo",
+          "artist": "Chucho Valdés",
+          "album": "Border-Free",
+          "year": 2013,
+          "note": "For his father, with Branford Marsalis on saxophone.",
+          "videoId": "3_leTWrngJ8"
+        },
+        {
+          "title": "Obatalá",
+          "artist": "Chucho Valdés",
+          "album": "Jazz Batá 2",
+          "year": 2018,
+          "note": "Named for an orisha. Batá drums take the place of a drum kit.",
+          "videoId": "62VFaYEWp5w"
+        },
+        {
+          "title": "Luces",
+          "artist": "Chucho Valdés",
+          "album": "Jazz Batá 2",
+          "year": 2018,
+          "note": "From the same quartet with batá.",
+          "videoId": "4B2wtVuXs_c"
+        },
+        {
+          "title": "Chucho's Mood",
+          "artist": "Chucho Valdés",
+          "album": "Jazz Batá 2",
+          "year": 2018,
+          "note": "Batá and blues.",
+          "videoId": "PqdNKyCAq2w"
+        }
+      ]
+    },
+    {
+      "title": "Bebo & Chucho Valdés: Juntos para siempre",
+      "description": "Father and son at two pianos, in 2008. The album won a Grammy.",
+      "flow": "Begins with a prelude for Bebo and ends in a jam session.",
+      "songs": [
+        {
+          "title": "Preludio para Bebo",
+          "artist": "Bebo Valdés & Chucho Valdés",
+          "album": "Juntos para siempre",
+          "year": 2008,
+          "note": "A prelude for his father.",
+          "videoId": "cWWTD6WE6A0"
+        },
+        {
+          "title": "Tres Palabras",
+          "artist": "Bebo Valdés & Chucho Valdés",
+          "album": "Juntos para siempre",
+          "year": 2008,
+          "note": "Osvaldo Farrés's bolero.",
+          "videoId": "S8H2qADl4ZE"
+        },
+        {
+          "title": "Sabor a Mí",
+          "artist": "Bebo Valdés & Chucho Valdés",
+          "album": "Juntos para siempre",
+          "year": 2008,
+          "note": "The Mexican bolero by Álvaro Carrillo.",
+          "videoId": "qTKDdG-Hrm4"
+        },
+        {
+          "title": "Tea for Two",
+          "artist": "Bebo Valdés & Chucho Valdés",
+          "album": "Juntos para siempre",
+          "year": 2008,
+          "note": "A Broadway tune for four hands.",
+          "videoId": "S8b4DywXogg"
+        },
+        {
+          "title": "Descarga Valdés",
+          "artist": "Bebo Valdés & Chucho Valdés",
+          "album": "Juntos para siempre",
+          "year": 2008,
+          "note": "A family jam session.",
+          "videoId": "JPibGGLMxxY"
         }
       ]
     },
