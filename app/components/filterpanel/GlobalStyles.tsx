@@ -194,6 +194,21 @@ const GlobalStyles = () => {
   color: #4f46e5;
 }
 
+/* The padding makes it easier to hit; the margin keeps the graph from moving when it appears. */
+.fp_range_all {
+  position: relative;
+  z-index: 3;
+  margin: -8px 0;
+  padding: 8px 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .fp_range_bars {
   display: block;
   width: 100%;

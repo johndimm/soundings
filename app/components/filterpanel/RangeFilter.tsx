@@ -125,6 +125,11 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
       <div className="fp_range">
         <h3>
           {title} <span className={`fp_range_label ${chosen ? 'fp_range_chosen' : ''}`}>{label}</span>
+          {chosen && (
+            <button type="button" className="fp_range_all" onClick={() => move(null, null)}>
+              All {title.toLowerCase()}s
+            </button>
+          )}
         </h3>
         {counts.length > 1 && <div
           className="fp_range_area"
