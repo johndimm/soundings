@@ -61,11 +61,13 @@ export default function GuidePage() {
           <img src="/soundings.png" alt="" className="h-auto w-full" />
           <h1 className="text-2xl font-semibold">Help</h1>
           <p>
-            Soundings plays hand-picked music from YouTube: about 10,000 songs in 57 channels, from A History of Rock
+            Soundings plays hand-picked music from YouTube: about 10,000 songs in nearly 60 channels, from A History of Rock
             Music to Bebop, Bossa Nova and Romantic Piano. There is nothing to sign in to.
           </p>
           <p>
-            Soundings is a music atlas: a place to explore a century of music videos, from huge hits to hidden gems.
+            Wander through a century of music. Pick an area and let it play. Hit Next when you’re bored. When something
+            catches your ear, see what’s near it on the <Link href="/map" className={linkClass}>Map</Link>, and who’s behind it
+            in <Link href="/connections" className={linkClass}>Connections</Link>.
           </p>
           <p>
             Pick a channel on <Link href="/player" className={linkClass}>Player</Link> and let it run, or choose

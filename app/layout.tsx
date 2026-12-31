@@ -17,13 +17,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const DESCRIPTION = "A music atlas: explore a century of music videos, from huge hits to hidden gems.";
+const DESCRIPTION = "Wander through a century of music. Pick an area and let it play. Hit Next when you're bored. When something catches your ear, see what's near it and who's behind it.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://soundings.johndimm.org"),
   title: "Soundings",
   description: DESCRIPTION,
-  openGraph: { title: "Soundings: a music atlas", description: "Explore a century of music videos, from huge hits to hidden gems.", siteName: "Soundings", type: "website" },
+  openGraph: { title: "Soundings: wander through a century of music", description: "Pick an area and let it play. Hit Next when you're bored. When something catches your ear, see what's near it and who's behind it.", siteName: "Soundings", type: "website" },
   icons: {
     icon: [{ url: "/icon.png", type: "image/png", sizes: "512x512" }],
     apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],

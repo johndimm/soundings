@@ -5,7 +5,7 @@ const GITHUB_URL = 'https://github.com/johndimm/soundings';
 
 export const metadata = {
   title: 'About · Soundings',
-  description: 'A music atlas: explore a century of music videos, from huge hits to hidden gems.',
+  description: "Wander through a century of music. Pick an area and let it play. Hit Next when you're bored. When something catches your ear, see what's near it and who's behind it.",
 };
 
 const wrap: React.CSSProperties = { minHeight: '100vh', background: '#000', color: '#e5e5e5', fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' };
@@ -25,7 +25,7 @@ export default function About() {
       </div>
       <main style={main}>
         <h1 style={{ fontSize: 34, fontWeight: 700, color: '#fff', margin: 0 }}>Soundings</h1>
-        <p style={{ fontSize: 18, color: '#a1a1aa', marginTop: 10 }}>A music atlas: a century of music videos, from huge hits to hidden gems</p>
+        <p style={{ fontSize: 18, color: '#a1a1aa', marginTop: 10 }}>Wander through a century of music</p>
         <div style={{ marginTop: 28, fontSize: 15.5, lineHeight: 1.6, color: '#d4d4d8', display: 'flex', flexDirection: 'column', gap: 16 }}>
           <p>Soundings is a collection of thousands of music videos, sorted into channels and sets: rock, jazz, classical, soul, hip-hop, electronic, country, field recordings and music from around the world. Pick a channel and it plays. Play a set or an album from start to finish, or leave it on and see what comes up.</p>
           <p>Browse lists every song, by channel, set, artist and year. While something plays, a map shows how the artist connects to others, and you can follow it from one to the next. The videos play from YouTube, and you don&apos;t need an account.</p>
