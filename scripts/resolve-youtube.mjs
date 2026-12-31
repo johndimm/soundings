@@ -109,7 +109,9 @@ function isTheSong(video, song) {
   return playsInUS && seconds >= 40 && seconds <= 25 * 60 &&
     (!other.test(title) || other.test(song.title)) &&
     overlap(song.title, title) >= 0.6 &&
-    overlap(song.artist, `${title} ${channelTitle} ${description}`) >= 0.5
+    // Labels sometimes name a series or a collector instead of the artist; then the album has to match.
+    (overlap(song.artist, `${title} ${channelTitle} ${description}`) >= 0.5 ||
+      (description.startsWith('Provided to YouTube by') && !!song.album && overlap(song.album, description) >= 0.75))
 }
 
 /** Did the record label or the artist put this video on YouTube? */
@@ -247,7 +249,7 @@ for (const file of files) {
       const query = `${song.artist} - ${song.title}`
       // YouTube sometimes answers "no results" for one wording of a song it does have.
       let result
-      for (const q of [query, `${song.title} by ${song.artist}`, `${song.artist} ${song.title} original recording`]) {
+      for (const q of [query, `${song.title} by ${song.artist}`, song.album ? `${song.title} ${song.album}` : `${song.artist} ${song.title} original recording`]) {
         if (searched >= SEARCH_LIMIT) break
         searched++
         result = await searchYouTube(q, song)

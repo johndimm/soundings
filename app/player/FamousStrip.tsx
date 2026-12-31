@@ -47,8 +47,7 @@ export default function FamousStrip({ chosen, counts, playing, playingViews, noN
               type="button"
               aria-pressed={on}
               disabled={!count && !on}
-              // The other steps go off: they are for comparing, one after the other.
-              onClick={() => saveLimits({ views: on && chosen.length === 1 ? [] : [step] })}
+              onClick={() => saveLimits({ views: VIEW_STEPS.filter(s => chosen.includes(s) !== (s === step)) })}
               title={`${count.toLocaleString()} songs with ${step} views on YouTube`}
               className={`group flex min-w-0 flex-1 flex-col text-center leading-tight ${step === playing ? '' : 'disabled:opacity-35'}`}
             >
@@ -82,7 +81,7 @@ export default function FamousStrip({ chosen, counts, playing, playingViews, noN
         </div>
       )}
       <p className="mt-1.5 text-xs text-zinc-300">
-        {about ? <>{about}{playing !== chosen[0] && !noNext && ' Press Next to hear one.'}</> : 'From the most watched on YouTube to the least.'}
+        {about ? <>{about}{playing !== chosen[0] && !noNext && ' Press Next to hear one.'}</> : 'From the most watched on YouTube to the least. Choose as many as you like.'}
       </p>
     </div>
   )
