@@ -1,0 +1,1218 @@
+{
+  "category": "Avant-Garde",
+  "slug": "avant-garde",
+  "sets": [
+    {
+      "title": "How It Began",
+      "description": "From 1908 to the thirties: composers let go of keys, melody and even instruments.",
+      "flow": "Starts with a question and ends with a lone flute.",
+      "songs": [
+        {
+          "title": "The Unanswered Question",
+          "artist": "Charles Ives",
+          "album": "",
+          "year": 1908,
+          "note": "A trumpet keeps asking; the strings never answer.",
+          "videoId": "8tNA_DbpJjU"
+        },
+        {
+          "title": "Five Pieces for Orchestra: Farben",
+          "artist": "Arnold Schoenberg",
+          "album": "",
+          "year": 1909,
+          "note": "One chord, slowly changing color.",
+          "videoId": "d4cpMepVZyc"
+        },
+        {
+          "title": "Pierrot Lunaire: Mondestrunken",
+          "artist": "Arnold Schoenberg",
+          "album": "",
+          "year": 1912,
+          "note": "Half sung, half spoken, drunk on moonlight.",
+          "videoId": "xEEZzQxGMnY"
+        },
+        {
+          "title": "Risveglio di una città",
+          "artist": "Luigi Russolo",
+          "album": "",
+          "year": 1913,
+          "note": "A city waking up, for his noise machines.",
+          "videoId": "sDXcRaOtVas"
+        },
+        {
+          "title": "Six Bagatelles, Op. 9",
+          "artist": "Anton Webern",
+          "album": "",
+          "year": 1913,
+          "note": "Whole pieces that last under a minute.",
+          "videoId": "LqXqWJENPig"
+        },
+        {
+          "title": "Hyperprism",
+          "artist": "Edgard Varèse",
+          "album": "",
+          "year": 1923,
+          "note": "Winds, percussion and a siren.",
+          "videoId": "hQvusHB0_3Y"
+        },
+        {
+          "title": "String Quartet 1931: III. Andante",
+          "artist": "Ruth Crawford Seeger",
+          "album": "",
+          "year": 1931,
+          "note": "Four strings breathing as one. She was Pete Seeger's stepmother.",
+          "videoId": "5l_eLSiwuno"
+        },
+        {
+          "title": "Density 21.5",
+          "artist": "Edgard Varèse",
+          "album": "",
+          "year": 1936,
+          "note": "For a platinum flute.",
+          "videoId": "GHjMbgLnkAY"
+        }
+      ]
+    },
+    {
+      "title": "Percussion Alone",
+      "description": "Drums, bells, brake drums and a table: music without the rest of the orchestra.",
+      "flow": "Varèse and Cage open the door, Xenakis pushes hard, and the last piece needs only hands.",
+      "songs": [
+        {
+          "title": "Ionisation",
+          "artist": "Edgard Varèse",
+          "album": "",
+          "year": 1931,
+          "note": "Thirteen players, about forty instruments.",
+          "videoId": "xyVBTtzRJPE"
+        },
+        {
+          "title": "Ostinato Pianissimo",
+          "artist": "Henry Cowell",
+          "album": "",
+          "year": 1934,
+          "note": "Quiet patterns that hardly repeat.",
+          "videoId": "vmm7FWQrd34"
+        },
+        {
+          "title": "First Construction (in Metal)",
+          "artist": "John Cage",
+          "album": "",
+          "year": 1939,
+          "note": "Thunder sheets, brake drums and gongs.",
+          "videoId": "ebidQMcv0Hw"
+        },
+        {
+          "title": "Third Construction",
+          "artist": "John Cage",
+          "album": "",
+          "year": 1941,
+          "note": "Tin cans, a conch shell and a lion's roar.",
+          "videoId": "rEWwF10Z7-0"
+        },
+        {
+          "title": "Credo in Us",
+          "artist": "John Cage",
+          "album": "",
+          "year": 1942,
+          "note": "With a radio or a record player as a soloist.",
+          "videoId": "lwRV9TKDmkg"
+        },
+        {
+          "title": "Zyklus",
+          "artist": "Karlheinz Stockhausen",
+          "album": "",
+          "year": 1959,
+          "note": "One player in a circle of instruments, starting anywhere.",
+          "videoId": "H04_sMjdcwU"
+        },
+        {
+          "title": "The King of Denmark",
+          "artist": "Morton Feldman",
+          "album": "",
+          "year": 1964,
+          "note": "Played with fingers and hands, without sticks.",
+          "videoId": "flw-j20afZo"
+        },
+        {
+          "title": "Psappha",
+          "artist": "Iannis Xenakis",
+          "album": "",
+          "year": 1975,
+          "note": "Pure rhythm for one player.",
+          "videoId": "n8pRt8eurv0"
+        },
+        {
+          "title": "Rebonds B",
+          "artist": "Iannis Xenakis",
+          "album": "",
+          "year": 1989,
+          "note": "A storm for drums and wood blocks.",
+          "videoId": "RfEOgCi4UA4"
+        },
+        {
+          "title": "Okho",
+          "artist": "Iannis Xenakis",
+          "album": "",
+          "year": 1989,
+          "note": "Three players on West African djembes.",
+          "videoId": "n2a47OEee58"
+        },
+        {
+          "title": "The Anvil Chorus",
+          "artist": "David Lang",
+          "album": "",
+          "year": 1991,
+          "note": "A blacksmith's rhythms.",
+          "videoId": "_DUFzprscPk"
+        },
+        {
+          "title": "Musique de tables",
+          "artist": "Thierry De Mey",
+          "album": "",
+          "year": 1987,
+          "note": "Three pairs of hands on table tops.",
+          "videoId": "GlrDqde05FA"
+        }
+      ]
+    },
+    {
+      "title": "Player Pianos and Machines",
+      "description": "Music too fast for fingers, and music about machines.",
+      "flow": "Futurist noise first, then Nancarrow's punched rolls, then Ligeti, who learned from them.",
+      "songs": [
+        {
+          "title": "Ballet mécanique",
+          "artist": "George Antheil",
+          "album": "",
+          "year": 1924,
+          "note": "Pianos, xylophones and airplane propellers. There was nearly a riot in Paris.",
+          "videoId": "FnonBEA53l0"
+        },
+        {
+          "title": "Iron Foundry",
+          "artist": "Alexander Mosolov",
+          "album": "",
+          "year": 1927,
+          "note": "The orchestra as a factory.",
+          "videoId": "y-yl4aI6xzU"
+        },
+        {
+          "title": "Study for Player Piano No. 3a",
+          "artist": "Conlon Nancarrow",
+          "album": "",
+          "year": 1948,
+          "note": "Boogie-woogie beyond human hands.",
+          "videoId": "__YesnhdFfI"
+        },
+        {
+          "title": "Study for Player Piano No. 21 (Canon X)",
+          "artist": "Conlon Nancarrow",
+          "album": "",
+          "year": 1961,
+          "note": "One line speeds up while the other slows down.",
+          "videoId": "hMnTWfZgunU"
+        },
+        {
+          "title": "Study for Player Piano No. 37",
+          "artist": "Conlon Nancarrow",
+          "album": "",
+          "year": 1969,
+          "note": "Twelve voices at twelve speeds.",
+          "videoId": "KFB0gLOxN6Y"
+        },
+        {
+          "title": "Poème symphonique for 100 Metronomes",
+          "artist": "György Ligeti",
+          "album": "",
+          "year": 1962,
+          "note": "They run down one by one.",
+          "videoId": "t9ikYVU-qls"
+        },
+        {
+          "title": "Continuum",
+          "artist": "György Ligeti",
+          "album": "",
+          "year": 1968,
+          "note": "A harpsichord so fast it seems to stand still.",
+          "videoId": "iPgwF3G5i4k"
+        },
+        {
+          "title": "Étude No. 1: Désordre",
+          "artist": "György Ligeti",
+          "album": "",
+          "year": 1985,
+          "note": "Two hands drifting apart.",
+          "videoId": "aVbk2Tvenlg"
+        },
+        {
+          "title": "Étude No. 13: L'escalier du diable",
+          "artist": "György Ligeti",
+          "album": "",
+          "year": 1993,
+          "note": "The devil's staircase, always climbing.",
+          "videoId": "M8EBgdixXFo"
+        },
+        {
+          "title": "Short Ride in a Fast Machine",
+          "artist": "John Adams",
+          "album": "",
+          "year": 1986,
+          "note": "Four minutes in a car you wish you hadn't got into.",
+          "videoId": "3Cziq3jEY4g"
+        }
+      ]
+    },
+    {
+      "title": "Born in the Studio",
+      "description": "Tape, oscillators and computers.",
+      "flow": "Trains in Paris, then Cologne, Milan and New York, and at the end the first computer music.",
+      "songs": [
+        {
+          "title": "Étude aux chemins de fer",
+          "artist": "Pierre Schaeffer",
+          "album": "",
+          "year": 1948,
+          "note": "The first music made from recordings: trains.",
+          "videoId": "ioMr0dQLctI"
+        },
+        {
+          "title": "Symphonie pour un homme seul",
+          "artist": "Pierre Schaeffer & Pierre Henry",
+          "album": "",
+          "year": 1950,
+          "note": "A man alone, made from his own noises.",
+          "videoId": "MOYNFu45khQ"
+        },
+        {
+          "title": "Williams Mix",
+          "artist": "John Cage",
+          "album": "",
+          "year": 1952,
+          "note": "Hundreds of bits of tape, cut by chance.",
+          "videoId": "ApQap2o2Tbw"
+        },
+        {
+          "title": "Studie II",
+          "artist": "Karlheinz Stockhausen",
+          "album": "",
+          "year": 1954,
+          "note": "Only electronic tones.",
+          "videoId": "Yc_FfWnttGw"
+        },
+        {
+          "title": "Dripsody",
+          "artist": "Hugh Le Caine",
+          "album": "",
+          "year": 1955,
+          "note": "Made from one drop of water.",
+          "videoId": "jX8L0hMrl84"
+        },
+        {
+          "title": "Gesang der Jünglinge",
+          "artist": "Karlheinz Stockhausen",
+          "album": "",
+          "year": 1956,
+          "note": "A boy's voice dissolved in electronics.",
+          "videoId": "RpSO3UHKy_g"
+        },
+        {
+          "title": "Poème électronique",
+          "artist": "Edgard Varèse",
+          "album": "",
+          "year": 1958,
+          "note": "Played over hundreds of speakers at the Brussels World's Fair.",
+          "videoId": "zEvS0EthYbU"
+        },
+        {
+          "title": "Concret PH",
+          "artist": "Iannis Xenakis",
+          "album": "",
+          "year": 1958,
+          "note": "Burning charcoal, for the same pavilion.",
+          "videoId": "OftOAmR2wWM"
+        },
+        {
+          "title": "Artikulation",
+          "artist": "György Ligeti",
+          "album": "",
+          "year": 1958,
+          "note": "An argument in no language.",
+          "videoId": "moTMDdSTofQ"
+        },
+        {
+          "title": "Four Aspects",
+          "artist": "Daphne Oram",
+          "album": "",
+          "year": 1960,
+          "note": "From the founder of the BBC Radiophonic Workshop.",
+          "videoId": "yOQrEZq1RgM"
+        },
+        {
+          "title": "Philomel",
+          "artist": "Milton Babbitt",
+          "album": "",
+          "year": 1964,
+          "note": "A soprano and her electronic echo.",
+          "videoId": "2D1nueFTy3g"
+        },
+        {
+          "title": "Bye Bye Butterfly",
+          "artist": "Pauline Oliveros",
+          "album": "",
+          "year": 1965,
+          "note": "Oscillators swallow a record of Madame Butterfly.",
+          "videoId": "2Y_TyjMMbpc"
+        },
+        {
+          "title": "Silver Apples of the Moon",
+          "artist": "Morton Subotnick",
+          "album": "",
+          "year": 1967,
+          "note": "Made for a record, on a Buchla synthesizer.",
+          "videoId": "Pj_pL_JwyMI"
+        },
+        {
+          "title": "Psyché Rock",
+          "artist": "Pierre Henry & Michel Colombier",
+          "album": "",
+          "year": 1967,
+          "note": "The avant-garde goes to the discotheque.",
+          "videoId": "Vb32bdQJBxM"
+        },
+        {
+          "title": "Mutations",
+          "artist": "Jean-Claude Risset",
+          "album": "",
+          "year": 1969,
+          "note": "Sound shaped entirely by computer.",
+          "videoId": "2G0FLxfRQaI"
+        },
+        {
+          "title": "I Am Sitting in a Room",
+          "artist": "Alvin Lucier",
+          "album": "",
+          "year": 1970,
+          "note": "A room slowly erases a voice.",
+          "videoId": "OgYpKTWY4iE"
+        },
+        {
+          "title": "Turenas",
+          "artist": "John Chowning",
+          "album": "",
+          "year": 1972,
+          "note": "Sounds that seem to fly around the room.",
+          "videoId": "mqIPWGwrbng"
+        },
+        {
+          "title": "Stria",
+          "artist": "John Chowning",
+          "album": "",
+          "year": 1977,
+          "note": "Built on the golden ratio, with the method behind the Yamaha DX7.",
+          "videoId": "fTU1v0bPRE4"
+        },
+        {
+          "title": "Patchwork",
+          "artist": "Laurie Spiegel",
+          "album": "",
+          "year": 1980,
+          "note": "Computer patterns at Bell Labs.",
+          "videoId": "BUgSJt7Q7gw"
+        }
+      ]
+    },
+    {
+      "title": "Clouds of Sound",
+      "description": "No tune and no beat: masses of sound that move like weather.",
+      "flow": "From Xenakis's glissandos to Ligeti's haze, then sounds taken apart from inside.",
+      "songs": [
+        {
+          "title": "Metastaseis",
+          "artist": "Iannis Xenakis",
+          "album": "",
+          "year": 1954,
+          "note": "An architect's curves, played by strings.",
+          "videoId": "8pw8eB7GYp0"
+        },
+        {
+          "title": "Pithoprakta",
+          "artist": "Iannis Xenakis",
+          "album": "",
+          "year": 1956,
+          "note": "Gas molecules, for orchestra.",
+          "videoId": "DwPpqYyLGBA"
+        },
+        {
+          "title": "Quattro pezzi su una nota sola",
+          "artist": "Giacinto Scelsi",
+          "album": "",
+          "year": 1959,
+          "note": "Four pieces, each on a single note.",
+          "videoId": "c2VhYJklI2o"
+        },
+        {
+          "title": "Threnody to the Victims of Hiroshima",
+          "artist": "Krzysztof Penderecki",
+          "album": "",
+          "year": 1960,
+          "note": "Fifty-two strings.",
+          "videoId": "p9xAjiZo7go"
+        },
+        {
+          "title": "Atmosphères",
+          "artist": "György Ligeti",
+          "album": "",
+          "year": 1961,
+          "note": "Heard in 2001: A Space Odyssey.",
+          "videoId": "md82G9tHBjM"
+        },
+        {
+          "title": "Polymorphia",
+          "artist": "Krzysztof Penderecki",
+          "album": "",
+          "year": 1961,
+          "note": "Heard in The Exorcist. Wait for the last chord.",
+          "videoId": "bWE6p1ffYFQ"
+        },
+        {
+          "title": "Lux Aeterna",
+          "artist": "György Ligeti",
+          "album": "",
+          "year": 1966,
+          "note": "Sixteen voices without edges.",
+          "videoId": "OjnoHtUNuUY"
+        },
+        {
+          "title": "Lontano",
+          "artist": "György Ligeti",
+          "album": "",
+          "year": 1967,
+          "note": "Sound from far away.",
+          "videoId": "36naMr7xwU0"
+        },
+        {
+          "title": "Black Angels: Night of the Electric Insects",
+          "artist": "George Crumb",
+          "album": "",
+          "year": 1970,
+          "note": "An electric string quartet, written during the Vietnam War.",
+          "videoId": "zlUFxzDXlrg"
+        },
+        {
+          "title": "Partiels",
+          "artist": "Gérard Grisey",
+          "album": "",
+          "year": 1975,
+          "note": "An orchestra imitates the inside of one trombone note.",
+          "videoId": "Mmw8M_e2x_8"
+        },
+        {
+          "title": "Gondwana",
+          "artist": "Tristan Murail",
+          "album": "",
+          "year": 1980,
+          "note": "Bells turning into brass.",
+          "videoId": "87-6mahJMgw"
+        },
+        {
+          "title": "Mortuos Plango, Vivos Voco",
+          "artist": "Jonathan Harvey",
+          "album": "",
+          "year": 1980,
+          "note": "A cathedral bell and the composer's son.",
+          "videoId": "0T-H-fVlHE0"
+        },
+        {
+          "title": "Fog Tropes",
+          "artist": "Ingram Marshall",
+          "album": "",
+          "year": 1981,
+          "note": "Brass and the foghorns of San Francisco Bay.",
+          "videoId": "L5p09UXb674"
+        }
+      ]
+    },
+    {
+      "title": "Quiet and Slow",
+      "description": "Music that leaves room.",
+      "flow": "From Cage's simplest pieces to Feldman's hush. Yes, 4'33\" is here.",
+      "songs": [
+        {
+          "title": "In a Landscape",
+          "artist": "John Cage",
+          "album": "",
+          "year": 1948,
+          "note": "As gentle as Satie.",
+          "videoId": "OI4mJXBzfS0"
+        },
+        {
+          "title": "Dream",
+          "artist": "John Cage",
+          "album": "",
+          "year": 1948,
+          "note": "A single line, with the pedal down.",
+          "videoId": "aXEsaThgQ5g"
+        },
+        {
+          "title": "4'33\"",
+          "artist": "John Cage",
+          "album": "",
+          "year": 1952,
+          "note": "Listen to the room you're in.",
+          "videoId": "TrlKxV5KWJo"
+        },
+        {
+          "title": "Intermission 6",
+          "artist": "Morton Feldman",
+          "album": "",
+          "year": 1953,
+          "note": "Notes to be played in any order.",
+          "videoId": "m8u1T6_Un1s"
+        },
+        {
+          "title": "Piece for Four Pianos",
+          "artist": "Morton Feldman",
+          "album": "",
+          "year": 1957,
+          "note": "Four pianists, one part, each at their own speed.",
+          "videoId": "cCTkzgSePiQ"
+        },
+        {
+          "title": "The Viola in My Life 1",
+          "artist": "Morton Feldman",
+          "album": "",
+          "year": 1970,
+          "note": "Feldman allows himself a melody.",
+          "videoId": "sJKf76jNzNc"
+        },
+        {
+          "title": "Madame Press Died Last Week at Ninety",
+          "artist": "Morton Feldman",
+          "album": "",
+          "year": 1970,
+          "note": "For his piano teacher.",
+          "videoId": "rORvNjWchnw"
+        },
+        {
+          "title": "Louange à l'Éternité de Jésus",
+          "artist": "Olivier Messiaen",
+          "album": "",
+          "year": 1941,
+          "note": "From the quartet he wrote in a prison camp.",
+          "videoId": "Od5cGDOKXFk"
+        },
+        {
+          "title": "Fratres",
+          "artist": "Arvo Pärt",
+          "album": "",
+          "year": 1977,
+          "note": "Bells and silence.",
+          "videoId": "NLvLQpSFbV0"
+        },
+        {
+          "title": "Rain Tree Sketch",
+          "artist": "Toru Takemitsu",
+          "album": "",
+          "year": 1982,
+          "note": "Drops falling from a tree after the rain.",
+          "videoId": "73hXRuRJDFQ"
+        },
+        {
+          "title": "Lear",
+          "artist": "Pauline Oliveros, Stuart Dempster & Panaiotis",
+          "album": "",
+          "year": 1989,
+          "note": "Recorded in an underground cistern with a 45-second echo.",
+          "videoId": "EskkbBbmDKE"
+        }
+      ]
+    },
+    {
+      "title": "Pulse",
+      "description": "Repetition as adventure.",
+      "flow": "Riley and Glass, their rowdy cousins, and Moondog, who stood on Sixth Avenue dressed as a Viking.",
+      "songs": [
+        {
+          "title": "Bird's Lament",
+          "artist": "Moondog",
+          "album": "",
+          "year": 1969,
+          "note": "For Charlie Parker.",
+          "videoId": "rPcyAZ_5Oik"
+        },
+        {
+          "title": "A Rainbow in Curved Air",
+          "artist": "Terry Riley",
+          "album": "",
+          "year": 1969,
+          "note": "All played by Riley, one layer at a time.",
+          "videoId": "e4IJPA_22rw"
+        },
+        {
+          "title": "Music in Similar Motion",
+          "artist": "Philip Glass",
+          "album": "",
+          "year": 1969,
+          "note": "A line that keeps gaining company.",
+          "videoId": "eWtSeJqUzMk"
+        },
+        {
+          "title": "Coming Together",
+          "artist": "Frederic Rzewski",
+          "album": "",
+          "year": 1972,
+          "note": "Words from a letter by an Attica prisoner.",
+          "videoId": "X5Pm3fmwIxY"
+        },
+        {
+          "title": "Stay On It",
+          "artist": "Julius Eastman",
+          "album": "",
+          "year": 1973,
+          "note": "Minimalism that dances, then falls apart.",
+          "videoId": "NTvKOb3z1LQ"
+        },
+        {
+          "title": "Workers Union",
+          "artist": "Louis Andriessen",
+          "album": "",
+          "year": 1975,
+          "note": "Everyone plays the rhythm together, on any notes.",
+          "videoId": "ZEMxAcIf_iw"
+        },
+        {
+          "title": "Einstein on the Beach: Knee Play 5",
+          "artist": "Philip Glass",
+          "album": "",
+          "year": 1976,
+          "note": "Counting, and a love story.",
+          "videoId": "O0I_ef7f--k"
+        },
+        {
+          "title": "In Re Don Giovanni",
+          "artist": "Michael Nyman",
+          "album": "",
+          "year": 1977,
+          "note": "Mozart, stuck in a groove.",
+          "videoId": "Rm6Eurf09uI"
+        },
+        {
+          "title": "Shaker Loops: Shaking and Trembling",
+          "artist": "John Adams",
+          "album": "",
+          "year": 1978,
+          "note": "Strings in a frenzy.",
+          "videoId": "vic-Zbzff-0"
+        },
+        {
+          "title": "Mad Rush",
+          "artist": "Philip Glass",
+          "album": "",
+          "year": 1979,
+          "note": "First played for the Dalai Lama's visit to New York.",
+          "videoId": "wVrODAN0xkM"
+        },
+        {
+          "title": "Cheating, Lying, Stealing",
+          "artist": "David Lang",
+          "album": "",
+          "year": 1993,
+          "note": "Bang on a Can, with brake drums.",
+          "videoId": "Vk6n6sxcsTg"
+        }
+      ]
+    },
+    {
+      "title": "New Instruments",
+      "description": "When the instrument they needed didn't exist, they built it, or changed a piano.",
+      "flow": "Cowell and Cage inside the piano, then Partch's 43 notes to the octave and Lou Harrison's gamelan.",
+      "songs": [
+        {
+          "title": "The Tides of Manaunaun",
+          "artist": "Henry Cowell",
+          "album": "",
+          "year": 1917,
+          "note": "Played with the whole forearm.",
+          "videoId": "gbrdHKEpnZk"
+        },
+        {
+          "title": "Aeolian Harp",
+          "artist": "Henry Cowell",
+          "album": "",
+          "year": 1923,
+          "note": "Strummed on the strings inside.",
+          "videoId": "SU1VmNEIeyc"
+        },
+        {
+          "title": "The Banshee",
+          "artist": "Henry Cowell",
+          "album": "",
+          "year": 1925,
+          "note": "No keys at all.",
+          "videoId": "ei8AREoc_a0"
+        },
+        {
+          "title": "Bacchanale",
+          "artist": "John Cage",
+          "album": "",
+          "year": 1940,
+          "note": "The first prepared piano.",
+          "videoId": "pNM9DLrxOZA"
+        },
+        {
+          "title": "Sonata V for Prepared Piano",
+          "artist": "John Cage",
+          "album": "",
+          "year": 1948,
+          "note": "Screws and rubber between the strings: a gamelan in a box.",
+          "videoId": "jRHoKZRYBlY"
+        },
+        {
+          "title": "Oraison",
+          "artist": "Olivier Messiaen",
+          "album": "",
+          "year": 1937,
+          "note": "For six ondes Martenot.",
+          "videoId": "5jFBvm3InKU"
+        },
+        {
+          "title": "Barstow",
+          "artist": "Harry Partch",
+          "album": "",
+          "year": 1941,
+          "note": "Hitchhikers' messages, copied from a highway railing.",
+          "videoId": "EZ7tlCxXAfo"
+        },
+        {
+          "title": "Castor and Pollux",
+          "artist": "Harry Partch",
+          "album": "",
+          "year": 1952,
+          "note": "Danced on instruments he built himself.",
+          "videoId": "vk_nJ2blUGY"
+        },
+        {
+          "title": "Delusion of the Fury: Exordium",
+          "artist": "Harry Partch",
+          "album": "",
+          "year": 1969,
+          "note": "The overture to his last great piece.",
+          "videoId": "ZUlbIt-4G9U"
+        },
+        {
+          "title": "Suite for Violin and American Gamelan: Threnody",
+          "artist": "Lou Harrison",
+          "album": "",
+          "year": 1974,
+          "note": "He and William Colvig built the gamelan.",
+          "videoId": "Q_znU5Rla9s"
+        },
+        {
+          "title": "La Koro Sutro",
+          "artist": "Lou Harrison",
+          "album": "",
+          "year": 1972,
+          "note": "A Buddhist sutra in Esperanto.",
+          "videoId": "AK7w1ShVzLM"
+        }
+      ]
+    },
+    {
+      "title": "Andrew Schloss: The Radiodrum",
+      "description": "Schloss plays the radiodrum, an instrument that senses sticks moving in the air above it and lets a drummer play a piano, or a robot.",
+      "flow": "Three performances, then David A. Jaffe's concerto for radiodrum-played piano and ensemble, one wonder at a time.",
+      "songs": [
+        {
+          "title": "Radiodrum-controlled Disklavier",
+          "artist": "Andrew Schloss & David A. Jaffe",
+          "album": "The Seven Wonders of the Ancient World",
+          "year": 1996,
+          "note": "From the cadenzas of Jaffe's concerto: a drummer's sticks play the piano.",
+          "videoId": "bVg7zlOyyOw"
+        },
+        {
+          "title": "MahaDeviBot Variations",
+          "artist": "Andrew Schloss & David A. Jaffe",
+          "album": "",
+          "year": 2007,
+          "note": "The premiere, in Victoria. The robot drummer was built by Ajay Kapur.",
+          "videoId": "cHFSp-jQT2k"
+        },
+        {
+          "title": "sonicpair #1",
+          "artist": "Andrew Schloss & Joanna Hood",
+          "album": "",
+          "year": 2011,
+          "note": "Radiodrum and viola, live in Vancouver.",
+          "videoId": "rsiaLhL4sEc"
+        },
+        {
+          "title": "The Great Pyramid",
+          "artist": "Andrew Schloss & David A. Jaffe",
+          "album": "The Seven Wonders of the Ancient World",
+          "year": 1996,
+          "note": "Giza, Egypt.",
+          "videoId": null
+        },
+        {
+          "title": "The Hanging Gardens of Babylon",
+          "artist": "Andrew Schloss & David A. Jaffe",
+          "album": "The Seven Wonders of the Ancient World",
+          "year": 1996,
+          "note": "Babylonia.",
+          "videoId": null
+        },
+        {
+          "title": "The Statue of Zeus",
+          "artist": "Andrew Schloss & David A. Jaffe",
+          "album": "The Seven Wonders of the Ancient World",
+          "year": 1996,
+          "note": "Olympia, Greece.",
+          "videoId": null
+        },
+        {
+          "title": "The Colossus of Rhodes",
+          "artist": "Andrew Schloss & David A. Jaffe",
+          "album": "The Seven Wonders of the Ancient World",
+          "year": 1996,
+          "note": "Rhodes, Greece.",
+          "videoId": null
+        },
+        {
+          "title": "The Temple of Artemis",
+          "artist": "Andrew Schloss & David A. Jaffe",
+          "album": "The Seven Wonders of the Ancient World",
+          "year": 1996,
+          "note": "Ephesus. The longest movement, at 18 minutes.",
+          "videoId": null
+        },
+        {
+          "title": "The Mausoleum at Halicarnassus",
+          "artist": "Andrew Schloss & David A. Jaffe",
+          "album": "The Seven Wonders of the Ancient World",
+          "year": 1996,
+          "note": "Caria.",
+          "videoId": null
+        },
+        {
+          "title": "The Pharos of Alexandria",
+          "artist": "Andrew Schloss & David A. Jaffe",
+          "album": "The Seven Wonders of the Ancient World",
+          "year": 1996,
+          "note": "The lighthouse, and the end of the concerto.",
+          "videoId": null
+        }
+      ]
+    },
+    {
+      "title": "The Voice",
+      "description": "What a voice can do besides sing a song.",
+      "flow": "From Dada syllables to comic strips, a hit single and a Pulitzer Prize.",
+      "songs": [
+        {
+          "title": "Ursonate",
+          "artist": "Kurt Schwitters",
+          "album": "",
+          "year": 1932,
+          "note": "A sonata in nonsense.",
+          "videoId": "1qLKu3R8no4"
+        },
+        {
+          "title": "Aria",
+          "artist": "John Cage",
+          "album": "",
+          "year": 1958,
+          "note": "One singer, five languages and ten ways of singing.",
+          "videoId": "Y3tbdHbqUsQ"
+        },
+        {
+          "title": "Aventures",
+          "artist": "György Ligeti",
+          "album": "",
+          "year": 1962,
+          "note": "Three singers, no words, plenty of drama.",
+          "videoId": "NdQse2lVh2k"
+        },
+        {
+          "title": "Sequenza III",
+          "artist": "Luciano Berio & Cathy Berberian",
+          "album": "",
+          "year": 1965,
+          "note": "Laughing, muttering and singing, all at once.",
+          "videoId": "3V9-MXfQmNo"
+        },
+        {
+          "title": "Stripsody",
+          "artist": "Cathy Berberian",
+          "album": "",
+          "year": 1966,
+          "note": "Sung from comic-strip sounds.",
+          "videoId": "TIvRoDGLACw"
+        },
+        {
+          "title": "Eight Songs for a Mad King",
+          "artist": "Peter Maxwell Davies",
+          "album": "",
+          "year": 1969,
+          "note": "George III teaches birds to sing.",
+          "videoId": "ar06IX5FmU4"
+        },
+        {
+          "title": "Récitations",
+          "artist": "Georges Aperghis",
+          "album": "",
+          "year": 1978,
+          "note": "A solo at the edge of sense.",
+          "videoId": "65bAzdCb1SA"
+        },
+        {
+          "title": "Gotham Lullaby",
+          "artist": "Meredith Monk",
+          "album": "",
+          "year": 1981,
+          "note": "A lullaby without words.",
+          "videoId": "XydwPP04K7c"
+        },
+        {
+          "title": "O Superman",
+          "artist": "Laurie Anderson",
+          "album": "",
+          "year": 1981,
+          "note": "It reached number two in Britain.",
+          "videoId": "Vkfpi2H8tOE"
+        },
+        {
+          "title": "From the Air",
+          "artist": "Laurie Anderson",
+          "album": "",
+          "year": 1982,
+          "note": "This is your captain speaking.",
+          "videoId": "CL2a8fos5NI"
+        },
+        {
+          "title": "Turtle Dreams",
+          "artist": "Meredith Monk",
+          "album": "",
+          "year": 1983,
+          "note": "A waltz for voices and organ.",
+          "videoId": "fC11KM2Gu6w"
+        },
+        {
+          "title": "Partita for 8 Voices: Passacaglia",
+          "artist": "Caroline Shaw & Roomful of Teeth",
+          "album": "",
+          "year": 2012,
+          "note": "It won the Pulitzer Prize.",
+          "videoId": "GFk7wFkG79w"
+        }
+      ]
+    },
+    {
+      "title": "Free Jazz's Far Edge",
+      "description": "Jazz musicians who went as far as anyone.",
+      "flow": "Dolphy and Ayler, then Chicago and Saturn.",
+      "songs": [
+        {
+          "title": "Hat and Beard",
+          "artist": "Eric Dolphy",
+          "album": "",
+          "year": 1964,
+          "note": "A portrait of Monk.",
+          "videoId": "u1lWpLFGhjE"
+        },
+        {
+          "title": "Ghosts: First Variation",
+          "artist": "Albert Ayler",
+          "album": "",
+          "year": 1965,
+          "note": "A folk tune set on fire.",
+          "videoId": "KnZDHaVDMRM"
+        },
+        {
+          "title": "Conquistador",
+          "artist": "Cecil Taylor",
+          "album": "",
+          "year": 1966,
+          "note": "The piano as eighty-eight tuned drums.",
+          "videoId": "-lq7liyDznk"
+        },
+        {
+          "title": "Enter, Evening",
+          "artist": "Cecil Taylor",
+          "album": "",
+          "year": 1966,
+          "note": "His quiet side.",
+          "videoId": "Jfjb4gIf1Zw"
+        },
+        {
+          "title": "Machine Gun",
+          "artist": "Peter Brötzmann",
+          "album": "",
+          "year": 1968,
+          "note": "Three saxophones, two drummers, Europe 1968.",
+          "videoId": "iaifuU1JcEA"
+        },
+        {
+          "title": "Opus 23B",
+          "artist": "Anthony Braxton",
+          "album": "",
+          "year": 1975,
+          "note": "A tune at top speed. The real title was a diagram.",
+          "videoId": "w_lZZim0es8"
+        },
+        {
+          "title": "Thème de Yoyo",
+          "artist": "Art Ensemble of Chicago & Fontella Bass",
+          "album": "",
+          "year": 1970,
+          "note": "Free jazz you can dance to.",
+          "videoId": "9FN44MvGrNM"
+        },
+        {
+          "title": "Space Is the Place",
+          "artist": "Sun Ra",
+          "album": "",
+          "year": 1973,
+          "note": "The anthem of a man from Saturn.",
+          "videoId": "haOMBnQwPuI"
+        },
+        {
+          "title": "Mars",
+          "artist": "John Coltrane",
+          "album": "",
+          "year": 1974,
+          "note": "A duet with Rashied Ali's drums, recorded in 1967.",
+          "videoId": "RyIPmmCmIb0"
+        },
+        {
+          "title": "Nonaah",
+          "artist": "Roscoe Mitchell",
+          "album": "",
+          "year": 1977,
+          "note": "One phrase, fought over.",
+          "videoId": "dgZOjGl5IA0"
+        }
+      ]
+    },
+    {
+      "title": "Now",
+      "description": "Living composers, and some we lost not long ago.",
+      "flow": "Saariaho's light, Chin's wordplay, a coal town and a glacier.",
+      "songs": [
+        {
+          "title": "Guero",
+          "artist": "Helmut Lachenmann",
+          "album": "",
+          "year": 1970,
+          "note": "A piano played without a single normal note.",
+          "videoId": "sVHl-pqaIYM"
+        },
+        {
+          "title": "In croce",
+          "artist": "Sofia Gubaidulina",
+          "album": "",
+          "year": 1979,
+          "note": "Two instruments that cross paths.",
+          "videoId": "mC5865ku9hY"
+        },
+        {
+          "title": "Lichtbogen",
+          "artist": "Kaija Saariaho",
+          "album": "",
+          "year": 1986,
+          "note": "The northern lights.",
+          "videoId": "-S5mQ3crEzI"
+        },
+        {
+          "title": "Akrostichon-Wortspiel",
+          "artist": "Unsuk Chin",
+          "album": "",
+          "year": 1991,
+          "note": "Scenes from fairy tales, with the words scrambled.",
+          "videoId": "adtndzB6GMs"
+        },
+        {
+          "title": "Lick",
+          "artist": "Julia Wolfe",
+          "album": "",
+          "year": 1994,
+          "note": "Motown and rock, chopped fine.",
+          "videoId": "d_C4e4H9MTE"
+        },
+        {
+          "title": "Asyla: Ecstasio",
+          "artist": "Thomas Adès",
+          "album": "",
+          "year": 1997,
+          "note": "A rave for orchestra.",
+          "videoId": "A98EQ1o0nIw"
+        },
+        {
+          "title": "Sept papillons",
+          "artist": "Kaija Saariaho",
+          "album": "",
+          "year": 2000,
+          "note": "Seven butterflies for cello.",
+          "videoId": "8j0LcmdG1kI"
+        },
+        {
+          "title": "Schnee: Canon 1a",
+          "artist": "Hans Abrahamsen",
+          "album": "",
+          "year": 2008,
+          "note": "Snow.",
+          "videoId": "F7rU5jPHrAM"
+        },
+        {
+          "title": "Aheym",
+          "artist": "Bryce Dessner",
+          "album": "",
+          "year": 2009,
+          "note": "For the Kronos Quartet. The title is Yiddish for \"homeward\".",
+          "videoId": "7m4kE-agpM8"
+        },
+        {
+          "title": "Aeriality",
+          "artist": "Anna Thorvaldsdottir",
+          "album": "",
+          "year": 2011,
+          "note": "An Icelandic landscape for orchestra.",
+          "videoId": "pIL_OazaOlo"
+        },
+        {
+          "title": "Entr'acte",
+          "artist": "Caroline Shaw",
+          "album": "",
+          "year": 2011,
+          "note": "Haydn, through the looking glass.",
+          "videoId": "tQPY89YQmJQ"
+        },
+        {
+          "title": "Play: Level 1",
+          "artist": "Andrew Norman",
+          "album": "",
+          "year": 2013,
+          "note": "The orchestra as a video game.",
+          "videoId": "IzHeWjW0ug0"
+        },
+        {
+          "title": "Anthracite Fields: Breaker Boys",
+          "artist": "Julia Wolfe",
+          "album": "",
+          "year": 2014,
+          "note": "Boys who sorted coal in Pennsylvania.",
+          "videoId": "DCHufi4S7-o"
+        },
+        {
+          "title": "Voiceless Mass",
+          "artist": "Raven Chacon",
+          "album": "",
+          "year": 2021,
+          "note": "For organ and ensemble. It won the Pulitzer Prize.",
+          "videoId": "q3b41itYMXc"
+        }
+      ]
+    }
+  ]
+}

@@ -1198,6 +1198,48 @@
       "popularity": 50,
       "discovery": 50,
       "userCreated": false
+    },
+    {
+      "id": "builtin-avant-garde",
+      "name": "Avant-Garde",
+      "isAutoNamed": false,
+      "cardHistory": [],
+      "sessionHistory": [],
+      "profile": "",
+      "currentCard": null,
+      "queue": [],
+      "createdAt": 0,
+      "genres": [],
+      "genreText": "",
+      "timePeriod": "",
+      "notes": "",
+      "regions": [],
+      "artists": [],
+      "artistText": "",
+      "popularity": 50,
+      "discovery": 50,
+      "userCreated": false
+    },
+    {
+      "id": "builtin-folk-revival",
+      "name": "Folk Revival",
+      "isAutoNamed": false,
+      "cardHistory": [],
+      "sessionHistory": [],
+      "profile": "",
+      "currentCard": null,
+      "queue": [],
+      "createdAt": 0,
+      "genres": [],
+      "genreText": "",
+      "timePeriod": "",
+      "notes": "",
+      "regions": [],
+      "artists": [],
+      "artistText": "",
+      "popularity": 50,
+      "discovery": 50,
+      "userCreated": false
     }
   ]
 }

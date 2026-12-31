@@ -25,7 +25,8 @@
     "Romantic Piano",
     "Classical Guitar",
     "Early Music",
-    "Opera & Song"
+    "Opera & Song",
+    "Avant-Garde"
   ],
   "Soul / R&B": [
     "Blues",
@@ -37,7 +38,8 @@
   "Singer-Songwriter": [
     "Indie Folk",
     "Laurel Canyon",
-    "Singer-Songwriter"
+    "Singer-Songwriter",
+    "Folk Revival"
   ],
   "Latin": [
     "Latin & Salsa",
@@ -76,7 +78,8 @@
     "Hip-Hop Albums"
   ],
   "Soundtracks": [
-    "Film Scores", "Broadway"
+    "Film Scores",
+    "Broadway"
   ],
   "Holidays": [
     "Christmas & Holidays"

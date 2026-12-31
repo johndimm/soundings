@@ -1,0 +1,1163 @@
+{
+  "category": "Folk Revival",
+  "slug": "folk-revival",
+  "sets": [
+    {
+      "title": "The Hit Parade Goes Folk",
+      "description": "Striped shirts and banjos: folk songs that sold by the million.",
+      "flow": "The Weavers light the fuse, the Kingston Trio sets it off, and everyone follows.",
+      "songs": [
+        {
+          "title": "Tzena, Tzena, Tzena",
+          "artist": "The Weavers",
+          "album": "",
+          "year": 1950,
+          "note": "A Hebrew song, on the other side of Goodnight Irene.",
+          "videoId": "RcRz0xCXvMU"
+        },
+        {
+          "title": "So Long, It's Been Good to Know Yuh",
+          "artist": "The Weavers",
+          "album": "",
+          "year": 1951,
+          "note": "Woody Guthrie's dust storm song.",
+          "videoId": "qpUDBSfWlp4"
+        },
+        {
+          "title": "Wimoweh",
+          "artist": "The Weavers",
+          "album": "",
+          "year": 1952,
+          "note": "From Solomon Linda's Mbube. It later became The Lion Sleeps Tonight.",
+          "videoId": "2Y_TJ6Oht8k"
+        },
+        {
+          "title": "The Banana Boat Song",
+          "artist": "The Tarriers",
+          "album": "",
+          "year": 1956,
+          "note": "A hit alongside Belafonte's. One of the three was the actor Alan Arkin.",
+          "videoId": "NXa1O-Zju3g"
+        },
+        {
+          "title": "Scotch and Soda",
+          "artist": "The Kingston Trio",
+          "album": "",
+          "year": 1958,
+          "note": "A quiet one.",
+          "videoId": "qZPxVlbTFxE"
+        },
+        {
+          "title": "M.T.A.",
+          "artist": "The Kingston Trio",
+          "album": "",
+          "year": 1959,
+          "note": "Charlie still can't get off the train.",
+          "videoId": "BdymgQmdK_A"
+        },
+        {
+          "title": "A Worried Man",
+          "artist": "The Kingston Trio",
+          "album": "",
+          "year": 1959,
+          "note": "An old song in a new suit.",
+          "videoId": "d_yu1Y0_nGI"
+        },
+        {
+          "title": "Greenback Dollar",
+          "artist": "The Kingston Trio",
+          "album": "",
+          "year": 1963,
+          "note": "Written by Hoyt Axton and Ken Ramsey.",
+          "videoId": "YvGxZD-HNCM"
+        },
+        {
+          "title": "Greenfields",
+          "artist": "The Brothers Four",
+          "album": "",
+          "year": 1960,
+          "note": "Four fraternity brothers from Seattle.",
+          "videoId": "1ddhdo78z6o"
+        },
+        {
+          "title": "Michael",
+          "artist": "The Highwaymen",
+          "album": "",
+          "year": 1961,
+          "note": "Michael, row the boat ashore.",
+          "videoId": "6Ye_I4vmwEU"
+        },
+        {
+          "title": "There's a Meetin' Here Tonight",
+          "artist": "The Limeliters",
+          "album": "",
+          "year": 1961,
+          "note": "With Glenn Yarbrough's high tenor.",
+          "videoId": "whKyWRYkVQ4"
+        },
+        {
+          "title": "The John Birch Society",
+          "artist": "The Chad Mitchell Trio",
+          "album": "",
+          "year": 1962,
+          "note": "Satire with close harmony.",
+          "videoId": "oWCYSVZhPoU"
+        },
+        {
+          "title": "Walk Right In",
+          "artist": "The Rooftop Singers",
+          "album": "",
+          "year": 1962,
+          "note": "Gus Cannon's jug band tune, on twelve-string guitars.",
+          "videoId": "yDUMImLjYss"
+        },
+        {
+          "title": "Green, Green",
+          "artist": "The New Christy Minstrels",
+          "album": "",
+          "year": 1963,
+          "note": "Barry McGuire sings lead.",
+          "videoId": "r0shXjtxW9I"
+        },
+        {
+          "title": "Don't Let the Rain Come Down",
+          "artist": "The Serendipity Singers",
+          "album": "",
+          "year": 1964,
+          "note": "A nursery rhyme becomes a hit.",
+          "videoId": "lDnDVlTtP6Y"
+        }
+      ]
+    },
+    {
+      "title": "Greenwich Village",
+      "description": "The basket houses and coffeehouses around MacDougal Street.",
+      "flow": "Van Ronk, the mayor of the street, then the songwriters who followed him.",
+      "songs": [
+        {
+          "title": "Hang Me, Oh Hang Me",
+          "artist": "Dave Van Ronk",
+          "album": "",
+          "year": 1963,
+          "note": "The song that opens Inside Llewyn Davis.",
+          "videoId": "T_Cqy3uxRXc"
+        },
+        {
+          "title": "Green, Green Rocky Road",
+          "artist": "Dave Van Ronk",
+          "album": "",
+          "year": 1963,
+          "note": "His signature.",
+          "videoId": "nHk87VlHglk"
+        },
+        {
+          "title": "He Was a Friend of Mine",
+          "artist": "Dave Van Ronk",
+          "album": "",
+          "year": 1963,
+          "note": "A lament everyone in the Village sang.",
+          "videoId": "fmhJVDnrtcg"
+        },
+        {
+          "title": "San Francisco Bay Blues",
+          "artist": "Ramblin' Jack Elliott",
+          "album": "",
+          "year": 1961,
+          "note": "Woody Guthrie's shadow and Dylan's model.",
+          "videoId": "uAbTzjfkR3I"
+        },
+        {
+          "title": "I'll Fly Away",
+          "artist": "Carolyn Hester",
+          "album": "",
+          "year": 1962,
+          "note": "A young Bob Dylan plays harmonica on the album.",
+          "videoId": "qpaLnA_-Vyo"
+        },
+        {
+          "title": "Ramblin' Boy",
+          "artist": "Tom Paxton",
+          "album": "",
+          "year": 1964,
+          "note": "For a friend on the road.",
+          "videoId": "YAwnEpWjuyA"
+        },
+        {
+          "title": "The Last Thing on My Mind",
+          "artist": "Tom Paxton",
+          "album": "",
+          "year": 1964,
+          "note": "Recorded by dozens of others.",
+          "videoId": "22itIW_ue3Q"
+        },
+        {
+          "title": "Bleecker & MacDougal",
+          "artist": "Fred Neil",
+          "album": "",
+          "year": 1965,
+          "note": "The corner where it all happened.",
+          "videoId": "FWEH-Ka17t0"
+        },
+        {
+          "title": "The Other Side of This Life",
+          "artist": "Fred Neil",
+          "album": "",
+          "year": 1965,
+          "note": "With the deepest voice in the Village.",
+          "videoId": "Cnk7mc9m1oo"
+        },
+        {
+          "title": "Everybody's Talkin'",
+          "artist": "Fred Neil",
+          "album": "",
+          "year": 1966,
+          "note": "The original, before Midnight Cowboy.",
+          "videoId": "V61hplKFVNc"
+        },
+        {
+          "title": "Thirsty Boots",
+          "artist": "Eric Andersen",
+          "album": "",
+          "year": 1966,
+          "note": "For a civil rights worker back from the South.",
+          "videoId": "wrcmwStv5tE"
+        },
+        {
+          "title": "Violets of Dawn",
+          "artist": "Eric Andersen",
+          "album": "",
+          "year": 1966,
+          "note": "Romance after all the protest.",
+          "videoId": "VGMfWOiJH_s"
+        },
+        {
+          "title": "Many a Mile",
+          "artist": "Patrick Sky",
+          "album": "",
+          "year": 1965,
+          "note": "A traveling song.",
+          "videoId": "GlSEUDtTZh8"
+        },
+        {
+          "title": "Reason to Believe",
+          "artist": "Tim Hardin",
+          "album": "",
+          "year": 1966,
+          "note": "Later a hit for Rod Stewart.",
+          "videoId": "dUWZw8uDak4"
+        },
+        {
+          "title": "If I Were a Carpenter",
+          "artist": "Tim Hardin",
+          "album": "",
+          "year": 1967,
+          "note": "Later a hit for Bobby Darin and the Four Tops.",
+          "videoId": "3s7mh_Uda6c"
+        },
+        {
+          "title": "It Hurts Me Too",
+          "artist": "Karen Dalton",
+          "album": "",
+          "year": 1969,
+          "note": "She hated to record. It's lucky that she did.",
+          "videoId": "sN-ZlmWO-ps"
+        }
+      ]
+    },
+    {
+      "title": "Dylan Before He Plugged In",
+      "description": "One voice, one guitar, one harmonica, from 1963 to 1965.",
+      "flow": "The songs everyone else then sang.",
+      "songs": [
+        {
+          "title": "Blowin' in the Wind",
+          "artist": "Bob Dylan",
+          "album": "",
+          "year": 1963,
+          "note": "Peter, Paul and Mary made it a hit.",
+          "videoId": "MMFj8uDubsE"
+        },
+        {
+          "title": "Don't Think Twice, It's All Right",
+          "artist": "Bob Dylan",
+          "album": "",
+          "year": 1963,
+          "note": "A goodbye with a shrug.",
+          "videoId": "1iHhWh9FtsQ"
+        },
+        {
+          "title": "A Hard Rain's A-Gonna Fall",
+          "artist": "Bob Dylan",
+          "album": "",
+          "year": 1963,
+          "note": "Built on the old ballad Lord Randall.",
+          "videoId": "T5al0HmR4to"
+        },
+        {
+          "title": "Masters of War",
+          "artist": "Bob Dylan",
+          "album": "",
+          "year": 1963,
+          "note": "Nothing softened.",
+          "videoId": "JEmI_FT4YHU"
+        },
+        {
+          "title": "Girl from the North Country",
+          "artist": "Bob Dylan",
+          "album": "",
+          "year": 1963,
+          "note": "Learned in part from Martin Carthy's Scarborough Fair.",
+          "videoId": "JncbFS5ek74"
+        },
+        {
+          "title": "The Times They Are A-Changin'",
+          "artist": "Bob Dylan",
+          "album": "",
+          "year": 1964,
+          "note": "Written to be an anthem.",
+          "videoId": "90WD_ats6eE"
+        },
+        {
+          "title": "The Lonesome Death of Hattie Carroll",
+          "artist": "Bob Dylan",
+          "album": "",
+          "year": 1964,
+          "note": "A true story from Baltimore.",
+          "videoId": "FmbwU3J-2kk"
+        },
+        {
+          "title": "Only a Pawn in Their Game",
+          "artist": "Bob Dylan",
+          "album": "",
+          "year": 1964,
+          "note": "About the murder of Medgar Evers. He sang it at the March on Washington.",
+          "videoId": "Sce7E0AKlPQ"
+        },
+        {
+          "title": "Chimes of Freedom",
+          "artist": "Bob Dylan",
+          "album": "",
+          "year": 1964,
+          "note": "A thunderstorm.",
+          "videoId": "zDOHhx_dk1g"
+        },
+        {
+          "title": "It Ain't Me Babe",
+          "artist": "Bob Dylan",
+          "album": "",
+          "year": 1964,
+          "note": "To an audience that wanted a leader, perhaps.",
+          "videoId": "YoagldK69U0"
+        },
+        {
+          "title": "Mr. Tambourine Man",
+          "artist": "Bob Dylan",
+          "album": "",
+          "year": 1965,
+          "note": "The door out of folk.",
+          "videoId": "OeP4FFr88SQ"
+        },
+        {
+          "title": "It's Alright, Ma (I'm Only Bleeding)",
+          "artist": "Bob Dylan",
+          "album": "",
+          "year": 1965,
+          "note": "Alone with a guitar, for the last time in a while.",
+          "videoId": "_CJHbfkROow"
+        }
+      ]
+    },
+    {
+      "title": "Joan Baez",
+      "description": "The voice of the revival, from the old ballads to the marches.",
+      "flow": "Ballads first, then songs by her friends.",
+      "songs": [
+        {
+          "title": "Mary Hamilton",
+          "artist": "Joan Baez",
+          "album": "",
+          "year": 1960,
+          "note": "A Scottish ballad about a queen's lady-in-waiting.",
+          "videoId": "_W5Sjue8rA4"
+        },
+        {
+          "title": "All My Trials",
+          "artist": "Joan Baez",
+          "album": "",
+          "year": 1960,
+          "note": "A lullaby about dying.",
+          "videoId": "cYrnOvJq-S8"
+        },
+        {
+          "title": "Donna Donna",
+          "artist": "Joan Baez",
+          "album": "",
+          "year": 1960,
+          "note": "From the Yiddish theater.",
+          "videoId": "oZZwVJAcbqU"
+        },
+        {
+          "title": "Fare Thee Well (10,000 Miles)",
+          "artist": "Joan Baez",
+          "album": "",
+          "year": 1960,
+          "note": "A farewell.",
+          "videoId": "IfKhMFiQZ7s"
+        },
+        {
+          "title": "Plaisir d'amour",
+          "artist": "Joan Baez",
+          "album": "",
+          "year": 1961,
+          "note": "The French tune behind Can't Help Falling in Love.",
+          "videoId": "A75kqPx1hzE"
+        },
+        {
+          "title": "What Have They Done to the Rain",
+          "artist": "Joan Baez",
+          "album": "",
+          "year": 1962,
+          "note": "Malvina Reynolds on nuclear fallout.",
+          "videoId": "TIKnNzB9ML0"
+        },
+        {
+          "title": "There But for Fortune",
+          "artist": "Joan Baez",
+          "album": "",
+          "year": 1964,
+          "note": "By Phil Ochs.",
+          "videoId": "b6omDSxTCXE"
+        },
+        {
+          "title": "Birmingham Sunday",
+          "artist": "Joan Baez",
+          "album": "",
+          "year": 1964,
+          "note": "By Richard Fariña, for four girls killed in a church in 1963.",
+          "videoId": "RdeOsoshGeU"
+        },
+        {
+          "title": "Farewell, Angelina",
+          "artist": "Joan Baez",
+          "album": "",
+          "year": 1965,
+          "note": "A Dylan song he left unreleased.",
+          "videoId": "1fcEd38XQU8"
+        },
+        {
+          "title": "Love Is Just a Four-Letter Word",
+          "artist": "Joan Baez",
+          "album": "",
+          "year": 1968,
+          "note": "Another one he gave away.",
+          "videoId": "y6bJtaw8hng"
+        }
+      ]
+    },
+    {
+      "title": "Peter, Paul and Mary",
+      "description": "They took the Village to the living room.",
+      "flow": "From their first album to a jet plane.",
+      "songs": [
+        {
+          "title": "Lemon Tree",
+          "artist": "Peter, Paul and Mary",
+          "album": "",
+          "year": 1962,
+          "note": "Their first hit.",
+          "videoId": "9pwzuzYjmwY"
+        },
+        {
+          "title": "500 Miles",
+          "artist": "Peter, Paul and Mary",
+          "album": "",
+          "year": 1962,
+          "note": "By Hedy West.",
+          "videoId": "UJmbn1sQw2A"
+        },
+        {
+          "title": "The Cruel War",
+          "artist": "Peter, Paul and Mary",
+          "album": "",
+          "year": 1962,
+          "note": "She'd go to war dressed as a man.",
+          "videoId": "cwKSCszja4g"
+        },
+        {
+          "title": "Puff, the Magic Dragon",
+          "artist": "Peter, Paul and Mary",
+          "album": "",
+          "year": 1963,
+          "note": "It's about growing up, they always said.",
+          "videoId": "FtBKbYD_MbU"
+        },
+        {
+          "title": "Stewball",
+          "artist": "Peter, Paul and Mary",
+          "album": "",
+          "year": 1963,
+          "note": "The racehorse who drank wine. John Lennon knew the tune.",
+          "videoId": "BIVNmhMkNMA"
+        },
+        {
+          "title": "For Lovin' Me",
+          "artist": "Peter, Paul and Mary",
+          "album": "",
+          "year": 1965,
+          "note": "By Gordon Lightfoot.",
+          "videoId": "OmD6Zrj6vls"
+        },
+        {
+          "title": "Early Mornin' Rain",
+          "artist": "Peter, Paul and Mary",
+          "album": "",
+          "year": 1965,
+          "note": "Lightfoot again, at an airport fence.",
+          "videoId": "OaUS6hHATFg"
+        },
+        {
+          "title": "I Dig Rock and Roll Music",
+          "artist": "Peter, Paul and Mary",
+          "album": "",
+          "year": 1967,
+          "note": "They tease the Mamas and the Papas.",
+          "videoId": "9rOTKeoAs7M"
+        },
+        {
+          "title": "Leaving on a Jet Plane",
+          "artist": "Peter, Paul and Mary",
+          "album": "",
+          "year": 1967,
+          "note": "By an unknown John Denver.",
+          "videoId": "F2m--R3J6f4"
+        },
+        {
+          "title": "Day Is Done",
+          "artist": "Peter, Paul and Mary",
+          "album": "",
+          "year": 1969,
+          "note": "A song to a son.",
+          "videoId": "u9Z2imE-8mk"
+        }
+      ]
+    },
+    {
+      "title": "Songs That Marched",
+      "description": "Civil rights, the bomb and Vietnam.",
+      "flow": "From freedom songs to the draft board.",
+      "songs": [
+        {
+          "title": "Oh Freedom",
+          "artist": "Odetta",
+          "album": "",
+          "year": 1956,
+          "note": "The start of her Freedom Trilogy.",
+          "videoId": "OpspmpMqjII"
+        },
+        {
+          "title": "We Shall Not Be Moved",
+          "artist": "The Freedom Singers",
+          "album": "",
+          "year": 1963,
+          "note": "Students from Albany, Georgia, who sang to raise money for the movement.",
+          "videoId": "duvoETGVvYU"
+        },
+        {
+          "title": "If You Miss Me at the Back of the Bus",
+          "artist": "Pete Seeger",
+          "album": "",
+          "year": 1963,
+          "note": "Live at Carnegie Hall.",
+          "videoId": "iZkUMktBudk"
+        },
+        {
+          "title": "Turn! Turn! Turn!",
+          "artist": "Pete Seeger",
+          "album": "",
+          "year": 1962,
+          "note": "Ecclesiastes, and six words of his own.",
+          "videoId": "ImZnbqYYRpU"
+        },
+        {
+          "title": "What Did You Learn in School Today?",
+          "artist": "Tom Paxton",
+          "album": "",
+          "year": 1964,
+          "note": "A very good question.",
+          "videoId": "0iSisz9uLiI"
+        },
+        {
+          "title": "Universal Soldier",
+          "artist": "Buffy Sainte-Marie",
+          "album": "",
+          "year": 1964,
+          "note": "Written after she met wounded soldiers at an airport.",
+          "videoId": "q09f1OE7R8s"
+        },
+        {
+          "title": "Draft Dodger Rag",
+          "artist": "Phil Ochs",
+          "album": "",
+          "year": 1965,
+          "note": "Every excuse in the book.",
+          "videoId": "_T9MHFldX1E"
+        },
+        {
+          "title": "I Ain't Marching Any More",
+          "artist": "Phil Ochs",
+          "album": "",
+          "year": 1965,
+          "note": "One soldier in every American war.",
+          "videoId": "1rVTBCtYjoY"
+        },
+        {
+          "title": "Eve of Destruction",
+          "artist": "Barry McGuire",
+          "album": "",
+          "year": 1965,
+          "note": "A number one that many stations wouldn't play.",
+          "videoId": "_38SWIIKITE"
+        },
+        {
+          "title": "Love Me, I'm a Liberal",
+          "artist": "Phil Ochs",
+          "album": "",
+          "year": 1966,
+          "note": "He teases his own audience.",
+          "videoId": "3cdqQ2BdgOA"
+        },
+        {
+          "title": "My Country 'Tis of Thy People You're Dying",
+          "artist": "Buffy Sainte-Marie",
+          "album": "",
+          "year": 1966,
+          "note": "American history from the other side.",
+          "videoId": "0yxRc_0xoy4"
+        },
+        {
+          "title": "Waist Deep in the Big Muddy",
+          "artist": "Pete Seeger",
+          "album": "",
+          "year": 1967,
+          "note": "CBS cut it from the Smothers Brothers' show, then let him back to sing it.",
+          "videoId": "_2WwxFMAynI"
+        },
+        {
+          "title": "Little Boxes",
+          "artist": "Malvina Reynolds",
+          "album": "",
+          "year": 1967,
+          "note": "The author's own version.",
+          "videoId": "r5IKpHTEuY0"
+        },
+        {
+          "title": "Alice's Restaurant Massacree",
+          "artist": "Arlo Guthrie",
+          "album": "",
+          "year": 1967,
+          "note": "Eighteen minutes about littering and the draft.",
+          "videoId": "WaKIX6oaSLs"
+        }
+      ]
+    },
+    {
+      "title": "Odetta, Judy, Buffy and Mimi",
+      "description": "Women who changed what a folk song could be.",
+      "flow": "Odetta's power, then new songs beside the old ones.",
+      "songs": [
+        {
+          "title": "Water Boy",
+          "artist": "Odetta",
+          "album": "",
+          "year": 1956,
+          "note": "A work song, with the hammer blows.",
+          "videoId": "gYU-t-d328Q"
+        },
+        {
+          "title": "Another Man Done Gone",
+          "artist": "Odetta",
+          "album": "",
+          "year": 1956,
+          "note": "A chain gang song. Dylan said Odetta turned him to folk.",
+          "videoId": "Yr0yLK1wlbg"
+        },
+        {
+          "title": "Maid of Constant Sorrow",
+          "artist": "Judy Collins",
+          "album": "",
+          "year": 1961,
+          "note": "The title song of her first album.",
+          "videoId": "GFgabPwMYb8"
+        },
+        {
+          "title": "Golden Apples of the Sun",
+          "artist": "Judy Collins",
+          "album": "",
+          "year": 1962,
+          "note": "A poem by Yeats.",
+          "videoId": "G8ukbW4r4Ek"
+        },
+        {
+          "title": "Since You Asked",
+          "artist": "Judy Collins",
+          "album": "",
+          "year": 1967,
+          "note": "The first song she wrote.",
+          "videoId": "8pPrt4sitqo"
+        },
+        {
+          "title": "Someday Soon",
+          "artist": "Judy Collins",
+          "album": "",
+          "year": 1968,
+          "note": "By Ian Tyson: she loves a rodeo rider.",
+          "videoId": "zLLoJ2pOBtw"
+        },
+        {
+          "title": "My Father",
+          "artist": "Judy Collins",
+          "album": "",
+          "year": 1968,
+          "note": "He always promised they'd live in France.",
+          "videoId": "a60l8E1nXSA"
+        },
+        {
+          "title": "Cod'ine",
+          "artist": "Buffy Sainte-Marie",
+          "album": "",
+          "year": 1964,
+          "note": "From her own experience.",
+          "videoId": "AeoRl2K3Hhw"
+        },
+        {
+          "title": "Until It's Time for You to Go",
+          "artist": "Buffy Sainte-Marie",
+          "album": "",
+          "year": 1965,
+          "note": "Elvis recorded it too.",
+          "videoId": "E0fD6ZKDWFc"
+        },
+        {
+          "title": "Pack Up Your Sorrows",
+          "artist": "Richard & Mimi Fariña",
+          "album": "",
+          "year": 1965,
+          "note": "With dulcimer. Mimi was Joan Baez's sister.",
+          "videoId": "Lvy4MRVfOXM"
+        },
+        {
+          "title": "Reno Nevada",
+          "artist": "Richard & Mimi Fariña",
+          "album": "",
+          "year": 1965,
+          "note": "A gambler's blues.",
+          "videoId": "gSNhEJvS7KQ"
+        },
+        {
+          "title": "Children of Darkness",
+          "artist": "Richard & Mimi Fariña",
+          "album": "",
+          "year": 1965,
+          "note": "A waltz for uneasy times.",
+          "videoId": "-e8-oNYPKPE"
+        }
+      ]
+    },
+    {
+      "title": "Rediscovered",
+      "description": "Players from the 1920s found again, and others who learned from them.",
+      "flow": "They walked onto the stage at Newport as if no time had passed.",
+      "songs": [
+        {
+          "title": "Freight Train",
+          "artist": "Elizabeth Cotten",
+          "album": "",
+          "year": 1958,
+          "note": "She wrote it as a girl, and played left-handed, upside down.",
+          "videoId": "oI-LeIoG-XE"
+        },
+        {
+          "title": "Shake Sugaree",
+          "artist": "Elizabeth Cotten",
+          "album": "",
+          "year": 1967,
+          "note": "Sung by her great-granddaughter.",
+          "videoId": "AcqRex6vs-Y"
+        },
+        {
+          "title": "Death Don't Have No Mercy",
+          "artist": "Reverend Gary Davis",
+          "album": "",
+          "year": 1960,
+          "note": "A Harlem street preacher.",
+          "videoId": "ZO7jTx-Ya1Y"
+        },
+        {
+          "title": "Samson and Delilah",
+          "artist": "Reverend Gary Davis",
+          "album": "",
+          "year": 1960,
+          "note": "Later a Grateful Dead favorite.",
+          "videoId": "P0SA2ByX8-0"
+        },
+        {
+          "title": "Candy Man",
+          "artist": "Mississippi John Hurt",
+          "album": "",
+          "year": 1966,
+          "note": "Sweeter than it sounds, and less innocent.",
+          "videoId": "eG7ppsvzu_4"
+        },
+        {
+          "title": "Coffee Blues",
+          "artist": "Mississippi John Hurt",
+          "album": "",
+          "year": 1966,
+          "note": "The Lovin' Spoonful took their name from it.",
+          "videoId": "Gu3HsBEAzgs"
+        },
+        {
+          "title": "Hard Time Killing Floor Blues",
+          "artist": "Skip James",
+          "album": "",
+          "year": 1966,
+          "note": "First recorded in 1931.",
+          "videoId": "0cyGmLF8FpE"
+        },
+        {
+          "title": "Deep River Blues",
+          "artist": "Doc Watson",
+          "album": "",
+          "year": 1964,
+          "note": "Blind from infancy, and the best flatpicker alive.",
+          "videoId": "lebF-xPszP0"
+        },
+        {
+          "title": "Doc's Guitar",
+          "artist": "Doc Watson",
+          "album": "",
+          "year": 1964,
+          "note": "Two minutes of proof.",
+          "videoId": "vS39MDzpAZc"
+        },
+        {
+          "title": "In Christ There Is No East or West",
+          "artist": "John Fahey",
+          "album": "",
+          "year": 1959,
+          "note": "A hymn for steel-string guitar.",
+          "videoId": "JVrykfLRAGA"
+        },
+        {
+          "title": "Sunflower River Blues",
+          "artist": "John Fahey",
+          "album": "",
+          "year": 1963,
+          "note": "Folk music on its way to somewhere else.",
+          "videoId": "tRyne6rjF1g"
+        }
+      ]
+    },
+    {
+      "title": "Across the Atlantic",
+      "description": "Britain and Ireland had their own revival, with stranger tunings.",
+      "flow": "From a Soho cellar to folk rock.",
+      "songs": [
+        {
+          "title": "Dirty Old Town",
+          "artist": "Ewan MacColl",
+          "album": "",
+          "year": 1956,
+          "note": "About Salford.",
+          "videoId": "s2G6p2nbqAI"
+        },
+        {
+          "title": "Anji",
+          "artist": "Davy Graham",
+          "album": "",
+          "year": 1962,
+          "note": "The tune every guitarist had to learn.",
+          "videoId": "KFKj9OGQGKQ"
+        },
+        {
+          "title": "She Moved Through the Fair",
+          "artist": "Davy Graham",
+          "album": "",
+          "year": 1963,
+          "note": "An Irish song, by way of Morocco.",
+          "videoId": "PrWGwdsYifw"
+        },
+        {
+          "title": "Nottamun Town",
+          "artist": "Shirley Collins & Davy Graham",
+          "album": "",
+          "year": 1964,
+          "note": "Dylan used the tune for Masters of War.",
+          "videoId": "N1_DSNlMTIU"
+        },
+        {
+          "title": "Scarborough Fair",
+          "artist": "Martin Carthy",
+          "album": "",
+          "year": 1965,
+          "note": "Paul Simon learned it from him.",
+          "videoId": "swmvU3CKqoI"
+        },
+        {
+          "title": "Strolling Down the Highway",
+          "artist": "Bert Jansch",
+          "album": "",
+          "year": 1965,
+          "note": "Recorded at a kitchen table, more or less.",
+          "videoId": "xgm0BlvYAQQ"
+        },
+        {
+          "title": "Black Water Side",
+          "artist": "Bert Jansch",
+          "album": "",
+          "year": 1966,
+          "note": "Jimmy Page was listening.",
+          "videoId": "9MhZl_0GLX4"
+        },
+        {
+          "title": "Catch the Wind",
+          "artist": "Donovan",
+          "album": "",
+          "year": 1965,
+          "note": "His first single.",
+          "videoId": "Iuc9_46wf7I"
+        },
+        {
+          "title": "Colours",
+          "artist": "Donovan",
+          "album": "",
+          "year": 1965,
+          "note": "Yellow is the color.",
+          "videoId": "kHNDSid77WY"
+        },
+        {
+          "title": "Brennan on the Moor",
+          "artist": "The Clancy Brothers & Tommy Makem",
+          "album": "",
+          "year": 1961,
+          "note": "In Aran sweaters.",
+          "videoId": "OYa2iX8RK_Y"
+        },
+        {
+          "title": "Seven Drunken Nights",
+          "artist": "The Dubliners",
+          "album": "",
+          "year": 1967,
+          "note": "They sang five. The last two weren't fit for radio.",
+          "videoId": "rfwJgcwE5PY"
+        },
+        {
+          "title": "Hal-An-Tow",
+          "artist": "The Watersons",
+          "album": "",
+          "year": 1965,
+          "note": "Welcoming the summer, without instruments.",
+          "videoId": "8Bervj49Lb4"
+        },
+        {
+          "title": "Let No Man Steal Your Thyme",
+          "artist": "Pentangle",
+          "album": "",
+          "year": 1968,
+          "note": "Jacqui McShee, two guitars and a jazz rhythm section.",
+          "videoId": "MXlSoFf6eL8"
+        },
+        {
+          "title": "Light Flight",
+          "artist": "Pentangle",
+          "album": "",
+          "year": 1969,
+          "note": "A television theme in five, seven and six.",
+          "videoId": "JcgTa-qmvqA"
+        },
+        {
+          "title": "Matty Groves",
+          "artist": "Fairport Convention",
+          "album": "",
+          "year": 1969,
+          "note": "An old murder ballad, now electric.",
+          "videoId": "dtVkYMFueWs"
+        }
+      ]
+    },
+    {
+      "title": "From Canada",
+      "description": "Yorkville in Toronto was a second Greenwich Village.",
+      "flow": "Ian and Sylvia, Lightfoot, then Joni Mitchell and Leonard Cohen.",
+      "songs": [
+        {
+          "title": "Four Strong Winds",
+          "artist": "Ian & Sylvia",
+          "album": "",
+          "year": 1963,
+          "note": "Many Canadians call it their national song.",
+          "videoId": "mBiLKTmRqkY"
+        },
+        {
+          "title": "You Were on My Mind",
+          "artist": "Ian & Sylvia",
+          "album": "",
+          "year": 1964,
+          "note": "Sylvia wrote it in a bathtub in the Village.",
+          "videoId": "Inbn4zKxbeI"
+        },
+        {
+          "title": "Someday Soon",
+          "artist": "Ian & Sylvia",
+          "album": "",
+          "year": 1964,
+          "note": "The original.",
+          "videoId": "N3O0TP03KIE"
+        },
+        {
+          "title": "Early Morning Rain",
+          "artist": "Gordon Lightfoot",
+          "album": "",
+          "year": 1966,
+          "note": "You can't jump a jet plane like you can a freight train.",
+          "videoId": "B34qwRrkSvQ"
+        },
+        {
+          "title": "Canadian Railroad Trilogy",
+          "artist": "Gordon Lightfoot",
+          "album": "",
+          "year": 1967,
+          "note": "Written for the country's hundredth birthday.",
+          "videoId": "SiSFZBDAH9Y"
+        },
+        {
+          "title": "So Long, Marianne",
+          "artist": "Leonard Cohen",
+          "album": "",
+          "year": 1967,
+          "note": "For Marianne Ihlen.",
+          "videoId": "3XzAjfwQtvM"
+        },
+        {
+          "title": "Sisters of Mercy",
+          "artist": "Leonard Cohen",
+          "album": "",
+          "year": 1967,
+          "note": "Two travelers in a snowstorm in Edmonton.",
+          "videoId": "frWZSAZWs1g"
+        },
+        {
+          "title": "Chelsea Morning",
+          "artist": "Joni Mitchell",
+          "album": "",
+          "year": 1969,
+          "note": "The Clintons named a daughter after it.",
+          "videoId": "DXe95iTtci0"
+        },
+        {
+          "title": "The Circle Game",
+          "artist": "Joni Mitchell",
+          "album": "",
+          "year": 1970,
+          "note": "Written for Neil Young, who was sad about turning 20.",
+          "videoId": "V9VoLCO-d6U"
+        }
+      ]
+    },
+    {
+      "title": "Folk Goes Electric",
+      "description": "Newport, July 1965, and what came after.",
+      "flow": "The folk clubs lost them, and the radio got them.",
+      "songs": [
+        {
+          "title": "All I Really Want to Do",
+          "artist": "The Byrds",
+          "album": "",
+          "year": 1965,
+          "note": "Dylan with a twelve-string Rickenbacker.",
+          "videoId": "TZ5rc1yS6FE"
+        },
+        {
+          "title": "Mr. Tambourine Man",
+          "artist": "The Byrds",
+          "album": "",
+          "year": 1965,
+          "note": "Folk rock starts here.",
+          "videoId": "Swqw5a8I4b4"
+        },
+        {
+          "title": "My Back Pages",
+          "artist": "The Byrds",
+          "album": "",
+          "year": 1967,
+          "note": "I was so much older then.",
+          "videoId": "1G9TJk853ps"
+        },
+        {
+          "title": "Maggie's Farm",
+          "artist": "Bob Dylan",
+          "album": "",
+          "year": 1965,
+          "note": "The song that was booed at Newport.",
+          "videoId": "q3euAfNhuR4"
+        },
+        {
+          "title": "Subterranean Homesick Blues",
+          "artist": "Bob Dylan",
+          "album": "",
+          "year": 1965,
+          "note": "With the cards.",
+          "videoId": "MGxjIBEZvx0"
+        },
+        {
+          "title": "You Were on My Mind",
+          "artist": "We Five",
+          "album": "",
+          "year": 1965,
+          "note": "Ian and Sylvia's song goes to the top five.",
+          "videoId": "c7YSANg8vgw"
+        },
+        {
+          "title": "It Ain't Me Babe",
+          "artist": "The Turtles",
+          "album": "",
+          "year": 1965,
+          "note": "A surf band discovers Dylan.",
+          "videoId": "2BfC-7ypkS4"
+        },
+        {
+          "title": "Do You Believe in Magic",
+          "artist": "The Lovin' Spoonful",
+          "album": "",
+          "year": 1965,
+          "note": "A jug band with amplifiers.",
+          "videoId": "JnbfuAcCqpY"
+        },
+        {
+          "title": "I'll Never Find Another You",
+          "artist": "The Seekers",
+          "album": "",
+          "year": 1964,
+          "note": "Australians in London.",
+          "videoId": "pBaO6ro1CUc"
+        },
+        {
+          "title": "Homeward Bound",
+          "artist": "Simon & Garfunkel",
+          "album": "",
+          "year": 1966,
+          "note": "Written at an English railway station.",
+          "videoId": "HAnj2fyjxRw"
+        },
+        {
+          "title": "I Am a Rock",
+          "artist": "Simon & Garfunkel",
+          "album": "",
+          "year": 1966,
+          "note": "He insists he's fine.",
+          "videoId": "J2nN-Yrt1EU"
+        }
+      ]
+    }
+  ]
+}
