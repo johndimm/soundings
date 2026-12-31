@@ -5,7 +5,6 @@ import "./globals.css";
 import PersistentPlayerHost from "./(earprint)/PersistentPlayerHost";
 import PinchTextSize from "./components/PinchTextSize";
 import SiteFooter from "./components/SiteFooter";
-import { isYoutubeResolveTestServerEnabled } from "@/app/lib/youtubeResolveTestEnv";
 import { YOUTUBE_MODE_COOKIE } from "@/app/api/auth/youtube/route";
 
 const geistSans = Geist({
@@ -18,9 +17,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const DESCRIPTION = "A music atlas: explore a century of music videos, from huge hits to hidden gems.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://soundings.johndimm.org"),
   title: "Soundings",
-  description: "A collection of music videos",
+  description: DESCRIPTION,
+  openGraph: { title: "Soundings: a music atlas", description: "Explore a century of music videos, from huge hits to hidden gems.", siteName: "Soundings", type: "website" },
   icons: {
     icon: [{ url: "/icon.png", type: "image/png", sizes: "512x512" }],
     apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
@@ -53,7 +56,6 @@ export default async function RootLayout({
   // AND has not explicitly chosen YouTube mode.
   const youtubeModeFromCookie =
     !accessToken || cookieStore.get(YOUTUBE_MODE_COOKIE)?.value === "1";
-  const youtubeResolveTestFromServer = isYoutubeResolveTestServerEnabled();
 
   return (
     <html
@@ -64,7 +66,6 @@ export default async function RootLayout({
         <PinchTextSize />
         <PersistentPlayerHost
           accessToken={accessToken}
-          youtubeResolveTestFromServer={youtubeResolveTestFromServer}
           youtubeModeFromCookie={youtubeModeFromCookie}
         >
           {children}

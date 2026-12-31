@@ -8,12 +8,10 @@ const PlayerClient = dynamic(() => import('./PlayerClient'), { ssr: false })
 export default function PlayerClientWrapper({
   accessToken,
   guideDemo,
-  youtubeResolveTestFromServer,
   youtubeOnly,
 }: {
   accessToken: string
   guideDemo?: string | null
-  youtubeResolveTestFromServer: boolean
   youtubeOnly?: boolean
 }) {
   return (
@@ -21,7 +19,6 @@ export default function PlayerClientWrapper({
       <PlayerClient
         accessToken={accessToken}
         guideDemo={guideDemo}
-        youtubeResolveTestFromServer={youtubeResolveTestFromServer}
         youtubeOnly={youtubeOnly}
       />
     </Suspense>

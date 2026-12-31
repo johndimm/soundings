@@ -2,7 +2,7 @@
 /**
  * Morning work on what people asked for in Browse:
  *   1. Sets the owner approved on /requests go into data/ (daily-resolve.sh commits and pushes them).
- *   2. Requests the site couldn't finish when they were made are tried (again).
+ *   2. Waiting requests are worked on.
  *
  * Usage: node scripts/build-requests.mjs [--requests 10]
  */
@@ -75,7 +75,10 @@ for (const r of requests.filter(r => r.status === 'ready' && r.decision === 'add
 
 const songs = channels().flatMap(c => c.sets.flatMap(s => s.songs))
 const waiting = requests.filter(r => r.status === 'waiting')
-for (const r of waiting.slice(0, MAX_REQUESTS)) {
+// Without the keys every request would fail, and be given up after a few mornings.
+const ready = process.env.DEEPSEEK_API_KEY && process.env.YOUTUBE_API_KEY
+if (!ready) console.log('Requests: DEEPSEEK_API_KEY or YOUTUBE_API_KEY is missing from .env.local, so they keep waiting.')
+for (const r of ready ? waiting.slice(0, MAX_REQUESTS) : []) {
   if (!(await workOn(r.id, songs, readData('channel-groups.json')))) break
 }
 console.log(`Requests: ${waiting.length} were waiting.`)

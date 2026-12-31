@@ -26,12 +26,10 @@ function readPendingShareGate(): boolean {
 function PersistentPlayerHostInner({
   children,
   accessToken,
-  youtubeResolveTestFromServer,
   youtubeModeFromCookie,
 }: {
   children: ReactNode
   accessToken: string
-  youtubeResolveTestFromServer: boolean
   youtubeModeFromCookie: boolean
 }) {
   const pathname = usePathname()
@@ -152,7 +150,6 @@ function PersistentPlayerHostInner({
         <PlayerClientWrapper
           accessToken={accessToken}
           guideDemo={guideDemo}
-          youtubeResolveTestFromServer={youtubeResolveTestFromServer}
           youtubeOnly={youtubeLocked}
         />
       </div>
@@ -164,19 +161,16 @@ function PersistentPlayerHostInner({
 export default function PersistentPlayerHost({
   children,
   accessToken,
-  youtubeResolveTestFromServer,
   youtubeModeFromCookie = false,
 }: {
   children: ReactNode
   accessToken: string
-  youtubeResolveTestFromServer: boolean
   youtubeModeFromCookie?: boolean
 }) {
   return (
     <Suspense fallback={<>{children}</>}>
       <PersistentPlayerHostInner
         accessToken={accessToken}
-        youtubeResolveTestFromServer={youtubeResolveTestFromServer}
         youtubeModeFromCookie={youtubeModeFromCookie}
       >
         {children}

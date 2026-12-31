@@ -37,6 +37,8 @@ export type PlayableSong = { artist: string; title: string; videoId: string; not
 export type SetListHandle = {
   pickNextUnheard: () => PlayableSong | null
   hasSet: () => boolean
+  /** The songs haven't arrived yet, so it isn't known whether there are any. */
+  isLoading: () => boolean
   /** The song doesn't fit Views, though others here do. Undefined while that isn't known. */
   isOutside: (videoId: string) => boolean | undefined
   markHeardByVideoId: (videoId: string) => void
@@ -100,6 +102,7 @@ export const SetList = forwardRef<SetListHandle, {
   shouldAutoPlay: () => boolean
 }>(function SetList({ channelNames, leftOut, onAutoPlay, shouldAutoPlay }, ref) {
   const [channels, setChannels] = useState<ChannelData[]>([])
+  const [loadedKey, setLoadedKey] = useState<string | null>(null)
   const [sessionSkips, setSessionSkips] = useState<Set<string>>(new Set())
   const [skippedSets, setSkippedSets] = useState<SkippedSets>(readSkippedSets)
   const [open, setOpen] = useState(false)
@@ -125,6 +128,7 @@ export const SetList = forwardRef<SetListHandle, {
       if (stale) return
       const loaded = results.filter(d => d !== null)
       setChannels(loaded)
+      setLoadedKey(channelNamesKey)
 
       if (loaded.length > 0 && shouldAutoPlay()) {
         const songs = loaded.flatMap(ch => ch.allPlayable).filter(s => !leftOutRef.current.includes(s.channel))
@@ -161,6 +165,7 @@ export const SetList = forwardRef<SetListHandle, {
   useImperativeHandle(ref, () => ({
     pickNextUnheard,
     hasSet: () => allPlayable.length > 0,
+    isLoading: () => loadedKey !== channelNamesKey,
     isOutside: videoId => {
       const song = allPlayable.find(s => s.videoId === videoId) ?? getCachedBrowseCatalog()?.find(s => s.videoId === videoId)
       if (!song) return undefined
@@ -169,7 +174,7 @@ export const SetList = forwardRef<SetListHandle, {
     },
     markHeardByVideoId,
     markFailed,
-  }), [pickNextUnheard, allPlayable, markHeardByVideoId, markFailed])
+  }), [loadedKey, channelNamesKey, pickNextUnheard, allPlayable, markHeardByVideoId, markFailed])
 
   const setSkipped = (slug: string, titles: string[]) => {
     const next = { ...skippedSets, [slug]: titles }

@@ -45,11 +45,9 @@ export default function PrivacyPolicy() {
         <section id="local-data" className="mb-10">
           <h2 className="text-lg font-semibold mb-3 text-zinc-100 border-b border-zinc-800 pb-2">Your Listening History and Ratings</h2>
           <p className="text-zinc-300 leading-relaxed mb-3">
-            Soundings uses your activity to recommend music it thinks you will find interesting. Your
-            play history and ratings are stored in your browser's localStorage. To generate
-            recommendations, a summary of your listening history is sent to a language model through
-            our backend. This data is used solely to produce your recommendations and is not stored
-            on our servers or shared with any third party beyond the language model provider.
+            Your play history and choices are stored in your browser's localStorage, so that songs don't
+            come back too soon and the player opens where you left off. They are not sent to a language
+            model, and Soundings makes no profile of you.
           </p>
           <ul className="list-disc list-inside text-zinc-300 space-y-2 ml-2">
             <li>
@@ -83,8 +81,8 @@ export default function PrivacyPolicy() {
         <section id="youtube-api" className="mb-10">
           <h2 className="text-lg font-semibold mb-3 text-zinc-100 border-b border-zinc-800 pb-2">YouTube API Services</h2>
           <p className="text-zinc-300 leading-relaxed mb-3">
-            Soundings uses the <strong className="text-white">YouTube API Services</strong> to search for
-            and play music videos. By using Soundings's YouTube mode, you are also subject to Google's
+            Soundings uses the <strong className="text-white">YouTube API Services</strong> to play music
+            videos, and to find them when we add to the collection. By using Soundings's YouTube mode, you are also subject to Google's
             terms and privacy policy:
           </p>
           <ul className="list-disc list-inside text-zinc-300 space-y-1 ml-2">
@@ -154,16 +152,6 @@ export default function PrivacyPolicy() {
           <p className="text-sm font-medium text-zinc-400 mb-2">Sent to our backend (not stored)</p>
           <ul className="list-disc list-inside text-zinc-300 space-y-2 ml-2">
             <li>
-              <strong className="text-white">Listening history summary:</strong> To generate
-              recommendations, a summary of your play history and ratings is sent to a language model
-              through our backend. This is used only to produce your recommendations and is not
-              retained on our servers.
-            </li>
-            <li>
-              <strong className="text-white">YouTube API search queries:</strong> Your search terms are
-              forwarded to the YouTube Data API to return results. We do not log or store them.
-            </li>
-            <li>
               <strong className="text-white">Technical request logs:</strong> Standard web server logs
               (timestamps, HTTP status codes, IP addresses) may be retained briefly for debugging and
               are then deleted. They contain no music preference data.
@@ -174,8 +162,8 @@ export default function PrivacyPolicy() {
         <section id="data-use" className="mb-10">
           <h2 className="text-lg font-semibold mb-3 text-zinc-100 border-b border-zinc-800 pb-2">How We Use Your Information</h2>
           <ul className="list-disc list-inside text-zinc-300 space-y-2 ml-2">
-            <li>Your local history and ratings are used entirely on your device to personalize recommendations.</li>
-            <li>Search queries are forwarded to YouTube or Spotify solely to fulfill your request.</li>
+            <li>Your local history and ratings are used entirely on your device, to choose the next song.</li>
+            <li>Your words are used only when you ask for music, to find it.</li>
             <li>Your Spotify token is used to authenticate playback API calls on your behalf.</li>
             <li>Technical logs are used only for debugging and are not linked to any individual.</li>
           </ul>
@@ -214,8 +202,8 @@ export default function PrivacyPolicy() {
         <section id="data-sharing" className="mb-10">
           <h2 className="text-lg font-semibold mb-3 text-zinc-100 border-b border-zinc-800 pb-2">Data Sharing</h2>
           <p className="text-zinc-300 leading-relaxed">
-            Search and playback requests are forwarded to the YouTube Data API and/or Spotify Web API
-            to fulfill what you asked for. No other sharing occurs. We do not share any data with
+            Videos play from YouTube, which sees that you are watching. When you ask for music, your
+            words go to a language model and to YouTube. No other sharing occurs. We do not share any data with
             analytics providers, advertisers, or data brokers.
           </p>
         </section>

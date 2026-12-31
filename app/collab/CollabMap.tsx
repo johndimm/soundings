@@ -672,18 +672,6 @@ export default function CollabMap() {
                   In Browse
                 </Link>
               )}
-              {!linked && (
-                // It costs money, so only where our own collection has nothing, and only when asked for.
-                <Link
-                  // Fetched at the start, by AppHeader.
-                  prefetch={false}
-                  href="/connections/ai"
-                  onClick={() => askPage('/connections/ai', { about: 'name' in details ? selected.title : `${selected.title} (${names(details.versions![0].by)})` })}
-                  className="flex min-h-[36px] items-center text-indigo-300 underline hover:text-white"
-                >
-                  Look further with AI
-                </Link>
-              )}
             </p>
             {'photo' in details && details.photo && (
               <a href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(details.photo)}`} target="_blank" rel="noopener noreferrer" className="text-xs text-slate-400 underline hover:text-white">

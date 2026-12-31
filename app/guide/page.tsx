@@ -65,6 +65,9 @@ export default function GuidePage() {
             Music to Bebop, Bossa Nova and Romantic Piano. There is nothing to sign in to.
           </p>
           <p>
+            Soundings is a music atlas: a place to explore a century of music videos, from huge hits to hidden gems.
+          </p>
+          <p>
             Pick a channel on <Link href="/player" className={linkClass}>Player</Link> and let it run, or choose
             particular songs in <Link href="/browse" className={linkClass}>Browse</Link>.
           </p>
@@ -151,7 +154,7 @@ export default function GuidePage() {
               ['Narrow the list', 'Tick any groups, channels, sets or artists, or click a name to choose just that one. Channels are those of the ticked groups, and sets those of the ticked channels. Click “more” to see the rest of a long list.'],
               ['Yellow line at the top', 'Appears when Views in the player is hiding songs here. Clear shows everything again.'],
               ['Search', 'Looks in titles, artists, albums and the notes about each song, through the whole collection. It clears your ticks; tick again to narrow what it found.'],
-              ['Ask for music', 'Name an artist, a style or a moment in history. If we don’t have it, we look for it right away, and the set appears under My Sets, usually in less than a minute. On a busy day it can take until the next morning. Good ones may be added to the collection for everyone.'],
+              ['Ask for music', 'Name an artist, a style or a moment in history. If we don’t have it, we look for it overnight, and the set appears here, under My Sets, usually the next morning. Good ones may be added to the collection for everyone.'],
               ['Grey songs', 'These have no video yet, so they can’t be played.'],
               ['Resize', 'On a computer, drag the line between the filters and the songs. Double-click it to reset.'],
             ]}
@@ -200,7 +203,6 @@ export default function GuidePage() {
               ['Drag a picture', 'Moves it, and the others make room.'],
               ['Cover versions', 'Tick it to also join artists who recorded the same song separately. Untick it to see only people who worked on the same recording.'],
               ['Compact', 'Packs everything closely together.'],
-              ['Look further with AI', 'Appears when nobody else in the collection is connected. It asks an AI model who wrote the song, who played on it, and what else they made.'],
             ]}
           />
           <p>

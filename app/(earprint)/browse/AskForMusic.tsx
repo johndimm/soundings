@@ -38,13 +38,6 @@ export default function AskForMusic({ songs, onShow }: { songs: FlatSong[]; onSh
     loadMyRequests().then(setRequests).catch(() => {})
   }, [])
 
-  const looking = requests.some(r => r.looking)
-  useEffect(() => {
-    if (!looking) return
-    const t = setInterval(() => { loadMyRequests().then(setRequests).catch(() => {}) }, 5000)
-    return () => clearInterval(t)
-  }, [looking])
-
   const send = async () => {
     setSending(true)
     setError('')
@@ -94,7 +87,7 @@ export default function AskForMusic({ songs, onShow }: { songs: FlatSong[]; onSh
           disabled={sending || text.trim().length < 2}
           className="shrink-0 rounded bg-indigo-600 px-3 py-1.5 font-medium text-white disabled:bg-zinc-700 disabled:text-zinc-400"
         >
-          {sending ? 'Sending…' : 'Find it'}
+          {sending ? 'Sending…' : 'Ask for it'}
         </button>
       </form>
       {error && <p role="alert" className="text-red-400">{error}</p>}
@@ -115,7 +108,7 @@ export default function AskForMusic({ songs, onShow }: { songs: FlatSong[]; onSh
         </div>
       )}
 
-      <p className="text-xs text-zinc-400">This usually takes less than a minute. Good sets may be added for everyone, so leave out anything private.</p>
+      <p className="text-xs text-zinc-400">We look every morning, so come back tomorrow. Good sets may be added for everyone, so leave out anything private.</p>
 
       {requests.length > 0 && (
         <ul aria-label="Your requests" className="max-h-40 divide-y divide-zinc-800 overflow-y-auto border-t border-zinc-800">
@@ -123,9 +116,7 @@ export default function AskForMusic({ songs, onShow }: { songs: FlatSong[]; onSh
             <li key={r.id} className="py-1.5">
               <span className="font-medium">{r.text}</span>{' '}
               {r.status === 'waiting' && (
-                <span role="status" className="text-zinc-400">
-                  {r.looking ? 'Looking now… The set will appear here.' : 'We couldn’t finish this now, so we’ll look again in the morning.'}
-                </span>
+                <span role="status" className="text-zinc-400">On the list for tomorrow morning. The set will appear here.</span>
               )}
               {r.status === 'nothing' && <span className="text-zinc-400">{r.message}</span>}
               {r.set && r.status === 'added' && <span className="text-emerald-400">Now in the collection: {r.set.title}</span>}

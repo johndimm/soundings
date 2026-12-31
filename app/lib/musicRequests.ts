@@ -31,8 +31,6 @@ export type MusicRequest = {
 
 /** What the person who asked gets to see. The owner's decision isn't part of it. */
 export type MyRequest = Pick<MusicRequest, 'id' | 'text' | 'status' | 'message' | 'set'> & {
-  /** Being worked on right now. */
-  looking: boolean
 }
 
 const MINE_KEY = 'earprint-my-requests'
