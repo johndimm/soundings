@@ -2,8 +2,9 @@
 /**
  * What is known about the quality of each song, by video, for the limits in Browse and the player:
  *   honors: which of the published lists in data/honors.json it is on (from Wikipedia's pages about them)
- *   views:  how often the video has been watched on YouTube, as a step from 0 to 4
- *   count:  the same as a number, rounded down to two digits so that it doesn't change every day
+ *   count:  how often the video has been watched on YouTube. The exact number from the first time it is looked up,
+ *           which stays until it is a tenth off, so that the file doesn't change completely every day
+ *   views:  the same as a step from 0 to 4
  *   video:  who put it on YouTube, or that it is a live performance
  *   hd:     the video is high definition
  *   loved:  how many of those who watched it liked it, as a step from 0 to 3. Compared with songs of the same
@@ -31,10 +32,7 @@ if (!KEY) {
 
 /** Steps for `views`: at least this many. */
 const VIEWS = [0, 100_000, 1_000_000, 10_000_000, 100_000_000]
-const twoDigits = n => {
-  const unit = 10 ** Math.max(0, String(n).length - 2)
-  return Math.floor(n / unit) * unit
-}
+const countOf = (now, before) => (before && Math.abs(now - before) < before / 10 ? before : now)
 /** Lists and collections disagree a little about years. Further apart, it is another recording. */
 const YEARS_APART = 2
 
@@ -163,12 +161,13 @@ const facts = new Map()
 for (const song of songs) {
   const v = videos.get(song.videoId)
   const before = facts.get(song.videoId)
+  const count = v?.statistics.viewCount ? countOf(Number(v.statistics.viewCount), old[song.videoId]?.count) : old[song.videoId]?.count
   const honors = [...new Set([...(before?.honors ?? []), ...honorsOf(song)])]
   facts.set(song.videoId, {
     ...(v
-      ? { views: VIEWS.findLastIndex(n => (Number(v.statistics.viewCount) || 0) >= n), count: v.statistics.viewCount && twoDigits(Number(v.statistics.viewCount)), video: before?.video === 'live' ? 'live' : kindOf(v, song), hd: v.contentDetails.definition === 'hd' }
+      ? { views: VIEWS.findLastIndex(n => (count ?? 0) >= n), count, video: before?.video === 'live' ? 'live' : kindOf(v, song), hd: v.contentDetails.definition === 'hd' }
       // YouTube didn't answer: what was known stays.
-      : { views: old[song.videoId]?.views, count: old[song.videoId]?.count, video: old[song.videoId]?.video, hd: old[song.videoId]?.hd }),
+      : { views: old[song.videoId]?.views, count, video: old[song.videoId]?.video, hd: old[song.videoId]?.hd }),
     loved: lovedStep(song.videoId, old[song.videoId]?.loved),
     moves: moving.get(song.videoId),
     ...(honors.length ? { honors } : {}),

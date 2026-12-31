@@ -34,6 +34,7 @@ interface FilterPanelProps {
     title: string; field: string; from: number
     initial?: [number | null, number | null]
     onChoose?: (low: number | null, high: number | null) => void
+    mark?: number
   }
   debug?: boolean
   initialSelections?: Record<string, string | string[]>

@@ -3,7 +3,7 @@
 import { getCachedBrowseCatalog, loadBrowseCatalog } from '@/app/lib/browseCatalog'
 import { markHeard, pickFrom, unheard } from '@/app/lib/heard'
 import { fitsLimits, readFavorites, readLimits, type Limited } from '@/app/lib/limits'
-import { useCallback, useEffect, useImperativeHandle, forwardRef, useState, useMemo } from 'react'
+import { useCallback, useEffect, useImperativeHandle, forwardRef, useRef, useState, useMemo } from 'react'
 
 type SetSong = {
   title: string
@@ -94,17 +94,23 @@ function withinLimits<T extends Limited>(songs: T[]): T[] {
 /** Picks the songs of the chosen channels, and shows a folded list of their sets to turn on and off. */
 export const SetList = forwardRef<SetListHandle, {
   channelNames: string[]
+  /** Channels taken out of All. */
+  leftOut: string[]
   onAutoPlay: (song: PlayableSong) => void
   shouldAutoPlay: () => boolean
-}>(function SetList({ channelNames, onAutoPlay, shouldAutoPlay }, ref) {
+}>(function SetList({ channelNames, leftOut, onAutoPlay, shouldAutoPlay }, ref) {
   const [channels, setChannels] = useState<ChannelData[]>([])
   const [sessionSkips, setSessionSkips] = useState<Set<string>>(new Set())
   const [skippedSets, setSkippedSets] = useState<SkippedSets>(readSkippedSets)
   const [open, setOpen] = useState(false)
 
   const allPlayable = useMemo(() =>
-    channels.flatMap(ch => ch.allPlayable).filter(s => !sessionSkips.has(s.videoId)),
-  [channels, sessionSkips])
+    channels.flatMap(ch => ch.allPlayable).filter(s => !sessionSkips.has(s.videoId) && !leftOut.includes(s.channel)),
+  [channels, sessionSkips, leftOut])
+
+  /** As it is when the songs have arrived. */
+  const leftOutRef = useRef(leftOut)
+  useEffect(() => { leftOutRef.current = leftOut }, [leftOut])
 
   const channelNamesKey = channelNames.slice().sort().join('\0')
 
@@ -121,8 +127,8 @@ export const SetList = forwardRef<SetListHandle, {
       setChannels(loaded)
 
       if (loaded.length > 0 && shouldAutoPlay()) {
-        const pool = withinLimits(inChosenSets(loaded.flatMap(ch => ch.allPlayable), readSkippedSets()))
-        const pick = pickFrom(unheard(pool, loaded.flatMap(ch => ch.allPlayable)))
+        const songs = loaded.flatMap(ch => ch.allPlayable).filter(s => !leftOutRef.current.includes(s.channel))
+        const pick = pickFrom(unheard(withinLimits(inChosenSets(songs, readSkippedSets())), songs))
         if (pick) {
           markHeard(pick.channelSlug, pick.videoId)
           console.info('[SET] auto-play:', pick.artist, '—', pick.title)

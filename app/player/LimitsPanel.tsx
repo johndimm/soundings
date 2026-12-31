@@ -70,7 +70,12 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
     const some = songs.map(s => !views || views.split(',').includes(s.views ?? ''))
     return some.includes(true) ? some : undefined
   }, [songs, views])
-  const playing = useMemo(() => catalog.find(s => s.videoId === playingId)?.views, [catalog, playingId])
+  const playing = useMemo(() => {
+    const same = catalog.filter(s => playingId && s.videoId === playingId)
+    // The earliest year, as beside the song: a later one is usually a reissue.
+    const years = same.map(s => Number(s.year)).filter(Boolean)
+    return same.length ? { views: same[0].views, count: same[0].viewCount, year: years.length ? Math.min(...years) : undefined } : undefined
+  }, [catalog, playingId])
 
   // A lone choice that every song in these channels shares would look like a filter that can't be turned off.
   const { fields, years } = useMemo(() => {
@@ -119,7 +124,7 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
       {chosen && fitting === 0 && (
         <p className="px-[16px] pb-2 text-zinc-300">No song in these channels fits, so all of them can play.</p>
       )}
-      <FamousStrip chosen={limits.views} counts={counts} playing={playing} noNext={Boolean(onSlideAway)} />
+      <FamousStrip chosen={limits.views} counts={counts} playing={playing?.views} playingViews={playing?.count} noNext={Boolean(onSlideAway)} />
       {open && (
         <div className="border-t border-zinc-800 px-[12px] pb-2">
           <FilterPanel
@@ -130,7 +135,7 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
             only={inStrip}
             callback={nothing}
             rangeField={!years ? undefined : {
-              title: 'Year', field: 'year', from: 1920,
+              title: 'Year', field: 'year', from: 1920, mark: playing?.year,
               initial: [readLimits().low, readLimits().high],
               onChoose: (low, high) => saveLimits({ low, high }),
             }}

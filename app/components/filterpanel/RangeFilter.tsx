@@ -22,6 +22,8 @@ interface RangeFilterProps {
   /** The ends chosen before; null is open. */
   initial?: [number | null, number | null]
   onChoose?: (low: number | null, high: number | null) => void
+  /** A value to point out on the graph. */
+  mark?: number
 }
 
 export interface RangeFilterHandle {
@@ -29,7 +31,7 @@ export interface RangeFilterHandle {
 }
 
 const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
-  ({ title, originalArray, field, from, callback, inputMasks, initial, onChoose }, ref) => {
+  ({ title, originalArray, field, from, callback, inputMasks, initial, onChoose, mark }, ref) => {
     const values = useMemo(() => originalArray.map(r => Number(r[field]) || null), [originalArray, field])
     /** The slider covers what the other filters leave. */
     const { min, max, shared, counts } = useMemo(() => {
@@ -114,6 +116,9 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
             : low === null && (shared || last < min) ? `up to ${high}`
               : high === null && first > max ? `from ${low}`
                 : `${first}–${last}`
+    /** The bar to point out. What the other filters leave may start later or end earlier. */
+    const marked = mark ? within(shared ? Math.max(mark, min) : mark) - min : null
+    const markAt = marked === null ? 0 : ((marked + 0.4) / counts.length) * 100
     const percent = (stop: number) => ((stop - min) / (max - min)) * 100
 
     return (
@@ -164,12 +169,20 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
             onLostPointerCapture={() => { grabbed.current = null }}
           />
         )}
+        {marked !== null && (
+          <div className="fp_range_mark">
+            <span style={{ left: `${markAt}%`, transform: `translateX(-${markAt}%)` }}>
+              {!shared && mark! < min && '◀ '}♪ {mark}{mark! > max && ' ▶'}
+            </span>
+          </div>
+        )}
         <svg className="fp_range_bars" viewBox={`0 0 ${counts.length} 100`} preserveAspectRatio="none" aria-hidden>
           {pointed !== null && <rect x={pointed} y={0} width={0.8} height={100} fill="#a1a1aa" opacity={0.35} />}
+          {marked !== null && <rect x={marked} y={0} width={0.8} height={100} fill="#10b981" opacity={0.5} />}
           {counts.map((n, i) => {
             const h = n ? Math.max(6, Math.min(100, (n / tallest) * 100)) : 0
             const on = i + min >= lo && i + min <= hi && (high ?? max) >= min && (low ?? min) <= max
-            return <rect key={i} x={i} y={100 - h} width={0.8} height={h} fill={on ? '#818cf8' : '#d4d4d8'} />
+            return <rect key={i} x={i} y={100 - h} width={0.8} height={h} fill={i === marked ? '#34d399' : on ? '#818cf8' : '#d4d4d8'} />
           })}
         </svg>
         <div className="fp_range_slider">

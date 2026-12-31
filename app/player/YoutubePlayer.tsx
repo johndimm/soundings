@@ -13,6 +13,7 @@ interface YTPlayer {
   playVideo(): void
   seekTo(seconds: number, allowSeekAhead?: boolean): void
   setVolume(v: number): void
+  getVolume(): number
   destroy(): void
   loadVideoById(videoIdOrObj: string | { videoId: string; startSeconds?: number }, startSeconds?: number): void
   cueVideoById(videoIdOrObj: string | { videoId: string; startSeconds?: number }, startSeconds?: number): void
@@ -103,6 +104,9 @@ const IFRAME_ALLOW =
 /** How long a song may take to start before the play button shows. */
 const START_MS = 3500
 
+/** Next lets the song fade away. */
+const FADE_OUT_MS = 800
+
 /** The page stays silent until its first click, also where the browser would allow sound. */
 let clickedHere = false
 if (typeof window !== 'undefined') window.addEventListener('click', () => { clickedHere = true }, { capture: true, once: true })
@@ -120,6 +124,7 @@ interface Props {
 }
 
 export type YoutubePlayerHandle = {
+  /** Done at once when nothing is heard, or when asked again before the end. */
   fadeOut: () => Promise<void>
   getCurrentTime: () => number
   getDuration: () => number
@@ -169,6 +174,38 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
   const playbackStartedFiredRef = useRef(false)
   /** The song is ready but stays silent until someone asks for it. */
   const waitingRef = useRef(false)
+  /** The volume to come back to after a fade. */
+  const levelRef = useRef<number | null>(null)
+  const fadedAtRef = useRef(0)
+  /** Ends the fade that is going on. */
+  const endFadeRef = useRef<(() => void) | null>(null)
+  const fadeOut = useCallback(async () => {
+    if (endFadeRef.current) return endFadeRef.current()
+    const player = ytPlayerRef.current
+    let volume = 0
+    try { if (player?.getPlayerState() === 1) volume = levelRef.current ?? player.getVolume() } catch {}
+    if (!player || !volume) return
+    levelRef.current = volume
+    const began = Date.now()
+    await new Promise<void>(done => {
+      const timer = setInterval(() => {
+        const left = Math.max(0, 1 - (Date.now() - began) / FADE_OUT_MS)
+        try { player.setVolume(Math.round(volume * left)) } catch {}
+        if (!left) endFadeRef.current?.()
+      }, 40)
+      endFadeRef.current = () => {
+        clearInterval(timer)
+        endFadeRef.current = null
+        fadedAtRef.current = Date.now()
+        done()
+      }
+    })
+  }, [])
+  const restoreVolume = useCallback(() => {
+    if (levelRef.current === null || endFadeRef.current) return
+    try { ytPlayerRef.current?.setVolume(levelRef.current) } catch { return }
+    levelRef.current = null
+  }, [])
   const start = useCallback(() => {
     if (waitingRef.current) {
       waitingRef.current = false
@@ -230,6 +267,8 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
     wrapperCreatedRef.current = true
 
     const pollTimer = setInterval(() => {
+      // Never leave a song playing in silence.
+      if (Date.now() - fadedAtRef.current > 1500) restoreVolume()
       const iframeT = iframeCurrentTimeRef.current
       if (iframeT > 0) {
         confirmPlaybackStarted('infoDelivery-poll', iframeT)
@@ -269,6 +308,8 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
           },
           onStateChange: e => {
             console.info('[yt] state', e.data)
+            // The song that faded has stopped, and the next one is on its way.
+            restoreVolume()
             if (e.data === 1) confirmPlaybackStarted('onStateChange', undefined)
             if (e.data === 3) noteBuffering()
             const resumeSec = Math.max(0, startAtMsRef.current / 1000)
@@ -327,7 +368,7 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
       clearInterval(pollTimer)
       window.removeEventListener('message', handleMessage)
     }
-  }, [confirmPlaybackStarted, noteBuffering, reportError])
+  }, [confirmPlaybackStarted, noteBuffering, reportError, restoreVolume])
 
   // Load new video when videoId or generation changes.
   // First load is handled by the iframe's initial src attribute.
@@ -348,6 +389,9 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
     }
 
     if (isSameVideo) return
+
+    // Another song was picked while this one was fading.
+    endFadeRef.current?.()
 
     // Reset per-track state
     errorFiredRef.current = false
@@ -412,7 +456,7 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
   }, [])
 
   useImperativeHandle(ref, () => ({
-    fadeOut: async () => {},
+    fadeOut,
     getCurrentTime: () => {
       if (waitingRef.current) return startAtMsRef.current / 1000
       try { return ytPlayerRef.current?.getCurrentTime() ?? 0 } catch { return 0 }
@@ -437,7 +481,7 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
       waitingRef.current = false
       try { ytPlayerRef.current?.seekTo(ms / 1000, true) } catch {}
     },
-  }), [start])
+  }), [start, fadeOut])
 
   if (!normalizedId) {
     return (
