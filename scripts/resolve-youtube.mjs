@@ -98,6 +98,21 @@ function overlap(wanted, text) {
   return w.length ? w.filter(x => t.includes(x)).length / w.length : 1
 }
 
+/** Catalog numbers of a classical piece (K. 279, BWV 812), and the movement (I. or 1.). */
+const catalog = s => [...s.matchAll(/\b(?:KV?|Kk|BWV)\.?\s*(\d+)[a-z]?(?:\s*[/+]\s*(\d+))?/gi)].flatMap(m => [m[1], m[2]]).filter(Boolean)
+const movement = s => {
+  const m = s.match(/[:,\-–—]\s*([IVX]+|\d{1,2})\.\s*[A-Z]/)?.[1]
+  return m && (Number(m) || ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'].indexOf(m))
+}
+/** Two movements of a sonata share nearly all the words of their titles, so these numbers decide. */
+function otherPiece(wanted, title) {
+  const [a, b, m, n] = [catalog(wanted), catalog(title), movement(wanted), movement(title)]
+  // Without a catalog number, "Spanish Dance No. 5" still isn't No. 2.
+  const [x, y] = [wanted, title].map(t => [...t.matchAll(/\bNo\.?\s*(\d+)/gi)].map(m => m[1]))
+  if (!a.length && !b.length && x.length && y.length && !x.some(k => y.includes(k))) return true
+  return (a.length > 0 && b.length > 0 && !a.some(x => b.includes(x))) || Boolean(m && n && m !== n)
+}
+
 /** Is this video the song itself, and not a cover, a lesson, a reaction, a whole album or something unrelated? */
 function isTheSong(video, song) {
   const { title, channelTitle, description } = video.snippet
@@ -106,11 +121,13 @@ function isTheSong(video, song) {
   const region = video.contentDetails.regionRestriction
   const playsInUS = !region?.blocked?.includes('US') && (!region?.allowed || region.allowed.includes('US'))
   const other = /\b(cover|karaoke|reaction|reacts|review|tutorial|lesson|first listen|full album|remix|slowed|backing track|play[ -]?along|sheet music|tabs|accompaniment|musical analysis)\b/i
+  // "Schubert (Jorge Bolet)": every Schubert video has Schubert in it, so the pianist has to match.
+  const player = song.artist.match(/\(([^)]+)\)$/)?.[1].split(', ').pop() ?? song.artist
   return playsInUS && seconds >= 40 && seconds <= 25 * 60 &&
     (!other.test(title) || other.test(song.title)) &&
-    overlap(song.title, title) >= 0.6 &&
+    overlap(song.title, title) >= 0.6 && !otherPiece(song.title, decodeHtml(title)) &&
     // Labels sometimes name a series or a collector instead of the artist; then the album has to match.
-    (overlap(song.artist, `${title} ${channelTitle} ${description}`) >= 0.5 ||
+    (overlap(player, `${title} ${channelTitle} ${description}`) >= 0.5 ||
       (description.startsWith('Provided to YouTube by') && !!song.album && overlap(song.album, description) >= 0.75))
 }
 
@@ -122,7 +139,7 @@ function isOfficial({ snippet: { channelTitle, description } }, song) {
 }
 
 /** Search YouTube for a song. Returns videoId or null. */
-async function searchYouTube(query, song) {
+async function searchYouTube(query, song, taken) {
   const params = new URLSearchParams({
     part: 'snippet',
     q: query,
@@ -159,7 +176,7 @@ async function searchYouTube(query, song) {
     part: 'snippet,contentDetails', id: items.map(i => i.id?.videoId).filter(Boolean).join(','), key: API_KEY,
   })}`)
   if (!details.ok) return { videoId: null, reason: `details_http_${details.status}` }
-  const videos = ((await details.json()).items ?? []).filter(v => isTheSong(v, song))
+  const videos = ((await details.json()).items ?? []).filter(v => !taken.has(v.id) && isTheSong(v, song))
   const matching = new Set(videos.map(v => v.id))
   // The label's or the artist's own video first; otherwise YouTube's order.
   const official = new Set(videos.filter(v => isOfficial(v, song)).map(v => v.id))
@@ -252,7 +269,8 @@ for (const file of files) {
       for (const q of [query, `${song.title} by ${song.artist}`, song.album ? `${song.title} ${song.album}` : `${song.artist} ${song.title} original recording`]) {
         if (searched >= SEARCH_LIMIT) break
         searched++
-        result = await searchYouTube(q, song)
+        // Nor is one video two tracks of the same set.
+        result = await searchYouTube(q, song, new Set(set.songs.filter(s => s.videoId).map(s => s.videoId)))
         if (quotaError || !['search_empty', 'no_match'].includes(result.reason)) break
         await sleep(500)
       }

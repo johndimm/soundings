@@ -1,1 +1,62 @@
-[]
+[
+ {
+  "file": "classical-guitar.json",
+  "song": "Manuel Barrueco - Tárrega: Adelita",
+  "videoId": "TQuzRC70ECo"
+ },
+ {
+  "file": "classical-guitar.json",
+  "song": "Julian Bream - Walton: Five Bagatelles - No. 3",
+  "videoId": "_PWUTPZtF-0"
+ },
+ {
+  "file": "classical-guitar.json",
+  "song": "Julian Bream - Walton: Five Bagatelles - No. 5",
+  "videoId": "g_igvN4TCJ8"
+ },
+ {
+  "file": "romantic-piano.json",
+  "song": "Liszt (Lazar Berman) - Consolation No. 3",
+  "videoId": "2724QHd-P5E"
+ },
+ {
+  "file": "romantic-piano.json",
+  "song": "Satie (Reinbert de Leeuw) - Prélude de la porte héroïque du ciel",
+  "videoId": "8CX1NSswGZQ"
+ },
+ {
+  "file": "romantic-piano.json",
+  "song": "Rachmaninoff (Van Cliburn) - Piano Concerto No. 2, 1st Movement",
+  "videoId": "kaT_AC3EWJ8"
+ },
+ {
+  "file": "romantic-piano.json",
+  "song": "Rachmaninoff (Daniil Trifonov) - Prelude in G Minor, Op. 23 No. 5",
+  "videoId": "GhBXx-2PadM"
+ },
+ {
+  "file": "romantic-piano.json",
+  "song": "Schubert (Liszt transcription, Jorge Bolet) - Ständchen (Serenade)",
+  "videoId": "e87_SjHDClY"
+ },
+ {
+  "file": "romantic-piano.json",
+  "song": "Schubert (Sviatoslav Richter) - Wanderer Fantasy, 2nd Movement",
+  "videoId": "L7_ZYHRVm2E"
+ },
+ {
+  "file": "romantic-piano.json",
+  "song": "Schubert (Liszt transcription, Khatia Buniatishvili) - Ave Maria",
+  "videoId": "RCucnn-95nY"
+ },
+ {
+  "file": "romantic-piano.json",
+  "song": "Schumann (Alfred Cortot) - Arabeske in C Major, Op. 18",
+  "videoId": "4NOD7Er5PxY"
+ },
+ {
+  "file": "romantic-piano.json",
+  "song": "Schumann (Hélène Grimaud) - Romance in F-sharp Major, Op. 28 No. 2",
+  "videoId": "bbdqL521aQA"
+ }
+]

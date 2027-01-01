@@ -2128,11 +2128,8 @@ export default function PlayerClient({
       // we're inside an onClick so that's fine. Fall back to clipboard otherwise.
       if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
         try {
-          await navigator.share({
-            title: `${cur.track.name} — ${cur.track.artist}`,
-            text: `Listen on ${activeCh.name}`,
-            url,
-          })
+          // Only the address: some apps, and Copy on a Mac, run any text into the end of it.
+          await navigator.share({ url })
           didNativeShare = true
           showShareToast('ok', 'Shared.')
         } catch (e) {
