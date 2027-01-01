@@ -1,15 +1,12 @@
 'use client'
 
-import { memo, useEffect, useMemo, useState } from 'react'
-import { usePathname } from 'next/navigation'
+import { memo, useMemo } from 'react'
 import FilterPanel from '@/app/components/filterpanel/FilterPanel'
-import { MY_SETS, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
-import {
-  FAVORITE, clearLimits, describeLimits, fitsLimits, readLimits, saveLimits, useFavorites, useLimits,
-} from '@/app/lib/limits'
+import { chooseAll, clearLimits, describeLimits, fitsLimits, readLimits, saveLimits } from '@/app/lib/limits'
 import { LOVED_STEPS, MOVES, PICTURES } from '@/app/lib/songFactNames'
 import { useT } from '@/app/components/Language'
 import FamousStrip from './FamousStrip'
+import { useFitting } from './useFitting'
 
 const FIELDS = [
   { title: 'Mine', field: 'favorite' as const, onChoose: (favorite: string[]) => saveLimits({ favorite }) },
@@ -21,38 +18,18 @@ const FIELDS = [
 ]
 const nothing = () => {}
 
-/** Years and quality, for the songs the player picks and for Browse. Counts are for the chosen channels. */
-export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll, onClose, slides }: {
+/** Years and quality, for the songs the player picks, for Browse and for the map, where this is. Counts are for the chosen channels. */
+export default memo(function LimitsPanel({ channelNames, playingId, onClose }: {
   /** Joined with line breaks, so that the same channels are the same prop. */
   channelNames: string
   /** YouTube id of the song that is playing. */
   playingId?: string
-  /** Chooses the All channel for the next song. */
-  onChooseAll?: () => void
-  /** Away from the player, where it closes altogether and there is no Next to press. */
-  onClose?: () => void
-  /** On the map, where closing it slides it off the screen. */
-  slides?: boolean
+  /** Slides it off the screen. */
+  onClose: () => void
 }) {
   const t = useT()
-  const pathname = usePathname()
-  const [catalog, setCatalog] = useState<FlatSong[]>([])
-  const [unfolded, setOpen] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches)
-  const open = unfolded || Boolean(onClose)
-  const limits = useLimits()
-  const favorites = useFavorites()
+  const { catalog, songs, fitting, limits, favorites } = useFitting(channelNames)
   const chosen = describeLimits(limits, t)
-
-  useEffect(() => {
-    loadBrowseCatalog().then(setCatalog).catch(() => {})
-  }, [])
-
-  const songs = useMemo(() => {
-    const names = channelNames.split('\n')
-    const here = catalog.filter(s => s.videoId && s.channel !== MY_SETS && (names.includes('All') || names.includes(s.channel)))
-    return [...new Map(here.map(s => [s.videoId, { ...s, favorite: favorites.has(s.videoId!) ? FAVORITE : '' }])).values()]
-  }, [catalog, channelNames, favorites])
-  const fitting = useMemo(() => songs.filter(s => fitsLimits(s, limits, favorites)).length, [songs, limits, favorites])
 
   /** Songs the strip can choose from, given everything else that is chosen. */
   const counts = useMemo(() => {
@@ -84,12 +61,6 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
   // eslint-disable-next-line react-hooks/exhaustive-deps -- not on every tick, only when the controls start over
   }, [songs, limits.cleared])
 
-  const leavesOut = useMemo(() => FIELDS.some(({ field }) => {
-    if (field === 'favorite') return false
-    const here = new Set(songs.map(s => s[field]))
-    return catalog.some(s => s.videoId && s[field] && !here.has(s[field]))
-  }), [catalog, songs])
-
   if (songs.length === 0) return null
   const names = channelNames.split('\n')
 
@@ -98,9 +69,9 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
       <div className="flex min-h-[36px] items-center">
         <button
           type="button"
-          onClick={onClose ?? (() => setOpen(o => !o))}
-          aria-expanded={open}
-          title={slides ? t('Slide off the screen') : undefined}
+          onClick={onClose}
+          aria-expanded
+          title={t('Slide off the screen')}
           className="group flex min-h-[36px] min-w-0 flex-1 items-center justify-between gap-2 px-[16px] py-1.5 text-left"
         >
           <span className="min-w-0">
@@ -110,7 +81,7 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
             </span>
           </span>
           <span aria-hidden className="flex size-7 shrink-0 items-center justify-center rounded-full border border-zinc-500 bg-zinc-700 text-white group-hover:bg-zinc-600">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" className={`size-4 ${slides ? 'rotate-90' : open ? 'rotate-180' : ''}`}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" className="size-4 rotate-90">
               <path d="m6 9 6 6 6-6" />
             </svg>
           </span>
@@ -121,41 +92,38 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
           </button>
         )}
       </div>
-      {chosen && fitting === 0 && !onClose && (
+      {chosen && fitting === 0 && (
         <p className="px-[16px] pb-2 text-zinc-300">{t('No song in these channels fits, so all of them can play.')}</p>
       )}
-      <FamousStrip chosen={limits.views} counts={counts} playing={playing?.views} playingViews={playing?.count} noNext={Boolean(onClose)} />
-      {open && (
-        <div className="border-t border-zinc-800 px-[12px] pb-2">
-          <FilterPanel
-            // Starts again from the saved limits when the songs change or the limits were cleared.
-            // So do they on coming back from the map, which has these controls too.
-            key={`${channelNames}|${views}|${limits.cleared}|${favorites.size}|${pathname}`}
-            originalArray={songs}
-            translate={t}
-            only={inStrip}
-            callback={nothing}
-            rangeField={!years ? undefined : {
-              title: 'Year', field: 'year', from: 1920, mark: playing?.year,
-              initial: [readLimits().low, readLimits().high],
-              onChoose: (low, high) => saveLimits({ low, high }),
-            }}
-            filterFields={fields}
-            initialSelections={chosenQuality()}
-          />
-          {fields.length === 0 && !years && (
-            <p className="px-[4px] py-1 text-zinc-400">{t('The songs here are too alike to narrow down.')}</p>
-          )}
-          {leavesOut && onChooseAll && (
-            <p className="flex flex-wrap items-center gap-x-2 px-[4px] pt-1 text-zinc-400">
-              {t('Showing choices for {channels}.', { channels: names.length > 2 ? t('{n} channels', { n: names.length }) : names.map(n => t(n)).join(t(' and ')) })}
-              <button type="button" onClick={onChooseAll} className="min-h-[32px] text-zinc-200 underline hover:text-white" title={t('Selects All. The song that is playing carries on.')}>
-                {t('See all choices')}
-              </button>
-            </p>
-          )}
-        </div>
+      {!names.includes('All') && (
+        <p className="px-[16px] text-zinc-400">
+          {t('Showing choices for {channels}.', { channels: names.length > 2 ? t('{n} channels', { n: names.length }) : names.map(n => t(n)).join(t(' and ')) })}{' '}
+          <button type="button" onClick={chooseAll} className="min-h-[32px] text-zinc-200 underline hover:text-white" title={t('Selects All. The song that is playing carries on.')}>
+            {t('See all choices')}
+          </button>
+        </p>
       )}
+      <FamousStrip chosen={limits.views} counts={counts} playing={playing?.views} playingViews={playing?.count} />
+      <div className="border-t border-zinc-800 px-[12px] pb-2">
+        <FilterPanel
+          // Starts again from the saved limits when the songs change or the limits were cleared.
+          key={`${channelNames}|${views}|${limits.cleared}|${favorites.size}`}
+          originalArray={songs}
+          translate={t}
+          only={inStrip}
+          callback={nothing}
+          rangeField={!years ? undefined : {
+            title: 'Year', field: 'year', from: 1920, mark: playing?.year,
+            initial: [readLimits().low, readLimits().high],
+            onChoose: (low, high) => saveLimits({ low, high }),
+          }}
+          filterFields={fields}
+          initialSelections={chosenQuality()}
+        />
+        {fields.length === 0 && !years && (
+          <p className="px-[4px] py-1 text-zinc-400">{t('The songs here are too alike to narrow down.')}</p>
+        )}
+      </div>
     </div>
   )
 })

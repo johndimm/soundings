@@ -1,12 +1,12 @@
 'use client'
 
-import { askPage } from '@/app/lib/ask'
+import { askPage, useAskedFor } from '@/app/lib/ask'
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import AppHeader from '@/app/components/AppHeader'
 import { getCachedBrowseCatalog, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import { SONG_SHOWN, songInPlayer } from '@/app/lib/inPlayer'
-import { clearLimits, describeLimits, fitsLimits, useFavorites, useLimits } from '@/app/lib/limits'
+import { clearLimits, describeLimits, fitsLimits, useChannelsOn, useFavorites, useLimits } from '@/app/lib/limits'
 import LimitsPanel from '@/app/player/LimitsPanel'
 import { useT } from '@/app/components/Language'
 import { arrange } from './arrange'
@@ -69,12 +69,14 @@ export default function MapPage() {
   const t = useT()
   const limits = useLimits()
   const favorites = useFavorites()
+  const channelsOn = useChannelsOn()
   const [inPlayer, setInPlayer] = useState<FlatSong | null>(null)
-  /** The sets with a song that fits Views, with only those songs. */
+  /** The sets of the chosen channels with a song that fits Views, with only those songs. */
   const fitting = useMemo(() => everything.flatMap(p => {
+    if (!channelsOn.includes('All') && !channelsOn.includes(p.channel)) return []
     const songs = p.songs.filter(s => fitsLimits(s, limits, favorites))
     return songs.length ? [{ ...p, songs, of: p.songs.length }] : []
-  }), [everything, limits, favorites])
+  }), [everything, limits, favorites, channelsOn])
   /** The set of the song in the player is on the map even if nothing in it fits, so that it can be found. */
   const alsoKey = inPlayer && !fitting.some(p => p.key === setKey(inPlayer)) ? setKey(inPlayer) : null
   /** The same, moved together. */
@@ -84,9 +86,12 @@ export default function MapPage() {
   }, [everything, fitting, alsoKey])
   const [failed, setFailed] = useState(false)
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
+  /** Player and Browse send people here to change Views. */
+  const asked = useAskedFor('/map')
   /** The Views panel is off the screen. A phone starts without it. */
   const [away, setAway] = useState(() => {
     if (typeof window === 'undefined') return true
+    if (asked?.get('views')) return false
     const last = localStorage.getItem(PANEL_KEY)
     return last ? last === 'away' : window.innerWidth < 900
   })
@@ -103,7 +108,7 @@ export default function MapPage() {
   /** The last view that showed everything. */
   const fit = useRef<View | null>(null)
   /** The view goes to the set of each new song, until someone looks elsewhere. */
-  const follows = useRef(true)
+  const follows = useRef(!asked)
   const pictures = useRef(new Map<string, HTMLImageElement>())
   const fingers = useRef(new Map<number, { x: number; y: number }>())
   const moved = useRef(false)
@@ -113,7 +118,7 @@ export default function MapPage() {
   const byKey = useMemo(() => new Map(places.map(p => [p.key, p])), [places])
   const selected = byKey.get(selectedKey ?? '') ?? null
   const hovered = byKey.get(hoveredKey ?? '') ?? null
-  /** The set of the song in the player, also when that song doesn't fit Views. */
+  /** The set of the song in the player, also when it isn't among those chosen. */
   const playing = (inPlayer && byKey.get(setKey(inPlayer))) ?? null
   /** The middle of each channel's sets, for its name. */
   const channels = useMemo(() => {
@@ -144,8 +149,8 @@ export default function MapPage() {
     if (!canvas || !ctx || !canvas.clientWidth) return
     const [w, h] = [canvas.clientWidth, canvas.clientHeight]
     if (!places.length && !view.current) return
-    // Opens on the set that is playing. With nothing playing, a phone is too small to start with everything.
-    view.current ??= playing ? { x: playing.x, y: playing.y, scale: closeUp(w) } : w < 640 ? { ...fitted(), scale: 56 } : fitted()
+    // Opens on the set that is playing, or on everything for someone who came to change Views. With nothing playing, a phone is too small to start with everything.
+    view.current ??= asked ? fitted() : playing ? { x: playing.x, y: playing.y, scale: closeUp(w) } : w < 640 ? { ...fitted(), scale: 56 } : fitted()
     const { x, y, scale } = view.current
     const dpr = window.devicePixelRatio || 1
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
@@ -245,7 +250,7 @@ export default function MapPage() {
         ctx.fillText(t(c.name), sx, sy + 1)
       }
     }
-  }, [places, byKey, channels, selected, hovered, playing, fitted, t])
+  }, [places, byKey, channels, selected, hovered, playing, fitted, asked, t])
 
   const drawRef = useRef(draw)
   useEffect(() => {
@@ -254,11 +259,11 @@ export default function MapPage() {
   }, [draw])
 
   // Other choices are a reason to look at all that fits.
-  const chosen = useRef(limits)
+  const chosen = useRef({ limits, channelsOn })
   useEffect(() => {
-    if (chosen.current !== limits) follows.current = false
-    chosen.current = limits
-  }, [limits])
+    if (chosen.current.limits !== limits || chosen.current.channelsOn !== channelsOn) follows.current = false
+    chosen.current = { limits, channelsOn }
+  }, [limits, channelsOn])
 
   // When Views changes, the pictures glide to their new places, and the view follows.
   useEffect(() => {
@@ -490,6 +495,12 @@ export default function MapPage() {
     return names.length > 4 ? `${names.slice(0, 4).join(', ')} ${t('and {n} more', { n: names.length - 4 })}` : names.join(', ')
   }
 
+  /** What the map is limited to, in a few words. */
+  const shown = [
+    channelsOn.includes('All') ? '' : channelsOn.length > 2 ? t('{n} channels', { n: channelsOn.length }) : channelsOn.map(c => t(c)).join(t(' and ')),
+    describeLimits(limits, t),
+  ].filter(Boolean).join(' · ')
+
   const control = 'flex h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900 px-2 text-sm font-semibold text-zinc-200 hover:bg-zinc-800'
 
   return (
@@ -540,7 +551,7 @@ export default function MapPage() {
 
         {everything.length > 0 && (
           <div ref={panelRef} inert={away} className={`transition-transform duration-300 ${away ? '-translate-x-[calc(100%+1rem)]' : ''} absolute left-3 top-3 max-h-[50%] w-[min(360px,calc(100%-4.75rem))] overflow-y-auto rounded-2xl [&_.fp_filter_panel>*]:basis-full! sm:max-h-[calc(100%-1.5rem)]`}>
-            <LimitsPanel channelNames="All" playingId={inPlayer?.videoId ?? undefined} slides onClose={() => slide(true)} />
+            <LimitsPanel channelNames={channelsOn.join('\n')} playingId={inPlayer?.videoId ?? undefined} onClose={() => slide(true)} />
           </div>
         )}
         {everything.length > 0 && away && (
@@ -552,7 +563,7 @@ export default function MapPage() {
           >
             <span aria-hidden className="mr-1.5 text-zinc-400">▶</span>
             {t('Views')}
-            {describeLimits(limits, t) && <span className="font-normal text-amber-300"> {describeLimits(limits, t)}</span>}
+            {shown && <span className="font-normal text-amber-300"> {shown}</span>}
           </button>
         )}
         {everything.length > 0 && !fitting.length && (
@@ -613,7 +624,7 @@ export default function MapPage() {
                 {t('See the songs')}
               </Link>
             </div>
-            <h2 className="mt-3 text-xs font-semibold text-zinc-400">{t('Most like it')}</h2>
+            {selected.near.some(key => byKey.has(key)) && <h2 className="mt-3 text-xs font-semibold text-zinc-400">{t('Most like it')}</h2>}
             <ul className="mt-1">
               {selected.near.flatMap(key => byKey.get(key) ?? []).map(p => (
                 <li key={p.key}>

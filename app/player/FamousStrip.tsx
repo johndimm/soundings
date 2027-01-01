@@ -22,7 +22,7 @@ function placeOf(views: number, step: number) {
 }
 
 /** Chooses songs by how often their videos have been watched, from famous to obscure. */
-export default function FamousStrip({ chosen, counts, playing, playingViews, noNext }: {
+export default function FamousStrip({ chosen, counts, playing, playingViews }: {
   chosen: string[]
   /** Songs in the chosen channels, by step. */
   counts: Map<string, number>
@@ -30,7 +30,6 @@ export default function FamousStrip({ chosen, counts, playing, playingViews, noN
   playing?: string
   /** How often it has been watched. */
   playingViews?: number
-  noNext?: boolean
 }) {
   const t = useT()
   const most = Math.max(1, ...counts.values())
@@ -83,7 +82,7 @@ export default function FamousStrip({ chosen, counts, playing, playingViews, noN
         </div>
       )}
       <p className="mt-1.5 text-xs text-zinc-300">
-        {about ? <>{t(about)}{playing !== chosen[0] && !noNext && ` ${t('Press Next to hear one.')}`}</> : t('From the most watched on YouTube to the least. Choose as many as you like.')}
+        {t(about || 'From the most watched on YouTube to the least. Choose as many as you like.')}
       </p>
     </div>
   )

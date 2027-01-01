@@ -82,6 +82,7 @@ const fr = {
   // Views
   Views: 'Critères',
   any: 'aucun',
+  Change: 'Modifier',
   'Show Views': 'Montrer les critères',
   'Clear Views': 'Effacer les critères',
   'Slide off the screen': 'Faire sortir de l’écran',
@@ -137,7 +138,6 @@ const fr = {
   'What fans of a style or a band play again and again.': 'Ce que les fans d’un style ou d’un groupe réécoutent sans cesse.',
   'Hits, and the famous songs of famous albums.': 'Les tubes, et les titres célèbres d’albums célèbres.',
   'Songs that someone, somewhere, is always playing.': 'Des morceaux que quelqu’un, quelque part, est toujours en train d’écouter.',
-  'Press Next to hear one.': 'Cliquez sur Suivant pour en entendre un.',
   'From the most watched on YouTube to the least. Choose as many as you like.':
     'Du plus vu sur YouTube au moins vu. Choisissez-en autant que vous voulez.',
 

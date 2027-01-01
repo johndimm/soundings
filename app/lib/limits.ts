@@ -24,6 +24,7 @@ export const FAVORITE = '♥ My favorites'
 export type Limited = { videoId?: string | null; year?: string | number; honors?: string; views?: string; video?: string; loved?: string; moves?: string; picture?: string }
 
 const NONE: Limits = { low: null, high: null, honors: [], views: [], video: [], loved: [], moves: [], picture: [], favorite: [] }
+const CHANNELS_KEY = 'earprint-channels-on'
 const LIMITS_KEY = 'earprint-limits'
 const FAVORITES_KEY = 'earprint-favorites'
 const OLD_START_KEY = 'earprint-old-start'
@@ -114,6 +115,27 @@ const subscribe = (changed: () => void) => {
 const NO_FAVORITES = new Set<string>()
 export const useLimits = () => useSyncExternalStore(subscribe, readLimits, () => NONE)
 export const useFavorites = () => useSyncExternalStore(subscribe, readFavorites, () => NO_FAVORITES)
+
+
+const ALL = ['All']
+/** Event: All was chosen outside the player. */
+export const ALL_CHOSEN = 'earprint-all-chosen'
+const readChannelsOn = stored(CHANNELS_KEY, v => (Array.isArray(v) && v.length ? (v as string[]) : ALL))
+/** Names of the channels that the player picks from. */
+export const useChannelsOn = () => useSyncExternalStore(subscribe, readChannelsOn, () => ALL)
+export function saveChannelsOn(names: string[]) {
+  if (names.join('\n') !== readChannelsOn().join('\n')) save(CHANNELS_KEY, names)
+}
+/** Chooses All, for the next song. */
+export function chooseAll() {
+  // For a player that isn't there yet: it starts from these.
+  try {
+    localStorage.setItem('earprint-active-channel', 'earprint-all')
+    localStorage.removeItem('earprint-left-out')
+  } catch {}
+  saveChannelsOn(ALL)
+  window.dispatchEvent(new Event(ALL_CHOSEN))
+}
 
 /** The chosen limits in a few words, '' without any. */
 export function describeLimits({ low, high, honors, views, video, loved, moves, picture, favorite }: Limits, t: T): string {

@@ -7,7 +7,7 @@ import FilterPanel from '@/app/components/filterpanel/FilterPanel'
 import { MY_SETS, artistKey, getCachedBrowseCatalog, loadBrowseCatalog, refreshBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import { clearLimits, describeLimits, fitsLimits, readFavorites, useLimits } from '@/app/lib/limits'
 import { SONG_SHOWN, channelInPlayer, fitsChannelOn, songInPlayer } from '@/app/lib/inPlayer'
-import LimitsPanel from '@/app/player/LimitsPanel'
+import ViewsLine from '@/app/player/ViewsLine'
 import { useT } from '@/app/components/Language'
 import AskForMusic from './AskForMusic'
 
@@ -99,11 +99,6 @@ export default function BrowsePage() {
   const [filtersVersion, setFiltersVersion] = useState(0)
   const [asking, setAsking] = useState(false)
   const [filtersOpen, setFiltersOpen] = useState(true)
-  /** The controls for the limits, above the songs. */
-  const [viewsOpen, setViewsOpen] = useState(false)
-  const listRef = useRef<HTMLDivElement>(null)
-  /** Keeps the filters as wide as they were, so that the controls stay under the mouse. */
-  const [heldWidth, setHeldWidth] = useState<number | null>(null)
   const chosenLimits = useLimits()
   const limits = describeLimits(chosenLimits, t)
   const withinLimits = useMemo(() => {
@@ -163,15 +158,8 @@ export default function BrowsePage() {
   }, [allSongs, initialSelections])
 
   useEffect(() => {
-    // Not from under someone who is choosing limits.
-    if (!viewsOpen) playingRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
-  }, [nowPlayingId, filteredSongs, viewsOpen])
-
-  const toggleViews = () => {
-    if (!viewsOpen) listRef.current?.scrollTo({ top: 0 })
-    setHeldWidth(viewsOpen ? null : sidebarRef.current?.offsetWidth ?? null)
-    setViewsOpen(!viewsOpen)
-  }
+    playingRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [nowPlayingId, filteredSongs])
 
   const handleFilterChange = useCallback((filtered: FlatSong[]) => {
     setFilteredSongs(filtered)
@@ -261,7 +249,7 @@ export default function BrowsePage() {
           ref={sidebarRef}
           onClickCapture={() => { touchedRef.current = true }}
           onSubmitCapture={() => { touchedRef.current = true }}
-          style={{ '--sidebar-w': sidebarWidth || heldWidth ? `${sidebarWidth || heldWidth}px` : 'max-content' } as React.CSSProperties}>
+          style={{ '--sidebar-w': sidebarWidth ? `${sidebarWidth}px` : 'max-content' } as React.CSSProperties}>
           <button
             type="button"
             onClick={() => setFiltersOpen(o => !o)}
@@ -306,28 +294,11 @@ export default function BrowsePage() {
         </div>
 
         {/* Song list */}
-        <div ref={listRef} className="flex-1 min-h-0 overflow-y-auto">
+        <div className="flex-1 min-h-0 overflow-y-auto">
           <div className="px-2 sm:px-4 py-1.5 sm:py-3 border-b border-zinc-800 bg-zinc-950 sticky top-0 z-10">
-            {/* On a phone the chosen limits get a line of their own, under the count. */}
             <div className="flex flex-wrap items-center gap-2">
               <span className="mr-auto text-[0.625rem] sm:text-xs text-zinc-400">
                 {t('{ready} ready / {all} total tracks', { ready: t.n(readyCount), all: t.n(totalCount) })}
-              </span>
-              <span className={`flex min-w-0 items-center gap-1 sm:max-w-[70%] ${limits && !viewsOpen ? 'max-sm:order-1 max-sm:basis-full' : ''}`}>
-                <button
-                  type="button"
-                  aria-expanded={viewsOpen}
-                  onClick={toggleViews}
-                  title={t('Years, views and other limits, for Browse, Player and Map')}
-                  className="min-w-0 rounded-2xl border border-indigo-700 px-3 py-1 text-left text-xs font-medium text-indigo-300 hover:bg-indigo-950"
-                >
-                  {t('Views')}{limits && !viewsOpen && <span className="font-normal text-amber-300"> {limits}</span>} <span aria-hidden>{viewsOpen ? '▲' : '▼'}</span>
-                </button>
-                {limits && !viewsOpen && (
-                  <button type="button" onClick={clearLimits} className="min-h-[32px] shrink-0 px-2 text-xs text-zinc-300 underline hover:text-white">
-                    {t('Clear')}
-                  </button>
-                )}
               </span>
               <button
                 type="button"
@@ -338,13 +309,9 @@ export default function BrowsePage() {
                 {t(asking ? 'Close' : 'Ask for music')}
               </button>
             </div>
+            <ViewsLine className="text-xs sm:text-sm" />
             {asking && <AskForMusic songs={allSongs} onShow={show} />}
           </div>
-          {viewsOpen && (
-            <div className="max-w-[60rem] p-2 sm:px-4">
-              <LimitsPanel channelNames="All" playingId={nowPlayingId ?? undefined} onClose={toggleViews} />
-            </div>
-          )}
           {totalCount === 0 && limits && (
             <p className="px-4 pt-6 text-sm text-zinc-400">
               {t('Nothing here fits {limits}.', { limits })}{' '}

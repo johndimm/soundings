@@ -21,9 +21,9 @@ import { markHeard } from '@/app/lib/heard'
 import { SetList, type SetListHandle, type PlayableSong } from './SetList'
 import { loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import { rememberSongShown } from '@/app/lib/inPlayer'
-import LimitsPanel from './LimitsPanel'
+import { PlayerViewsLine } from './ViewsLine'
 import SongCount from './SongCount'
-import { toggleFavorite, useFavorites, awaitFirstPlayer, firstPlayer, readLimits, replaceLimits, replaceOldStart, startWithTheBest } from '@/app/lib/limits'
+import { ALL_CHOSEN, saveChannelsOn, toggleFavorite, useFavorites, awaitFirstPlayer, firstPlayer, readLimits, replaceLimits, replaceOldStart, startWithTheBest } from '@/app/lib/limits'
 import { sharedLimits } from '@/app/lib/sharedLimits'
 import { useT } from '@/app/components/Language'
 import AppHeader from '@/app/components/AppHeader'
@@ -1854,7 +1854,11 @@ export default function PlayerClient({
     channelsRef.current = saved
     loadChannelIntoState(saved.find(c => c.id === target.id) ?? target, { keepCurrentSong: currentCardRef.current !== null })
   }, [snapshotCurrentChannel, loadChannelIntoState, saveLeftOut])
-  const chooseAllForNext = useCallback(() => chooseForNext([ALL_CHANNEL_ID]), [chooseForNext])
+  useEffect(() => {
+    const choose = () => chooseForNext([ALL_CHANNEL_ID])
+    window.addEventListener(ALL_CHOSEN, choose)
+    return () => window.removeEventListener(ALL_CHOSEN, choose)
+  }, [chooseForNext])
 
   const createChannel = useCallback(async () => {
     if (channelSwitchingRef.current) return
@@ -4262,6 +4266,11 @@ export default function PlayerClient({
   const leftOutNames = useMemo(
     () => (activeChannelId === ALL_CHANNEL_ID && shuffleChannelIds.size === 0 ? channels.filter(c => leftOut.includes(c.id)).map(c => c.name) : []),
     [activeChannelId, shuffleChannelIds, channels, leftOut])
+  const channelsOn = (leftOutNames.length ? channels.map(c => c.name).filter(n => n !== 'All' && !leftOutNames.includes(n)) : chosenNames).join('\n')
+  // The map shows them too.
+  useEffect(() => {
+    if (channelsOn) saveChannelsOn(channelsOn.split('\n'))
+  }, [channelsOn])
 
   const renderAlbumTrackMeta = (layout: 'overlay' | 'stacked') => {
     if (!currentCard) return null
@@ -4848,7 +4857,7 @@ export default function PlayerClient({
         {showChannelPanel && (
           // On a phone held upright, below the channels.
           <div className="empty:hidden w-full max-lg:order-1 lg:px-1 short:col-span-2 short:row-start-5">
-            <LimitsPanel channelNames={(leftOutNames.length ? channels.map(c => c.name).filter(n => n !== 'All' && !leftOutNames.includes(n)) : chosenNames).join('\n')} playingId={currentCard?.track.id} onChooseAll={chooseAllForNext} />
+            <PlayerViewsLine channelNames={channelsOn} />
           </div>
         )}
 

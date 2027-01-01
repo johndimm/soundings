@@ -13,6 +13,13 @@ export function askPage(page: string, what: Record<string, string>) {
   asked = { page, what: new URLSearchParams(what) }
 }
 
+/** The same, without what is in the address. */
+export function useAskedFor(page: string): URLSearchParams | null {
+  const [what] = useState(() => (asked?.page === page ? asked.what : null))
+  useEffect(() => { asked = null }, [])
+  return what
+}
+
 /** What this page was asked to show when it opened, by askPage or in its address. */
 export function useAsked(page: string): URLSearchParams {
   const params = useSearchParams()

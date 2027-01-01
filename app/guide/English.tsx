@@ -52,7 +52,7 @@ export default function English() {
             The music keeps playing while you look around the other pages. A song stops only when it ends or you choose
             another one. If you reload the page, the same song waits where it left off: click the arrow to go on.
           </p>
-          <Shot name="player" width={1584} height={1009} alt="The player on a computer: channels on the left, the video, song and controls on the right">
+          <Shot name="player" width={1600} height={1125} alt="The player on a computer: channels on the left, the video, song and controls on the right">
             The player on a computer. Channels are on the left, and the song and its controls on the right.
           </Shot>
           <Terms
@@ -63,7 +63,7 @@ export default function English() {
               ['Red slider', 'Drag it to move within the song.'],
               ['Artist name', 'Click it to see that artist’s songs in Browse.'],
               ['After the year', 'The set the song is from. When you play All or several channels, its channel comes first. Click it to see the set in Browse.'],
-              ['♡', 'Adds the song to your favorites. Click it again to take it off. On its own it doesn’t change what plays: see “♥ My favorites” under Channels.'],
+              ['♡', 'Adds the song to your favorites. Click it again to take it off. On its own it doesn’t change what plays: see “♥ My favorites” under Map.'],
               ['YouTube ↗', 'Opens the video on YouTube.'],
               ['Full screen button', 'The four corners under the video. Makes the video fill the screen and keeps Prev and Next beside it. Exit or the Esc key brings the page back. On an iPhone, use YouTube’s own button in the video.'],
               ['Share button', 'Makes a link to the current song and channel, with your choices under Views. Whoever opens it gets the same choices in place of their own, and can click Clear to drop them. Your favorites are not shared.'],
@@ -85,23 +85,13 @@ export default function English() {
               ['All', 'Plays from the whole collection, giving every channel an equal turn, whatever its size. The song that is playing carries on.'],
               ['All, except…', 'With All on, every box is ticked. Untick the groups or channels you don’t want to hear. They stay out, also when you come back another day, until you tick them or click All again. The All button says what is out.'],
               ['♪', 'Marks the group and channel of the song that is playing. Purple marks what you have chosen.'],
-              ['The number', 'How many songs the channel or group has within the years and quality you have chosen. It changes as you drag the years. A faded channel has none.'],
+              ['The number', 'How many of its songs fit what you have chosen under Views. A faded channel has none.'],
               ['Click a group', 'Chooses all of its channels for the next song. The song that is playing carries on.'],
               ['Tick a box', 'Adds that channel, or the whole group, to what you have chosen. To hear Rock and Soul / R&B, click Rock, then tick Soul / R&B. Untick it to take it out. A dash means only some of the group is chosen. The song that is playing carries on.'],
-              ['Views', 'Under Prev and Next, or under the channels on a phone held upright. It is on Browse and the Map too, and a choice made on one counts on all three. Limits what the player picks at random, and what Browse and the Map show, until you clear it: only certain years, honored records, popular or well-loved videos, or your favorites. The song that is playing carries on, and a list you start from Browse plays as shown. The choices listed are those the chosen channels have; “See all choices” selects All.'],
-              ['Year', 'Click a year to choose the five years before and after it. Drag either end to change the range, or drag the part between them to move all of it, say from one decade to the next. “All years” goes back to every year and keeps your other choices. The numbers above change as you go. With a mouse, point at a bar to see its year and how many songs it has. The green bar with ♪ is the year of the song that is playing. The slider covers the years of the channels you have chosen. A few songs have no year, and only play when you haven’t chosen any.'],
-              ['On a published list', 'Records in the Grammy Hall of Fame or the Library of Congress’s National Recording Registry. If an album is on the list, all its songs count.'],
-              ['Huge hits … Hidden gems', 'The colored strip under Views sorts songs by how often their videos have been watched, anywhere in the world. The bars and numbers show how many songs of each kind the channels you have chosen have. Click a part to hear that kind, and click others to add them. Click one again to take it out. With none chosen, you hear everything. The green arrow points to where the song that is playing stands, with its number of views. The views are for our video: a famous song can land in Hidden gems when a record label’s own upload has few.'],
-              ['How loved', 'How many of the people who watched a song’s video liked it, compared with other songs from the same channel and decade that are about as well known. Adored is the top tenth, Loved the quarter after it. Choose it with Hidden gems to find little-known songs that people treasure.'],
-              ['Picture', 'Moving video has something to watch, such as a music video or a concert. Still picture shows one picture from start to end, usually the album cover. A few slideshows and turning records count as moving.'],
-              ['Sharpness', 'HD videos are the sharper ones. An album cover can be HD too.'],
-              ['♥ My favorites', 'To hear only the songs you marked with ♡, choose All, open Views, and tick it. It is there once the channels you have chosen have a favorite in them. Clear goes back to everything.'],
+              ['Views', 'The line under Prev and Next, or under the channels on a phone held upright, says how you have limited the songs. Change opens the controls on the Map. Clear goes back to everything.'],
               ['Sets', 'Below the song. Open it and untick the sets you want left out. Your choice is remembered.'],
             ]}
           />
-          <Shot name="views" width={1536} height={773} alt="The Views panel with Huge hits chosen">
-            Views, with only Huge hits chosen: 2,552 of the 9,077 songs. Clear goes back to everything.
-          </Shot>
         </Section>
 
         <Section id="browse" title="Browse">
@@ -109,14 +99,14 @@ export default function English() {
             Browse lists every song. It opens on the set that is playing now, with its group, channel and set ticked among the others.
             Choose <strong>clear</strong> to see everything.
           </p>
-          <Shot name="browse" width={1600} height={1203} alt="Browse, with filters on the left and the songs of one set on the right">
-            Browse, opened from the song that is playing. The yellow line says that the player is set to Huge hits only.
+          <Shot name="browse" width={1600} height={1125} alt="Browse, with filters on the left and the songs of one set on the right">
+            Browse, opened from the song that is playing.
           </Shot>
           <Terms
             items={[
               ['Play', 'Click a song. The songs after it follow in the order shown.'],
               ['Narrow the list', 'Tick any groups, channels, sets or artists, or click a name to choose just that one. Channels are those of the ticked groups, and sets those of the ticked channels. Click “more” to see the rest of a long list.'],
-              ['Yellow line at the top', 'Appears when Views in the player is hiding songs here. Clear shows everything again.'],
+              ['Views', 'The line at the top says which limits are hiding songs here. Change opens the controls on the Map, and Clear shows everything again.'],
               ['Search', 'Looks in titles, artists, albums and the notes about each song, through the whole collection. It clears your ticks; tick again to narrow what it found.'],
               ['Ask for music', 'Name an artist, a style or a moment in history. If we don’t have it, we look for it overnight, and the set appears here, under My Sets, usually the next morning. Good ones may be added to the collection for everyone.'],
               ['Grey songs', 'These have no video yet, so they can’t be played.'],
@@ -130,16 +120,23 @@ export default function English() {
             Every set in the collection, arranged so that sets that sound alike are near each other. A language model
             rated how each set sounds, from its performers and songs.
           </p>
-          <Shot name="map" width={1600} height={1364} alt="The whole map, with a small picture for each set and the names of the channels">
+          <Shot name="map" width={1600} height={1125} alt="The whole map, with a small picture for each set and the names of the channels">
             The whole map. Each small picture is a set, and the labels are channels.
           </Shot>
-          <Shot name="map-close-up" width={1600} height={1369} alt="The map up close, with one set in an orange frame">
+          <Shot name="map-close-up" width={1600} height={1125} alt="The map up close, with one set in an orange frame">
             Up close. The orange frame marks the set that is playing.
           </Shot>
           <Terms
             items={[
               ['Move around', 'Drag to move, or hold an arrow key. Turn the mouse wheel, pinch, or use + and − to zoom. Fit shows everything.'],
-              ['Views', 'Shows only the sets with songs that fit, moved close together. Drag the years to watch the map change. Click its title to slide the panel off the screen, and the tab at the left edge to bring it back. These are the same choices as on Player, so they also limit what it picks and what Browse shows, until you clear them.'],
+              ['Views', 'The panel at the left has the controls. They limit what the player picks at random, and what Browse and the Map show, until you clear them: only certain years, honored records, popular or well-loved videos, or your favorites. The map keeps only the sets with songs that fit, moved close together, so drag the years and watch it change. The song that is playing carries on, and a list you start from Browse plays as shown. If you have chosen channels on Player, only their sets are here, and the numbers and choices are for them; “See all choices” selects All. Click the title to slide the panel off the screen, and the tab at the left edge to bring it back.'],
+              ['Year', 'Click a year to choose the five years before and after it. Drag either end to change the range, or drag the part between them to move all of it, say from one decade to the next. “All years” goes back to every year and keeps your other choices. The numbers above change as you go. With a mouse, point at a bar to see its year and how many songs it has. The green bar with ♪ is the year of the song that is playing. The slider covers the years of the channels you have chosen. A few songs have no year, and only play when you haven’t chosen any.'],
+              ['On a published list', 'Records in the Grammy Hall of Fame or the Library of Congress’s National Recording Registry. If an album is on the list, all its songs count.'],
+              ['Huge hits … Hidden gems', 'The colored strip under Views sorts songs by how often their videos have been watched, anywhere in the world. The bars and numbers show how many songs of each kind the channels you have chosen have. Click a part to hear that kind, and click others to add them. Click one again to take it out. With none chosen, you hear everything. The green arrow points to where the song that is playing stands, with its number of views. The views are for our video: a famous song can land in Hidden gems when a record label’s own upload has few.'],
+              ['How loved', 'How many of the people who watched a song’s video liked it, compared with other songs from the same channel and decade that are about as well known. Adored is the top tenth, Loved the quarter after it. Choose it with Hidden gems to find little-known songs that people treasure.'],
+              ['Picture', 'Moving video has something to watch, such as a music video or a concert. Still picture shows one picture from start to end, usually the album cover. A few slideshows and turning records count as moving.'],
+              ['Sharpness', 'HD videos are the sharper ones. An album cover can be HD too.'],
+              ['♥ My favorites', 'To hear only the songs you marked with ♡, choose All, and tick this. It is there once the channels you have chosen have a favorite in them. Clear goes back to everything.'],
               ['Click a picture', 'Shows what is in the set, with lines to the sets most like it. The song that is playing carries on.'],
               ['Play set', 'Plays its songs in order.'],
               ['Orange frame', 'The set the current song is from. The map goes to it when a new song starts, until you move the map yourself. The orange square button takes you back to it.'],
@@ -177,7 +174,7 @@ export default function English() {
 
         <Section id="history" title="History">
           <p>History shows what you have played, latest first.</p>
-          <Shot name="history" width={1600} height={718} alt="The history page, a list of songs with their channels">
+          <Shot name="history" width={1600} height={450} alt="The history page, a list of songs with their channels">
             History, with the latest song on top.
           </Shot>
           <Terms
