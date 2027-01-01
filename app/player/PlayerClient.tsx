@@ -14,7 +14,7 @@ import {
   type HeardRecording,
 } from '@/app/lib/llm'
 import { normalizeCategoryTree, type CategoryTree } from '@/app/lib/categoryTree'
-import SessionPanel, { HistoryEntry } from './SessionPanel'
+import type { HistoryEntry } from './historyEntry'
 import { writeNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
 import { askPage } from '@/app/lib/ask'
 import { markHeard } from '@/app/lib/heard'
@@ -299,15 +299,18 @@ function withFixedDiscovery(c: Channel): Channel {
 /** Channels whose sets have moved to other channels. */
 const RETIRED_CHANNEL_IDS = ['builtin-essential-albums', 'builtin-boxed-sets']
 
+/** Until 2026 people made channels of their own, with any name. Nothing can play in those now. */
+const isRetired = (c: Channel) => c.id !== ALL_CHANNEL_ID && (!c.id.startsWith('builtin-') || RETIRED_CHANNEL_IDS.includes(c.id))
+
 /** Drops retired channels. Their history, and whatever was playing in them, goes on in All. */
 function withoutRetiredChannels(channels: Channel[]): Channel[] {
-  const retired = channels.filter(c => RETIRED_CHANNEL_IDS.includes(c.id))
+  const retired = channels.filter(isRetired)
   if (retired.length === 0) return channels
   const resume = readResumePoint()
-  if (resume && RETIRED_CHANNEL_IDS.includes(resume.channelId)) {
+  if (resume && retired.some(c => c.id === resume.channelId)) {
     localStorage.setItem(RESUME_KEY, JSON.stringify({ ...resume, channelId: ALL_CHANNEL_ID }))
   }
-  if (RETIRED_CHANNEL_IDS.includes(localStorage.getItem(ACTIVE_CHANNEL_KEY) ?? '')) {
+  if (retired.some(c => c.id === localStorage.getItem(ACTIVE_CHANNEL_KEY))) {
     localStorage.setItem(ACTIVE_CHANNEL_KEY, ALL_CHANNEL_ID)
   }
   return saveChannels(
@@ -365,7 +368,8 @@ function loadChannels(): Channel[] {
         .map(item => normalizeImportedChannel(item))
         .filter((c): c is Channel => c !== null)
         .map(withFixedDiscovery)
-      return withoutDoubles(withoutRetiredChannels(ensureAllChannel(mapped)))
+      // Doubles first: a retired one's history then goes to the built-in channel of that name.
+      return withoutRetiredChannels(withoutDoubles(ensureAllChannel(mapped)))
     }
   } catch {}
   /** No stored list yet (first visit). System reset stores a single empty All row instead. */
@@ -671,7 +675,7 @@ function popularityCountsAsExplicitChoice(p: number): boolean {
   return p <= 40 || p >= 60
 }
 
-/** Matches SessionPanel discovery labels: 41–60 = "Balanced" (no strong preference). */
+/** Discovery labels: 41–60 = "Balanced" (no strong preference). */
 function discoveryCountsAsExplicitChoice(d: number): boolean {
   return d <= 40 || d > 60
 }
@@ -880,10 +884,10 @@ function MixBox({ name, state, onToggle }: { name: string; state: 'all' | 'some'
       aria-label={t('{name} in the mix', { name })}
       onClick={onToggle}
       // Gray, like the name after it, when none of its songs fit Views.
-      className="group/box flex-none flex items-center justify-center w-[24px] h-[24px] lg:w-5 lg:h-5 [&:has(+button_[data-none])]:grayscale [&:has(+button_[data-none])]:opacity-45"
+      className="group/box flex-none flex items-center justify-center w-[36px] h-[36px] short:w-[32px] short:h-[32px] lg:w-5 lg:h-5 [&:has(+button_[data-none])]:grayscale [&:has(+button_[data-none])]:opacity-45"
     >
-      {/* Smaller than what a finger can hit. */}
-      <span className={`flex size-[17px] items-center justify-center rounded-[4px] border text-[10px] leading-none transition-colors lg:size-[14px] lg:rounded-[3px] lg:text-[9px] ${
+      {/* What a finger can hit, around it, is as tall as the button beside it. */}
+      <span className={`flex size-[20px] items-center justify-center rounded-[5px] border text-[12px] leading-none transition-colors lg:size-[14px] lg:rounded-[3px] lg:text-[9px] ${
         state === 'all'
           ? 'border-indigo-400/60 bg-indigo-500/25 text-indigo-200'
           : state === 'some'
@@ -937,7 +941,7 @@ const ChannelButton = memo(function ChannelButton({
           autoFocus
         />
       ) : (
-        <div className="flex items-center gap-1 lg:w-full">
+        <div className="flex items-center lg:w-full lg:gap-1">
           {box !== null && <MixBox name={t(ch.name)} state={box ?? (shuffleChannelIds.has(ch.id) || isActive ? 'all' : 'none')} onToggle={onToggleBox ?? (() => onSelectChannel(ch.id, true))} />}
           <button
             type="button"
@@ -1122,7 +1126,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
             {groupOrder.filter(g => grouped[g]?.length).map(group => {
               const isSelected = selectedGroup === group
               return (
-                <div key={group} className={`flex items-center rounded-full pl-1.5 ${
+                <div key={group} className={`flex items-center rounded-full ${
                   isChosen(group)
                     ? 'bg-indigo-600 text-white'
                     : group === playingGroup
@@ -1138,7 +1142,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
                     if (opens) setTimeout(() => groupChannelsRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50)
                   }}
                   aria-expanded={isSelected}
-                  className={`${isOut(group) ? 'opacity-45' : ''} has-[[data-none]]:opacity-45 min-h-[36px] pl-1.5 pr-2.5 text-[15px] font-semibold`}>
+                  className={`${isOut(group) ? 'opacity-45' : ''} has-[[data-none]]:opacity-45 min-h-[36px] pr-2.5 text-[15px] font-semibold`}>
                   {group === playingGroup && <PlayingMark />}{t(group)}
                   <SongCount group={group} className="ml-1 text-right" />
                 </button>
@@ -2768,6 +2772,12 @@ export default function PlayerClient({
         active.playbackTrackUri = trackPlayKey(resume.card.track)
         active.playbackPositionMs = resume.positionMs
       }
+      // Left from when Soundings played Spotify: without an account there is nothing to play them with.
+      if (youtubeOnly) {
+        const plays = (card: CardState) => card.track?.source === 'youtube'
+        if (active.currentCard && !plays(active.currentCard)) active.currentCard = null
+        active.queue = (active.queue ?? []).filter(plays)
+      }
 
       if (
         chsLocal.length === 1 &&
@@ -2899,26 +2909,6 @@ export default function PlayerClient({
         chs = [ch]
         activeId = id
         finalizeChannelHydration(chs, activeId, true)
-        setMounted(true)
-        return
-      }
-
-      /** System reset (and equivalent): persisted list is exactly one empty All — do not pull factory defaults. */
-      let persistedChannelsRaw: string | null = null
-      try {
-        persistedChannelsRaw = localStorage.getItem(CHANNELS_STORAGE_KEY)
-      } catch {
-        persistedChannelsRaw = null
-      }
-      const one = chs.length === 1 ? chs[0] : null
-      const allOnlyEmptyWipe =
-        persistedChannelsRaw !== null &&
-        one &&
-        one.id === ALL_CHANNEL_ID &&
-        isEmptyChannel(one)
-      if (allOnlyEmptyWipe) {
-        const activeIdLocal = activeId && chs.some(c => c.id === activeId) ? activeId : chs[0].id
-        finalizeChannelHydration(chs, activeIdLocal, true)
         setMounted(true)
         return
       }
@@ -4861,81 +4851,6 @@ export default function PlayerClient({
             <LimitsPanel channelNames={(leftOutNames.length ? channels.map(c => c.name).filter(n => n !== 'All' && !leftOutNames.includes(n)) : chosenNames).join('\n')} playingId={currentCard?.track.id} onChooseAll={chooseAllForNext} />
           </div>
         )}
-
-        {/* Session panel — nothing to show for a set channel */}
-        <div data-guide="sidebar" className="has-[>div:empty]:hidden w-full px-[16px] py-4 border border-zinc-800 rounded-2xl bg-zinc-950">
-          <SessionPanel
-            queue={queue}
-            loadingNext={loadingQueue}
-            hideQueue={Boolean(setListRef.current?.hasSet())}
-            pendingSuggestions={suggestionBuffer}
-            promotingDjPending={promotingDjPending}
-            pendingQueueBlocked={
-              suggestionBuffer.length > 0 &&
-              queue.length >= QUEUE_TARGET &&
-              Boolean(currentCard)
-            }
-            onRemoveQueueItem={(index) => {
-              const q = queueRef.current
-              if (index < 0 || index >= q.length) return
-              const removed = q[index]
-              const remaining = q.filter((_, i) => i !== index)
-              setQueue(remaining)
-              queueRef.current = remaining
-
-              // Deleting from the queue is an implicit "skip this sound" —
-              // record a 0.5-star rating so the DJ steers away, unless the
-              // track is already in history (don't overwrite existing ratings).
-              if (!removed) return
-              const base = cardHistoryRef.current
-              const alreadyRated = base.some(
-                e => e.track === removed.track.name && e.artist === removed.track.artist,
-              )
-              if (alreadyRated) return
-              const event: ListenEvent = {
-                track: removed.track.name,
-                artist: removed.track.artist,
-                stars: 0.5,
-                coords: removed.coords,
-                categoryPaths: removed.categoryPaths,
-              }
-              const historyEntry: HistoryEntry = {
-                ...event,
-                albumArt: removed.track.albumArt,
-                uri: removed.track.uri ?? removed.track.videoId ?? null,
-                category: removed.category,
-                categoryPaths: removed.categoryPaths,
-                coords: removed.coords,
-                source: removed.track.source as PlaybackSource | undefined,
-              }
-              const newCardHistory = dedupeHistory([...base, { ...historyEntry, playedAt: Date.now() }])
-              setCardHistory(newCardHistory)
-              cardHistoryRef.current = newCardHistory
-              const newSession = [...sessionHistoryRef.current, event]
-              setSessionHistory(newSession)
-              sessionHistoryRef.current = newSession
-              console.info(
-                DJQ,
-                'queue-remove: recorded 0.5★',
-                `${removed.track.name} — ${removed.track.artist}`,
-              )
-            }}
-            onPlayQueueItem={(index) => {
-              const q = queueRef.current
-              if (index < 0 || index >= q.length) return
-              const picked = q[index]
-              const remaining = q.filter((_, i) => i !== index)
-
-              pushNavBack(currentCardRef.current)
-              currentCardRef.current = picked
-              setCurrentCard(picked)
-              setQueue(remaining)
-              queueRef.current = remaining
-              setCurrentStars(null)
-              currentStarsRef.current = null
-            }}
-          />
-        </div>
 
         {/* Picks the next song, and lets the user leave out sets */}
         <div className="empty:hidden max-lg:order-2 short:col-span-2 short:row-start-7">

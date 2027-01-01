@@ -6,7 +6,7 @@ import AppHeader from '@/app/components/AppHeader'
 import { useT } from '@/app/components/Language'
 import { normalizeSpotifyTrackId } from '@/app/lib/spotifyTrackId'
 import { MY_SETS, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
-import type { HistoryEntry } from '@/app/player/SessionPanel'
+import type { HistoryEntry } from '@/app/player/historyEntry'
 import type { CardState, PlaybackSource, Track } from '@/app/lib/playback/types'
 
 /**
