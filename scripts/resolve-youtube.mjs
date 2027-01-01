@@ -57,6 +57,7 @@ let replaced = 0
 
 // Stats
 let searched = 0
+let tried = 0
 let found = 0
 let notFound = 0
 let alreadyResolved = 0
@@ -294,6 +295,7 @@ for (const file of files) {
         continue
       }
 
+      tried++
       if (result.videoId) {
         song.videoId = result.videoId
         fileModified = true
@@ -301,8 +303,8 @@ for (const file of files) {
         fileFound++
         // Don't log every success — just periodic updates
         if (found % 10 === 0) {
-          const rate = ((found / searched) * 100).toFixed(1)
-          console.log(`  ... ${searched} searched, ${found} found (${rate}%), ${notFound} not found`)
+          const rate = ((found / tried) * 100).toFixed(0)
+          console.log(`  ... ${found} of ${tried} songs found (${rate}%), ${tried - found - notFound} to try again another day, ${notFound} removed; ${searched} searches`)
         }
       } else if (result.reason !== 'no_embeddable_result') {
         // The search failed or didn't turn the song up, which says nothing about the song. Leave it for the next run.
@@ -352,13 +354,12 @@ for (const file of files) {
 // Summary
 console.log(`\n=== Summary ===`)
 console.log(`Searches used: ${searched}`)
-console.log(`Found: ${found}`)
-console.log(`Not found: ${notFound}`)
+console.log(`Songs found: ${found} of ${tried}`)
+console.log(`To try again another day: ${tried - found - notFound}`)
+console.log(`Removed, because no video of it plays outside YouTube: ${notFound}`)
 console.log(`Wrong videos replaced: ${replaced}, still to try: ${wrongVideos.length}`)
 console.log(`oEmbed rejections: ${oembedFailed}`)
 console.log(`Already resolved: ${alreadyResolved}`)
-const hitRate = searched > 0 ? ((found / searched) * 100).toFixed(1) : 'n/a'
-console.log(`Hit rate: ${hitRate}%`)
 if (quotaError) {
   console.log(`\n⚠ Stopped early due to quota. Run again tomorrow to continue.`)
 }

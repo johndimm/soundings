@@ -1,8 +1,17 @@
 #!/bin/bash
-# Daily YouTube video ID resolver, started at 9:00 by ~/Library/LaunchAgents/org.johndimm.soundings-daily.plist
+# Daily YouTube video ID resolver, started by ~/Library/LaunchAgents/org.johndimm.soundings-daily.plist
+# at 0:01, when YouTube's daily quota is new, or as soon as the Mac is opened or logged in to after that.
 # Clears links to videos that are gone, runs build-requests.mjs and resolve-youtube.mjs, commits and pushes any new resolutions.
 
 cd "$(dirname "$0")/.."
+
+# The Mac may be started several times a day. By hand, without --once-a-day, it always runs.
+DONE="$HOME/Library/Caches/soundings-daily-done"
+if [ "$1" = "--once-a-day" ] && [ "$(cat "$DONE" 2>/dev/null)" = "$(date +%F)" ]; then
+  echo "$(date): Already done today."
+  exit 0
+fi
+STARTED=$(date +%F)
 
 # Only one copy at a time.
 LOCK=/tmp/soundings-resolve.lock
@@ -39,3 +48,6 @@ else
   git push
   echo "$(date): Committed and pushed changes."
 fi
+
+# Not before the end, so that a run cut short by a shutdown starts again. Its day is the one it began on.
+echo "$STARTED" > "$DONE"

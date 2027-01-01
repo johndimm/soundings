@@ -286,10 +286,10 @@
         },
         {
           "title": "Consolation No. 3",
-          "artist": "Liszt (Lazar Berman)",
-          "album": "Liszt: Piano Works",
-          "year": 1976,
-          "note": "Liszt's gentle side. Berman's touch is as light as the title promises.",
+          "artist": "Liszt (Dmitry Nemirovsky)",
+          "album": "",
+          "year": 1977,
+          "note": "Liszt's gentle side, with a light touch.",
           "videoId": "2724QHd-P5E"
         },
         {
@@ -444,10 +444,10 @@
       "songs": [
         {
           "title": "Piano Concerto No. 2, 1st Movement",
-          "artist": "Rachmaninoff (Van Cliburn)",
-          "album": "Rachmaninoff: Piano Concerto No. 2",
-          "year": 1962,
-          "note": "The opening chords build like a cathedral. Van Cliburn's Cold War triumph gave this piece new meaning.",
+          "artist": "Rachmaninoff (Alexei Sultanov)",
+          "album": "",
+          "year": 1989,
+          "note": "The opening chords build like a cathedral. From the year Sultanov won the Van Cliburn Competition.",
           "videoId": "kaT_AC3EWJ8"
         },
         {
@@ -476,10 +476,10 @@
         },
         {
           "title": "Prelude in G Minor, Op. 23 No. 5",
-          "artist": "Rachmaninoff (Daniil Trifonov)",
-          "album": "Rachmaninoff: Preludes",
-          "year": 2010,
-          "note": "Military march energy in the outer sections, tenderness in the middle. Trifonov is electrifying.",
+          "artist": "Rachmaninoff (Yuja Wang)",
+          "album": "",
+          "year": null,
+          "note": "Military march energy in the outer sections, tenderness in the middle.",
           "videoId": "GhBXx-2PadM"
         },
         {
@@ -563,18 +563,18 @@
         },
         {
           "title": "Ständchen (Serenade)",
-          "artist": "Schubert (Liszt transcription, Jorge Bolet)",
-          "album": "Liszt: Schubert Transcriptions",
-          "year": 1986,
-          "note": "Liszt transcribed Schubert's song for solo piano. Bolet makes the piano sing the vocal line.",
+          "artist": "Schubert (Liszt transcription, Leonard Pennario)",
+          "album": "",
+          "year": null,
+          "note": "Liszt transcribed Schubert's song for solo piano, and the piano sings the vocal line.",
           "videoId": "e87_SjHDClY"
         },
         {
           "title": "Wanderer Fantasy, 2nd Movement",
-          "artist": "Schubert (Sviatoslav Richter)",
-          "album": "Schubert: Wanderer Fantasy",
-          "year": 1963,
-          "note": "Richter's power contained in Schubert's lyrical writing. The slow movement is a hymn.",
+          "artist": "Schubert (Bertrand Chamayou)",
+          "album": "",
+          "year": null,
+          "note": "The slow movement is a hymn.",
           "videoId": "L7_ZYHRVm2E"
         },
         {
@@ -595,9 +595,9 @@
         },
         {
           "title": "Ave Maria",
-          "artist": "Schubert (Liszt transcription, Khatia Buniatishvili)",
-          "album": "Schubert: Piano Works",
-          "year": 2019,
+          "artist": "Schubert (Liszt transcription, Valentina Lisitsa)",
+          "album": "",
+          "year": null,
           "note": "The most famous melody in classical music, in Liszt's piano transcription.",
           "videoId": "RCucnn-95nY"
         },
@@ -729,10 +729,10 @@
         },
         {
           "title": "Arabeske in C Major, Op. 18",
-          "artist": "Schumann (Alfred Cortot)",
-          "album": "Schumann: Piano Works",
-          "year": 1935,
-          "note": "Cortot's wrong notes are legendary. His poetry is more legendary. The Arabeske floats.",
+          "artist": "Schumann (Maria Meerovitch)",
+          "album": "",
+          "year": null,
+          "note": "The Arabeske floats.",
           "videoId": "4NOD7Er5PxY"
         },
         {
@@ -777,10 +777,10 @@
         },
         {
           "title": "Romance in F-sharp Major, Op. 28 No. 2",
-          "artist": "Schumann (Hélène Grimaud)",
-          "album": "Schumann: Piano Works",
-          "year": 2010,
-          "note": "Robert's most tender piano piece. Grimaud's tone is warm and the phrasing breathes naturally.",
+          "artist": "Schumann (Primavera Shima)",
+          "album": "",
+          "year": null,
+          "note": "Robert's most tender piano piece.",
           "videoId": "bbdqL521aQA"
         }
       ]
@@ -2120,11 +2120,11 @@
           "videoId": null
         },
         {
-          "title": "Danza española No. 12: Arabesca",
-          "artist": "Amparo Iturbi",
-          "album": "Amparo Iturbi Plays Spanish Music",
+          "title": "Allegro de concierto and Danzas españolas",
+          "artist": "José Iturbi",
+          "album": "",
           "year": null,
-          "note": "",
+          "note": "Twenty-one minutes of Granados in one go.",
           "videoId": "TPdW6m07Ivs"
         }
       ]

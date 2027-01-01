@@ -1,7 +1,5 @@
 import Link from 'next/link'
-import AppHeader from '@/app/components/AppHeader'
-
-const linkClass = 'text-indigo-300 underline underline-offset-2 hover:text-indigo-100'
+import { GuideFrame, Section, Shot, Terms, linkClass } from './parts'
 
 const SECTIONS = [
   { id: 'listen', title: 'Listening' },
@@ -15,51 +13,10 @@ const SECTIONS = [
   { id: 'data', title: 'What is saved' },
 ]
 
-function Section({ id, children }: { id: string; children: React.ReactNode }) {
-  return (
-    <section id={id} className="scroll-mt-16 space-y-3">
-      <h2 className="text-lg font-semibold">{SECTIONS.find(s => s.id === id)?.title}</h2>
-      {children}
-    </section>
-  )
-}
-
-function Terms({ items }: { items: [string, React.ReactNode][] }) {
-  return (
-    <dl className="divide-y divide-zinc-800 border-y border-zinc-800">
-      {items.map(([term, text]) => (
-        <div key={term} className="py-2 sm:flex sm:gap-4">
-          <dt className="shrink-0 font-medium sm:w-44">{term}</dt>
-          <dd className="text-zinc-300">{text}</dd>
-        </div>
-      ))}
-    </dl>
-  )
-}
-
-/** A picture from public/guide. Click it to see it full size. */
-function Shot({ name, width, height, alt, children }: { name: string; width: number; height: number; alt: string; children: React.ReactNode }) {
-  const src = `/guide/${name}.webp`
-  return (
-    <figure className="space-y-1.5 py-1">
-      <a href={src} target="_blank" rel="noopener" title="See it full size">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt} width={width} height={height} loading="lazy" className="h-auto w-full rounded-lg border border-zinc-700" />
-      </a>
-      <figcaption className="text-sm text-zinc-400">{children}</figcaption>
-    </figure>
-  )
-}
-
 export default function GuidePage() {
   return (
-    <div className="flex min-h-screen scheme-dark flex-col bg-zinc-950 text-zinc-100">
-      <AppHeader />
-      <main className="mx-auto w-full max-w-[800px] space-y-10 px-4 pb-16 pt-4 text-[0.9375rem] leading-relaxed">
+    <GuideFrame lang="en" title="Help" other={{ href: '/guide/fr', lang: 'fr', label: 'En français' }}>
         <header className="space-y-4">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/soundings.png" alt="" className="h-auto w-full" />
-          <h1 className="text-2xl font-semibold">Help</h1>
           <p>
             Soundings plays hand-picked music from YouTube: about 10,000 songs in nearly 60 channels, from A History of Rock
             Music to Bebop, Bossa Nova and Romantic Piano. There is nothing to sign in to.
@@ -85,7 +42,7 @@ export default function GuidePage() {
           </nav>
         </header>
 
-        <Section id="listen">
+        <Section id="listen" title="Listening">
           <p>
             The music keeps playing while you look around the other pages. A song stops only when it ends or you choose
             another one. If you reload the page, the same song waits where it left off: click the arrow to go on.
@@ -112,7 +69,7 @@ export default function GuidePage() {
           />
         </Section>
 
-        <Section id="channels">
+        <Section id="channels" title="Channels">
           <p>
             Each channel is a collection on one theme. Songs play in random order, and none repeats until you have heard
             them all.
@@ -142,7 +99,7 @@ export default function GuidePage() {
           </Shot>
         </Section>
 
-        <Section id="browse">
+        <Section id="browse" title="Browse">
           <p>
             Browse lists every song. It opens on the set that is playing now, with its group, channel and set ticked among the others.
             Choose <strong>clear</strong> to see everything.
@@ -163,7 +120,7 @@ export default function GuidePage() {
           />
         </Section>
 
-        <Section id="map">
+        <Section id="map" title="Map">
           <p>
             Every set in the collection, arranged so that sets that sound alike are near each other. A language model
             rated how each set sounds, from its performers and songs.
@@ -185,7 +142,7 @@ export default function GuidePage() {
           />
         </Section>
 
-        <Section id="connections">
+        <Section id="connections" title="Connections">
           <p>
             Shows who made music with whom. Circles are artists and squares are songs. A line means that the artist
             recorded the song or played on it. It follows the song that is playing. Once you do something with the
@@ -213,7 +170,7 @@ export default function GuidePage() {
           </p>
         </Section>
 
-        <Section id="history">
+        <Section id="history" title="History">
           <p>History shows what you have played, latest first.</p>
           <Shot name="history" width={1600} height={718} alt="The history page, a list of songs with their channels">
             History, with the latest song on top.
@@ -227,7 +184,7 @@ export default function GuidePage() {
           />
         </Section>
 
-        <Section id="phone">
+        <Section id="phone" title="On a phone">
           <ul className="list-disc space-y-1 pl-5">
             <li>On Player, the channels are below the song. Tap a group such as Jazz to see its channels. A group with just one channel starts playing it. Held sideways, every channel is listed below the video.</li>
             <li>In Browse, tap Filters to open or close the filters.</li>
@@ -235,7 +192,7 @@ export default function GuidePage() {
           </ul>
         </Section>
 
-        <Section id="trouble">
+        <Section id="trouble" title="If a song won’t play">
           <p>
             <strong>“Video unavailable”</strong> means the video has been taken off YouTube, or YouTube is refusing to
             play videos here for a while. Soundings skips to another song. If YouTube refuses two in a row that do
@@ -248,7 +205,7 @@ export default function GuidePage() {
           </p>
         </Section>
 
-        <Section id="data">
+        <Section id="data" title="What is saved">
           <p>
             Your channels, history and favorites are kept in this browser, so your phone and computer each have their own.
             Clearing the browser’s data for this site erases them.
@@ -267,7 +224,6 @@ export default function GuidePage() {
             <Link href="/privacy" className={linkClass}>Privacy</Link>
           </p>
         </Section>
-      </main>
-    </div>
+    </GuideFrame>
   )
 }
