@@ -874,7 +874,8 @@ function MixBox({ name, state, onToggle }: { name: string; state: 'all' | 'some'
       aria-checked={state === 'some' ? 'mixed' : state === 'all'}
       aria-label={`${name} in the mix`}
       onClick={onToggle}
-      className={`flex-none flex items-center justify-center w-[24px] h-[24px] lg:w-5 lg:h-5 rounded border transition-colors ${
+      // Gray, like the name after it, when none of its songs fit Views.
+      className={`flex-none flex items-center justify-center w-[24px] h-[24px] lg:w-5 lg:h-5 rounded border transition-colors [&:has(+button_[data-none])]:grayscale [&:has(+button_[data-none])]:opacity-45 ${
         state === 'all'
           ? 'border-indigo-400 bg-indigo-600 text-white'
           : state === 'some'
