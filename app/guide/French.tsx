@@ -30,6 +30,12 @@ export default function French() {
             dans <Link href="/connections" className={linkClass}>Liens</Link>.
           </p>
           <p>
+            La plupart des services de musique vous font noter des morceaux, puis vous recommandent ceux qu’ont aimés les
+            gens qui ont les mêmes goûts que vous. Ici, c’est vous qui êtes aux commandes. Les chaînes, les années, le nombre de vues, la carte et la recherche sont des outils
+            pour délimiter vos propres territoires : le jazz méconnu des années 1960, par exemple, ou les grands succès
+            soul et latins réunis.
+          </p>
+          <p>
             Choisissez une chaîne dans <Link href="/player" className={linkClass}>Écouter</Link> et laissez-la jouer, ou
             choisissez des morceaux précis dans <Link href="/browse" className={linkClass}>Parcourir</Link>.
           </p>

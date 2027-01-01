@@ -27,6 +27,11 @@ export default function English() {
             in <Link href="/connections" className={linkClass}>Connections</Link>.
           </p>
           <p>
+            Most music services have you rate songs, then recommend what was liked by the people who liked the same ones as
+            you. Soundings puts you at the controls instead. Channels, years, views, the map and search are tools for carving out your own regions of interest: 1960s
+            jazz that few people have found, say, or soul and Latin hits together.
+          </p>
+          <p>
             Pick a channel on <Link href="/player" className={linkClass}>Player</Link> and let it run, or choose
             particular songs in <Link href="/browse" className={linkClass}>Browse</Link>.
           </p>

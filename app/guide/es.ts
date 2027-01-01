@@ -6,6 +6,7 @@ const text: GuideText = {
   intro: [
     'Soundings reproduce música elegida a mano en YouTube: unas 10 000 canciones en casi 60 canales, desde «Una historia del rock» hasta el bebop, la bossa nova y el piano romántico. No hace falta crear una cuenta. El idioma se elige en la parte superior de esta página.',
     'Pasea por un siglo de música. Elige un estilo y déjalo sonar. Cada elección que haces es una lista nueva. Pulsa Siguiente cuando te aburras. Cuando algo te llame la atención, mira en el [Mapa](/map) qué hay cerca y en [Vínculos](/connections) quién lo hizo.',
+    'La mayoría de los servicios de música te piden que valores canciones y luego te recomiendan las que gustaron a quienes coinciden contigo. Aquí los mandos los llevas tú. Los canales, los años, las visualizaciones, el mapa y la búsqueda son herramientas para delimitar tus propios territorios: por ejemplo, el jazz poco conocido de los años sesenta, o los grandes éxitos del soul y de la música latina juntos.',
     'Elige un canal en [Escuchar](/player) y déjalo correr, o busca canciones concretas en [Explorar](/browse).',
     'Soundings se abre en silencio. Haz clic en la flecha de la imagen para empezar. La primera vez suena toda la colección (Todo), pero solo canciones muy queridas cuyo video se mueve, no solo la portada de un disco. Haz clic en Borrar, junto a Criterios, para oír también el resto.',
   ],
