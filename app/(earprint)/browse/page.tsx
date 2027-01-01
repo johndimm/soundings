@@ -8,6 +8,7 @@ import { MY_SETS, artistKey, getCachedBrowseCatalog, loadBrowseCatalog, refreshB
 import { clearLimits, describeLimits, fitsLimits, readFavorites, useLimits } from '@/app/lib/limits'
 import { SONG_SHOWN, channelInPlayer, fitsChannelOn, songInPlayer } from '@/app/lib/inPlayer'
 import LimitsPanel from '@/app/player/LimitsPanel'
+import { useT } from '@/app/components/Language'
 import AskForMusic from './AskForMusic'
 
 const CHANNELS_STORAGE_KEY = 'earprint-channels'
@@ -84,6 +85,7 @@ function matching(songs: FlatSong[], sel: Partial<FlatSong> | undefined) {
 }
 
 export default function BrowsePage() {
+  const t = useT()
   const params = useAsked('/browse')
   const asked = { artist: params.get('artist'), channel: params.get('channel'), set: params.get('set') }
   const [allSongs, setAllSongs] = useState<FlatSong[]>(() => getCachedBrowseCatalog() ?? [])
@@ -103,7 +105,7 @@ export default function BrowsePage() {
   /** Keeps the filters as wide as they were, so that the controls stay under the mouse. */
   const [heldWidth, setHeldWidth] = useState<number | null>(null)
   const chosenLimits = useLimits()
-  const limits = describeLimits(chosenLimits)
+  const limits = describeLimits(chosenLimits, t)
   const withinLimits = useMemo(() => {
     const favorites = readFavorites()
     // Sets someone asked for are always there.
@@ -241,7 +243,7 @@ export default function BrowsePage() {
       <div className="min-h-screen scheme-dark bg-zinc-950 text-zinc-200 flex flex-col">
         <AppHeader />
         <div className="flex-1 flex items-center justify-center">
-          <p className="text-zinc-400 text-sm">Loading catalog...</p>
+          <p className="text-zinc-400 text-sm">{t('Loading…')}</p>
         </div>
       </div>
     )
@@ -265,7 +267,7 @@ export default function BrowsePage() {
             onClick={() => setFiltersOpen(o => !o)}
             className="sm:hidden w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-zinc-400 bg-zinc-950 border-b border-zinc-800"
           >
-            <span>Filters {totalCount < allSongs.length ? `(${totalCount} of ${allSongs.length})` : ''}</span>
+            <span>{t('Filters')} {totalCount < allSongs.length ? t('({some} of {all})', { some: t.n(totalCount), all: t.n(allSongs.length) }) : ''}</span>
             <span>{filtersOpen ? '▲' : '▼'}</span>
           </button>
           <div className={`${filtersOpen ? 'max-h-[35dvh]' : 'max-h-0'} sm:max-h-none overflow-y-auto overflow-x-hidden transition-[max-height] duration-200 p-2 text-sm`}>
@@ -273,13 +275,14 @@ export default function BrowsePage() {
               <FilterPanel
                 key={filtersVersion}
                 originalArray={allSongs}
+                translate={t}
                 only={withinLimits}
                 callback={handleFilterChange}
                 query=""
                 searchFields={['title', 'artist', 'album', 'note']}
                 filterFields={[
-                  { title: 'Group', field: 'channelGroup' },
-                  { title: 'Channel', field: 'channel', within: 'channelGroup' },
+                  { title: 'Group', field: 'channelGroup', translated: true },
+                  { title: 'Channel', field: 'channel', within: 'channelGroup', translated: true },
                   { title: 'Set', field: 'set', within: 'channel' },
                   { title: 'Artist', field: 'artistName' },
                 ]}
@@ -297,7 +300,7 @@ export default function BrowsePage() {
             try { localStorage.removeItem(SIDEBAR_WIDTH_KEY) } catch {}
           }}
           className="hidden sm:flex w-1.5 touch-none cursor-col-resize items-center justify-center bg-zinc-900 hover:bg-indigo-800 active:bg-indigo-700 transition-colors shrink-0"
-          title="Drag to resize, double-click to fit"
+          title={t('Drag to resize, double-click to fit')}
         >
           <div className="w-0.5 h-8 rounded-full bg-zinc-700" />
         </div>
@@ -308,21 +311,21 @@ export default function BrowsePage() {
             {/* On a phone the chosen limits get a line of their own, under the count. */}
             <div className="flex flex-wrap items-center gap-2">
               <span className="mr-auto text-[0.625rem] sm:text-xs text-zinc-400">
-                {readyCount} ready / {totalCount} total tracks
+                {t('{ready} ready / {all} total tracks', { ready: t.n(readyCount), all: t.n(totalCount) })}
               </span>
               <span className={`flex min-w-0 items-center gap-1 sm:max-w-[70%] ${limits && !viewsOpen ? 'max-sm:order-1 max-sm:basis-full' : ''}`}>
                 <button
                   type="button"
                   aria-expanded={viewsOpen}
                   onClick={toggleViews}
-                  title="Years, views and other limits, for Browse, Player and Map"
+                  title={t('Years, views and other limits, for Browse, Player and Map')}
                   className="min-w-0 rounded-2xl border border-indigo-700 px-3 py-1 text-left text-xs font-medium text-indigo-300 hover:bg-indigo-950"
                 >
-                  Views{limits && !viewsOpen && <span className="font-normal text-amber-300"> {limits}</span>} <span aria-hidden>{viewsOpen ? '▲' : '▼'}</span>
+                  {t('Views')}{limits && !viewsOpen && <span className="font-normal text-amber-300"> {limits}</span>} <span aria-hidden>{viewsOpen ? '▲' : '▼'}</span>
                 </button>
                 {limits && !viewsOpen && (
                   <button type="button" onClick={clearLimits} className="min-h-[32px] shrink-0 px-2 text-xs text-zinc-300 underline hover:text-white">
-                    Clear
+                    {t('Clear')}
                   </button>
                 )}
               </span>
@@ -332,7 +335,7 @@ export default function BrowsePage() {
                 onClick={() => setAsking(a => !a)}
                 className="shrink-0 rounded-2xl border border-indigo-700 px-3 py-1 text-xs font-medium text-indigo-300 hover:bg-indigo-950"
               >
-                {asking ? 'Close' : 'Ask for music'}
+                {t(asking ? 'Close' : 'Ask for music')}
               </button>
             </div>
             {asking && <AskForMusic songs={allSongs} onShow={show} />}
@@ -344,22 +347,22 @@ export default function BrowsePage() {
           )}
           {totalCount === 0 && limits && (
             <p className="px-4 pt-6 text-sm text-zinc-400">
-              Nothing here fits {limits}.{' '}
+              {t('Nothing here fits {limits}.', { limits })}{' '}
               <button
                 type="button"
                 onClick={clearLimits}
                 className="font-medium text-indigo-300 underline"
               >
-                Clear Views
+                {t('Clear Views')}
               </button>
             </p>
           )}
           {totalCount === 0 && !limits && !asking && (            <p className="px-4 py-6 text-sm text-zinc-400">
-              Nothing here matches.{' '}
+              {t('Nothing here matches.')}{' '}
               <button type="button" onClick={() => setAsking(true)} className="font-medium text-indigo-300 underline">
-                Ask for it
+                {t('Ask for it')}
               </button>{' '}
-              and we’ll look for it.
+              {t('and we’ll look for it.')}
             </p>
           )}
           {/* As many columns as fit, in reading order: across, then down. */}
@@ -420,7 +423,7 @@ export default function BrowsePage() {
                       </span>
                     </div>
                     <p className={`text-[0.625rem] sm:text-[0.6875rem] leading-snug break-words ${isPlaying ? 'text-indigo-300' : available ? 'text-zinc-400' : 'text-zinc-500'}`}>
-                      {song.channel} · {song.set}
+                      {t(song.channel)} · {song.set}
                     </p>
                   </div>
                 </div>

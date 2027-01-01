@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import AppHeader from '@/app/components/AppHeader'
+import { useT } from '@/app/components/Language'
 import { normalizeSpotifyTrackId } from '@/app/lib/spotifyTrackId'
 import { MY_SETS, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import type { HistoryEntry } from '@/app/player/SessionPanel'
@@ -67,6 +68,7 @@ interface FlatEntry {
 }
 
 export default function RatingsPage() {
+  const t = useT()
   const searchParams = useSearchParams()
   const router = useRouter()
   const channelFilter = searchParams.get('channel')
@@ -275,9 +277,9 @@ export default function RatingsPage() {
         <div className="px-4 pt-4 pb-2 flex items-center justify-between">
           <div>
             <h1 className="text-sm font-semibold text-zinc-100">
-              {isChannelView ? `Channel History — ${activeChannelName}` : 'Listening History'}
+              {isChannelView ? `${t('Channel History')} — ${t(activeChannelName)}` : t('Listening History')}
             </h1>
-            <p className="text-xs text-zinc-400 mt-0.5">{allEntries.length} tracks</p>
+            <p className="text-xs text-zinc-400 mt-0.5">{t.n(allEntries.length)} {t(allEntries.length === 1 ? 'song' : 'songs')}</p>
           </div>
           <div className="flex items-center gap-2">
             {allEntries.length > 0 && (
@@ -286,14 +288,14 @@ export default function RatingsPage() {
                   onClick={toggleSelectAllFiltered}
                   className="text-xs text-zinc-400 hover:text-zinc-100 transition-colors"
                 >
-                  {allFilteredSelected ? 'Deselect all' : 'Select all'}
+                  {t(allFilteredSelected ? 'Deselect all' : 'Select all')}
                 </button>
                 {totalPages > 1 && (
                   <button
                     onClick={toggleSelectAll}
                     className="text-xs text-zinc-400 hover:text-zinc-100 transition-colors"
                   >
-                    {allPageSelected ? 'Deselect page' : 'Select page'}
+                    {t(allPageSelected ? 'Deselect page' : 'Select page')}
                   </button>
                 )}
                 {selectedKeys.size > 0 && (
@@ -301,15 +303,15 @@ export default function RatingsPage() {
                     <button
                       onClick={handlePlaySelectedKeys}
                       className="text-xs px-3 py-1 rounded-full bg-zinc-200 text-zinc-900 hover:bg-white transition-colors"
-                      title="Queue selected tracks and play in the player, in order"
+                      title={t('Queue selected tracks and play in the player, in order')}
                     >
-                      Play {selectedKeys.size}
+                      {t('Play')} {selectedKeys.size}
                     </button>
                     <button
                       onClick={handleRemoveSelectedKeys}
                       className="text-xs text-red-400 hover:text-red-300 transition-colors"
                     >
-                      Delete {selectedKeys.size}
+                      {t('Delete')} {selectedKeys.size}
                     </button>
                   </>
                 )}
@@ -321,7 +323,7 @@ export default function RatingsPage() {
         {/* Sort */}
         <div className="px-4 pb-2">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mr-1">Sort</span>
+            <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mr-1">{t('Sort')}</span>
             {([
               ['date',     'Time'],
               ['title',    'Title'],
@@ -333,7 +335,7 @@ export default function RatingsPage() {
                   sortBy === s ? 'bg-zinc-700 text-white' : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200'
                 }`}
               >
-                {label}
+                {t(label)}
                 {sortBy === s && <span className="text-xs opacity-80">{sortAsc ? '↑' : '↓'}</span>}
               </button>
             ))}
@@ -345,8 +347,8 @@ export default function RatingsPage() {
         <div className="flex-1 px-4 grid content-start gap-x-6 gap-y-1 grid-cols-[repeat(auto-fill,minmax(min(100%,25rem),1fr))]">
           {allEntries.length === 0 && (
             <p className="text-zinc-400 text-sm py-4">
-              No history yet. Head to the{' '}
-              <a href="/player" className="underline text-zinc-400 hover:text-zinc-100">Player</a> to start listening.
+              {t('No history yet. Head to the')}{' '}
+              <a href="/player" className="underline text-zinc-400 hover:text-zinc-100">{t('Player')}</a> {t('to start listening.')}
             </p>
           )}
 
@@ -372,7 +374,7 @@ export default function RatingsPage() {
                   type="button"
                   disabled={!canPlay}
                   onClick={() => playList(allEntries, (page - 1) * PAGE_SIZE + i)}
-                  title={canPlay ? 'Play' : undefined}
+                  title={canPlay ? t('Play') : undefined}
                   className={`group flex-1 min-w-0 flex items-center gap-2 bg-zinc-900 rounded-xl px-2 py-1 text-left ${
                     canPlay ? 'cursor-pointer hover:bg-indigo-950' : 'cursor-not-allowed'
                   }`}
@@ -394,7 +396,7 @@ export default function RatingsPage() {
                 </button>
                 {!isChannelView && (
                   <span className="text-xs text-zinc-400 flex-shrink-0 hidden sm:block w-28 text-right leading-tight">
-                    {songChannel}
+                    {t(songChannel)}
                   </span>
                 )}
               </div>
@@ -410,7 +412,7 @@ export default function RatingsPage() {
               disabled={page === 1}
               className="text-xs px-3 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-100 hover:border-zinc-500 disabled:opacity-30 disabled:pointer-events-none transition-colors"
             >
-              ← Prev
+              ← {t('Prev')}
             </button>
             <span className="text-xs text-zinc-400">
               {page} / {totalPages}
@@ -420,7 +422,7 @@ export default function RatingsPage() {
               disabled={page === totalPages}
               className="text-xs px-3 py-1 rounded border border-zinc-700 text-zinc-400 hover:text-zinc-100 hover:border-zinc-500 disabled:opacity-30 disabled:pointer-events-none transition-colors"
             >
-              Next →
+              {t('Next')} →
             </button>
           </div>
         )}

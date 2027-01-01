@@ -1,6 +1,7 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
+import { LanguagePicker } from './Language'
 import { isLightPage } from '@/app/lib/lightPages'
 
 /** Matches the page above it: white on the white pages, black elsewhere. */
@@ -14,6 +15,8 @@ export default function SiteFooter() {
       }`}
     >
       <a href="https://johndimm.org">© 2026 John Dimm</a>
+      {/* On a phone the menu bar has no room for it. */}
+      <LanguagePicker className="ml-4 min-h-[36px] px-2 text-sm sm:hidden" />
     </footer>
   )
 }

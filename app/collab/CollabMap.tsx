@@ -9,6 +9,7 @@ import type { GraphLink, GraphNode } from '@johndimm/constellations/types'
 import Graph from '@/node_modules/@johndimm/constellations/components/Graph'
 import { artistKey, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import { readNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
+import { useT } from '@/app/components/Language'
 import { arrange, sizeOf, type Point } from './arrange'
 import { about, findSong, leadsOn, names, ourSource, players, recordingsOf } from './ourSource'
 
@@ -84,8 +85,9 @@ export default function CollabMap() {
   const [packed, setPacked] = useState(() => localStorage.getItem('collab-compact') === '1')
   const packedNow = useRef(packed)
   /** The artist or song it all started from. Opens on the song that is playing. */
-  const [centerId, setCenterId] = useState(() => restored?.centerId ?? playingNow() ?? ourSource(true).search(START)[0].id)
-  const source = useMemo(() => ourSource(covers), [covers])
+  const t = useT()
+  const [centerId, setCenterId] = useState(() => restored?.centerId ?? playingNow() ?? ourSource(true, t).search(START)[0].id)
+  const source = useMemo(() => ourSource(covers, t), [covers, t])
   const [shown, setShown] = useState<Shown>(restored?.shown ?? { nodes: [], links: [] })
   /** The graph as it is now, for look-ups that finish later. */
   const latest = useRef<Shown>(restored?.shown ?? { nodes: [], links: [] })
@@ -484,8 +486,8 @@ export default function CollabMap() {
   const details = selected && about(String(selected.id))
   /** The selected artist or song leads to other artists. */
   const moreLabel = selected?.is_person
-    ? more === 1 ? 'Show 1 more song' : `Show more songs (${more} left)`
-    : more === 1 ? 'Show 1 more person on it' : `Show everyone on it (${more} more)`
+    ? more === 1 ? t('Show 1 more song') : t('Show more songs ({n} left)', { n: more })
+    : more === 1 ? t('Show 1 more person on it') : t('Show everyone on it ({n} more)', { n: more })
   /** The graph in words: its songs, each with the people it connects. */
   const inWords = useMemo(() => {
     const byId = new Map(shown.nodes.map(n => [String(n.id), n]))
@@ -519,15 +521,15 @@ export default function CollabMap() {
           type="search"
           value={draft}
           onChange={e => setDraft(e.target.value)}
-          placeholder="Find an artist or song in the collection"
-          aria-label="Find an artist or song in the collection"
+          placeholder={t('Find an artist or song in the collection')}
+          aria-label={t('Find an artist or song in the collection')}
           className="min-h-[36px] min-w-0 flex-1 rounded-lg border border-slate-600 bg-slate-800 px-3 text-white placeholder:text-slate-400 sm:max-w-[360px]"
         />
-        <label className="flex min-h-[36px] items-center gap-2 text-slate-200" title="Also connect artists who recorded the same song separately">
+        <label className="flex min-h-[36px] items-center gap-2 text-slate-200" title={t('Also connect artists who recorded the same song separately')}>
           <input type="checkbox" checked={covers} onChange={e => setCovers(e.target.checked)} className="size-4 accent-indigo-500" />
-          Cover versions
+          {t('Cover versions')}
         </label>
-        <label className="flex min-h-[36px] items-center gap-2 text-slate-200" title="Pack everything closely together">
+        <label className="flex min-h-[36px] items-center gap-2 text-slate-200" title={t('Pack everything closely together')}>
           <input
             type="checkbox"
             checked={packed}
@@ -539,7 +541,7 @@ export default function CollabMap() {
             }}
             className="size-4 accent-indigo-500"
           />
-          Compact
+          {t('Compact')}
         </label>
         <button
           type="button"
@@ -548,23 +550,23 @@ export default function CollabMap() {
             void select(null)
             void expand(leaves.slice(0, LEAVES))
           }}
-          title="Open every artist and song at the edge of the graph"
+          title={t('Open every artist and song at the edge of the graph')}
           className="min-h-[36px] rounded-lg border border-slate-500 px-3 text-slate-100 enabled:hover:bg-slate-800 disabled:opacity-50"
         >
-          Expand leaf nodes
+          {t('Expand leaf nodes')}
         </button>
         {playing && playingTitle && (
           <button
             type="button"
             onClick={() => go(playing)}
-            title="Show the connections of the song that is playing"
+            title={t('Show the connections of the song that is playing')}
             className="min-h-[36px] min-w-0 max-w-full truncate rounded-lg border border-emerald-400 px-3 text-emerald-300 hover:bg-slate-800 max-sm:flex-1"
           >
-            ♪ Show {playingTitle}
+            ♪ {t('Show')} {playingTitle}
           </button>
         )}
         {draft.trim() && (
-          <ul aria-label="Found" className="absolute left-[12px] top-full mt-1 w-[min(420px,calc(100%-24px))] overflow-hidden rounded-lg border border-slate-600 bg-slate-800 shadow-lg">
+          <ul aria-label={t('Found')} className="absolute left-[12px] top-full mt-1 w-[min(420px,calc(100%-24px))] overflow-hidden rounded-lg border border-slate-600 bg-slate-800 shadow-lg">
             {found.map(f => (
               <li key={f.id}>
                 <button type="button" onClick={() => go(f.id)} className="block min-h-[40px] w-full truncate px-3 text-left text-white hover:bg-slate-700">
@@ -572,7 +574,7 @@ export default function CollabMap() {
                 </button>
               </li>
             ))}
-            {!found.length && <li className="px-3 py-2 text-slate-300">Nothing by that name in the collection.</li>}
+            {!found.length && <li className="px-3 py-2 text-slate-300">{t('Nothing by that name in the collection.')}</li>}
           </ul>
         )}
       </form>
@@ -607,7 +609,7 @@ export default function CollabMap() {
           >
             {'versions' in details && details.versions!.filter(v => v.video && catalog.length).slice(0, 6).map((v, i) => (
               <button key={i} type="button" className={MENU_ITEM} onClick={() => { play(v.video); setMenu(null) }}>
-                <span aria-hidden className="text-indigo-300">▶</span> Play {names(v.by)}{v.year ? ` ${v.year}` : ''}
+                <span aria-hidden className="text-indigo-300">▶</span> {t('Play')} {names(v.by)}{v.year ? ` ${v.year}` : ''}
               </button>
             ))}
             {more > 0 && (
@@ -615,21 +617,21 @@ export default function CollabMap() {
             )}
             {itsLeaves.length > 0 && (
               <button type="button" className={MENU_ITEM} onClick={() => void expand(itsLeaves.slice(0, LEAVES))}>
-                Expand its leaf nodes ({itsLeaves.length})
+                {t('Expand its leaf nodes')} ({itsLeaves.length})
               </button>
             )}
-            <button type="button" className={MENU_ITEM} onClick={() => go(String(selected.id))}>Start a new graph here</button>
-            {inBrowse && <Link href="/browse" onClick={() => askPage('/browse', { artist: inBrowse })} className={MENU_ITEM}>Find in Browse</Link>}
+            <button type="button" className={MENU_ITEM} onClick={() => go(String(selected.id))}>{t('Start a new graph here')}</button>
+            {inBrowse && <Link href="/browse" onClick={() => askPage('/browse', { artist: inBrowse })} className={MENU_ITEM}>{t('Find in Browse')}</Link>}
           </div>
         )}
         {listed && shown.nodes.length > 0 && (
           <section
-            aria-label="Connections in words"
+            aria-label={t('Connections in words')}
             className="relative max-h-[40%] shrink-0 overflow-y-auto border-t border-slate-700 bg-slate-900 p-3 pr-12 text-sm text-slate-100 sm:max-h-none sm:w-[300px] sm:border-l sm:border-t-0 short:max-h-none short:w-[240px] short:border-l short:border-t-0"
           >
             <button
               type="button"
-              aria-label="Close"
+              aria-label={t('Close')}
               onClick={() => {
                 setListed(false)
                 void select(null)
@@ -653,14 +655,14 @@ export default function CollabMap() {
                       <span aria-hidden className={v.video === playingVideo && v.video ? 'text-emerald-300' : 'text-indigo-300'}>{v.video === playingVideo && v.video ? '♪' : v.video ? '▶' : '·'}</span>{' '}
                       {names(v.by)}
                       {v.year ? <span className="text-slate-300"> {v.year}</span> : null}
-                      {!v.video && ' (no video yet)'}
+                      {!v.video && ` ${t('(no video yet)')}`}
                     </button>
-                    {v.with.length > 0 && <p className="mb-1 px-1 text-xs leading-snug text-slate-300">with {players(v)}</p>}
+                    {v.with.length > 0 && <p className="mb-1 px-1 text-xs leading-snug text-slate-300">{t('with')} {players(v)}</p>}
                   </li>
                 ))}
               </ul>
             )}
-            {'name' in details && !linked && <p className="mt-1 text-slate-300">No connections to other artists in the collection.</p>}
+            {'name' in details && !linked && <p className="mt-1 text-slate-300">{t('No connections to other artists in the collection.')}</p>}
             <p className="mt-1 flex flex-wrap items-center gap-x-4">
               {more > 0 && (
                 <button type="button" onClick={() => void expand(String(selected.id))} className="min-h-[36px] text-indigo-300 underline hover:text-white">
@@ -669,20 +671,20 @@ export default function CollabMap() {
               )}
               {inBrowse && (
                 <Link href="/browse" onClick={() => askPage('/browse', { artist: inBrowse })} className="flex min-h-[36px] items-center text-indigo-300 underline hover:text-white">
-                  In Browse
+                  {t('In Browse')}
                 </Link>
               )}
             </p>
             {'photo' in details && details.photo && (
               <a href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(details.photo)}`} target="_blank" rel="noopener noreferrer" className="text-xs text-slate-400 underline hover:text-white">
-                Photo: Wikimedia Commons
+                {t('Photo: Wikimedia Commons')}
               </a>
             )}
             </>}
             {/* A song's recordings are listed above. */}
             {(!selected || selected.is_person) && <>
             <h2 className={`font-semibold ${selected ? 'mt-3 border-t border-slate-700 pt-3' : ''}`}>
-              {selected ? 'Connected through' : 'How they are connected'}
+              {t(selected ? 'Connected through' : 'How they are connected')}
             </h2>
             <ul>
               {listing.map(({ song, people }) => {
@@ -700,11 +702,11 @@ export default function CollabMap() {
                     <ul className="border-l border-slate-600 pl-2">
                       {recordingsOf(String(song.id), shownIds).map((r, i) => (
                         <li key={i} className="py-1.5 leading-snug text-slate-300">
-                          {r.by.map((p, n) => <Fragment key={p.id}>{n > 0 && (n === r.by.length - 1 ? ' and ' : ', ')}{name(p)}</Fragment>)}
-                          {' recorded it'}{r.by.length > 1 && ' together'}{r.year ? ` in ${r.year}` : ''}
+                          {r.by.map((p, n) => <Fragment key={p.id}>{n > 0 && (n === r.by.length - 1 ? t(' and ') : ', ')}{name(p)}</Fragment>)}
+                          {' '}{t(r.by.length > 1 ? 'recorded it together' : 'recorded it')}{r.year ? ` ${t('in {year}', { year: r.year })}` : ''}
                           {r.with.map((p, n) => (
                             <Fragment key={p.id}>
-                              {n === 0 ? ' with ' : n === r.with.length - 1 ? ' and ' : ', '}{name(p)}{p.part && ` (${p.part})`}
+                              {n === 0 ? ` ${t('with')} ` : n === r.with.length - 1 ? t(' and ') : ', '}{name(p)}{p.part && ` (${p.part})`}
                             </Fragment>
                           ))}
                         </li>
@@ -717,7 +719,7 @@ export default function CollabMap() {
             </>}
             {selected && (
               <button type="button" onClick={() => void select(null)} className="mt-2 min-h-[36px] text-indigo-300 underline hover:text-white">
-                List the whole graph ({inWords.length === 1 ? '1 song' : `${inWords.length} songs`})
+                {t('List the whole graph')} ({inWords.length} {t(inWords.length === 1 ? 'song' : 'songs')})
               </button>
             )}
           </section>

@@ -20,6 +20,9 @@ interface FeatureFilterProps {
   /** Also lists what the other filters leave nothing of. */
   showEmpty?: boolean
   onChoose?: (values: string[]) => void
+  translate?: (text: string) => string
+  /** Its values are in other languages too, not only its title. */
+  translated?: boolean
 }
 
 export interface FeatureFilterHandle {
@@ -28,7 +31,7 @@ export interface FeatureFilterHandle {
 }
 
 const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
-  ({ title, originalArray, field, callback, inputMasks, order, isList, initialValue, values, showEmpty, onChoose }, ref) => {
+  ({ title, originalArray, field, callback, inputMasks, order, isList, initialValue, values, showEmpty, onChoose, translate = t => t, translated }, ref) => {
     const [checkedBoxes, setCheckedBoxes] = useState<Record<string, boolean>>(
       () => Object.fromEntries([initialValue ?? []].flat().map(v => [v, true])),
     )
@@ -144,10 +147,10 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
           />
           <span
             className={`fp_pointer fp_feature_name ${counts[val] === 0 ? 'fp_none' : ''}`}
-            title={val}
+            title={translated ? translate(val) : val}
             onClick={() => selectOnly(val)}
           >
-            {val || 'None'}
+            {translated ? translate(val) : val || translate('None')}
           </span>
           {count}
         </div>
@@ -172,17 +175,17 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
     if (leftOver > 0 && !tooMany)
       moreLink = showAll ? (
         <div className="fp_more_link" onClick={() => setShowAll(false)}>
-          ... less ...
+          ... {translate('less')} ...
         </div>
       ) : (
         <div className="fp_more_link" onClick={() => setShowAll(true)}>
-          ...{leftOver} more...
+          ...{leftOver} {translate('more')}...
         </div>
       )
 
     return (
       <div className="fp_feature_filter">
-        <h3>{title}</h3>
+        <h3>{translate(title)}</h3>
         <div className="fp_options">{UI}</div>
         {moreLink}
       </div>

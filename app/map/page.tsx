@@ -8,6 +8,7 @@ import { getCachedBrowseCatalog, loadBrowseCatalog, type FlatSong } from '@/app/
 import { SONG_SHOWN, songInPlayer } from '@/app/lib/inPlayer'
 import { clearLimits, describeLimits, fitsLimits, useFavorites, useLimits } from '@/app/lib/limits'
 import LimitsPanel from '@/app/player/LimitsPanel'
+import { useT } from '@/app/components/Language'
 import { arrange } from './arrange'
 
 /** One set: where it is, in picture widths, and what is in it. */
@@ -65,6 +66,7 @@ function twoLines(ctx: CanvasRenderingContext2D, text: string, width: number): s
 
 export default function MapPage() {
   const [everything, setEverything] = useState<Place[]>([])
+  const t = useT()
   const limits = useLimits()
   const favorites = useFavorites()
   const [inPlayer, setInPlayer] = useState<FlatSong | null>(null)
@@ -232,7 +234,7 @@ export default function MapPage() {
       const taken: [number, number, number][] = []
       for (const c of channels) {
         const { sx, sy } = at(c)
-        const half = ctx.measureText(c.name).width / 2 + 7
+        const half = ctx.measureText(t(c.name)).width / 2 + 7
         if (taken.some(([tx, ty, th]) => Math.abs(tx - sx) < th + half + 4 && Math.abs(ty - sy) < 26)) continue
         taken.push([sx, sy, half])
         ctx.fillStyle = 'rgba(24,24,27,0.82)'
@@ -240,10 +242,10 @@ export default function MapPage() {
         ctx.roundRect(sx - half, sy - 11, half * 2, 22, 11)
         ctx.fill()
         ctx.fillStyle = '#ffffff'
-        ctx.fillText(c.name, sx, sy + 1)
+        ctx.fillText(t(c.name), sx, sy + 1)
       }
     }
-  }, [places, byKey, channels, selected, hovered, playing, fitted])
+  }, [places, byKey, channels, selected, hovered, playing, fitted, t])
 
   const drawRef = useRef(draw)
   useEffect(() => {
@@ -279,10 +281,10 @@ export default function MapPage() {
     const start = performance.now()
     cancelAnimationFrame(flight.current)
     const step = (now: number) => {
-      const t = Math.min(1, Math.max(0, (now - start) / 500))
-      const e = 1 - (1 - t) ** 3
+      const part = Math.min(1, Math.max(0, (now - start) / 500))
+      const e = 1 - (1 - part) ** 3
       const next: typeof drawn.current = new Map()
-      for (const [key, b] of before) if (!settled.has(key) && t < 1) next.set(key, { ...b, size: b.size * (1 - e) })
+      for (const [key, b] of before) if (!settled.has(key) && part < 1) next.set(key, { ...b, size: b.size * (1 - e) })
       for (const [key, s] of settled) {
         const b = before.get(key)
         next.set(key, b ? { ...s, x: b.x + (s.x - b.x) * e, y: b.y + (s.y - b.y) * e, size: b.size + (1 - b.size) * e } : { ...s, size: e })
@@ -290,7 +292,7 @@ export default function MapPage() {
       drawn.current = next
       if (to !== from) view.current = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, scale: from.scale * (to.scale / from.scale) ** e }
       drawRef.current()
-      if (t < 1) gliding = requestAnimationFrame(step)
+      if (part < 1) gliding = requestAnimationFrame(step)
     }
     let gliding = requestAnimationFrame(step)
     return () => cancelAnimationFrame(gliding)
@@ -485,7 +487,7 @@ export default function MapPage() {
 
   const performers = (p: Place) => {
     const names = [...new Set(p.songs.map(s => s.artistName))]
-    return names.length > 4 ? `${names.slice(0, 4).join(', ')} and ${names.length - 4} more` : names.join(', ')
+    return names.length > 4 ? `${names.slice(0, 4).join(', ')} ${t('and {n} more', { n: names.length - 4 })}` : names.join(', ')
   }
 
   const control = 'flex h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900 px-2 text-sm font-semibold text-zinc-200 hover:bg-zinc-800'
@@ -497,7 +499,7 @@ export default function MapPage() {
         <canvas
           ref={canvasRef}
           role="img"
-          aria-label="Every set in the collection, with similar sets near each other. Browse has the same sets as a list."
+          aria-label={t('Every set in the collection, with similar sets near each other. Browse has the same sets as a list.')}
           className={`block h-full w-full touch-none ${hovered ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing'}`}
           onPointerDown={e => {
             e.currentTarget.setPointerCapture(e.pointerId)
@@ -545,33 +547,33 @@ export default function MapPage() {
           <button
             type="button"
             onClick={() => slide(false)}
-            title="Show Views"
+            title={t('Show Views')}
             className="absolute left-0 top-3 min-h-[40px] max-w-[calc(100%-4.5rem)] rounded-r-lg border border-l-0 border-zinc-700 bg-zinc-900 px-3 py-1.5 text-left text-sm font-semibold text-zinc-200 hover:bg-zinc-800"
           >
             <span aria-hidden className="mr-1.5 text-zinc-400">▶</span>
-            Views
-            {describeLimits(limits) && <span className="font-normal text-amber-300"> {describeLimits(limits)}</span>}
+            {t('Views')}
+            {describeLimits(limits, t) && <span className="font-normal text-amber-300"> {describeLimits(limits, t)}</span>}
           </button>
         )}
         {everything.length > 0 && !fitting.length && (
           <p className="absolute inset-x-0 top-1/2 text-center text-sm text-zinc-300">
-            No set has a song like that.{' '}
-            <button type="button" onClick={clearLimits} className="min-h-[36px] underline">Clear Views</button>
+            {t('No set has a song like that.')}{' '}
+            <button type="button" onClick={clearLimits} className="min-h-[36px] underline">{t('Clear Views')}</button>
           </p>
         )}
 
         {!everything.length && (
           <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-zinc-400">
-            {failed ? 'The map could not be loaded. Reload the page to try again.' : 'Loading the map…'}
+            {t(failed ? 'The map could not be loaded. Reload the page to try again.' : 'Loading the map…')}
           </p>
         )}
 
         <div className="absolute right-3 top-3 flex flex-col gap-1.5">
-          <button type="button" aria-label="Zoom in" onClick={() => zoom(1.5)} className={control}>+</button>
-          <button type="button" aria-label="Zoom out" onClick={() => zoom(1 / 1.5)} className={control}>−</button>
-          <button type="button" onClick={() => { follows.current = false; if (places.length) flyTo(fitted()) }} className={control}>Fit</button>
+          <button type="button" aria-label={t('Zoom in')} onClick={() => zoom(1.5)} className={control}>+</button>
+          <button type="button" aria-label={t('Zoom out')} onClick={() => zoom(1 / 1.5)} className={control}>−</button>
+          <button type="button" onClick={() => { follows.current = false; if (places.length) flyTo(fitted()) }} className={control}>{t('Fit')}</button>
           {playing && (
-            <button type="button" aria-label="Go to the set that is playing" title="Go to the set that is playing" onClick={() => { goTo(playing); follows.current = true }} className={control}>
+            <button type="button" aria-label={t('Go to the set that is playing')} title={t('Go to the set that is playing')} onClick={() => { goTo(playing); follows.current = true }} className={control}>
               <span aria-hidden className="h-4 w-4 border-[3px]" style={{ borderColor: PLAYING }} />
             </button>
           )}
@@ -580,43 +582,43 @@ export default function MapPage() {
         {hovered && hovered !== selected && (
           <div className="pointer-events-none absolute right-[4.5rem] top-3 max-w-[40%] rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-white">
             <p className="text-sm font-semibold">{hovered.title}</p>
-            <p className="text-xs text-zinc-300">{hovered.channel}</p>
+            <p className="text-xs text-zinc-300">{t(hovered.channel)}</p>
           </div>
         )}
 
         {selected && (
           <section
-            aria-label="Selected set"
+            aria-label={t('Selected set')}
             className="absolute inset-x-0 bottom-0 max-h-[45%] overflow-y-auto border-t border-zinc-700 bg-zinc-900 p-3 sm:inset-x-auto sm:bottom-3 sm:right-3 sm:max-h-[60%] sm:w-[360px] sm:rounded-xl sm:border"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <h1 className="font-semibold leading-snug">{selected.title}</h1>
                 <p className="text-xs text-zinc-400">
-                  {selected.channel} · {selected.songs.length < selected.of ? `${selected.songs.length} of ${selected.of} songs: ${describeLimits(limits)}` : selected.of === 1 ? '1 song' : `${selected.of} songs`}
+                  {t(selected.channel)} · {selected.songs.length < selected.of ? `${t('{some} of {all} songs:', { some: selected.songs.length, all: selected.of })} ${describeLimits(limits, t)}` : `${selected.of} ${t(selected.of === 1 ? 'song' : 'songs')}`}
                 </p>
               </div>
-              <button type="button" aria-label="Close" onClick={() => setSelectedKey(null)} className="-mr-1 -mt-1 h-[36px] w-[36px] shrink-0 rounded-lg text-zinc-400 hover:bg-zinc-800">✕</button>
+              <button type="button" aria-label={t('Close')} onClick={() => setSelectedKey(null)} className="-mr-1 -mt-1 h-[36px] w-[36px] shrink-0 rounded-lg text-zinc-400 hover:bg-zinc-800">✕</button>
             </div>
             <p className="mt-1 text-xs text-zinc-300">{performers(selected)}</p>
             <div className="mt-2 flex items-center gap-3">
               <button type="button" onClick={() => playSet(selected)} className="min-h-[40px] rounded-full bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-500">
-                ▶ Play set
+                ▶ {t('Play set')}
               </button>
               <Link
                 href="/browse"
                 onClick={() => askPage('/browse', { channel: selected.channel, set: selected.title })}
                 className="flex min-h-[40px] items-center text-sm font-medium text-indigo-300 hover:underline"
               >
-                See the songs
+                {t('See the songs')}
               </Link>
             </div>
-            <h2 className="mt-3 text-xs font-semibold text-zinc-400">Most like it</h2>
+            <h2 className="mt-3 text-xs font-semibold text-zinc-400">{t('Most like it')}</h2>
             <ul className="mt-1">
               {selected.near.flatMap(key => byKey.get(key) ?? []).map(p => (
                 <li key={p.key}>
                   <button type="button" onClick={() => goTo(p)} className="min-h-[32px] w-full rounded px-1 py-1 text-left text-sm hover:bg-zinc-800">
-                    {p.title} <span className="text-xs text-zinc-400">{p.channel}</span>
+                    {p.title} <span className="text-xs text-zinc-400">{t(p.channel)}</span>
                   </button>
                 </li>
               ))}

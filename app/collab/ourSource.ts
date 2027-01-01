@@ -1,4 +1,5 @@
 import type { GraphLink, GraphNode } from '@johndimm/constellations/types'
+import type { T } from '@/app/lib/lang'
 import data from './links.json'
 import type { GraphSource } from './source'
 
@@ -100,7 +101,7 @@ function node(id: string): GraphNode | null {
 }
 
 /** Our own collection. With `covers`, a song also connects those who recorded it separately. */
-export function ourSource(covers: boolean): GraphSource {
+export function ourSource(covers: boolean, t: T): GraphSource {
   const versionsFor = (s: number, a: number | null) =>
     songs[s].versions.filter(v => covers || a === null || everyone(v).includes(a))
   const partners = (s: number, a: number) => new Set(versionsFor(s, a).flatMap(everyone).filter(b => b !== a))
@@ -110,7 +111,7 @@ export function ourSource(covers: boolean): GraphSource {
     if (!v) return null
     const others = v.by.filter(b => b !== a)
     const played = v.with.find(([b]) => b === a)?.[1]
-    const what = played ? `${played} on ${songs[s].title} by ${names(v.by)}` : `recorded ${songs[s].title}${others.length ? ` with ${names(others)}` : ''}`
+    const what = played ? t('{part} on {song} by {artist}', { part: played, song: songs[s].title, artist: names(v.by) }) : `${t('recorded {song}', { song: songs[s].title })}${others.length ? ` ${t('with')} ${names(others)}` : ''}`
     return { id: `${artistId(a)}~${songId(s)}`, source: artistId(a), target: songId(s), label: `${artists[a]}${played ? ':' : ''} ${what}${v.year ? ` (${v.year})` : ''}` }
   }
 
@@ -123,7 +124,7 @@ export function ourSource(covers: boolean): GraphSource {
         const p = plain(name).replace(/^the /, '')
         return p === wanted ? 0 : p.startsWith(wanted) ? 1 : ` ${p}`.includes(` ${wanted}`) ? 2 : 9
       }
-      const people = artists.map((title, i) => ({ id: artistId(i), title, detail: songsOf[i].length === 1 ? '1 song' : `${songsOf[i].length} songs`, r: rank(title), size: songsOf[i].length }))
+      const people = artists.map((title, i) => ({ id: artistId(i), title, detail: `${songsOf[i].length} ${t(songsOf[i].length === 1 ? 'song' : 'songs')}`, r: rank(title), size: songsOf[i].length }))
       const works = songs.map((s, i) => ({ id: songId(i), title: s.title, detail: names([...new Set(s.versions.flatMap(v => v.by))]), r: rank(s.title) + 0.5, size: s.versions.length }))
       return [...people, ...works].filter(x => x.r < 9).sort((a, b) => a.r - b.r || b.size - a.size).slice(0, 8)
     },

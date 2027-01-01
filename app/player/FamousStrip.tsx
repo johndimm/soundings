@@ -1,3 +1,4 @@
+import { useT } from '@/app/components/Language'
 import { saveLimits } from '@/app/lib/limits'
 import { VIEW_NAMES, VIEW_STEPS } from '@/app/lib/songFactNames'
 
@@ -31,12 +32,13 @@ export default function FamousStrip({ chosen, counts, playing, playingViews, noN
   playingViews?: number
   noNext?: boolean
 }) {
+  const t = useT()
   const most = Math.max(1, ...counts.values())
   const at = playing && playingViews ? placeOf(playingViews, VIEW_STEPS.indexOf(playing)) : null
   const about = chosen.length === 1 && LOOKS[VIEW_STEPS.indexOf(chosen[0])]?.about
   return (
     <div data-guide="famous" className="px-[12px] pb-2 pt-2">
-      <div role="group" aria-label="How well known" className="flex gap-[4px]">
+      <div role="group" aria-label={t('How well known')} className="flex gap-[4px]">
         {[...VIEW_STEPS].reverse().map(step => {
           const i = VIEW_STEPS.indexOf(step)
           const on = chosen.includes(step)
@@ -48,13 +50,13 @@ export default function FamousStrip({ chosen, counts, playing, playingViews, noN
               aria-pressed={on}
               disabled={!count && !on}
               onClick={() => saveLimits({ views: VIEW_STEPS.filter(s => chosen.includes(s) !== (s === step)) })}
-              title={`${count.toLocaleString()} songs with ${step} views on YouTube`}
+              title={t('{n} songs with {range} views on YouTube', { n: t.n(count), range: t(step) })}
               className={`group flex min-w-0 flex-1 flex-col text-center leading-tight ${step === playing ? '' : 'disabled:opacity-35'}`}
             >
               {/* A bar chart of the songs, standing on the names. */}
               <span className="flex h-[44px] shrink-0 flex-col justify-end">
                 <span data-count className={`text-[11px] ${on ? 'font-semibold text-white' : 'text-zinc-300'}`}>
-                  {count.toLocaleString()}<span className="max-sm:hidden"> {count === 1 ? 'song' : 'songs'}</span>
+                  {t.n(count)}<span className="max-sm:hidden"> {t(count === 1 ? 'song' : 'songs')}</span>
                 </span>
                 <span aria-hidden data-bar className={`w-full rounded-t-sm ${LOOKS[i].line}`} style={{ height: count && Math.max(2, Math.round((28 * count) / most)) }} />
               </span>
@@ -62,26 +64,26 @@ export default function FamousStrip({ chosen, counts, playing, playingViews, noN
                 on ? `${LOOKS[i].chosen} text-black` : 'bg-zinc-800 text-zinc-200 group-enabled:group-hover:bg-zinc-700'
               } ${step === playing ? 'ring-1 ring-inset ring-emerald-400' : ''}`}>
                 <span className="text-xs font-semibold">
-                  {step === playing && <span title="The song that is playing" className={on ? '' : 'text-emerald-300'}>♪ </span>}
-                  {VIEW_NAMES[i]}
+                  {step === playing && <span title={t('The song that is playing')} className={on ? '' : 'text-emerald-300'}>♪ </span>}
+                  {t(VIEW_NAMES[i])}
                 </span>
-                <span className={`text-[11px] ${on ? 'text-zinc-800' : 'text-zinc-400'}`}>{LOOKS[i].range}</span>
+                <span className={`text-[11px] ${on ? 'text-zinc-800' : 'text-zinc-400'}`}>{t(LOOKS[i].range)}</span>
               </span>
             </button>
           )
         })}
       </div>
       {at !== null && (
-        <div data-mark className="relative h-[18px] text-xs leading-[18px] text-emerald-300" title="The song that is playing">
+        <div data-mark className="relative h-[18px] text-xs leading-[18px] text-emerald-300" title={t('The song that is playing')}>
           <span aria-hidden className="absolute top-[3px] -translate-x-1/2 border-x-[6px] border-b-[8px] border-x-transparent border-b-emerald-400" style={{ left: `${at}%` }} />
           {/* On the side with more room. */}
           <span className="absolute whitespace-nowrap" style={at < 50 ? { left: `calc(${at}% + 11px)` } : { right: `calc(${100 - at}% + 11px)` }}>
-            ♪ {playingViews!.toLocaleString('en-US')} {playingViews === 1 ? 'view' : 'views'}
+            ♪ {t.n(playingViews!)} {t(playingViews === 1 ? 'view' : 'views')}
           </span>
         </div>
       )}
       <p className="mt-1.5 text-xs text-zinc-300">
-        {about ? <>{about}{playing !== chosen[0] && !noNext && ' Press Next to hear one.'}</> : 'From the most watched on YouTube to the least. Choose as many as you like.'}
+        {about ? <>{t(about)}{playing !== chosen[0] && !noNext && ` ${t('Press Next to hear one.')}`}</> : t('From the most watched on YouTube to the least. Choose as many as you like.')}
       </p>
     </div>
   )

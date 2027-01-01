@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { LanguagePicker, useT } from './Language'
 import { isLightPage } from '@/app/lib/lightPages'
 import { DEFAULT_TEXT_SIZE, TEXT_SIZES, TEXT_SIZE_EVENT, applyTextSize, readTextSize } from '@/app/lib/textSize'
 
@@ -16,6 +17,7 @@ const NAV_LINKS = [
 ]
 
 export default function AppHeader() {
+  const t = useT()
   const pathname = usePathname()
   /** The bar has the background of the page below it. */
   const isDark = !isLightPage(pathname)
@@ -90,7 +92,7 @@ export default function AppHeader() {
                 draggable={false}
                 className={`shrink-0 rounded-lg px-[5px] py-1 text-xs font-medium transition-colors sm:px-3 sm:text-sm ${linkClass(href)}`}
               >
-                {label}
+                {t(label)}
               </Link>
             ))}
           </div>
@@ -103,15 +105,16 @@ export default function AppHeader() {
               : 'border-zinc-200 bg-white/95 shadow-[-6px_0_12px_rgba(0,0,0,0.06)]'
           }`}
         >
+          <LanguagePicker className="hidden px-1 py-0.5 text-xs sm:block" />
           <div className="flex items-center gap-0.5">
             <button type="button" onClick={() => changeSize(-1)} disabled={textSize <= TEXT_SIZES[0]}
               className={`px-1.5 py-0.5 text-xs font-bold rounded transition-colors ${
                 isDark ? 'text-zinc-400 hover:text-white disabled:text-zinc-700' : 'text-zinc-400 hover:text-zinc-900 disabled:text-zinc-200'
-              }`} aria-label="Decrease text size">A-</button>
+              }`} aria-label={t('Decrease text size')}>A-</button>
             <button type="button" onClick={() => changeSize(1)} disabled={textSize >= TEXT_SIZES[TEXT_SIZES.length - 1]}
               className={`px-1.5 py-0.5 text-xs font-bold rounded transition-colors ${
                 isDark ? 'text-zinc-400 hover:text-white disabled:text-zinc-700' : 'text-zinc-400 hover:text-zinc-900 disabled:text-zinc-200'
-              }`} aria-label="Increase text size">A+</button>
+              }`} aria-label={t('Increase text size')}>A+</button>
           </div>
         </div>
       </div>

@@ -8,6 +8,7 @@ import {
   FAVORITE, clearLimits, describeLimits, fitsLimits, readLimits, saveLimits, useFavorites, useLimits,
 } from '@/app/lib/limits'
 import { LOVED_STEPS, MOVES, PICTURES } from '@/app/lib/songFactNames'
+import { useT } from '@/app/components/Language'
 import FamousStrip from './FamousStrip'
 
 const FIELDS = [
@@ -33,13 +34,14 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
   /** On the map, where closing it slides it off the screen. */
   slides?: boolean
 }) {
+  const t = useT()
   const pathname = usePathname()
   const [catalog, setCatalog] = useState<FlatSong[]>([])
   const [unfolded, setOpen] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches)
   const open = unfolded || Boolean(onClose)
   const limits = useLimits()
   const favorites = useFavorites()
-  const chosen = describeLimits(limits)
+  const chosen = describeLimits(limits, t)
 
   useEffect(() => {
     loadBrowseCatalog().then(setCatalog).catch(() => {})
@@ -76,7 +78,7 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
     const now = readLimits()
     const differ = (field: keyof (typeof songs)[number]) => new Set(songs.map(s => s[field] ?? '')).size > 1
     return {
-      fields: FIELDS.filter(({ field }) => now[field].length > 0 || differ(field)).map(f => ({ ...f, showEmpty: true })),
+      fields: FIELDS.filter(({ field }) => now[field].length > 0 || differ(field)).map(f => ({ ...f, showEmpty: true, translated: true })),
       years: now.low !== null || now.high !== null || differ('year'),
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps -- not on every tick, only when the controls start over
@@ -98,13 +100,13 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
           type="button"
           onClick={onClose ?? (() => setOpen(o => !o))}
           aria-expanded={open}
-          title={slides ? 'Slide off the screen' : undefined}
+          title={slides ? t('Slide off the screen') : undefined}
           className="group flex min-h-[36px] min-w-0 flex-1 items-center justify-between gap-2 px-[16px] py-1.5 text-left"
         >
           <span className="min-w-0">
-            <span className="font-semibold">Views</span>{' '}
+            <span className="font-semibold">{t('Views')}</span>{' '}
             <span className="text-zinc-400">
-              {!chosen ? 'any' : `${chosen} (${fitting.toLocaleString()} of ${songs.length.toLocaleString()} songs)`}
+              {!chosen ? t('any') : `${chosen} ${t('({some} of {all} songs)', { some: t.n(fitting), all: t.n(songs.length) })}`}
             </span>
           </span>
           <span aria-hidden className="flex size-7 shrink-0 items-center justify-center rounded-full border border-zinc-500 bg-zinc-700 text-white group-hover:bg-zinc-600">
@@ -115,12 +117,12 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
         </button>
         {chosen && (
           <button type="button" onClick={clearLimits} className="min-h-[36px] shrink-0 pl-1 pr-[16px] text-zinc-300 underline hover:text-white">
-            Clear
+            {t('Clear')}
           </button>
         )}
       </div>
       {chosen && fitting === 0 && !onClose && (
-        <p className="px-[16px] pb-2 text-zinc-300">No song in these channels fits, so all of them can play.</p>
+        <p className="px-[16px] pb-2 text-zinc-300">{t('No song in these channels fits, so all of them can play.')}</p>
       )}
       <FamousStrip chosen={limits.views} counts={counts} playing={playing?.views} playingViews={playing?.count} noNext={Boolean(onClose)} />
       {open && (
@@ -130,6 +132,7 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
             // So do they on coming back from the map, which has these controls too.
             key={`${channelNames}|${views}|${limits.cleared}|${favorites.size}|${pathname}`}
             originalArray={songs}
+            translate={t}
             only={inStrip}
             callback={nothing}
             rangeField={!years ? undefined : {
@@ -141,13 +144,13 @@ export default memo(function LimitsPanel({ channelNames, playingId, onChooseAll,
             initialSelections={chosenQuality()}
           />
           {fields.length === 0 && !years && (
-            <p className="px-[4px] py-1 text-zinc-400">The songs here are too alike to narrow down.</p>
+            <p className="px-[4px] py-1 text-zinc-400">{t('The songs here are too alike to narrow down.')}</p>
           )}
           {leavesOut && onChooseAll && (
             <p className="flex flex-wrap items-center gap-x-2 px-[4px] pt-1 text-zinc-400">
-              Showing choices for {names.length > 2 ? `${names.length} channels` : names.join(' and ')}.
-              <button type="button" onClick={onChooseAll} className="min-h-[32px] text-zinc-200 underline hover:text-white" title="Selects All. The song that is playing carries on.">
-                See all choices
+              {t('Showing choices for {channels}.', { channels: names.length > 2 ? t('{n} channels', { n: names.length }) : names.map(n => t(n)).join(t(' and ')) })}
+              <button type="button" onClick={onChooseAll} className="min-h-[32px] text-zinc-200 underline hover:text-white" title={t('Selects All. The song that is playing carries on.')}>
+                {t('See all choices')}
               </button>
             </p>
           )}

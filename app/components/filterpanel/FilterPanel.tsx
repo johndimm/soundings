@@ -18,6 +18,8 @@ interface FilterField {
   /** Also lists what the other filters leave nothing of. */
   showEmpty?: boolean
   onChoose?: (values: string[]) => void
+  /** Its values go through `translate` too, not only its title. */
+  translated?: boolean
 }
 
 interface FilterPanelProps {
@@ -37,12 +39,14 @@ interface FilterPanelProps {
     mark?: number
   }
   debug?: boolean
+  /** Puts titles and labels in another language. The choices reported stay as they are in the data. */
+  translate?: (text: string) => string
   initialSelections?: Record<string, string | string[]>
   /** Rows that something outside the panel leaves; the others keep their choices, but don't count. */
   only?: boolean[]
 }
 
-const FilterPanel = ({ originalArray, callback, query = '', filterFields, searchFields, rangeField, debug, initialSelections, only }: FilterPanelProps) => {
+const FilterPanel = ({ originalArray, callback, query = '', filterFields, searchFields, rangeField, debug, initialSelections, only, translate = t => t }: FilterPanelProps) => {
   const numFilters = filterFields.length + 2
   const searchIdx = filterFields.length
   const rangeIdx = searchIdx + 1
@@ -185,6 +189,8 @@ const FilterPanel = ({ originalArray, callback, query = '', filterFields, search
           values={val.values}
           showEmpty={val.showEmpty}
           onChoose={val.onChoose}
+          translate={translate}
+          translated={val.translated}
           initialValue={initialSelections?.[val.field]}
         />
         {debugMasks}
@@ -197,20 +203,21 @@ const FilterPanel = ({ originalArray, callback, query = '', filterFields, search
       <GlobalStyles />
       {searchFields && <div className="fp_top_row">
         <SearchFilter
-          title="Search"
+          title={translate('Search')}
           originalArray={originalArray}
           callback={search}
           query={query}
           searchFields={searchFields}
         />
         <div className="fp_clear_button" onClick={clearInterface}>
-          clear
+          {translate('clear')}
         </div>
       </div>}
       {rangeField && (
         <RangeFilter
           ref={rangeRef}
           {...rangeField}
+          translate={translate}
           originalArray={originalArray}
           callback={(data) => aggregateMasks(rangeIdx, data)}
           inputMasks={inputMasks[rangeIdx]}

@@ -25,6 +25,7 @@ import LimitsPanel from './LimitsPanel'
 import SongCount from './SongCount'
 import { toggleFavorite, useFavorites, awaitFirstPlayer, firstPlayer, readLimits, replaceLimits, replaceOldStart, startWithTheBest } from '@/app/lib/limits'
 import { sharedLimits } from '@/app/lib/sharedLimits'
+import { useT } from '@/app/components/Language'
 import AppHeader from '@/app/components/AppHeader'
 import { recordFetch, readStats } from '@/app/lib/callTracker'
 import { getGuideDemoState } from '@/app/lib/guideDemo'
@@ -863,16 +864,20 @@ function trySpotifyRedirect(
 }
 
 /** Marks the group and channel of the song that is on. */
-const PlayingMark = () => <span role="img" aria-label="Playing now:" className="mr-1 text-emerald-300">♪</span>
+function PlayingMark() {
+  const t = useT()
+  return <span role="img" aria-label={t('Playing now:')} className="mr-1 text-emerald-300">♪</span>
+}
 
 /** Puts a channel or a whole group in the mix, or takes it out. A dash: only some of the group's channels are in. */
 function MixBox({ name, state, onToggle }: { name: string; state: 'all' | 'some' | 'none'; onToggle: () => void }) {
+  const t = useT()
   return (
     <button
       type="button"
       role="checkbox"
       aria-checked={state === 'some' ? 'mixed' : state === 'all'}
-      aria-label={`${name} in the mix`}
+      aria-label={t('{name} in the mix', { name })}
       onClick={onToggle}
       // Gray, like the name after it, when none of its songs fit Views.
       className="group/box flex-none flex items-center justify-center w-[24px] h-[24px] lg:w-5 lg:h-5 [&:has(+button_[data-none])]:grayscale [&:has(+button_[data-none])]:opacity-45"
@@ -911,6 +916,7 @@ const ChannelButton = memo(function ChannelButton({
   shuffleChannelIds: Set<string>
   onStartRename: (id: string, name: string) => void
 }) {
+  const t = useT()
   return (
     <div
       className="group relative shrink-0 lg:w-full lg:min-w-0 short:w-full short:min-w-0"
@@ -932,7 +938,7 @@ const ChannelButton = memo(function ChannelButton({
         />
       ) : (
         <div className="flex items-center gap-1 lg:w-full">
-          {box !== null && <MixBox name={ch.name} state={box ?? (shuffleChannelIds.has(ch.id) || isActive ? 'all' : 'none')} onToggle={onToggleBox ?? (() => onSelectChannel(ch.id, true))} />}
+          {box !== null && <MixBox name={t(ch.name)} state={box ?? (shuffleChannelIds.has(ch.id) || isActive ? 'all' : 'none')} onToggle={onToggleBox ?? (() => onSelectChannel(ch.id, true))} />}
           <button
             type="button"
             onClick={() => {
@@ -955,8 +961,8 @@ const ChannelButton = memo(function ChannelButton({
             }`}
           >
             <span className="flex items-baseline justify-between gap-1.5 leading-tight">
-              <span className="min-w-0 break-words">{isPlaying && <PlayingMark />}{label ?? ch.name}</span>
-              {(!label || label === ch.name) && <SongCount channel={ch.name} />}
+              <span className="min-w-0 break-words">{isPlaying && <PlayingMark />}{label ?? t(ch.name)}</span>
+              {(!label || label === t(ch.name)) && <SongCount channel={ch.name} />}
             </span>
           </button>
         </div>
@@ -1009,6 +1015,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
   onLoadStartupChannels: () => void
   starterChannelsTitle: string
 }) {
+  const t = useT()
   const [channelGroups, setChannelGroups] = useState<Record<string, string[]>>({})
   const [selectedGroup, setSelectedGroup] = useState<string | null>(null)
   const groupChannelsRef = useRef<HTMLDivElement>(null)
@@ -1074,16 +1081,16 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
   /** "All, except Rock": says what is out when that is one thing, or else how many. */
   function allButtonName() {
     const out = channels.filter(c => leftOut.includes(c.id))
-    if (!allOn || !out.length) return 'All'
+    if (!allOn || !out.length) return t('All')
     const groups = groupOrder.filter(g => grouped[g]?.length && isOut(g))
     const whole = groups.reduce((n, g) => n + grouped[g].length, 0) === out.length
-    if (whole) return `All, except ${groups.length === 1 ? groups[0] : `${groups.length} groups`}`
-    return `All, except ${out.length === 1 ? out[0].name : `${out.length} channels`}`
+    if (whole) return t('All, except {names}', { names: groups.length === 1 ? t(groups[0]) : t('{n} groups', { n: groups.length }) })
+    return t('All, except {names}', { names: out.length === 1 ? t(out[0].name) : t('{n} channels', { n: out.length }) })
   }
   const isOut = (group: string) => allOn && !grouped[group].some(ticked)
   const groupBox = (group: string) => (
     <MixBox
-      name={`All of ${group}`}
+      name={t('All of {group}', { group: t(group) })}
       state={grouped[group].every(ticked) ? 'all' : grouped[group].some(ticked) ? 'some' : 'none'}
       onToggle={() => {
         if (allOn) return toggleInAll(grouped[group].map(c => c.id))
@@ -1100,7 +1107,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
     <>
       {/* Phone held upright: group pills + selected group's channels */}
       {hasGroups && (
-        <div className="lg:hidden short:hidden" role="toolbar" aria-label="Channels">
+        <div className="lg:hidden short:hidden" role="toolbar" aria-label={t('Channels')}>
           {showLoadStarterChannelsPill && (
             <button type="button" onClick={onLoadStartupChannels} disabled={loadingStartupChannels}
               className="w-full rounded-lg border border-indigo-400/70 bg-indigo-950/60 px-3 py-1.5 text-xs font-semibold text-indigo-100 mb-1">
@@ -1132,7 +1139,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
                   }}
                   aria-expanded={isSelected}
                   className={`${isOut(group) ? 'opacity-45' : ''} has-[[data-none]]:opacity-45 min-h-[36px] pl-1.5 pr-2.5 text-[15px] font-semibold`}>
-                  {group === playingGroup && <PlayingMark />}{group}
+                  {group === playingGroup && <PlayingMark />}{t(group)}
                   <SongCount group={group} className="ml-1 text-right" />
                 </button>
                 </div>
@@ -1140,8 +1147,8 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
             })}
           </div>
           {selectedGroup && grouped[selectedGroup] && (
-            <div ref={groupChannelsRef} role="group" aria-label={selectedGroup} className="mx-1 mb-1 mt-1 flex scroll-mb-[8px] flex-wrap gap-1 rounded-xl border border-zinc-600 bg-zinc-950 p-2">
-              <p className="w-full text-[15px] font-bold text-zinc-200">{selectedGroup} channels</p>
+            <div ref={groupChannelsRef} role="group" aria-label={t(selectedGroup)} className="mx-1 mb-1 mt-1 flex scroll-mb-[8px] flex-wrap gap-1 rounded-xl border border-zinc-600 bg-zinc-950 p-2">
+              <p className="w-full text-[15px] font-bold text-zinc-200">{t('{group} channels', { group: t(selectedGroup) })}</p>
               {grouped[selectedGroup].map(ch => (
                 <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} isPlaying={ch.name === playingChannel} {...channelButtonProps} {...channelBox(ch)} />
               ))}
@@ -1155,7 +1162,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
         data-guide="channels"
         className={`${hasGroups ? 'hidden lg:block short:block' : ''} max-h-[30vh] overflow-y-auto [scrollbar-width:thin] lg:max-h-none lg:overflow-visible short:max-h-none short:overflow-visible`}
         role="toolbar"
-        aria-label="Channels"
+        aria-label={t('Channels')}
       >
         {showLoadStarterChannelsPill && (
           <button
@@ -1177,18 +1184,18 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
             </div>
           )}
           {groupOrder.filter(g => grouped[g]?.length).map(group => (
-            <div key={group} role="group" aria-label={group} className="mb-3 flex break-inside-avoid flex-col gap-0.5 overflow-hidden rounded-lg border border-zinc-700 bg-zinc-950 px-1 pb-1">
+            <div key={group} role="group" aria-label={t(group)} className="mb-3 flex break-inside-avoid flex-col gap-0.5 overflow-hidden rounded-lg border border-zinc-700 bg-zinc-950 px-1 pb-1">
               <div className="-mx-1 mb-0.5 flex items-center gap-1.5 border-b border-zinc-700 bg-zinc-800 px-1 py-1">
               {groupBox(group)}
               <button
                 type="button"
                 onClick={() => onSelectGroup(grouped[group].map(c => c.id))}
-                title={`Play from all of ${group} next`}
+                title={t('Play from all of {group} next', { group: t(group) })}
                 className={`${isOut(group) ? 'opacity-45' : ''} has-[[data-none]]:opacity-45 flex min-w-0 flex-1 items-center text-left text-[17px] leading-6 font-bold hover:text-white short:min-h-[32px] ${
                   group === playingGroup ? 'text-emerald-300' : isChosen(group) ? 'text-indigo-300' : 'text-zinc-200'
                 }`}
               >
-                {group === playingGroup && <PlayingMark />}{group}
+                {group === playingGroup && <PlayingMark />}{t(group)}
                 <SongCount group={group} className="ml-auto pl-1.5 pr-1.5 text-right" />
               </button>
               </div>
@@ -1213,6 +1220,7 @@ export default function PlayerClient({
   /** No Spotify token — force YouTube source and skip Spotify SDK. */
   youtubeOnly?: boolean
 }) {
+  const t = useT()
   const isGuideDemo = Boolean(guideDemo)
 
   // ── React state ──────────────────────────────────────────────────────────
@@ -4273,7 +4281,7 @@ export default function PlayerClient({
     // With one channel on, its name is already highlighted.
     const isMix = shuffleChannelIds.size > 0 || listing?.channel !== activeName
     const viewCount = listings.find(l => l.viewCount !== undefined)?.viewCount
-    const place = listing && [...new Set(isMix ? [listing.channel, listing.set] : [listing.set])].filter(Boolean)
+    const place = listing && [...new Set(isMix ? [t(listing.channel), listing.set] : [listing.set])].filter(Boolean)
     const ytTracks = isYt && displayMode === 'tracks'
     const wrapperClass =
       layout === 'overlay'
@@ -4309,12 +4317,12 @@ export default function PlayerClient({
               }
               target="_blank"
               rel="noopener noreferrer"
-              title={isYt ? 'Open on YouTube' : 'Open in Spotify'}
+              title={t(isYt ? 'Open on YouTube' : 'Open in Spotify')}
               onClick={() => {
                 openedSpotifyRef.current = true
               }}
               className="flex-shrink-0 text-zinc-400 hover:text-green-400 text-xs px-1"
-              aria-label={isYt ? 'Open on YouTube' : 'Open in Spotify'}
+              aria-label={t(isYt ? 'Open on YouTube' : 'Open in Spotify')}
             >
               {isYt ? 'YouTube ↗' : '↗'}
             </a>
@@ -4323,8 +4331,8 @@ export default function PlayerClient({
                 type="button"
                 onClick={() => toggleFavorite(currentCard.track.id)}
                 aria-pressed={favorites.has(currentCard.track.id)}
-                title={favorites.has(currentCard.track.id) ? 'Remove from my favorites' : 'Add to my favorites'}
-                aria-label="My favorite"
+                title={t(favorites.has(currentCard.track.id) ? 'Remove from my favorites' : 'Add to my favorites')}
+                aria-label={t('My favorite')}
                 className={`mt-1 flex size-[40px] shrink-0 items-center justify-center rounded-xl border text-xl leading-none hover:border-zinc-400 hover:bg-zinc-800 ${
                   favorites.has(currentCard.track.id) ? 'border-rose-400 text-rose-400' : 'border-zinc-600 text-zinc-100'
                 }`}
@@ -4336,8 +4344,8 @@ export default function PlayerClient({
               <button
                 type="button"
                 onClick={() => void enterFullScreen()}
-                title="Full screen"
-                aria-label="Full screen"
+                title={t('Full screen')}
+                aria-label={t('Full screen')}
                 className="-mr-1 mt-1 flex size-[40px] shrink-0 items-center justify-center rounded-xl border border-zinc-600 text-zinc-100 hover:border-zinc-400 hover:bg-zinc-800"
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="size-6" aria-hidden>
@@ -4351,7 +4359,7 @@ export default function PlayerClient({
               type="button"
               onClick={() => { askPage('/browse', { artist: currentCard.track.artist }); router.push('/browse') }}
               className="min-w-0 truncate hover:text-indigo-300 transition-colors"
-              title={`See ${currentCard.track.artist} in Browse`}
+              title={t('See {artist} in Browse', { artist: currentCard.track.artist })}
             >
               {currentCard.track.artist}
             </button>
@@ -4368,8 +4376,8 @@ export default function PlayerClient({
               ) : null
             })()}
             {viewCount !== undefined && (
-              <span data-guide="view-count" className="ml-2 shrink-0 text-zinc-400" title="How often this video has been watched on YouTube">
-                · {viewCount.toLocaleString('en-US')} {viewCount === 1 ? 'view' : 'views'}
+              <span data-guide="view-count" className="ml-2 shrink-0 text-zinc-400" title={t('How often this video has been watched on YouTube')}>
+                · {t.n(viewCount)} {t(viewCount === 1 ? 'view' : 'views')}
               </span>
             )}
             {listing && place && (
@@ -4377,7 +4385,7 @@ export default function PlayerClient({
                 type="button"
                 onClick={() => { askPage('/browse', { channel: listing.channel, set: listing.set }); router.push('/browse') }}
                 className="ml-2 min-w-0 text-left text-zinc-400 hover:text-indigo-300 transition-colors"
-                title="See this set in Browse"
+                title={t('See this set in Browse')}
                 data-guide="song-place"
               >
                 · {place.join(' › ')}
@@ -4387,9 +4395,9 @@ export default function PlayerClient({
               type="button"
               onClick={() => { askPage('/connections', { now: '1' }); router.push('/connections') }}
               className="ml-2 shrink-0 text-indigo-300 underline hover:text-white transition-colors"
-              title="See the people and works this song is connected to"
+              title={t('See the people and works this song is connected to')}
             >
-              Connections
+              {t('Connections')}
             </button>
           </p>
           {currentCard.performer && (
@@ -4481,7 +4489,7 @@ export default function PlayerClient({
           {showChannelPanel && (
             <aside className="flex min-w-0 flex-col gap-2 max-lg:order-1 short:col-span-2 short:row-start-6 sm:gap-3 lg:self-start lg:pr-1">
               <p className="hidden text-[11px] font-semibold uppercase tracking-wide text-zinc-500 lg:block">
-                Channels
+                {t('Channels')}
               </p>
               <PlayerChannelsToolbar
                 channels={channels}
@@ -4577,8 +4585,8 @@ export default function PlayerClient({
         {/* YouTube throttle banner */}
         {ytThrottled && (
           <div className="rounded-xl bg-amber-900/60 border border-amber-700/50 px-4 py-3 text-sm text-amber-200">
-            <p className="font-semibold">YouTube is temporarily blocking playback</p>
-            <p className="text-amber-300/80 mt-1">It refused two videos in a row that do exist. This usually clears in 15 to 30 minutes.</p>
+            <p className="font-semibold">{t('YouTube is temporarily blocking playback')}</p>
+            <p className="text-amber-300/80 mt-1">{t('It refused two videos in a row that do exist. This usually clears in 15 to 30 minutes.')}</p>
             <button
               type="button"
               className="mt-2 rounded-lg bg-amber-700/50 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-600/50 transition-colors"
@@ -4588,9 +4596,9 @@ export default function PlayerClient({
                 setPlayGeneration(g => g + 1)
               }}
             >
-              Try again
+              {t('Try again')}
             </button>
-            <a href="/playback-log" target="_blank" className="ml-3 text-xs underline">Playback log</a>
+            <a href="/playback-log" target="_blank" className="ml-3 text-xs underline">{t('Playback log')}</a>
           </div>
         )}
 
@@ -4677,7 +4685,7 @@ export default function PlayerClient({
           {!currentCard && !error && (source === 'youtube' ? loadingQueue : (!deviceId || loadingQueue)) && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-zinc-400">
               <div className="w-8 h-8 border-2 border-zinc-600 border-t-white rounded-full animate-spin" />
-              <p className="text-sm">{source === 'youtube' || deviceId ? 'Finding your next song…' : 'Connecting to Spotify…'}</p>
+              <p className="text-sm">{t(source === 'youtube' || deviceId ? 'Finding your next song…' : 'Connecting to Spotify…')}</p>
             </div>
           )}
 
@@ -4699,14 +4707,14 @@ export default function PlayerClient({
               >
                 ▶
               </button>
-              <p className="text-sm">{queue.length} track{queue.length !== 1 ? 's' : ''} ready</p>
+              <p className="text-sm">{t(queue.length === 1 ? '1 song ready' : '{n} songs ready', { n: queue.length })}</p>
             </div>
           )}
 
           {/* Error */}
           {error && !currentCard && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6">
-              <p className="text-red-400 text-sm text-center">{error}</p>
+              <p className="text-red-400 text-sm text-center">{t(error)}</p>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 {!youtubeOnly && (
                   <button
@@ -4732,7 +4740,7 @@ export default function PlayerClient({
                   }}
                   className="text-sm bg-zinc-800 px-4 py-2 rounded-full hover:bg-zinc-700"
                 >
-                  Try again
+                  {t('Try again')}
                 </button>
               </div>
             </div>
@@ -4752,15 +4760,15 @@ export default function PlayerClient({
               </p>
               <button type="button" onClick={() => void goToPreviousCard()} disabled={prevDisabled}
                 className="min-h-[44px] rounded-xl bg-indigo-900 px-5 text-sm font-bold text-white hover:bg-indigo-800 disabled:opacity-40 short:px-2">
-                Prev
+                {t('Prev')}
               </button>
               <button type="button" onClick={() => advanceWithFade()}
                 className="min-h-[44px] rounded-xl bg-white px-8 text-sm font-bold text-black hover:bg-zinc-200 short:px-2">
-                Next
+                {t('Next')}
               </button>
               <button type="button" onClick={() => void document.exitFullscreen()}
                 className="min-h-[44px] rounded-xl border border-zinc-700 px-5 text-sm font-semibold text-zinc-200 hover:bg-zinc-900 short:px-2">
-                Exit
+                {t('Exit')}
               </button>
             </div>
           )}
@@ -4779,21 +4787,21 @@ export default function PlayerClient({
               disabled={prevDisabled}
               className="min-h-[44px] min-w-[5rem] flex-1 py-3 text-base font-bold bg-indigo-900 text-white rounded-2xl hover:bg-indigo-800 active:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors sm:text-lg"
             >
-              Prev
+              {t('Prev')}
             </button>
             <button
               type="button"
               onClick={() => advanceWithFade()}
               className="min-h-[44px] min-w-[5rem] flex-1 py-3 text-base font-bold bg-white text-black rounded-2xl hover:bg-zinc-200 active:bg-zinc-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors sm:text-lg"
             >
-              Next
+              {t('Next')}
             </button>
             <button
               type="button"
               onClick={handleShare}
               disabled={sharingInFlight}
-              title="Share the song, channel and Views filters"
-              aria-label="Share the song, channel and Views filters"
+              title={t('Share the song, channel and Views filters')}
+              aria-label={t('Share the song, channel and Views filters')}
               aria-busy={sharingInFlight}
               className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-2xl border border-zinc-700 px-3 text-zinc-200 hover:text-white hover:border-zinc-500 hover:bg-zinc-900 active:bg-zinc-800 disabled:opacity-60 disabled:cursor-wait transition-colors"
             >
@@ -4828,7 +4836,7 @@ export default function PlayerClient({
                   shareStatus.kind === 'ok' ? 'text-emerald-300' : 'text-red-300'
                 }`}
               >
-                {shareStatus.text}
+                {t(shareStatus.text)}
               </div>
             )}
             {lastHeardCard && (
@@ -4839,7 +4847,7 @@ export default function PlayerClient({
               >
                 <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-white">▶</span>
                 <span className="min-w-0">
-                  <span className="block text-xs text-zinc-500">Back to what you were hearing</span>
+                  <span className="block text-xs text-zinc-500">{t('Back to what you were hearing')}</span>
                   <span className="block truncate">{lastHeardCard.track.name} — {lastHeardCard.track.artist}</span>
                 </span>
               </button>

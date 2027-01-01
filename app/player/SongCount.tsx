@@ -1,3 +1,4 @@
+import { useT } from '@/app/components/Language'
 import { useEffect, useState } from 'react'
 import { MY_SETS, getCachedBrowseCatalog, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import { fitsLimits, useFavorites, useLimits, type Limits } from '@/app/lib/limits'
@@ -32,6 +33,7 @@ function counted(catalog: FlatSong[], limits: Limits, favorites: Set<string>): C
 /** How many songs of a channel or group fit the chosen years and quality. Follows the sliders while they move. */
 export default function SongCount({ channel, group, className = 'text-right' }: { channel?: string; group?: string; className?: string }) {
   const [catalog, setCatalog] = useState(getCachedBrowseCatalog)
+  const t = useT()
   const limits = useLimits()
   const favorites = useFavorites()
   useEffect(() => { loadBrowseCatalog().then(setCatalog).catch(() => {}) }, [])
@@ -41,12 +43,12 @@ export default function SongCount({ channel, group, className = 'text-right' }: 
     <span
       data-songs
       data-none={songs.fitting === 0 || undefined}
-      title={`${songs.fitting.toLocaleString()} ${songs.fitting === 1 ? 'song' : 'songs'}`}
+      title={`${t.n(songs.fitting)} ${t(songs.fitting === 1 ? 'song' : 'songs')}`}
       // As wide as its largest number, so that the buttons keep their places while a slider moves.
-      style={{ minWidth: `${songs.total.toLocaleString().length}ch` }}
+      style={{ minWidth: `${t.n(songs.total).length}ch` }}
       className={`inline-block shrink-0 text-[11px] leading-none font-normal tabular-nums opacity-70 ${className}`}
     >
-      {songs.fitting.toLocaleString()}
+      {t.n(songs.fitting)}
     </span>
   )
 }

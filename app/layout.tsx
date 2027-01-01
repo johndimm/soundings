@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import "./globals.css";
 import PersistentPlayerHost from "./(earprint)/PersistentPlayerHost";
 import PinchTextSize from "./components/PinchTextSize";
 import SiteFooter from "./components/SiteFooter";
+import { LanguageProvider } from "./components/Language";
+import { LANG_COOKIE, langFor } from "./lib/lang";
 import { YOUTUBE_MODE_COOKIE } from "@/app/api/auth/youtube/route";
 
 const geistSans = Geist({
@@ -57,12 +59,15 @@ export default async function RootLayout({
   const youtubeModeFromCookie =
     !accessToken || cookieStore.get(YOUTUBE_MODE_COOKIE)?.value === "1";
 
+  const lang = langFor(cookieStore.get(LANG_COOKIE)?.value, (await headers()).get("accept-language"));
+
   return (
     <html
-      lang="en"
+      lang={lang}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased bg-zinc-950`}
     >
       <body className="min-h-full flex flex-col bg-zinc-950">
+        <LanguageProvider first={lang}>
         <PinchTextSize />
         <PersistentPlayerHost
           accessToken={accessToken}
@@ -71,6 +76,7 @@ export default async function RootLayout({
           {children}
         </PersistentPlayerHost>
         <SiteFooter />
+        </LanguageProvider>
       </body>
     </html>
   );

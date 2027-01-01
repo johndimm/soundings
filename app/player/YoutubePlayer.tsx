@@ -1,5 +1,6 @@
 'use client'
 import { useRef, useImperativeHandle, forwardRef, useMemo, useEffect, useState, useCallback } from 'react'
+import { useT } from '@/app/components/Language'
 import { extractYoutubeVideoIdLoose } from '@/app/lib/youtubeVideoId'
 import { noteEmbedLoad, recordPlayback } from '@/app/lib/playbackLog'
 
@@ -149,6 +150,7 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
   { videoId, startAtMs = 0, albumArt, generation = 0, onEnded, onPlayerError, onPlaybackStarted },
   ref
 ) {
+  const t = useT()
   const iframeRef = useRef<HTMLIFrameElement>(null)
   const ytPlayerRef = useRef<YTPlayer | null>(null)
   const wrapperCreatedRef = useRef(false)
@@ -515,7 +517,7 @@ const YoutubePlayer = forwardRef<YoutubePlayerHandle, Props>(function YoutubePla
       {blocked && (
         <button
           type="button"
-          aria-label="Play"
+          aria-label={t('Play')}
           className="group absolute inset-0 z-10 flex cursor-pointer items-center justify-center bg-black/30"
           onClick={e => {
             // The panel around the video plays and pauses too.

@@ -1,6 +1,7 @@
 'use client'
 
 import { getCachedBrowseCatalog, loadBrowseCatalog } from '@/app/lib/browseCatalog'
+import { useT } from '@/app/components/Language'
 import { markHeard, pickFrom, unheard } from '@/app/lib/heard'
 import { fitsLimits, readFavorites, readLimits, type Limited } from '@/app/lib/limits'
 import { useCallback, useEffect, useImperativeHandle, forwardRef, useRef, useState, useMemo } from 'react'
@@ -101,6 +102,7 @@ export const SetList = forwardRef<SetListHandle, {
   onAutoPlay: (song: PlayableSong) => void
   shouldAutoPlay: () => boolean
 }>(function SetList({ channelNames, leftOut, onAutoPlay, shouldAutoPlay }, ref) {
+  const t = useT()
   const [channels, setChannels] = useState<ChannelData[]>([])
   const [loadedKey, setLoadedKey] = useState<string | null>(null)
   const [sessionSkips, setSessionSkips] = useState<Set<string>>(new Set())
@@ -202,9 +204,9 @@ export const SetList = forwardRef<SetListHandle, {
         className="flex min-h-[36px] w-full items-center justify-between gap-2 px-[16px] py-1.5 text-left text-zinc-300"
       >
         <span>
-          <span className="font-semibold">Sets</span>{' '}
+          <span className="font-semibold">{t('Sets')}</span>{' '}
           <span className="text-zinc-400">
-            {on === total ? `all ${total} playing` : on === 0 ? 'none ticked, so all are playing' : `${on} of ${total} playing`}
+            {on === total ? t('all {n} playing', { n: total }) : on === 0 ? t('none ticked, so all are playing') : t('{some} of {all} playing', { some: on, all: total })}
           </span>
         </span>
         <span aria-hidden className="text-zinc-500">{open ? '▲' : '▼'}</span>
@@ -212,12 +214,12 @@ export const SetList = forwardRef<SetListHandle, {
       {open && shown.map(ch => {
         const skipped = skippedSets[ch.slug] ?? []
         return (
-          <div key={ch.slug} role="group" aria-label={`${ch.category} sets`} className="border-t border-zinc-800 px-[16px] py-2">
+          <div key={ch.slug} role="group" aria-label={t('{channel} sets', { channel: t(ch.category) })} className="border-t border-zinc-800 px-[16px] py-2">
             <div className="flex items-center justify-between gap-2 text-xs text-zinc-400">
-              <span className="font-semibold">{ch.category}</span>
+              <span className="font-semibold">{t(ch.category)}</span>
               <span className="flex shrink-0">
-                <button type="button" onClick={() => setSkipped(ch.slug, [])} className="min-h-[32px] px-2 hover:text-white">All</button>
-                <button type="button" onClick={() => setSkipped(ch.slug, ch.titles)} className="min-h-[32px] px-2 hover:text-white">None</button>
+                <button type="button" onClick={() => setSkipped(ch.slug, [])} className="min-h-[32px] px-2 hover:text-white">{t('All|sets')}</button>
+                <button type="button" onClick={() => setSkipped(ch.slug, ch.titles)} className="min-h-[32px] px-2 hover:text-white">{t('None|sets')}</button>
               </span>
             </div>
             <div className="grid gap-x-4 sm:grid-cols-2">

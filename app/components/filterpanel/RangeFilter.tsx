@@ -24,6 +24,7 @@ interface RangeFilterProps {
   onChoose?: (low: number | null, high: number | null) => void
   /** A value to point out on the graph. */
   mark?: number
+  translate?: (text: string) => string
 }
 
 export interface RangeFilterHandle {
@@ -31,7 +32,7 @@ export interface RangeFilterHandle {
 }
 
 const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
-  ({ title, originalArray, field, from, callback, inputMasks, initial, onChoose, mark }, ref) => {
+  ({ title, originalArray, field, from, callback, inputMasks, initial, onChoose, mark, translate = t => t }, ref) => {
     const values = useMemo(() => originalArray.map(r => Number(r[field]) || null), [originalArray, field])
     /** The slider covers what the other filters leave. */
     const { min, max, shared, counts } = useMemo(() => {
@@ -106,15 +107,15 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
 
     // The shared first stop can be far taller than any single one.
     const tallest = Math.max(1, ...(shared ? counts.slice(1) : counts))
-    const name = (stop: number) => (shared && stop <= min ? `before ${from}` : String(stop))
+    const name = (stop: number) => (shared && stop <= min ? `${translate('before')} ${from}` : String(stop))
     const [first, last] = [low ?? min, high ?? max]
     const label =
       !counts.length ? `${low ?? ''}–${high ?? ''}`
         : first === last ? name(first)
-          : !chosen ? (shared ? 'all' : `all, from ${first} to ${last}`)
+          : !chosen ? (shared ? translate('all') : `${translate('all, from')} ${first} ${translate('to')} ${last}`)
             // Also when what was chosen lies beyond all that is left.
-            : low === null && (shared || last < min) ? `up to ${high}`
-              : high === null && first > max ? `from ${low}`
+            : low === null && (shared || last < min) ? `${translate('up to')} ${high}`
+              : high === null && first > max ? `${translate('from')} ${low}`
                 : `${first}–${last}`
     /** The bar to point out. What the other filters leave may start later or end earlier. */
     const marked = mark ? within(shared ? Math.max(mark, min) : mark) - min : null
@@ -124,10 +125,10 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
     return (
       <div className="fp_range">
         <h3>
-          {title} <span className={`fp_range_label ${chosen ? 'fp_range_chosen' : ''}`}>{label}</span>
+          {translate(title)} <span className={`fp_range_label ${chosen ? 'fp_range_chosen' : ''}`}>{label}</span>
           {chosen && (
             <button type="button" className="fp_range_all" onClick={() => move(null, null)}>
-              All {title.toLowerCase()}s
+              {translate(`All ${title.toLowerCase()}s`)}
             </button>
           )}
         </h3>
@@ -157,7 +158,7 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
             // Over its bar, but never past the ends of the graph.
             style={{ left: `${((pointed + 0.4) / counts.length) * 100}%`, transform: `translate(-${((pointed + 0.4) / counts.length) * 100}%, -100%)` }}
           >
-            <b>{name(pointed + min)}</b> {counts[pointed].toLocaleString()} {counts[pointed] === 1 ? 'song' : 'songs'}
+            <b>{name(pointed + min)}</b> {counts[pointed].toLocaleString()} {translate(counts[pointed] === 1 ? 'song' : 'songs')}
           </div>
         )}
         {(lo > min || hi < max) && (
@@ -195,14 +196,14 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
           <div className="fp_range_track fp_range_on" style={{ left: `${percent(lo)}%`, right: `${100 - percent(hi)}%` }} />
           <input
             type="range" min={min} max={max} value={lo}
-            aria-label={`${title} from`} aria-valuetext={name(lo)}
+            aria-label={`${translate(title)}, ${translate('from')}`} aria-valuetext={name(lo)}
             // On top when both handles are at the right end, where only this one can move.
             style={{ zIndex: percent(lo) > 50 ? 2 : 1 }}
             onChange={e => { const v = Math.min(Number(e.target.value), hi); move(v <= min ? null : v, high) }}
           />
           <input
             type="range" min={min} max={max} value={hi}
-            aria-label={`${title} to`} aria-valuetext={name(hi)}
+            aria-label={`${translate(title)}, ${translate('to')}`} aria-valuetext={name(hi)}
             style={{ zIndex: 1 }}
             onChange={e => { const v = Math.max(Number(e.target.value), lo); move(low, v >= max ? null : v) }}
           />

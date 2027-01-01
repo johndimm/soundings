@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useT } from '@/app/components/Language'
 import { MY_SETS, artistKey, type FlatSong } from '@/app/lib/browseCatalog'
 import { MAX_REQUEST_LENGTH, loadMyRequests, rememberMyRequest, type MyRequest } from '@/app/lib/musicRequests'
 import { deviceId } from '@/app/lib/playbackLog'
@@ -29,6 +30,7 @@ function alreadyHere(songs: FlatSong[], words: string) {
 }
 
 export default function AskForMusic({ songs, onShow }: { songs: FlatSong[]; onShow: (sel: Partial<FlatSong>) => void }) {
+  const t = useT()
   const [text, setText] = useState('')
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
@@ -71,14 +73,14 @@ export default function AskForMusic({ songs, onShow }: { songs: FlatSong[]; onSh
         }}
       >
         <label htmlFor="ask-for-music" className="w-full text-zinc-300">
-          An artist, an album, a style, a moment in history: what should we find?
+          {t('An artist, an album, a style, a moment in history: what should we find?')}
         </label>
         <input
           id="ask-for-music"
           value={text}
           onChange={e => setText(e.target.value)}
           maxLength={MAX_REQUEST_LENGTH}
-          placeholder="Julian Bream playing the lute"
+          placeholder={t('Julian Bream playing the lute')}
           autoComplete="off"
           className="min-w-0 flex-1 rounded border border-zinc-600 px-2 py-1.5 text-base placeholder:text-zinc-400"
         />
@@ -87,14 +89,14 @@ export default function AskForMusic({ songs, onShow }: { songs: FlatSong[]; onSh
           disabled={sending || text.trim().length < 2}
           className="shrink-0 rounded bg-indigo-600 px-3 py-1.5 font-medium text-white disabled:bg-zinc-700 disabled:text-zinc-400"
         >
-          {sending ? 'Sending…' : 'Ask for it'}
+          {t(sending ? 'Sending…' : 'Ask for it')}
         </button>
       </form>
-      {error && <p role="alert" className="text-red-400">{error}</p>}
+      {error && <p role="alert" className="text-red-400">{t(error)}</p>}
 
       {here.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-zinc-300">Already here:</span>
+          <span className="text-zinc-300">{t('Already here:')}</span>
           {here.map(h => (
             <button
               key={h.label + JSON.stringify(h.sel)}
@@ -108,25 +110,25 @@ export default function AskForMusic({ songs, onShow }: { songs: FlatSong[]; onSh
         </div>
       )}
 
-      <p className="text-xs text-zinc-400">We look every morning, so come back tomorrow. Good sets may be added for everyone, so leave out anything private.</p>
+      <p className="text-xs text-zinc-400">{t('We look every morning, so come back tomorrow. Good sets may be added for everyone, so leave out anything private.')}</p>
 
       {requests.length > 0 && (
-        <ul aria-label="Your requests" className="max-h-40 divide-y divide-zinc-800 overflow-y-auto border-t border-zinc-800">
+        <ul aria-label={t('Your requests')} className="max-h-40 divide-y divide-zinc-800 overflow-y-auto border-t border-zinc-800">
           {requests.map(r => (
             <li key={r.id} className="py-1.5">
               <span className="font-medium">{r.text}</span>{' '}
               {r.status === 'waiting' && (
-                <span role="status" className="text-zinc-400">On the list for tomorrow morning. The set will appear here.</span>
+                <span role="status" className="text-zinc-400">{t('On the list for tomorrow morning. The set will appear here.')}</span>
               )}
-              {r.status === 'nothing' && <span className="text-zinc-400">{r.message}</span>}
-              {r.set && r.status === 'added' && <span className="text-emerald-400">Now in the collection: {r.set.title}</span>}
+              {r.status === 'nothing' && <span className="text-zinc-400">{t(r.message ?? '')}</span>}
+              {r.set && r.status === 'added' && <span className="text-emerald-400">{t('Now in the collection:')} {r.set.title}</span>}
               {r.set && r.status === 'ready' && (
                 <button
                   type="button"
                   onClick={() => onShow({ channelGroup: MY_SETS, channel: MY_SETS, set: r.set!.title })}
                   className="text-left font-medium text-indigo-300 underline"
                 >
-                  {r.set.title} ({r.set.songs.length} songs)
+                  {r.set.title} ({r.set.songs.length} {t('songs')})
                 </button>
               )}
             </li>

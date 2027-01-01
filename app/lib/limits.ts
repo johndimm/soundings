@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import type { T } from './lang'
 import { LOVED_STEPS, MOVES, VIEW_NAMES, VIEW_STEPS } from './songFactNames'
 
 /** Years and quality chosen in the player. They limit what it picks at random, and what Browse shows. */
@@ -115,10 +116,11 @@ export const useLimits = () => useSyncExternalStore(subscribe, readLimits, () =>
 export const useFavorites = () => useSyncExternalStore(subscribe, readFavorites, () => NO_FAVORITES)
 
 /** The chosen limits in a few words, '' without any. */
-export function describeLimits({ low, high, honors, views, video, loved, moves, picture, favorite }: Limits): string {
-  const years = low && high ? (low === high ? `${low}` : `${low}–${high}`) : low ? `${low} and later` : high ? `up to ${high}` : ''
-  const seen = views.map(v => VIEW_NAMES[VIEW_STEPS.indexOf(v)]).join(' or ')
-  return [years, favorite.join(), honors.join(' or '), seen, loved.join(' or '), video.join(' or '), moves.join(' or '), picture.join(' or ')].filter(Boolean).join(' · ')
+export function describeLimits({ low, high, honors, views, video, loved, moves, picture, favorite }: Limits, t: T): string {
+  const or = (values: string[]) => values.map(v => t(v)).join(t(' or '))
+  const years = low && high ? (low === high ? `${low}` : `${low}–${high}`) : low ? t('{year} and later', { year: low }) : high ? t('up to {year}', { year: high }) : ''
+  const seen = or(views.map(v => VIEW_NAMES[VIEW_STEPS.indexOf(v)]))
+  return [years, or(favorite), or(honors), seen, or(loved), or(video), or(moves), or(picture)].filter(Boolean).join(' · ')
 }
 
 export function fitsLimits(song: Limited, { low, high, honors, views, video, loved, moves, picture, favorite }: Limits, favorites: Set<string>): boolean {
