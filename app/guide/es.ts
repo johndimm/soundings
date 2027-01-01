@@ -1,0 +1,141 @@
+import type { GuideText } from './Translated'
+
+const text: GuideText = {
+  title: 'Ayuda',
+  failed: 'Informe de fallos de reproducción',
+  intro: [
+    'Soundings reproduce música elegida a mano en YouTube: unas 10 000 canciones en casi 60 canales, desde «Una historia del rock» hasta el bebop, la bossa nova y el piano romántico. No hace falta crear una cuenta. El idioma se elige en la parte superior de esta página.',
+    'Pasea por un siglo de música. Elige un estilo y déjalo sonar. Cada elección que haces es una lista nueva. Pulsa Siguiente cuando te aburras. Cuando algo te llame la atención, mira en el [Mapa](/map) qué hay cerca y en [Vínculos](/connections) quién lo hizo.',
+    'Elige un canal en [Escuchar](/player) y déjalo correr, o busca canciones concretas en [Explorar](/browse).',
+    'Soundings se abre en silencio. Haz clic en la flecha de la imagen para empezar. La primera vez suena toda la colección (Todo), pero solo canciones muy queridas cuyo video se mueve, no solo la portada de un disco. Haz clic en Borrar, junto a Criterios, para oír también el resto.',
+  ],
+  sections: [
+    {
+      id: 'listen', title: 'Escuchar',
+      text: ['La música sigue sonando mientras visitas las otras páginas. Una canción solo se detiene cuando termina o cuando eliges otra. Si recargas la página, la misma canción te espera donde la dejaste: haz clic en la flecha para seguir.'],
+      shots: [{ name: 'player', alt: 'El reproductor en una computadora: los canales a la izquierda; el video, la canción y los controles a la derecha', caption: 'El reproductor en una computadora. Los canales están a la izquierda, y la canción y sus controles a la derecha.' }],
+      terms: [
+        ['Siguiente', 'Pone otra canción: la siguiente de tu lista si empezaste en Explorar o en el Historial; si no, una del canal actual que aún no has oído.'],
+        ['Anterior', 'Vuelve a la canción de antes.'],
+        ['Pausa', 'Haz clic en el video. Haz clic otra vez para seguir.'],
+        ['Barra roja', 'Arrástrala para moverte dentro de la canción.'],
+        ['Nombre del artista', 'Haz clic para ver sus canciones en Explorar.'],
+        ['Después del año', 'La serie de la que viene la canción. Cuando escuchas Todo o varios canales, primero aparece el canal. Haz clic para ver la serie en Explorar.'],
+        ['♡', 'Añade la canción a tus favoritas. Haz clic otra vez para quitarla. Por sí solo no cambia lo que suena: mira «♥ Mis favoritas» en la sección Canales.'],
+        ['YouTube ↗', 'Abre el video en YouTube.'],
+        ['Pantalla completa', 'El botón de las cuatro esquinas, debajo del video. El video llena la pantalla, con Anterior y Siguiente al lado. Salir o la tecla Esc devuelven la página. En un iPhone, usa el botón de YouTube dentro del video.'],
+        ['Botón de compartir', 'Crea un enlace a la canción y el canal actuales, con tus criterios. Quien lo abra recibe esos criterios en lugar de los suyos, y puede hacer clic en Borrar para quitarlos. Tus favoritas no se comparten.'],
+        ['Volver a lo que escuchabas', 'Aparece cuando inicias algo desde Explorar o el Historial. Haz clic para recuperar la canción anterior. Si no, volverá cuando termine tu lista.'],
+        ['1.234.567 visualizaciones', 'Después del año y debajo de la franja de colores: cuántas veces se había visto este video en YouTube la última vez que lo anotamos. Lo anotamos cuando una canción entra en la colección, y de nuevo cada vez que el número cambia una décima parte.'],
+        ['Vínculos', 'Después del año y la serie. Abre la página Vínculos en esta canción, para ver quién la hizo y en qué más participó.'],
+      ],
+    },
+    {
+      id: 'channels', title: 'Canales',
+      text: ['Cada canal es una colección sobre un tema. Las canciones suenan al azar, y ninguna se repite hasta que las hayas oído todas.'],
+      shots: [{ name: 'views', alt: 'El panel Criterios con Éxitos enormes elegido', caption: 'Criterios, con solo Éxitos enormes elegido. Borrar vuelve a todo.' }],
+      terms: [
+        ['Clic en un canal', 'Cambia a ese canal y pone una canción suya, salvo que la que suena ya sea de ahí.'],
+        ['Todo', 'Reproduce toda la colección, dando a cada canal las mismas oportunidades sea cual sea su tamaño. La canción que suena continúa.'],
+        ['Todo, excepto…', 'Con Todo elegido, todas las casillas están marcadas. Desmarca los grupos o canales que no quieras oír. Quedan fuera, también si vuelves otro día, hasta que los marques o hagas clic otra vez en Todo. El botón dice qué está fuera.'],
+        ['♪', 'Señala el grupo y el canal de la canción que suena. El morado señala lo que has elegido.'],
+        ['El número', 'Cuántas canciones del canal o grupo cumplen tus criterios. Cambia mientras arrastras los años. Un canal apagado no tiene ninguna.'],
+        ['Clic en un grupo', 'Elige todos sus canales para la próxima canción. La que suena continúa.'],
+        ['Marcar una casilla', 'Añade ese canal, o todo el grupo, a lo que has elegido. Para oír Rock y Soul / R&B, haz clic en Rock y marca Soul / R&B. Desmárcala para quitarlo. Un guion significa que solo una parte del grupo está elegida. La canción que suena continúa.'],
+        ['Criterios', 'Debajo de Anterior y Siguiente, o debajo de los canales en un teléfono en vertical. También está en Explorar y en el Mapa, y una elección hecha en uno vale en los tres. Limita lo que el reproductor elige al azar y lo que muestran Explorar y el Mapa, hasta que lo borres: solo ciertos años, discos premiados, videos muy vistos o muy queridos, o tus favoritas. La canción que suena continúa, y una lista iniciada en Explorar suena tal como aparece. Las opciones son las que existen en los canales elegidos; «Ver todas las opciones» selecciona Todo.'],
+        ['Año', 'Haz clic en un año para elegir los cinco años anteriores y posteriores. Arrastra un extremo para cambiar el periodo, o la parte del medio para moverlo entero, por ejemplo de una década a la siguiente. «Todos los años» vuelve a todos y conserva tus otras elecciones. Con un ratón, señala una barra para ver su año y cuántas canciones tiene. La barra verde con ♪ es el año de la canción que suena. Unas pocas canciones no tienen año, y solo suenan si no has elegido ninguno.'],
+        ['En una lista publicada', 'Discos del Grammy Hall of Fame o del National Recording Registry de la Biblioteca del Congreso de Estados Unidos. Si un álbum está en la lista, cuentan todas sus canciones.'],
+        ['Éxitos enormes … Joyas ocultas', 'La franja de colores ordena las canciones según cuántas veces se han visto sus videos en todo el mundo. Las barras y los números indican cuántas hay de cada tipo en los canales elegidos. Haz clic en una parte para oír ese tipo, y en otras para añadirlas. Haz clic otra vez para quitarla. Sin elegir ninguna, lo oyes todo. La flecha verde señala dónde está la canción que suena. Las visualizaciones son de nuestro video: una canción famosa puede caer en Joyas ocultas si el video del sello se ha visto poco.'],
+        ['Aprecio', 'Qué parte de quienes vieron el video le dieron «me gusta», en comparación con canciones del mismo canal y década más o menos igual de conocidas. Adorada es la décima parte más querida; Muy querida, la cuarta parte que le sigue. Combínalo con Joyas ocultas para encontrar canciones poco conocidas que la gente adora.'],
+        ['Imagen', 'Video en movimiento tiene algo que ver, como un videoclip o un concierto. Imagen fija muestra una sola imagen de principio a fin, normalmente la portada. Algunas series de fotos y discos girando cuentan como movimiento.'],
+        ['Nitidez', 'Los videos HD son los más nítidos. Una portada también puede estar en HD.'],
+        ['♥ Mis favoritas', 'Para oír solo las canciones marcadas con ♡, elige Todo, abre Criterios y marca esta casilla. Aparece cuando los canales elegidos contienen alguna favorita. Borrar vuelve a todo.'],
+        ['Series', 'Debajo de la canción. Abre la lista y desmarca las series que no quieras oír. Se recuerda tu elección.'],
+      ],
+    },
+    {
+      id: 'browse', title: 'Explorar',
+      text: ['Explorar muestra todas las canciones. Se abre en la serie que suena, con su grupo, canal y serie marcados entre los demás. Elige **borrar** para verlo todo.'],
+      shots: [{ name: 'browse', alt: 'Explorar, con los filtros a la izquierda y las canciones de una serie a la derecha', caption: 'Explorar, abierto desde la canción que suena.' }],
+      terms: [
+        ['Escuchar', 'Haz clic en una canción. Las siguientes suenan en el orden mostrado.'],
+        ['Reducir la lista', 'Marca grupos, canales, series o artistas, o haz clic en un nombre para quedarte solo con ese. Los canales son los de los grupos marcados, y las series las de los canales marcados. Haz clic en «más» para ver el resto de una lista larga.'],
+        ['Texto amarillo arriba', 'Aparece cuando tus criterios ocultan canciones aquí. Borrar vuelve a mostrarlo todo.'],
+        ['Buscar', 'Busca en títulos, artistas, álbumes y notas, en toda la colección. Quita tus marcas; vuelve a marcar para reducir los resultados.'],
+        ['Pedir música', 'Escribe un artista, un estilo o un momento de la historia, en español si quieres. Si no lo tenemos, lo buscamos por la noche, y la serie aparece aquí, en Mis series, normalmente al día siguiente. Las buenas pueden añadirse a la colección para todos.'],
+        ['Canciones grises', 'Todavía no tienen video, así que no se pueden reproducir.'],
+        ['Cambiar el ancho', 'En una computadora, arrastra la línea entre los filtros y las canciones. Haz doble clic para restablecerla.'],
+      ],
+    },
+    {
+      id: 'map', title: 'Mapa',
+      text: ['Todas las series de la colección, colocadas de modo que las que suenan parecido estén cerca. Un modelo de lenguaje valoró cómo suena cada una, a partir de sus intérpretes y canciones.'],
+      shots: [
+        { name: 'map', alt: 'El mapa entero, con una imagen pequeña por serie y los nombres de los canales', caption: 'El mapa entero. Cada imagen es una serie, y los nombres son de los canales.' },
+        { name: 'map-close-up', alt: 'El mapa de cerca, con una serie en un marco naranja', caption: 'De cerca. El marco naranja señala la serie que suena.' },
+      ],
+      terms: [
+        ['Moverse', 'Arrastra, o mantén pulsada una flecha del teclado. Usa la rueda del ratón, pellizca, o usa + y − para acercar. Todo muestra el mapa entero.'],
+        ['Criterios', 'Muestra solo las series con canciones que coinciden, más juntas. Arrastra los años y mira cómo cambia el mapa. Haz clic en el título del panel para sacarlo de la pantalla, y en la pestaña del borde izquierdo para traerlo de vuelta. Son los mismos criterios que en Escuchar.'],
+        ['Clic en una imagen', 'Muestra qué hay en la serie, con líneas a las más parecidas. La canción que suena continúa.'],
+        ['Escuchar la serie', 'Reproduce sus canciones en orden.'],
+        ['Marco naranja', 'La serie de la canción que suena. El mapa va hasta ella con cada canción nueva, hasta que lo muevas tú. El botón con el cuadrado naranja te lleva de vuelta.'],
+      ],
+    },
+    {
+      id: 'connections', title: 'Vínculos',
+      text: ['Muestra quién hizo música con quién. Los círculos son artistas y los cuadrados son canciones. Una línea significa que el artista grabó la canción o tocó en ella. El gráfico sigue a la canción que suena. En cuanto haces algo con él, se queda como lo dejaste, también si visitas otras páginas.'],
+      shots: [{ name: 'connections', alt: 'James Brown entre sus canciones, rodeado de los músicos que tocaron en ellas', caption: 'James Brown, algunas de sus canciones y las personas que participaron.' }],
+      terms: [
+        ['Clic en una imagen', 'Ilumina todo lo que está unido a ella y abre un pequeño menú. Haz clic en un lugar vacío para recuperar todo.'],
+        ['▶ Reproducir', 'En el menú de una canción. Si la grabaron varios artistas, puedes elegir qué versión oír. El panel al lado del gráfico, o debajo en un teléfono, enumera las versiones y quién tocó en ellas.'],
+        ['Mostrar más canciones', 'En el menú de un artista. Añade seis canciones más, con algunas de las personas de cada una. El menú de una canción tiene «Mostrar a todos» cuando falta alguien.'],
+        ['Abrir los extremos', 'El botón de arriba abre cada artista y canción del borde del gráfico. Haz clic otra vez para llegar más lejos. En un menú, «Abrir sus extremos» hace lo mismo con lo que está unido a esa imagen.'],
+        ['Empezar de nuevo desde aquí', 'Borra el gráfico y empieza otra vez desde ese artista o canción.'],
+        ['Señalar una línea', 'Dice qué hizo el artista en la canción, por ejemplo qué instrumento tocó.'],
+        ['Arrastrar una imagen', 'La mueve, y las demás le hacen sitio.'],
+        ['Versiones', 'Márcalo para unir también a los artistas que grabaron la misma canción por separado. Desmárcalo para ver solo a quienes trabajaron en la misma grabación.'],
+        ['Compacto', 'Lo junta todo.'],
+      ],
+      after: ['Los datos sobre quién tocó en qué vienen de [Discogs](https://www.discogs.com), que escriben sus usuarios, así que faltan personas y hay algunos errores. Las fotos de los artistas vienen de Wikimedia Commons.'],
+    },
+    {
+      id: 'history', title: 'Historial',
+      text: ['El Historial muestra lo que has escuchado, lo último primero.'],
+      shots: [{ name: 'history', alt: 'La página Historial, una lista de canciones con sus canales', caption: 'El Historial, con la última canción arriba.' }],
+      terms: [
+        ['Clic en una canción', 'La reproduce y sigue hacia abajo en la lista.'],
+        ['Marcar canciones', 'Luego elige Reproducir para oír solo esas, o Eliminar para quitarlas.'],
+        ['Ordenar', 'Por fecha, título o canal. Haz clic otra vez para invertir el orden.'],
+      ],
+    },
+    {
+      id: 'phone', title: 'En un teléfono',
+      list: [
+        'En Escuchar, los canales están debajo de la canción. Toca un grupo, como Jazz, para ver sus canales. Un grupo con un solo canal empieza a sonar. Con el teléfono en horizontal, todos los canales aparecen debajo del video.',
+        'El idioma se elige al final de la página, o en la parte superior de la Ayuda.',
+        'En Explorar, toca Filtros para abrir o cerrar los filtros.',
+        'Toca A− o A+ arriba para cambiar el tamaño del texto. La página se adapta a la pantalla.',
+      ],
+    },
+    {
+      id: 'trouble', title: 'Si una canción no suena',
+      text: [
+        '**«Video no disponible»** significa que el video se retiró de YouTube, que está bloqueado en tu país o que YouTube se niega por un rato a reproducir videos aquí. Soundings pasa a otra canción. Si YouTube rechaza dos seguidos que sí existen, Soundings se detiene y lo dice. Espera de 15 a 30 minutos y elige **Reintentar**.',
+        'Comprobamos que los videos se puedan ver en Estados Unidos, así que algunos pueden no estar disponibles en tu país.',
+        'El [informe de fallos](/playback-log) enumera cada canción que falló y cuándo. Necesita una contraseña, igual que la [lista de pedidos](/requests).',
+      ],
+    },
+    {
+      id: 'data', title: 'Qué se guarda',
+      text: [
+        'Tus canales, tu historial y tus favoritas se guardan en este navegador, así que tu teléfono y tu computadora tienen cada uno los suyos. Si borras los datos del navegador para este sitio, desaparecen.',
+        'El registro de reproducción es distinto: está en el servidor de Soundings. Cada vez que un video suena o falla, guarda la canción, la hora, la dirección del sitio, cuántos videos cargaste hace poco y un código aleatorio de tu navegador. No guarda tu nombre ni tu correo.',
+        'Cuando pides música, tus palabras, la hora y el mismo código se guardan en el servidor con la serie que hacemos: no escribas nada privado. Este navegador recuerda qué series son tuyas.',
+        '[Privacidad (en inglés)](/privacy)',
+      ],
+    },
+  ],
+}
+
+export default text

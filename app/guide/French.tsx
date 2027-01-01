@@ -17,11 +17,11 @@ const full = 'Voir en taille réelle'
 
 export default function French() {
   return (
-    <GuideFrame lang="fr" title="Aide" other={{ lang: 'en', label: 'In English' }}>
+    <GuideFrame lang="fr" title="Aide">
         <header className="space-y-4">
           <p>
             Soundings joue de la musique choisie avec soin sur YouTube : environ 10 000 morceaux répartis dans près de
-            60 chaînes, de « Une histoire du rock » au bebop, à la bossa nova et au piano romantique. Il n’y a pas de compte à créer. L’application existe en français et en anglais : choisissez la langue en haut de la page.
+            60 chaînes, de « Une histoire du rock » au bebop, à la bossa nova et au piano romantique. Il n’y a pas de compte à créer. La langue se choisit en haut de la page.
           </p>
           <p>
             Promenez-vous dans un siècle de musique. Choisissez un style et laissez jouer. Chaque choix que vous faites est

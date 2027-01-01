@@ -90,7 +90,7 @@ export default function AppHeader() {
                 prefetch
                 // A click that moves a little would drag the link instead of opening it.
                 draggable={false}
-                className={`shrink-0 rounded-lg px-[5px] py-1 text-xs font-medium transition-colors sm:px-3 sm:text-sm ${linkClass(href)}`}
+                className={`shrink-0 rounded-lg px-[5px] max-[379px]:px-[3.5px] py-1 text-xs font-medium transition-colors sm:px-3 sm:text-sm ${linkClass(href)}`}
               >
                 {t(label)}
               </Link>

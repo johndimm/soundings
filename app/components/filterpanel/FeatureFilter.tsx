@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, forwardRef, useImperativeHandle } from 'react'
 
+import { inEnglish, type Translate } from './translate'
+
 const DEFAULT_NUM_USERS = 11
 const MAX_CHECKBOXES = 150
 
@@ -20,7 +22,7 @@ interface FeatureFilterProps {
   /** Also lists what the other filters leave nothing of. */
   showEmpty?: boolean
   onChoose?: (values: string[]) => void
-  translate?: (text: string) => string
+  translate?: Translate
   /** Its values are in other languages too, not only its title. */
   translated?: boolean
 }
@@ -31,7 +33,7 @@ export interface FeatureFilterHandle {
 }
 
 const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
-  ({ title, originalArray, field, callback, inputMasks, order, isList, initialValue, values, showEmpty, onChoose, translate = t => t, translated }, ref) => {
+  ({ title, originalArray, field, callback, inputMasks, order, isList, initialValue, values, showEmpty, onChoose, translate = inEnglish, translated }, ref) => {
     const [checkedBoxes, setCheckedBoxes] = useState<Record<string, boolean>>(
       () => Object.fromEntries([initialValue ?? []].flat().map(v => [v, true])),
     )
@@ -179,7 +181,7 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
         </div>
       ) : (
         <div className="fp_more_link" onClick={() => setShowAll(true)}>
-          ...{leftOver} {translate('more')}...
+          ...{translate('{n} more', { n: leftOver })}...
         </div>
       )
 

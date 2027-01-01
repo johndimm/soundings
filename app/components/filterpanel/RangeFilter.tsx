@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useRef, useMemo, forwardRef, useImperativeHandle } from 'react'
 
+import { inEnglish, type Translate } from './translate'
+
 /** Dragging moves the handles at once; the list follows at most this often. */
 const FOLLOW_MS = 100
 /** A click on the graph chooses this many years before and after. */
@@ -24,7 +26,7 @@ interface RangeFilterProps {
   onChoose?: (low: number | null, high: number | null) => void
   /** A value to point out on the graph. */
   mark?: number
-  translate?: (text: string) => string
+  translate?: Translate
 }
 
 export interface RangeFilterHandle {
@@ -32,7 +34,7 @@ export interface RangeFilterHandle {
 }
 
 const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
-  ({ title, originalArray, field, from, callback, inputMasks, initial, onChoose, mark, translate = t => t }, ref) => {
+  ({ title, originalArray, field, from, callback, inputMasks, initial, onChoose, mark, translate = inEnglish }, ref) => {
     const values = useMemo(() => originalArray.map(r => Number(r[field]) || null), [originalArray, field])
     /** The slider covers what the other filters leave. */
     const { min, max, shared, counts } = useMemo(() => {
@@ -107,15 +109,15 @@ const RangeFilter = forwardRef<RangeFilterHandle, RangeFilterProps>(
 
     // The shared first stop can be far taller than any single one.
     const tallest = Math.max(1, ...(shared ? counts.slice(1) : counts))
-    const name = (stop: number) => (shared && stop <= min ? `${translate('before')} ${from}` : String(stop))
+    const name = (stop: number) => (shared && stop <= min ? translate('before {year}', { year: from }) : String(stop))
     const [first, last] = [low ?? min, high ?? max]
     const label =
       !counts.length ? `${low ?? ''}–${high ?? ''}`
         : first === last ? name(first)
-          : !chosen ? (shared ? translate('all') : `${translate('all, from')} ${first} ${translate('to')} ${last}`)
+          : !chosen ? (shared ? translate('all') : translate('all, from {first} to {last}', { first, last }))
             // Also when what was chosen lies beyond all that is left.
-            : low === null && (shared || last < min) ? `${translate('up to')} ${high}`
-              : high === null && first > max ? `${translate('from')} ${low}`
+            : low === null && (shared || last < min) ? translate('up to {year}', { year: high! })
+              : high === null && first > max ? translate('from {year}', { year: low! })
                 : `${first}–${last}`
     /** The bar to point out. What the other filters leave may start later or end earlier. */
     const marked = mark ? within(shared ? Math.max(mark, min) : mark) - min : null

@@ -523,7 +523,7 @@ export default function CollabMap() {
           onChange={e => setDraft(e.target.value)}
           placeholder={t('Find an artist or song in the collection')}
           aria-label={t('Find an artist or song in the collection')}
-          className="min-h-[36px] min-w-0 flex-1 rounded-lg border border-slate-600 bg-slate-800 px-3 text-white placeholder:text-slate-400 sm:max-w-[360px]"
+          className="min-h-[36px] min-w-[130px]! flex-1 rounded-lg border border-slate-600 bg-slate-800 px-3 text-white placeholder:text-slate-400 sm:max-w-[360px]"
         />
         <label className="flex min-h-[36px] items-center gap-2 text-slate-200" title={t('Also connect artists who recorded the same song separately')}>
           <input type="checkbox" checked={covers} onChange={e => setCovers(e.target.checked)} className="size-4 accent-indigo-500" />

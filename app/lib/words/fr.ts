@@ -1,5 +1,5 @@
 /** The English text on screen, in French. A space before : ; ? ! and inside « » is one that doesn't break the line. */
-export const FRENCH: Record<string, string> = {
+const fr = {
   // Menu bar
   Player: 'Écouter',
   Browse: 'Parcourir',
@@ -151,12 +151,12 @@ export const FRENCH: Record<string, string> = {
   Year: 'Année',
   'All years': 'Toutes les années',
   None: 'Aucun',
-  more: 'de plus',
+  '{n} more': '{n} de plus',
   less: 'moins',
   all: 'toutes',
-  'all, from': 'toutes, de',
-  before: 'avant',
-  'up to': 'jusqu’à',
+  'all, from {first} to {last}': 'toutes, de {first} à {last}',
+  'before {year}': 'avant {year}',
+  'from {year}': 'à partir de {year}',
   from: 'à partir de',
   to: 'à',
 
@@ -301,3 +301,5 @@ export const FRENCH: Record<string, string> = {
   'Film Scores': 'Musiques de film',
   'Christmas & Holidays': 'Noël et fêtes',
 }
+
+export default fr

@@ -15,11 +15,11 @@ const SECTIONS = [
 
 export default function English() {
   return (
-    <GuideFrame lang="en" title="Help" other={{ lang: 'fr', label: 'En français' }}>
+    <GuideFrame lang="en" title="Help">
         <header className="space-y-4">
           <p>
             Soundings plays hand-picked music from YouTube: about 10,000 songs in nearly 60 channels, from A History of Rock
-            Music to Bebop, Bossa Nova and Romantic Piano. There is nothing to sign in to. It speaks English and French: choose at the top of the page.
+            Music to Bebop, Bossa Nova and Romantic Piano. There is nothing to sign in to. It speaks English, Spanish, French, Japanese and Chinese: choose at the top of the page.
           </p>
           <p>
             Wander through a century of music. Pick an area and let it play. Every choice you make is a new playlist. Hit Next when you’re bored. When something

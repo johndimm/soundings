@@ -7,6 +7,7 @@ import PinchTextSize from "./components/PinchTextSize";
 import SiteFooter from "./components/SiteFooter";
 import { LanguageProvider } from "./components/Language";
 import { LANG_COOKIE, langFor } from "./lib/lang";
+import { loadWords } from "./lib/words";
 import { YOUTUBE_MODE_COOKIE } from "@/app/api/auth/youtube/route";
 
 const geistSans = Geist({
@@ -67,7 +68,7 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased bg-zinc-950`}
     >
       <body className="min-h-full flex flex-col bg-zinc-950">
-        <LanguageProvider first={lang}>
+        <LanguageProvider first={lang} firstWords={await loadWords(lang)}>
         <PinchTextSize />
         <PersistentPlayerHost
           accessToken={accessToken}

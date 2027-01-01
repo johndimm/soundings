@@ -1,11 +1,11 @@
 'use client'
 
-import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import AppHeader from '@/app/components/AppHeader'
-import { useLanguage } from '@/app/components/Language'
+import { LanguagePicker } from '@/app/components/Language'
 import type { Lang } from '@/app/lib/lang'
 
-/** What the English and the French Help share. A change to one page's text belongs in the other too. */
+/** What Help shares between its languages. A change to the text of one belongs in the others too. */
 export const linkClass = 'text-indigo-300 underline underline-offset-2 hover:text-indigo-100'
 
 export function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
@@ -44,9 +44,9 @@ export function Shot({ name, width, height, alt, hint = 'See it full size', chil
   )
 }
 
-/** The page around the text, with a link that puts it, and the app, in the other language. */
-export function GuideFrame({ lang, title, other, children }: { lang: Lang; title: string; other: { lang: Lang; label: string }; children: React.ReactNode }) {
-  const { setLang } = useLanguage()
+/** The page around the text, with a choice of the language for it and for the app. */
+export function GuideFrame({ lang, title, children }: { lang: Lang; title: string; children: React.ReactNode }) {
+  const router = useRouter()
   return (
     <div className="flex min-h-screen scheme-dark flex-col bg-zinc-950 text-zinc-100">
       <AppHeader />
@@ -55,7 +55,8 @@ export function GuideFrame({ lang, title, other, children }: { lang: Lang; title
         <img src="/soundings.png" alt="" className="mb-4 h-auto w-full" />
         <div className="flex items-baseline justify-between gap-4 [&+*]:-mt-6">
           <h1 className="text-2xl font-semibold">{title}</h1>
-          <Link href="/guide" onClick={() => setLang(other.lang)} lang={other.lang} hrefLang={other.lang} className={`py-2 ${linkClass}`}>{other.label}</Link>
+          {/* /guide/fr stays French whatever is chosen; /guide follows the choice. */}
+          <LanguagePicker value={lang} onChoose={() => router.push('/guide')} className="min-h-[36px] px-2 text-sm" />
         </div>
         {children}
       </main>

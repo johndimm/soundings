@@ -4,6 +4,7 @@ import React, { useState, useEffect, createRef, useRef, useMemo } from 'react'
 import FeatureFilter, { type FeatureFilterHandle } from './FeatureFilter'
 import RangeFilter, { type RangeFilterHandle } from './RangeFilter'
 import SearchFilter from './SearchFilter'
+import { inEnglish, type Translate } from './translate'
 import GlobalStyles from './GlobalStyles'
 
 interface FilterField {
@@ -40,13 +41,13 @@ interface FilterPanelProps {
   }
   debug?: boolean
   /** Puts titles and labels in another language. The choices reported stay as they are in the data. */
-  translate?: (text: string) => string
+  translate?: Translate
   initialSelections?: Record<string, string | string[]>
   /** Rows that something outside the panel leaves; the others keep their choices, but don't count. */
   only?: boolean[]
 }
 
-const FilterPanel = ({ originalArray, callback, query = '', filterFields, searchFields, rangeField, debug, initialSelections, only, translate = t => t }: FilterPanelProps) => {
+const FilterPanel = ({ originalArray, callback, query = '', filterFields, searchFields, rangeField, debug, initialSelections, only, translate = inEnglish }: FilterPanelProps) => {
   const numFilters = filterFields.length + 2
   const searchIdx = filterFields.length
   const rangeIdx = searchIdx + 1
