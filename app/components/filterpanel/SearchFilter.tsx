@@ -1,12 +1,13 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 
 interface SearchFilterProps {
   title: string
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   originalArray: any[]
-  callback: (mask: boolean[]) => void
+  /** `again`: the same search, because the rows have changed. */
+  callback: (mask: boolean[], again?: boolean) => void
   query: string
   searchFields: string[]
 }
@@ -20,7 +21,7 @@ const plain = (text: unknown) =>
 const SearchFilter = ({ title, originalArray, callback, query, searchFields }: SearchFilterProps) => {
   const [queryString, setQueryString] = useState(query)
 
-  const exactMatch = (q: string) => {
+  const exactMatch = (q: string, again = false) => {
     let searchMask: boolean[]
     if (q === '') {
       searchMask = originalArray.map(() => true)
@@ -34,7 +35,7 @@ const SearchFilter = ({ title, originalArray, callback, query, searchFields }: S
       })
       setQueryString(q)
     }
-    callback(searchMask)
+    callback(searchMask, again)
   }
 
   useEffect(() => {
@@ -42,6 +43,14 @@ const SearchFilter = ({ title, originalArray, callback, query, searchFields }: S
       exactMatch(query)
     }
   }, [query])
+
+  const rows = useRef(originalArray)
+  useEffect(() => {
+    if (rows.current === originalArray) return
+    rows.current = originalArray
+    exactMatch(queryString, true)
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- a new search reports itself
+  }, [originalArray])
 
   const newQuery = (q: string, e: React.FormEvent) => {
     setQueryString(q)

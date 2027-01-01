@@ -12,7 +12,7 @@ function alreadyHere(songs: FlatSong[], words: string) {
   if (q.length < 3) return []
   const found = new Map<string, { label: string; count: number; sel: Partial<FlatSong> }>()
   for (const s of songs) {
-    if (!s.videoId) continue
+    if (!s.videoId || s.channelSlug === 'favorites') continue
     if (artistKey(s.artistName).includes(q)) {
       const key = `a:${s.artistName}`
       found.set(key, { label: s.artistName, count: (found.get(key)?.count ?? 0) + 1, sel: { artistName: s.artistName } })

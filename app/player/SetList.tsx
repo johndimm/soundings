@@ -100,8 +100,10 @@ export const SetList = forwardRef<SetListHandle, {
   /** Channels taken out of All. */
   leftOut: string[]
   onAutoPlay: (song: PlayableSong) => void
+  /** Sets were ticked or unticked. */
+  onChoose: () => void
   shouldAutoPlay: () => boolean
-}>(function SetList({ channelNames, leftOut, onAutoPlay, shouldAutoPlay }, ref) {
+}>(function SetList({ channelNames, leftOut, onAutoPlay, onChoose, shouldAutoPlay }, ref) {
   const t = useT()
   const [channels, setChannels] = useState<ChannelData[]>([])
   const [loadedKey, setLoadedKey] = useState<string | null>(null)
@@ -181,6 +183,7 @@ export const SetList = forwardRef<SetListHandle, {
   const setSkipped = (slug: string, titles: string[]) => {
     const next = { ...skippedSets, [slug]: titles }
     setSkippedSets(next)
+    onChoose()
     try { localStorage.setItem(SKIPPED_SETS_KEY, JSON.stringify(next)) } catch {}
   }
 

@@ -1,12 +1,13 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useAsked } from '@/app/lib/ask'
 import AppHeader from '@/app/components/AppHeader'
 import FilterPanel from '@/app/components/filterpanel/FilterPanel'
-import { MY_SETS, artistKey, getCachedBrowseCatalog, loadBrowseCatalog, refreshBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
-import { clearLimits, describeLimits, fitsLimits, readFavorites, useLimits } from '@/app/lib/limits'
+import { FAVORITES_SET, MY_SETS, artistKey, favoritesAsSet, getCachedBrowseCatalog, loadBrowseCatalog, refreshBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
+import { clearLimits, describeLimits, fitsLimits, readFavorites, useFavorites, useLimits } from '@/app/lib/limits'
 import { SONG_SHOWN, channelInPlayer, fitsChannelOn, songInPlayer } from '@/app/lib/inPlayer'
+import Heart from '@/app/components/Heart'
 import ViewsLine from '@/app/player/ViewsLine'
 import { useT } from '@/app/components/Language'
 import AskForMusic from './AskForMusic'
@@ -84,11 +85,96 @@ function matching(songs: FlatSong[], sel: Partial<FlatSong> | undefined) {
   return sel ? songs.filter(s => Object.entries(sel).every(([k, v]) => s[k as keyof FlatSong] === v)) : songs
 }
 
+/** One song. It is drawn again only when something about it changes: the list can have thousands. */
+const SongRow = memo(function SongRow({ song, isPlaying, isFavorite, playingRef, onPlay, onHeart }: {
+  song: FlatSong
+  isPlaying: boolean
+  isFavorite: boolean
+  playingRef: React.RefObject<HTMLDivElement | null>
+  onPlay: (song: FlatSong) => void
+  onHeart: () => void
+}) {
+  const t = useT()
+  /** Where on the screen the mouse went down. */
+  const pressedAt = useRef({ x: 0, y: 0 })
+  const available = Boolean(song.videoId)
+  return (
+    // Not a <button>: text inside one can't be selected to copy it.
+    <div
+      ref={isPlaying ? playingRef : undefined}
+      {...(available && {
+        role: 'button',
+        tabIndex: 0,
+        onPointerDown: (e: React.PointerEvent) => { pressedAt.current = { x: e.clientX, y: e.clientY } },
+        // A drag that selected some text ends in a click too.
+        onClick: (e: React.MouseEvent) => {
+          const dragged = Math.hypot(e.clientX - pressedAt.current.x, e.clientY - pressedAt.current.y) > 3
+          if (!dragged || window.getSelection()?.type !== 'Range') onPlay(song)
+        },
+        onKeyDown: (e: React.KeyboardEvent) => {
+          if (e.target !== e.currentTarget || (e.key !== 'Enter' && e.key !== ' ')) return
+          e.preventDefault()
+          onPlay(song)
+        },
+      })}
+      className={`w-full text-left flex items-center gap-2 sm:gap-3 px-2 sm:px-4 py-1.5 sm:py-2 border-b border-b-zinc-900 transition-colors ${
+        isPlaying
+          ? 'bg-indigo-950 border-l-4 border-l-indigo-500'
+          : available
+            ? 'hover:bg-indigo-950 cursor-pointer'
+            : 'bg-zinc-950 cursor-default'
+      }`}
+    >
+      {song.videoId ? (
+        <img
+          src={`https://img.youtube.com/vi/${song.videoId}/default.jpg`}
+          alt=""
+          loading="lazy"
+          className={`w-12 h-9 rounded object-cover shrink-0 ${isPlaying ? 'ring-2 ring-indigo-500' : ''}`}
+        />
+      ) : (
+        <div className="w-12 h-9 rounded bg-zinc-800 shrink-0" />
+      )}
+      <div className="min-w-0 flex-1">
+        <div className="flex items-baseline gap-1.5 min-w-0">
+          {isPlaying && <span className="text-indigo-300 text-xs font-bold shrink-0">▶</span>}
+          {/* Long titles wrap: the movement or variation is at the end. */}
+          <p className={`min-w-0 break-words text-xs sm:text-sm ${isPlaying ? 'text-indigo-300' : available ? 'text-zinc-400' : 'text-zinc-400'}`}>
+            <span className={isPlaying ? 'font-bold text-indigo-100' : available ? 'font-medium text-zinc-200' : 'text-zinc-400'}>
+              {song.artist}
+            </span>{' '}
+            — {song.title}
+          </p>
+          <span className="text-[0.625rem] sm:text-xs text-zinc-400 shrink-0 ml-auto tabular-nums">
+            {song.year}
+          </span>
+        </div>
+        <p className={`text-[0.625rem] sm:text-[0.6875rem] leading-snug break-words ${isPlaying ? 'text-indigo-300' : available ? 'text-zinc-400' : 'text-zinc-500'}`}>
+          {t(song.channel)} · {song.set === FAVORITES_SET ? t(FAVORITES_SET) : song.set}
+        </p>
+      </div>
+      {song.videoId && (
+        <Heart
+          videoId={song.videoId}
+          on={isFavorite}
+          onToggle={onHeart}
+          className={`-my-1 size-[36px] rounded-lg text-lg hover:bg-zinc-800 ${isFavorite ? 'text-rose-400' : 'text-zinc-500 hover:text-zinc-200'}`}
+        />
+      )}
+    </div>
+  )
+})
+
 export default function BrowsePage() {
   const t = useT()
   const params = useAsked('/browse')
   const asked = { artist: params.get('artist'), channel: params.get('channel'), set: params.get('set') }
-  const [allSongs, setAllSongs] = useState<FlatSong[]>(() => getCachedBrowseCatalog() ?? [])
+  const [collection, setCollection] = useState<FlatSong[]>(() => getCachedBrowseCatalog() ?? [])
+  const favorites = useFavorites()
+  // At the end, so that in any other list the songs stay where they are when one is added.
+  const allSongs = useMemo(() => [...collection, ...favoritesAsSet(collection, favorites)], [collection, favorites])
+  /** What is ticked in the filters, by field. */
+  const [ticked, setTicked] = useState<Record<string, string[]>>({})
   const [loading, setLoading] = useState(() => !getCachedBrowseCatalog())
   const [nowPlayingId, setNowPlayingId] = useState<string | null>(() => {
     try { return localStorage.getItem('earprint-now-playing-id') } catch { return null }
@@ -102,26 +188,24 @@ export default function BrowsePage() {
   const chosenLimits = useLimits()
   const limits = describeLimits(chosenLimits, t)
   const withinLimits = useMemo(() => {
-    const favorites = readFavorites()
-    // Sets someone asked for are always there.
+    // Sets someone asked for and favorites are always there.
     return allSongs.map(s => s.channel === MY_SETS || fitsLimits(s, chosenLimits, favorites))
-  }, [allSongs, chosenLimits])
+  }, [allSongs, chosenLimits, favorites])
   const [sidebarWidth, setSidebarWidth] = useState<number | null>(() => {
     try { return parseInt(localStorage.getItem(SIDEBAR_WIDTH_KEY) || '') || null } catch { return null }
   })
   const draggingRef = useRef(false)
   const sidebarRef = useRef<HTMLDivElement>(null)
   const playingRef = useRef<HTMLDivElement>(null)
-  /** Where on the screen the mouse went down on a song. */
-  const pressedAt = useRef({ x: 0, y: 0 })
   /** Whether someone has chosen something here; from then on the ticks are theirs. */
   const touchedRef = useRef(false)
 
   useEffect(() => {
-    if (getCachedBrowseCatalog() === allSongs) return
+    if (getCachedBrowseCatalog() === collection) return
     loadBrowseCatalog()
-      .then(data => {
-        setAllSongs(data)
+      .then(loaded => {
+        setCollection(loaded)
+        const data = [...loaded, ...favoritesAsSet(loaded, readFavorites())]
         const sel = selectionsFor(data, asked)
         setFilteredSongs(matching(data, sel))
         setInitialSelections(sel)
@@ -157,9 +241,24 @@ export default function BrowsePage() {
     return () => window.removeEventListener(SONG_SHOWN, follow)
   }, [allSongs, initialSelections])
 
+  /** A heart was clicked: the list stays where it is. */
+  const heartedRef = useRef(false)
   useEffect(() => {
+    if (heartedRef.current) {
+      heartedRef.current = false
+      return
+    }
     playingRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }, [nowPlayingId, filteredSongs])
+
+  const favoritesTicked = [ticked.channelGroup, ticked.channel, ticked.set].some(v => v?.includes(MY_SETS) || v?.includes(FAVORITES_SET))
+  /** A favorite is in the list once: from its own set, or from Favorites when that is ticked. */
+  const shownSongs = useMemo(() => {
+    const isFavorites = (s: FlatSong) => s.channelSlug === 'favorites'
+    if (!favoritesTicked) return filteredSongs.filter(s => !isFavorites(s))
+    const elsewhere = new Set(filteredSongs.filter(s => !isFavorites(s)).map(s => s.videoId))
+    return filteredSongs.filter(s => !isFavorites(s) || !elsewhere.has(s.videoId))
+  }, [filteredSongs, favoritesTicked])
 
   const handleFilterChange = useCallback((filtered: FlatSong[]) => {
     setFilteredSongs(filtered)
@@ -169,23 +268,23 @@ export default function BrowsePage() {
     touchedRef.current = true
     let songs = allSongs
     if (!matching(songs, sel).length) {
-      songs = await refreshBrowseCatalog().catch(() => allSongs)
-      setAllSongs(songs)
+      songs = await refreshBrowseCatalog().catch(() => collection)
+      setCollection(songs)
     }
     setInitialSelections(sel)
     setFilteredSongs(matching(songs, sel))
     setFiltersVersion(v => v + 1)
-  }, [allSongs])
+  }, [allSongs, collection])
 
   const playSong = useCallback(
     (song: FlatSong) => {
       if (!song.videoId) return
       touchedRef.current = true
-      // My Sets isn't a channel the player can carry on with, so whichever one is on stays.
+      // Mine isn't a channel the player can carry on with, so whichever one is on stays.
       const channelId = song.channel === MY_SETS ? '' : ensureChannelExists(song.channel)
       if (channelId) switchToChannel(channelId)
 
-      const playable = filteredSongs.filter(s => s.videoId)
+      const playable = shownSongs.filter(s => s.videoId)
       const playlist = playable.map(s => ({
         videoId: s.videoId!,
         title: s.title,
@@ -203,8 +302,17 @@ export default function BrowsePage() {
         }),
       )
     },
-    [filteredSongs],
+    [shownSongs],
   )
+
+  /** Always the same function, so that the rows aren't drawn again with every other list. */
+  const playSongRef = useRef(playSong)
+  useEffect(() => { playSongRef.current = playSong }, [playSong])
+  const play = useCallback((song: FlatSong) => playSongRef.current(song), [])
+  const keepPlace = useCallback(() => {
+    heartedRef.current = true
+    touchedRef.current = true
+  }, [])
 
   const onDragStart = useCallback((e: React.PointerEvent) => {
     e.preventDefault()
@@ -237,8 +345,8 @@ export default function BrowsePage() {
     )
   }
 
-  const readyCount = filteredSongs.filter(s => s.videoId).length
-  const totalCount = filteredSongs.length
+  const readyCount = shownSongs.filter(s => s.videoId).length
+  const totalCount = shownSongs.length
 
   return (
     <div className="min-h-screen scheme-dark bg-zinc-950 text-zinc-200 flex flex-col">
@@ -255,7 +363,7 @@ export default function BrowsePage() {
             onClick={() => setFiltersOpen(o => !o)}
             className="sm:hidden w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-zinc-400 bg-zinc-950 border-b border-zinc-800"
           >
-            <span>{t('Filters')} {totalCount < allSongs.length ? t('({some} of {all})', { some: t.n(totalCount), all: t.n(allSongs.length) }) : ''}</span>
+            <span>{t('Filters')} {totalCount < collection.length ? t('({some} of {all})', { some: t.n(totalCount), all: t.n(collection.length) }) : ''}</span>
             <span>{filtersOpen ? '▲' : '▼'}</span>
           </button>
           <div className={`${filtersOpen ? 'max-h-[35dvh]' : 'max-h-0'} sm:max-h-none overflow-y-auto overflow-x-hidden transition-[max-height] duration-200 p-2 text-sm`}>
@@ -269,9 +377,9 @@ export default function BrowsePage() {
                 query=""
                 searchFields={['title', 'artist', 'album', 'note']}
                 filterFields={[
-                  { title: 'Group', field: 'channelGroup', translated: true },
-                  { title: 'Channel', field: 'channel', within: 'channelGroup', translated: true },
-                  { title: 'Set', field: 'set', within: 'channel' },
+                  { title: 'Group', field: 'channelGroup', translated: true, first: MY_SETS, onChoose: v => setTicked(now => ({ ...now, channelGroup: v })) },
+                  { title: 'Channel', field: 'channel', within: 'channelGroup', translated: true, first: MY_SETS, onChoose: v => setTicked(now => ({ ...now, channel: v })) },
+                  { title: 'Set', field: 'set', within: 'channel', first: FAVORITES_SET, onChoose: v => setTicked(now => ({ ...now, set: v })) },
                   { title: 'Artist', field: 'artistName' },
                 ]}
                 initialSelections={initialSelections as Record<string, string> | undefined}
@@ -300,6 +408,15 @@ export default function BrowsePage() {
               <span className="mr-auto text-[0.625rem] sm:text-xs text-zinc-400">
                 {t('{ready} ready / {all} total tracks', { ready: t.n(readyCount), all: t.n(totalCount) })}
               </span>
+              {favorites.size > 0 && (
+                <button
+                  type="button"
+                  onClick={() => show({ channelGroup: MY_SETS, channel: MY_SETS, set: FAVORITES_SET })}
+                  className="shrink-0 rounded-2xl border border-rose-400/60 px-3 py-1 text-xs font-medium text-rose-300 hover:bg-rose-950"
+                >
+                  {t(FAVORITES_SET)}
+                </button>
+              )}
               <button
                 type="button"
                 aria-expanded={asking}
@@ -312,7 +429,10 @@ export default function BrowsePage() {
             <ViewsLine className="text-xs sm:text-sm" />
             {asking && <AskForMusic songs={allSongs} onShow={show} />}
           </div>
-          {totalCount === 0 && limits && (
+          {totalCount === 0 && favoritesTicked && (
+            <p className="px-4 py-6 text-sm text-zinc-400">{t('No favorites here. Click ♡ beside a song to add it.')}</p>
+          )}
+          {totalCount === 0 && !favoritesTicked && limits && (
             <p className="px-4 pt-6 text-sm text-zinc-400">
               {t('Nothing here fits {limits}.', { limits })}{' '}
               <button
@@ -324,7 +444,8 @@ export default function BrowsePage() {
               </button>
             </p>
           )}
-          {totalCount === 0 && !limits && !asking && (            <p className="px-4 py-6 text-sm text-zinc-400">
+          {totalCount === 0 && !favoritesTicked && !limits && !asking && (
+            <p className="px-4 py-6 text-sm text-zinc-400">
               {t('Nothing here matches.')}{' '}
               <button type="button" onClick={() => setAsking(true)} className="font-medium text-indigo-300 underline">
                 {t('Ask for it')}
@@ -334,68 +455,17 @@ export default function BrowsePage() {
           )}
           {/* As many columns as fit, in reading order: across, then down. */}
           <div className="song-list grid grid-cols-[repeat(auto-fill,minmax(min(100%,25rem),1fr))]">
-            {filteredSongs.map((song, i) => {
-              const available = Boolean(song.videoId)
-              const isPlaying = available && song.videoId === nowPlayingId
-              return (
-                // Not a <button>: text inside one can't be selected to copy it.
-                <div
-                  key={i}
-                  ref={isPlaying ? playingRef : undefined}
-                  {...(available && {
-                    role: 'button',
-                    tabIndex: 0,
-                    onPointerDown: (e: React.PointerEvent) => { pressedAt.current = { x: e.clientX, y: e.clientY } },
-                    // A drag that selected some text ends in a click too.
-                    onClick: (e: React.MouseEvent) => {
-                      const dragged = Math.hypot(e.clientX - pressedAt.current.x, e.clientY - pressedAt.current.y) > 3
-                      if (!dragged || window.getSelection()?.type !== 'Range') playSong(song)
-                    },
-                    onKeyDown: (e: React.KeyboardEvent) => {
-                      if (e.key !== 'Enter' && e.key !== ' ') return
-                      e.preventDefault()
-                      playSong(song)
-                    },
-                  })}
-                  className={`w-full text-left flex items-center gap-2 sm:gap-3 px-2 sm:px-4 py-1.5 sm:py-2 border-b border-b-zinc-900 transition-colors ${
-                    isPlaying
-                      ? 'bg-indigo-950 border-l-4 border-l-indigo-500'
-                      : available
-                        ? 'hover:bg-indigo-950 cursor-pointer'
-                        : 'bg-zinc-950 cursor-default'
-                  }`}
-                >
-                  {song.videoId ? (
-                    <img
-                      src={`https://img.youtube.com/vi/${song.videoId}/default.jpg`}
-                      alt=""
-                      loading="lazy"
-                      className={`w-12 h-9 rounded object-cover shrink-0 ${isPlaying ? 'ring-2 ring-indigo-500' : ''}`}
-                    />
-                  ) : (
-                    <div className="w-12 h-9 rounded bg-zinc-800 shrink-0" />
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-baseline gap-1.5 min-w-0">
-                      {isPlaying && <span className="text-indigo-300 text-xs font-bold shrink-0">▶</span>}
-                      {/* Long titles wrap: the movement or variation is at the end. */}
-                      <p className={`min-w-0 break-words text-xs sm:text-sm ${isPlaying ? 'text-indigo-300' : available ? 'text-zinc-400' : 'text-zinc-400'}`}>
-                        <span className={isPlaying ? 'font-bold text-indigo-100' : available ? 'font-medium text-zinc-200' : 'text-zinc-400'}>
-                          {song.artist}
-                        </span>{' '}
-                        — {song.title}
-                      </p>
-                      <span className="text-[0.625rem] sm:text-xs text-zinc-400 shrink-0 ml-auto tabular-nums">
-                        {song.year}
-                      </span>
-                    </div>
-                    <p className={`text-[0.625rem] sm:text-[0.6875rem] leading-snug break-words ${isPlaying ? 'text-indigo-300' : available ? 'text-zinc-400' : 'text-zinc-500'}`}>
-                      {t(song.channel)} · {song.set}
-                    </p>
-                  </div>
-                </div>
-              )
-            })}
+            {shownSongs.map((song, i) => (
+              <SongRow
+                key={i}
+                song={song}
+                isPlaying={Boolean(song.videoId) && song.videoId === nowPlayingId}
+                isFavorite={Boolean(song.videoId && favorites.has(song.videoId))}
+                playingRef={playingRef}
+                onPlay={play}
+                onHeart={keepPlace}
+              />
+            ))}
           </div>
         </div>
       </div>

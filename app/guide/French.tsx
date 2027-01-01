@@ -68,7 +68,7 @@ export default function French() {
               ['Curseur rouge', 'Faites-le glisser pour vous déplacer dans le morceau.'],
               ['Nom de l’artiste', 'Cliquez dessus pour voir ses morceaux dans Parcourir.'],
               ['Après l’année', 'La série dont vient le morceau. Quand vous écoutez Tout ou plusieurs chaînes, le nom de la chaîne vient d’abord. Cliquez dessus pour voir la série dans Parcourir.'],
-              ['♡', 'Ajoute le morceau à vos favoris. Cliquez de nouveau pour l’enlever. À lui seul, il ne change pas ce qui est joué : voyez « ♥ Mes favoris » dans la rubrique « Carte ».'],
+              ['♡', 'Ajoute le morceau à vos favoris. Cliquez de nouveau pour l’enlever. À lui seul, il ne change pas ce qui est joué : pour écouter vos favoris, voyez « ♡ et Favoris » dans la rubrique « Parcourir ».'],
               ['YouTube ↗', 'Ouvre la vidéo sur YouTube.'],
               ['Plein écran', 'Le bouton aux quatre coins, sous la vidéo. La vidéo remplit l’écran, et Précédent et Suivant restent à côté. Quitter ou la touche Échap ramène la page. Sur un iPhone, utilisez le bouton de YouTube, dans la vidéo.'],
               ['Bouton de partage', 'Crée un lien vers le morceau et la chaîne en cours, avec vos critères. La personne qui l’ouvre reçoit ces critères à la place des siens, et peut cliquer sur Effacer pour les enlever. Vos favoris ne sont pas partagés.'],
@@ -113,7 +113,8 @@ export default function French() {
               ['Réduire la liste', 'Cochez des groupes, des chaînes, des séries ou des artistes, ou cliquez sur un nom pour ne garder que celui-là. Les chaînes proposées sont celles des groupes cochés, et les séries celles des chaînes cochées. Cliquez sur « de plus » pour voir la suite d’une longue liste.'],
               ['Critères', 'La ligne du haut indique quels critères cachent des morceaux ici. Modifier ouvre les commandes sur la Carte, et Effacer montre tout de nouveau.'],
               ['Rechercher', 'Cherche dans les titres, les artistes, les albums et les notes sur chaque morceau, dans toute la collection. La recherche efface vos coches ; cochez de nouveau pour réduire les résultats.'],
-              ['Demander de la musique', 'Écrivez le nom d’un artiste, un style ou un moment de l’histoire, en français si vous voulez. Si nous ne l’avons pas, nous le cherchons pendant la nuit, et la série apparaît ici, sous Mes séries, en général le lendemain. Les bonnes séries peuvent être ajoutées à la collection pour tout le monde.'],
+              ['Demander de la musique', 'Écrivez le nom d’un artiste, un style ou un moment de l’histoire, en français si vous voulez. Si nous ne l’avons pas, nous le cherchons pendant la nuit, et la série apparaît ici, sous « À moi », en général le lendemain. Les bonnes séries peuvent être ajoutées à la collection pour tout le monde.'],
+              ['♡ et Favoris', 'Cliquez sur ♡ à côté d’un morceau pour l’ajouter à vos favoris, et de nouveau pour l’enlever. Le bouton ♥ Favoris, en haut, les affiche tous, le plus récent en premier. Ils forment aussi une série du groupe « À moi », le premier de la liste des groupes. Cliquez sur l’un d’eux et les suivants s’enchaînent. Les critères n’en cachent aucun. Pour que le lecteur y pioche au hasard, voyez « ♥ Mes favoris » dans la rubrique « Carte ».'],
               ['Morceaux gris', 'Ils n’ont pas encore de vidéo et ne peuvent donc pas être joués.'],
               ['Changer la largeur', 'Sur un ordinateur, faites glisser la ligne entre les filtres et les morceaux. Double-cliquez dessus pour revenir à la largeur d’origine.'],
             ]}
@@ -186,6 +187,7 @@ export default function French() {
             items={[
               ['Cliquer sur un morceau', 'Le joue, puis continue vers le bas de la liste.'],
               ['Cocher des morceaux', 'Choisissez ensuite Écouter pour n’entendre que ceux-là, ou Supprimer pour les supprimer.'],
+              ['♡', 'Ajoute le morceau à vos favoris, comme dans Parcourir.'],
               ['Trier', 'Par date, par titre ou par chaîne. Cliquez de nouveau pour inverser l’ordre.'],
             ]}
           />

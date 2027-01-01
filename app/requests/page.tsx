@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { MY_SETS } from '@/app/lib/browseCatalog'
 import AppHeader from '@/app/components/AppHeader'
 import type { MusicRequest } from '@/app/lib/musicRequests'
 
@@ -25,7 +26,7 @@ function ReadySet({ request, groups, decide }: { request: MusicRequest; groups: 
   const play = (startIndex: number) =>
     window.dispatchEvent(new CustomEvent('earprint-browse-play', {
       detail: {
-        playlist: set.songs.map(s => ({ videoId: s.videoId, title: s.title, artist: s.artist, album: s.album, note: s.note, channel: 'My Sets' })),
+        playlist: set.songs.map(s => ({ videoId: s.videoId, title: s.title, artist: s.artist, album: s.album, note: s.note, channel: MY_SETS })),
         startIndex,
       },
     }))

@@ -253,7 +253,8 @@ const fr = {
 
   // Groups
   All: 'Tout',
-  'My Sets': 'Mes séries',
+  '♥ Favorites': '♥ Favoris',
+  'No favorites here. Click ♡ beside a song to add it.': 'Aucun favori ici. Cliquez sur ♡ à côté d’un morceau pour l’ajouter.',
   Classical: 'Classique',
   Latin: 'Musiques latines',
   World: 'Musiques du monde',

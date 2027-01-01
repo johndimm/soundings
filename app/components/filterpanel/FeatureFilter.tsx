@@ -25,6 +25,10 @@ interface FeatureFilterProps {
   translate?: Translate
   /** Its values are in other languages too, not only its title. */
   translated?: boolean
+  /** Listed before the others, however many there are, and translated. */
+  first?: string
+  /** Its name was clicked, which leaves only that value ticked. */
+  onOnly?: (value: string) => void
 }
 
 export interface FeatureFilterHandle {
@@ -33,7 +37,7 @@ export interface FeatureFilterHandle {
 }
 
 const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
-  ({ title, originalArray, field, callback, inputMasks, order, isList, initialValue, values, showEmpty, onChoose, translate = inEnglish, translated }, ref) => {
+  ({ title, originalArray, field, callback, inputMasks, order, isList, initialValue, values, showEmpty, onChoose, translate = inEnglish, translated, first, onOnly }, ref) => {
     const [checkedBoxes, setCheckedBoxes] = useState<Record<string, boolean>>(
       () => Object.fromEntries([initialValue ?? []].flat().map(v => [v, true])),
     )
@@ -91,10 +95,12 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
     }
 
     const selectOnly = (val: string) => {
+      onOnly?.(val)
       setCheckedBoxes({ [val]: true })
     }
 
     const sortCategories = (ord: string, a: string, b: string, countsa: number, countsb: number) => {
+      if (first && (a === first) !== (b === first)) return a === first ? -1 : 1
       if (ord === 'frequency') {
         if (countsb !== countsa) return countsb - countsa
       }
@@ -124,7 +130,7 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
 
       callback(outputMask)
       onChoose?.(checkedCategories)
-    }, [checkedBoxes])
+    }, [checkedBoxes, originalArray])
 
     let numPopulated = 0
     let numShown = 0
@@ -139,6 +145,7 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
       if (!showAll && idx >= DEFAULT_NUM_USERS && !checkedBoxes[val]) return null
       if (counts[val] !== 0) numShown++
 
+      const label = translated || val === first ? translate(val) : val
       return (
         <div key={idx} className="fp_feature_row">
           <input
@@ -149,10 +156,10 @@ const FeatureFilter = forwardRef<FeatureFilterHandle, FeatureFilterProps>(
           />
           <span
             className={`fp_pointer fp_feature_name ${counts[val] === 0 ? 'fp_none' : ''}`}
-            title={translated ? translate(val) : val}
+            title={label}
             onClick={() => selectOnly(val)}
           >
-            {translated ? translate(val) : val || translate('None')}
+            {label || translate('None')}
           </span>
           {count}
         </div>

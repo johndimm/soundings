@@ -3,9 +3,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import AppHeader from '@/app/components/AppHeader'
+import Heart from '@/app/components/Heart'
 import { useT } from '@/app/components/Language'
 import { normalizeSpotifyTrackId } from '@/app/lib/spotifyTrackId'
 import { MY_SETS, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
+import { useFavorites } from '@/app/lib/limits'
 import type { HistoryEntry } from '@/app/player/historyEntry'
 import type { CardState, PlaybackSource, Track } from '@/app/lib/playback/types'
 
@@ -80,6 +82,9 @@ export default function RatingsPage() {
   const [sortBy, setSortBy] = useState<'date' | 'title' | 'channel'>('date')
   const [sortAsc, setSortAsc] = useState(false)
   const [catalog, setCatalog] = useState<FlatSong[]>([])
+  const favorites = useFavorites()
+  /** Songs that Browse can show under Favorites. */
+  const known = useMemo(() => new Set(catalog.map(s => s.videoId)), [catalog])
   const channelsOf = useMemo(() => {
     const map = new Map<string, string[]>()
     for (const s of catalog) if (s.videoId && s.channel !== MY_SETS) map.set(s.videoId, [...(map.get(s.videoId) ?? []), s.channel])
@@ -356,7 +361,9 @@ export default function RatingsPage() {
             const { entry, channelId, songChannel, globalIndex } = fe
             const selKey = encodeSelectionKey(channelId, globalIndex)
             const isSelected = selectedKeys.has(selKey)
-            const canPlay = historyEntryToCardState(entry) !== null
+            const card = historyEntryToCardState(entry)
+            const canPlay = card !== null
+            const videoId = card?.track.videoId
             return (
               <div
                 key={`${channelId}-${globalIndex}-${i}`}
@@ -394,6 +401,13 @@ export default function RatingsPage() {
                     <span className="block text-zinc-400 text-xs truncate">{entry.artist}</span>
                   </span>
                 </button>
+                {videoId && known.has(videoId) ? (
+                  <Heart
+                    videoId={videoId}
+                    on={favorites.has(videoId)}
+                    className={`size-[36px] rounded-lg text-lg hover:bg-zinc-800 ${favorites.has(videoId) ? 'text-rose-400' : 'text-zinc-500 hover:text-zinc-200'}`}
+                  />
+                ) : <span className="size-[36px] shrink-0" />}
                 {!isChannelView && (
                   <span className="text-xs text-zinc-400 flex-shrink-0 hidden sm:block w-28 text-right leading-tight">
                     {t(songChannel)}

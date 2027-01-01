@@ -63,7 +63,7 @@ export default function English() {
               ['Red slider', 'Drag it to move within the song.'],
               ['Artist name', 'Click it to see that artist’s songs in Browse.'],
               ['After the year', 'The set the song is from. When you play All or several channels, its channel comes first. Click it to see the set in Browse.'],
-              ['♡', 'Adds the song to your favorites. Click it again to take it off. On its own it doesn’t change what plays: see “♥ My favorites” under Map.'],
+              ['♡', 'Adds the song to your favorites. Click it again to take it off. On its own it doesn’t change what plays: to hear your favorites, see “♡ and Favorites” under Browse.'],
               ['YouTube ↗', 'Opens the video on YouTube.'],
               ['Full screen button', 'The four corners under the video. Makes the video fill the screen and keeps Prev and Next beside it. Exit or the Esc key brings the page back. On an iPhone, use YouTube’s own button in the video.'],
               ['Share button', 'Makes a link to the current song and channel, with your choices under Views. Whoever opens it gets the same choices in place of their own, and can click Clear to drop them. Your favorites are not shared.'],
@@ -108,7 +108,8 @@ export default function English() {
               ['Narrow the list', 'Tick any groups, channels, sets or artists, or click a name to choose just that one. Channels are those of the ticked groups, and sets those of the ticked channels. Click “more” to see the rest of a long list.'],
               ['Views', 'The line at the top says which limits are hiding songs here. Change opens the controls on the Map, and Clear shows everything again.'],
               ['Search', 'Looks in titles, artists, albums and the notes about each song, through the whole collection. It clears your ticks; tick again to narrow what it found.'],
-              ['Ask for music', 'Name an artist, a style or a moment in history. If we don’t have it, we look for it overnight, and the set appears here, under My Sets, usually the next morning. Good ones may be added to the collection for everyone.'],
+              ['Ask for music', 'Name an artist, a style or a moment in history. If we don’t have it, we look for it overnight, and the set appears here, under Mine, usually the next morning. Good ones may be added to the collection for everyone.'],
+              ['♡ and Favorites', 'Click ♡ beside any song to add it to your favorites, and again to take it off. The ♥ Favorites button at the top lists them all, with the latest on top. They are also a set in the group Mine, the first under Group. Click one there and the rest follow in order. Views doesn’t hide any of them. To have the player pick from them at random instead, see “♥ My favorites” under Map.'],
               ['Grey songs', 'These have no video yet, so they can’t be played.'],
               ['Resize', 'On a computer, drag the line between the filters and the songs. Double-click it to reset.'],
             ]}
@@ -181,6 +182,7 @@ export default function English() {
             items={[
               ['Click a song', 'Plays it, then continues down the list.'],
               ['Tick songs', 'Then choose Play to hear just those, or Delete to remove them.'],
+              ['♡', 'Adds the song to your favorites, as in Browse.'],
               ['Sort', 'By time, title or channel. Click again to reverse the order.'],
             ]}
           />

@@ -19,6 +19,8 @@ interface FilterField {
   /** Also lists what the other filters leave nothing of. */
   showEmpty?: boolean
   onChoose?: (values: string[]) => void
+  /** A value listed before the others, however many there are, and put through `translate`. */
+  first?: string
   /** Its values go through `translate` too, not only its title. */
   translated?: boolean
 }
@@ -121,6 +123,11 @@ const FilterPanel = ({ originalArray, callback, query = '', filterFields, search
   }
 
   const aggregateMasks = (sourceIdx: number, outputMask: boolean[]) => {
+    if (masksForArray.current !== originalArray) {
+      // The rows have changed: every filter reports again, one after the other.
+      masksForArray.current = originalArray
+      outputMasksRef.current = Array(numFilters).fill(allIn)
+    }
     const om = outputMasksRef.current
     if (!om.length || om.length !== numFilters) return
 
@@ -156,7 +163,12 @@ const FilterPanel = ({ originalArray, callback, query = '', filterFields, search
   }
 
   /** A new search looks through everything, not only what was ticked before it; ticks made after it narrow it. */
-  const search = (mask: boolean[]) => {
+  const search = (mask: boolean[], again = false) => {
+    if (again) {
+      // The same search in other rows, unless the clear button has ended it.
+      aggregateMasks(searchIdx, outputMasksRef.current[searchIdx].includes(false) ? mask : allIn)
+      return
+    }
     if (mask.includes(false)) {
       filterFields.forEach((_f, idx) => { outputMasksRef.current[idx] = allIn })
       refs.forEach((ref) => ref.current?.clear())
@@ -192,6 +204,11 @@ const FilterPanel = ({ originalArray, callback, query = '', filterFields, search
           onChoose={val.onChoose}
           translate={translate}
           translated={val.translated}
+          first={val.first}
+          onOnly={(value) => {
+            // What is ticked inside its neighbors would leave nothing of it.
+            if (value === val.first) refs.forEach((r, i) => { if (ancestors(i).includes(idx)) r.current?.clear() })
+          }}
           initialValue={initialSelections?.[val.field]}
         />
         {debugMasks}

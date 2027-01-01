@@ -1,6 +1,9 @@
 import { loadMyRequests } from '@/app/lib/musicRequests'
 
-export const MY_SETS = 'My Sets'
+/** The group and channel of the sets someone asked for, and of their favorites. */
+export const MY_SETS = 'Mine'
+/** The set of songs marked with ♡. */
+export const FAVORITES_SET = '♥ Favorites'
 
 export type FlatSong = {
   title: string
@@ -15,7 +18,7 @@ export type FlatSong = {
   channelGroup: string
   /** One spelling per artist, so "the Beatles" and "The Beatles" filter as one. `artist` stays as listed. */
   artistName: string
-  /** See songFacts.ts. Missing in My Sets. */
+  /** See songFacts.ts. Missing in the sets someone asked for. */
   honors?: string
   views?: string
   /** The same as a number, rounded. */
@@ -57,6 +60,17 @@ async function loadMySongs(): Promise<Omit<FlatSong, 'artistName'>[]> {
         }))
       : [],
   )
+}
+
+/** The songs marked with ♡ as a set, latest first. Ones that have left the collection are left out. */
+export function favoritesAsSet(songs: FlatSong[], favorites: Set<string>): FlatSong[] {
+  const byId = new Map<string, FlatSong>()
+  // Its place in the collection rather than in a set someone asked for, and the first when there are several.
+  for (const s of songs) if (s.videoId && favorites.has(s.videoId) && (byId.get(s.videoId)?.channel ?? MY_SETS) === MY_SETS) byId.set(s.videoId, s)
+  return [...favorites].reverse().flatMap(id => {
+    const song = byId.get(id)
+    return song ? [{ ...song, set: FAVORITES_SET, channel: MY_SETS, channelSlug: 'favorites', channelGroup: MY_SETS }] : []
+  })
 }
 
 let cached: FlatSong[] | null = null

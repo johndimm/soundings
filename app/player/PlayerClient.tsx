@@ -19,12 +19,13 @@ import { writeNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
 import { askPage } from '@/app/lib/ask'
 import { markHeard } from '@/app/lib/heard'
 import { SetList, type SetListHandle, type PlayableSong } from './SetList'
-import { loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
+import { MY_SETS, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import { rememberSongShown } from '@/app/lib/inPlayer'
 import { PlayerViewsLine } from './ViewsLine'
 import SongCount from './SongCount'
-import { ALL_CHOSEN, saveChannelsOn, toggleFavorite, useFavorites, awaitFirstPlayer, firstPlayer, readLimits, replaceLimits, replaceOldStart, startWithTheBest } from '@/app/lib/limits'
+import { ALL_CHOSEN, saveChannelsOn, useFavorites, awaitFirstPlayer, firstPlayer, readLimits, replaceLimits, replaceOldStart, startWithTheBest } from '@/app/lib/limits'
 import { sharedLimits } from '@/app/lib/sharedLimits'
+import Heart from '@/app/components/Heart'
 import { useT } from '@/app/components/Language'
 import AppHeader from '@/app/components/AppHeader'
 import { recordFetch, readStats } from '@/app/lib/callTracker'
@@ -1685,6 +1686,13 @@ export default function PlayerClient({
     })
   }, [])
 
+  /** Someone chose what to hear next, so it doesn't come from a list started in Browse, the map or History any more. */
+  const endList = useCallback(() => {
+    browsePlaylistRef.current = []
+    lastHeardRef.current = null
+    setLastHeardCard(null)
+  }, [])
+
   const loadChannelIntoState = useCallback((ch: Channel, { keepCurrentSong = false } = {}) => {
     const restoredQueue = [...(ch.queue ?? [])]
     const restoredCurrent = ch.currentCard ?? null
@@ -1692,11 +1700,7 @@ export default function PlayerClient({
       ? currentCardRef.current
       : (restoredCurrent ?? restoredQueue.shift() ?? null)
     channelPickedRef.current = !keepCurrentSong
-    if (!keepCurrentSong) {
-      browsePlaylistRef.current = []
-      lastHeardRef.current = null
-      setLastHeardCard(null)
-    }
+    if (!keepCurrentSong) endList()
 
     // If the track being restored is the one already playing, don't reset
     // lastPlayedUriRef — that would cause the play effect to restart it from scratch.
@@ -1784,7 +1788,7 @@ export default function PlayerClient({
 
     setActiveChannelId(ch.id); activeChannelIdRef.current = ch.id
     localStorage.setItem(ACTIVE_CHANNEL_KEY, ch.id)
-  }, [dedupeHistory])
+  }, [dedupeHistory, endList])
 
   /** Fade out whatever is playing (YouTube iframe or Spotify Web Playback) before switching channels. */
   const fadeOutCurrentPlayback = useCallback(async () => {
@@ -1841,10 +1845,7 @@ export default function PlayerClient({
       chosen.find(c => c.name === playingChannel) ?? chosen.find(c => c.id === activeChannelIdRef.current) ?? chosen[0]
     if (!target) return
     setShuffleChannelIds(new Set(ids.filter(id => id !== target.id)))
-    // Next comes from here, not from a list started in Browse.
-    browsePlaylistRef.current = []
-    lastHeardRef.current = null
-    setLastHeardCard(null)
+    endList()
     if (target.id === activeChannelIdRef.current) {
       channelPickedRef.current = false
       return
@@ -1853,7 +1854,7 @@ export default function PlayerClient({
     setChannels(saved)
     channelsRef.current = saved
     loadChannelIntoState(saved.find(c => c.id === target.id) ?? target, { keepCurrentSong: currentCardRef.current !== null })
-  }, [snapshotCurrentChannel, loadChannelIntoState, saveLeftOut])
+  }, [snapshotCurrentChannel, loadChannelIntoState, saveLeftOut, endList])
   useEffect(() => {
     const choose = () => chooseForNext([ALL_CHANNEL_ID])
     window.addEventListener(ALL_CHOSEN, choose)
@@ -4259,7 +4260,8 @@ export default function PlayerClient({
   const listing =
     listings.find(s => s.channel === from?.channel && s.set === from?.set) ??
     listings.find(s => s.channel === activeName) ?? listings[0]
-  const playingChannel = from?.channel ?? listing?.channel
+  // Favorites and sets someone asked for aren't channels here; the song has its own.
+  const playingChannel = (from?.channel !== MY_SETS && from?.channel) || listing?.channel
   /** The channels the next song comes from. */
   const chosenNames = [activeName, ...[...shuffleChannelIds].filter(id => id !== activeChannelId).map(id => channels.find(c => c.id === id)?.name)]
     .filter((n): n is string => !!n)
@@ -4326,18 +4328,13 @@ export default function PlayerClient({
               {isYt ? 'YouTube ↗' : '↗'}
             </a>
             {isYt && (
-              <button
-                type="button"
-                onClick={() => toggleFavorite(currentCard.track.id)}
-                aria-pressed={favorites.has(currentCard.track.id)}
-                title={t(favorites.has(currentCard.track.id) ? 'Remove from my favorites' : 'Add to my favorites')}
-                aria-label={t('My favorite')}
-                className={`mt-1 flex size-[40px] shrink-0 items-center justify-center rounded-xl border text-xl leading-none hover:border-zinc-400 hover:bg-zinc-800 ${
+              <Heart
+                videoId={currentCard.track.id}
+                on={favorites.has(currentCard.track.id)}
+                className={`mt-1 size-[40px] rounded-xl border text-xl hover:border-zinc-400 hover:bg-zinc-800 ${
                   favorites.has(currentCard.track.id) ? 'border-rose-400 text-rose-400' : 'border-zinc-600 text-zinc-100'
                 }`}
-              >
-                {favorites.has(currentCard.track.id) ? '♥' : '♡'}
-              </button>
+              />
             )}
             {canFullScreen && isYt && (
               <button
@@ -4505,6 +4502,7 @@ export default function PlayerClient({
                   if (addToShuffle && id === activeChannelId) {
                     if (others.length) chooseForNext(others, playingChannel)
                   } else if (addToShuffle) {
+                    endList()
                     channelPickedRef.current = false // the song that is playing carries on
                     setShuffleChannelIds(prev => {
                       const next = new Set(prev)
@@ -4521,7 +4519,7 @@ export default function PlayerClient({
                     if (id !== activeChannelId) switchChannel(id)
                     else if (currentCard) {
                       // Chosen already, through its group, but the song is from elsewhere.
-                      browsePlaylistRef.current = []
+                      endList()
                       if (others.length) channelPickedRef.current = true // SetList plays one when it has just this channel
                       else advance()
                     }
@@ -4867,6 +4865,7 @@ export default function PlayerClient({
           ref={setListRef}
           channelNames={chosenNames}
           leftOut={leftOutNames}
+          onChoose={endList}
           shouldAutoPlay={() => channelPickedRef.current || currentCardRef.current === null}
           onAutoPlay={(song) => {
             channelPickedRef.current = false

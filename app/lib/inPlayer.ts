@@ -1,4 +1,4 @@
-import type { FlatSong } from './browseCatalog'
+import { MY_SETS, type FlatSong } from './browseCatalog'
 
 const KEY = 'earprint-song-shown'
 /** Event: another song is in the player, whether or not it has started. */
@@ -33,5 +33,5 @@ export function songInPlayer(songs: FlatSong[]): FlatSong | undefined {
   if (!shown) return undefined
   const having = songs.filter(s => s.videoId === shown.videoId)
   const channel = channelInPlayer()
-  return having.find(s => s.channel === shown.channel && s.set === shown.set) ?? having.find(s => s.channel === channel) ?? having[0]
+  return having.find(s => s.channel === shown.channel && s.set === shown.set) ?? having.find(s => s.channel === channel) ?? having.find(s => s.channel !== MY_SETS) ?? having[0]
 }
