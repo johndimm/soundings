@@ -875,15 +875,18 @@ function MixBox({ name, state, onToggle }: { name: string; state: 'all' | 'some'
       aria-label={`${name} in the mix`}
       onClick={onToggle}
       // Gray, like the name after it, when none of its songs fit Views.
-      className={`flex-none flex items-center justify-center w-[24px] h-[24px] lg:w-5 lg:h-5 rounded border transition-colors [&:has(+button_[data-none])]:grayscale [&:has(+button_[data-none])]:opacity-45 ${
-        state === 'all'
-          ? 'border-indigo-400 bg-indigo-600 text-white'
-          : state === 'some'
-          ? 'border-indigo-400 bg-zinc-800 text-indigo-200'
-          : 'border-zinc-600 bg-zinc-800 text-transparent hover:border-zinc-400'
-      }`}
+      className="group/box flex-none flex items-center justify-center w-[24px] h-[24px] lg:w-5 lg:h-5 [&:has(+button_[data-none])]:grayscale [&:has(+button_[data-none])]:opacity-45"
     >
-      <span className="text-xs leading-none">{state === 'some' ? '–' : '✓'}</span>
+      {/* Smaller than what a finger can hit. */}
+      <span className={`flex size-[17px] items-center justify-center rounded-[4px] border text-[10px] leading-none transition-colors lg:size-[14px] lg:rounded-[3px] lg:text-[9px] ${
+        state === 'all'
+          ? 'border-indigo-400/60 bg-indigo-500/25 text-indigo-200'
+          : state === 'some'
+          ? 'border-indigo-400/60 text-indigo-200'
+          : 'border-zinc-600 text-transparent group-hover/box:border-zinc-400'
+      }`}>
+        {state === 'some' ? '–' : '✓'}
+      </span>
     </button>
   )
 }
