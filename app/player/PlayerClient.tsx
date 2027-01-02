@@ -1351,6 +1351,9 @@ export default function PlayerClient({
   const [mounted, setMounted] = useState(false)
   const [activeChannelId, setActiveChannelId] = useState<string>('')
   const [shuffleChannelIds, setShuffleChannelIds] = useState<Set<string>>(new Set())
+  /** The channels chosen besides the active one. */
+  const chosenTooRef = useRef(shuffleChannelIds)
+  useEffect(() => { chosenTooRef.current = shuffleChannelIds }, [shuffleChannelIds])
   const [leftOut, setLeftOut] = useState<string[]>([])
   const saveLeftOut = useCallback((ids: string[]) => {
     setLeftOut(ids)
@@ -1428,7 +1431,7 @@ export default function PlayerClient({
   /** True only after the user picks a channel; otherwise a set list may not replace a song that is already on. */
   const channelPickedRef = useRef(false)
   /** What the player was on before the user started something from Browse; resumes when that finishes. */
-  const lastHeardRef = useRef<{ card: CardState; channelId: string; positionMs: number } | null>(null)
+  const lastHeardRef = useRef<{ card: CardState; channelId: string; chosen: string[]; leftOut: string[]; positionMs: number } | null>(null)
   const [lastHeardCard, setLastHeardCard] = useState<CardState | null>(null)
   /** Album panel for `auto 100%` width vs intrinsic — skip `albumPan` when the art already fits horizontally. */
   const albumPanelRef = useRef<HTMLDivElement | null>(null)
@@ -3105,8 +3108,6 @@ export default function PlayerClient({
     })()
   }, [dedupeHistory, isGuideDemo, youtubeOnly])
 
-  const resumeLastHeardRef = useRef<() => void>(() => {})
-
   // Persistent shell: returning from Channels / Settings must re-read localStorage (initial load only runs once).
   const prevPathnameRef = useRef<string | null>(null)
   useEffect(() => {
@@ -3145,10 +3146,6 @@ export default function PlayerClient({
       const yt = youtubePlayerRef.current
       const state = yt?.getPlayerState()
       const idle = state === 0 || state === 2 || state === 5
-      if (idle && lastHeardRef.current) {
-        resumeLastHeardRef.current()
-        return
-      }
       loadChannelIntoState(active, { keepCurrentSong: currentCardRef.current !== null })
       if (idle) {
         yt?.play()
@@ -3238,6 +3235,8 @@ export default function PlayerClient({
         lastHeardRef.current = {
           card: cur,
           channelId: activeChannelIdRef.current,
+          chosen: [activeChannelIdRef.current, ...chosenTooRef.current],
+          leftOut: readLeftOut(),
           positionMs: sliderRef.current,
         }
         setLastHeardCard(cur)
@@ -3268,14 +3267,13 @@ export default function PlayerClient({
     setSongConfirmed(false)
     setPlayGeneration(g => g + 1)
   }, [loadChannelIntoState])
-  resumeLastHeardRef.current = resumeLastHeard
 
   // Browse and the Map open on this song's set, also before it has started.
   useEffect(() => {
     if (currentCard) rememberSongShown(currentCard.track.id, currentCard.from)
   }, [currentCard])
 
-  /** Next song of the set started from Browse, then the song that was on before it. */
+  /** Next song of the list started from Browse. After the last one, the channels that were on before it go on, with a song not heard yet. */
   const playNextFromBrowse = useCallback(() => {
     const next = browsePlaylistRef.current[browsePlaylistIndexRef.current + 1]
     if (next) {
@@ -3284,10 +3282,16 @@ export default function PlayerClient({
       return true
     }
     browsePlaylistRef.current = []
-    if (!lastHeardRef.current) return false
-    resumeLastHeard()
+    const before = lastHeardRef.current
+    endList()
+    if (!before) return false
+    const now = [activeChannelIdRef.current, ...chosenTooRef.current]
+    if (before.chosen.length === now.length && before.chosen.every(id => now.includes(id))) return false
+    chooseForNext(before.chosen, undefined, before.leftOut)
+    if (!before.chosen.includes(activeChannelIdRef.current)) return false
+    channelPickedRef.current = true // SetList plays one when it has these channels
     return true
-  }, [playBrowseSong, resumeLastHeard])
+  }, [playBrowseSong, chooseForNext, endList])
 
   // ── Persist active channel data on change (same snapshot as channel switch — includes DJ settings) ──
   // Only while on /player: the shell keeps this component mounted on other pages. Playback

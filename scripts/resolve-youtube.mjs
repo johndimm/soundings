@@ -124,7 +124,9 @@ function isTheSong(video, song) {
   const other = /\b(cover|karaoke|reaction|reacts|review|tutorial|lesson|first listen|full album|remix|slowed|backing track|play[ -]?along|sheet music|tabs|accompaniment|musical analysis)\b/i
   // "Schubert (Jorge Bolet)": every Schubert video has Schubert in it, so the pianist has to match.
   const player = song.artist.match(/\(([^)]+)\)$/)?.[1].split(', ').pop() ?? song.artist
-  return playsInUS && seconds >= 40 && seconds <= 25 * 60 &&
+  return playsInUS && seconds >= 40 &&
+    // Longer than that is nearly always a whole album, unless the label put it there as one piece.
+    (seconds <= 25 * 60 || (seconds <= 50 * 60 && description.startsWith('Provided to YouTube by'))) &&
     (!other.test(title) || other.test(song.title)) &&
     overlap(song.title, title) >= 0.6 && !otherPiece(song.title, decodeHtml(title)) &&
     // Labels sometimes name a series or a collector instead of the artist; then the album has to match.
@@ -208,7 +210,7 @@ const files = fs.readdirSync(SETS_DIR)
   .filter(f => f.endsWith('.json'))
   .filter(f => !CATEGORY_FILTER || f.replace('.json', '') === CATEGORY_FILTER)
   // Fewest gaps first, so replacing a few dead links doesn't wait behind a channel that is mostly missing.
-  .map(f => [f, JSON.parse(fs.readFileSync(path.join(SETS_DIR, f), 'utf8')).sets.flatMap(s => s.songs).filter(s => !s.videoId).length])
+  .map(f => [f, JSON.parse(fs.readFileSync(path.join(SETS_DIR, f), 'utf8')).sets.flatMap(s => s.songs).filter(s => s.videoId).length])
   .sort(([a, m], [b, n]) => m - n || a.localeCompare(b))
   .map(([f]) => f)
 
@@ -243,7 +245,14 @@ if (DRY_RUN) {
 
 console.log(`\nStarting resolution...\n`)
 
-for (const file of files) {
+// The channels take turns, so that each new one has something to play after the first day.
+// Songs that were searched for in vain before (missed) come after all the others.
+const TURN = 60
+const triedToday = new Set()
+const turns = [false, true].flatMap(missed => files.map(file => ({ file, missed })))
+
+for (const { file, missed } of turns) {
+  let thisTurn = 0
   const filePath = path.join(SETS_DIR, file)
   const data = JSON.parse(fs.readFileSync(filePath, 'utf8'))
   let fileModified = false
@@ -263,6 +272,18 @@ for (const file of files) {
       if (searched >= SEARCH_LIMIT || quotaError) {
         break
       }
+
+      const key = `${file}/${set.title}/${song.artist}/${song.title}`
+      if (triedToday.has(key) || (!wrong && Boolean(song.missed) !== missed)) continue
+      if (thisTurn === TURN) {
+        // Another turn, before the songs that were missed.
+        const at = missed ? -1 : turns.findIndex(t => t.missed)
+        turns.splice(at < 0 ? turns.length : at, 0, { file, missed })
+        thisTurn++
+      }
+      if (thisTurn > TURN) break
+      thisTurn++
+      triedToday.add(key)
 
       const query = `${song.artist} - ${song.title}`
       // YouTube sometimes answers "no results" for one wording of a song it does have.
@@ -298,6 +319,7 @@ for (const file of files) {
       tried++
       if (result.videoId) {
         song.videoId = result.videoId
+        delete song.missed
         fileModified = true
         found++
         fileFound++
@@ -309,6 +331,10 @@ for (const file of files) {
       } else if (result.reason !== 'no_embeddable_result') {
         // The search failed or didn't turn the song up, which says nothing about the song. Leave it for the next run.
         console.log(`  ? ${query.slice(0, 70)} — ${result.reason}`)
+        if (['search_empty', 'no_match'].includes(result.reason)) {
+          song.missed = (song.missed ?? 0) + 1
+          fileModified = true
+        }
       } else {
         song._removeFailed = true
         fileModified = true
@@ -323,7 +349,7 @@ for (const file of files) {
       await sleep(500)
     }
 
-    if (searched >= SEARCH_LIMIT || quotaError) break
+    if (searched >= SEARCH_LIMIT || quotaError || thisTurn > TURN) break
   }
 
   if (fileModified) {

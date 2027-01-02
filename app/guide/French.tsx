@@ -20,7 +20,7 @@ export default function French() {
     <GuideFrame lang="fr" title="Aide">
         <header className="space-y-4">
           <p>
-            Soundings joue de la musique choisie avec soin sur YouTube : environ 10 000 morceaux répartis dans près de
+            Soundings joue de la musique choisie avec soin sur YouTube : environ 10 000 morceaux répartis dans plus de
             60 chaînes, de « Une histoire du rock » au bebop, à la bossa nova et au piano romantique. Il n’y a pas de compte à créer. La langue se choisit en haut de la page.
           </p>
           <p>
@@ -72,7 +72,7 @@ export default function French() {
               ['YouTube ↗', 'Ouvre la vidéo sur YouTube.'],
               ['Plein écran', 'Le bouton aux quatre coins, sous la vidéo. La vidéo remplit l’écran, et Précédent et Suivant restent à côté. Quitter ou la touche Échap ramène la page. Sur un iPhone, utilisez le bouton de YouTube, dans la vidéo.'],
               ['Bouton de partage', 'Crée un lien vers le morceau et la chaîne en cours, avec vos critères. La personne qui l’ouvre reçoit ces critères à la place des siens, et peut cliquer sur Effacer pour les enlever. Vos favoris ne sont pas partagés.'],
-              ['Revenir à ce que vous écoutiez', 'Apparaît quand vous lancez quelque chose depuis Parcourir ou l’Historique. Cliquez pour retrouver le morceau d’avant. Sinon, il revient à la fin de votre liste.'],
+              ['Revenir à ce que vous écoutiez', 'Apparaît quand vous lancez quelque chose depuis Parcourir ou l’Historique. Cliquez pour retrouver le morceau d’avant. Sinon, à la fin de votre liste, les chaînes d’avant reprennent avec un morceau que vous n’avez pas encore entendu.'],
               ['1 234 567 vues', 'Après l’année, et sous la bande de couleurs : le nombre de fois que cette vidéo avait été vue sur YouTube quand nous l’avons noté pour la dernière fois. Nous le notons quand un morceau entre dans la collection, puis chaque fois que le nombre a changé d’un dixième.'],
               ['Liens', 'Après l’année et la série. Ouvre la page Liens sur ce morceau, pour voir qui l’a fait et à quoi d’autre ces personnes ont participé.'],
             ]}

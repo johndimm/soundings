@@ -18,7 +18,7 @@ export default function English() {
     <GuideFrame lang="en" title="Help">
         <header className="space-y-4">
           <p>
-            Soundings plays hand-picked music from YouTube: about 10,000 songs in nearly 60 channels, from A History of Rock
+            Soundings plays hand-picked music from YouTube: about 10,000 songs in more than 60 channels, from A History of Rock
             Music to Bebop, Bossa Nova and Romantic Piano. There is nothing to sign in to. It speaks English, Spanish, French, Japanese and Chinese: choose at the top of the page.
           </p>
           <p>
@@ -67,7 +67,7 @@ export default function English() {
               ['YouTube ↗', 'Opens the video on YouTube.'],
               ['Full screen button', 'The four corners under the video. Makes the video fill the screen and keeps Prev and Next beside it. Exit or the Esc key brings the page back. On an iPhone, use YouTube’s own button in the video.'],
               ['Share button', 'Makes a link to the current song and channel, with your choices under Views. Whoever opens it gets the same choices in place of their own, and can click Clear to drop them. Your favorites are not shared.'],
-              ['Back to what you were hearing', 'Appears after you start something from Browse or History. Click it to return to the earlier song. Otherwise that song comes back when your list ends.'],
+              ['Back to what you were hearing', 'Appears after you start something from Browse or History. Click it to return to the earlier song. Otherwise the channels you had on go on when your list ends, with a song you haven’t heard yet.'],
               ['1,234,567 views', 'After the year, and under the colored strip. How often this video had been watched on YouTube when we last noted it down, which is when a song joins the collection, and again whenever the number has moved by a tenth.'],
               ['Connections', 'After the year and set. Opens the Connections page on this song, to see who made it and what else they were on.'],
             ]}

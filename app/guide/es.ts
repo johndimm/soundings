@@ -4,7 +4,7 @@ const text: GuideText = {
   title: 'Ayuda',
   failed: 'Informe de fallos de reproducción',
   intro: [
-    'Soundings reproduce música elegida a mano en YouTube: unas 10 000 canciones en casi 60 canales, desde «Una historia del rock» hasta el bebop, la bossa nova y el piano romántico. No hace falta crear una cuenta. El idioma se elige en la parte superior de esta página.',
+    'Soundings reproduce música elegida a mano en YouTube: unas 10 000 canciones en más de 60 canales, desde «Una historia del rock» hasta el bebop, la bossa nova y el piano romántico. No hace falta crear una cuenta. El idioma se elige en la parte superior de esta página.',
     'Pasea por un siglo de música. Elige un estilo y déjalo sonar. Cada elección que haces es una lista nueva. Pulsa Siguiente cuando te aburras. Cuando algo te llame la atención, mira en el [Mapa](/map) qué hay cerca y en [Vínculos](/connections) quién lo hizo.',
     'La mayoría de los servicios de música te piden que valores canciones y luego te recomiendan las que gustaron a quienes coinciden contigo. Aquí los mandos los llevas tú. Los canales, los años, las visualizaciones, el mapa y la búsqueda son herramientas para delimitar tus propios territorios: por ejemplo, el jazz poco conocido de los años sesenta, o los grandes éxitos del soul y de la música latina juntos.',
     'Elige un canal en [Escuchar](/player) y déjalo correr, o busca canciones concretas en [Explorar](/browse).',
@@ -26,7 +26,7 @@ const text: GuideText = {
         ['YouTube ↗', 'Abre el video en YouTube.'],
         ['Pantalla completa', 'El botón de las cuatro esquinas, debajo del video. El video llena la pantalla, con Anterior y Siguiente al lado. Salir o la tecla Esc devuelven la página. En un iPhone, usa el botón de YouTube dentro del video.'],
         ['Botón de compartir', 'Crea un enlace a la canción y el canal actuales, con tus criterios. Quien lo abra recibe esos criterios en lugar de los suyos, y puede hacer clic en Borrar para quitarlos. Tus favoritas no se comparten.'],
-        ['Volver a lo que escuchabas', 'Aparece cuando inicias algo desde Explorar o el Historial. Haz clic para recuperar la canción anterior. Si no, volverá cuando termine tu lista.'],
+        ['Volver a lo que escuchabas', 'Aparece cuando inicias algo desde Explorar o el Historial. Haz clic para recuperar la canción anterior. Si no, cuando termine tu lista siguen los canales de antes, con una canción que aún no has oído.'],
         ['1.234.567 visualizaciones', 'Después del año y debajo de la franja de colores: cuántas veces se había visto este video en YouTube la última vez que lo anotamos. Lo anotamos cuando una canción entra en la colección, y de nuevo cada vez que el número cambia una décima parte.'],
         ['Vínculos', 'Después del año y la serie. Abre la página Vínculos en esta canción, para ver quién la hizo y en qué más participó.'],
       ],

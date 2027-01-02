@@ -3,7 +3,7 @@
 import { FAVORITES_SET, getCachedBrowseCatalog, loadBrowseCatalog } from '@/app/lib/browseCatalog'
 import { useT } from '@/app/components/Language'
 import { markHeard, pickFrom, unheard } from '@/app/lib/heard'
-import { fitsLimits, readFavorites, readLimits, useFavorites, type Limited } from '@/app/lib/limits'
+import { fitsLimits, readFavorites, readLimits, useFavorites, useLimits, type Limited } from '@/app/lib/limits'
 import { readMyChannels, songsOf, useMyChannels } from '@/app/lib/myChannels'
 import { useCallback, useEffect, useImperativeHandle, forwardRef, useRef, useState, useMemo } from 'react'
 
@@ -129,6 +129,7 @@ export const SetList = forwardRef<SetListHandle, {
 
   const mine = useMyChannels()
   const favorites = useFavorites()
+  const limits = useLimits()
   // One of their own loads again when its choices change, and Favorites with every heart.
   const own = JSON.stringify(mine.filter(c => channelNames.includes(c.name)).map(c => c.selection))
   const channelNamesKey = channelNames.slice().sort().join('\0') + (own === '[]' ? '' : own + (own.includes(FAVORITES_SET) ? [...favorites].join() : ''))
@@ -148,7 +149,7 @@ export const SetList = forwardRef<SetListHandle, {
 
       if (loaded.length > 0 && shouldAutoPlay()) {
         const songs = loaded.flatMap(ch => ch.allPlayable).filter(s => !leftOutRef.current.includes(s.channel))
-        const pick = pickFrom(unheard(withinLimits(inChosenSets(songs, readSkippedSets())), songs))
+        const pick = pickFrom(unheard(withinLimits(inChosenSets(songs, readSkippedSets())), getCachedBrowseCatalog() ?? songs))
         if (pick) {
           markHeard(pick.channelSlug, pick.videoId)
           console.info('[SET] auto-play:', pick.artist, '—', pick.title)
@@ -162,7 +163,7 @@ export const SetList = forwardRef<SetListHandle, {
 
   const pickNextUnheard = useCallback((): PlayableSong | null => {
     const pool = withinLimits(inChosenSets(allPlayable, skippedSets))
-    const pick = pickFrom(unheard(pool, allPlayable))
+    const pick = pickFrom(unheard(pool, getCachedBrowseCatalog() ?? allPlayable))
     if (!pick) return null
     markHeard(pick.channelSlug, pick.videoId)
     return { artist: pick.artist, title: pick.title, videoId: pick.videoId, note: pick.note, channel: pick.channel, setTitle: pick.setTitle }
@@ -205,6 +206,8 @@ export const SetList = forwardRef<SetListHandle, {
   const shown = channels.filter(ch => !ch.own).map(ch => ({
     ...ch,
     titles: [...new Set(ch.allPlayable.map(s => s.setTitle))],
+    /** How many songs of a set fit Views, as on the channel buttons. */
+    count: (title: string) => new Set(ch.allPlayable.filter(s => s.setTitle === title && fitsLimits(s, limits, favorites)).map(s => s.videoId)).size,
   })).filter(ch => ch.titles.length > 0)
   const total = shown.reduce((n, ch) => n + ch.titles.length, 0)
   if (total < 2) return null
@@ -238,17 +241,20 @@ export const SetList = forwardRef<SetListHandle, {
               </span>
             </div>
             <div className="grid gap-x-4 sm:grid-cols-2">
-              {ch.titles.map(title => (
-                <label key={title} className="flex min-h-[32px] min-w-0 cursor-pointer items-center gap-2 text-zinc-200">
+              {ch.titles.map(title => {
+                const n = ch.count(title)
+                return (
+                <label key={title} className={`flex min-h-[32px] min-w-0 cursor-pointer items-center gap-2 ${n ? 'text-zinc-200' : 'text-zinc-500'}`}>
                   <input
                     type="checkbox"
                     checked={!skipped.includes(title)}
                     onChange={() => setSkipped(ch.slug, skipped.includes(title) ? skipped.filter(t => t !== title) : [...skipped, title])}
                     className="h-[18px] w-[18px] shrink-0 accent-indigo-600"
                   />
-                  <span className="min-w-0">{title}</span>
+                  <span className="min-w-0">{title} <span className="text-xs tabular-nums text-zinc-400">{t.n(n)}</span></span>
                 </label>
-              ))}
+                )
+              })}
             </div>
           </div>
         )

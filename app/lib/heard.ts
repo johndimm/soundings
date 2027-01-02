@@ -5,8 +5,14 @@ const LATELY_KEY = 'earprint-lately'
 const LATELY = 100
 
 type Song = { videoId: string; title: string; artist: string }
+type Known = Omit<Song, 'videoId'> & { videoId?: string | null }
+
+/** What was written in this visit, for when the browser has no room to store it. */
+const written = new Map<string, string[]>()
 
 function read(key: string): string[] {
+  const own = written.get(key)
+  if (own) return own
   try {
     const list = JSON.parse(localStorage.getItem(key) ?? '[]')
     return Array.isArray(list) ? list : []
@@ -14,7 +20,10 @@ function read(key: string): string[] {
 }
 
 function write(key: string, ids: string[]) {
-  try { localStorage.setItem(key, JSON.stringify(ids)) } catch {}
+  try {
+    localStorage.setItem(key, JSON.stringify(ids))
+    written.delete(key)
+  } catch { written.set(key, ids) }
 }
 
 export function markHeard(slug: string, videoId: string) {
@@ -22,28 +31,51 @@ export function markHeard(slug: string, videoId: string) {
   write(LATELY_KEY, [...read(LATELY_KEY).filter(id => id !== videoId), videoId].slice(-LATELY))
 }
 
-const lists = () => Object.keys(localStorage).filter(key => key.startsWith(PREFIX))
+const lists = () => [...new Set([...Object.keys(localStorage), ...written.keys()])].filter(key => key.startsWith(PREFIX))
 
-/** The same song by the same artist, also when it is another video of it. */
-const songKey = (s: Song) =>
-  `${s.title.replace(/[([].*?[)\]]/g, '')} ${s.artist}`.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')
+const plain = (s: string) => s.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')
+const keys = new WeakMap<object, { song: string; tune: string }>()
 
-function without<T extends Song>(pool: T[], ids: Set<string>, known: Song[]): T[] {
-  const keys = new Set(known.filter(s => ids.has(s.videoId)).map(songKey))
-  return pool.filter(s => !ids.has(s.videoId) && !keys.has(songKey(s)))
+/** The same song by the same artist, also when it is another video of it or the name is written another way; and the tune, whoever plays it. */
+function keysOf(s: Omit<Song, 'videoId'>) {
+  let k = keys.get(s)
+  if (!k) {
+    const tune = plain(s.title.replace(/[([].*?[)\]]/g, '')) || plain(s.title)
+    // "The Kinks" and "the Kinks", "Booker T. & the M.G.'s" and "Booker T. and the MGs"
+    const artist = plain(s.artist.replace(/\b(the|and)\b/gi, ' ').replace(/\b(ft|feat)\b.*/i, ''))
+    k = { song: `${tune} ${artist}`, tune }
+    keys.set(s, k)
+  }
+  return k
+}
+
+function without<T extends Song>(pool: T[], ids: Set<string>, known: Known[]): T[] {
+  const heard = new Set(known.filter(s => s.videoId && ids.has(s.videoId)).map(s => keysOf(s).song))
+  return pool.filter(s => !ids.has(s.videoId) && !heard.has(keysOf(s).song))
+}
+
+/** Another version of a tune heard lately waits, as long as there is something else. */
+function otherTunes<T extends Song>(songs: T[], known: Known[]): T[] {
+  const lately = new Set(read(LATELY_KEY))
+  const tunes = new Set(known.filter(s => s.videoId && lately.has(s.videoId)).map(s => keysOf(s).tune))
+  const others = songs.filter(s => !tunes.has(keysOf(s).tune))
+  return others.length > 0 ? others : songs
 }
 
 /**
  * The songs of the pool that haven't been heard, in whatever channel that was. When there are none left,
  * the pool starts over, except for what was heard lately. `known` are the songs that heard ones are looked up in.
  */
-export function unheard<T extends Song>(pool: T[], known: Song[]): T[] {
+export function unheard<T extends Song>(pool: T[], known: Known[]): T[] {
   const left = without(pool, new Set(lists().flatMap(read)), known)
-  if (left.length > 0 || pool.length === 0) return left
-  // Only these start over: what was heard outside the pool stays heard, and so does the latest half of it.
-  const again = new Set(pool.map(songKey))
-  const ids = new Set([...pool, ...known.filter(s => again.has(songKey(s)))].map(s => s.videoId))
-  const lately = new Set(read(LATELY_KEY).filter(id => ids.has(id)).slice(-Math.floor(pool.length / 2)))
+  if (left.length > 0 || pool.length === 0) return otherTunes(left, known)
+  // Only these start over: what was heard outside the pool stays heard, and so does the latest half of it,
+  // or all but the one heard longest ago when there are just a few.
+  const again = new Set(pool.map(s => keysOf(s).song))
+  const ids = new Set([...pool, ...known.filter(s => again.has(keysOf(s).song))].flatMap(s => s.videoId ?? []))
+  const rest = Math.max(Math.floor(pool.length / 2), Math.min(pool.length - 1, 4))
+  const latest = read(LATELY_KEY).filter(id => ids.has(id))
+  const lately = new Set(rest ? latest.slice(-rest) : [])
   for (const key of lists()) write(key, read(key).filter(id => !ids.has(id) || lately.has(id)))
   console.info('[SET] all songs heard, starting over')
   const rested = without(pool, lately, known)

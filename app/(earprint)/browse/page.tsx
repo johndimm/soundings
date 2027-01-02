@@ -11,7 +11,7 @@ import { SONG_SHOWN, channelInPlayer, fitsChannelOn, songInPlayer } from '@/app/
 import Heart from '@/app/components/Heart'
 import ViewsLine from '@/app/player/ViewsLine'
 import { useT } from '@/app/components/Language'
-import { BROWSE_FIELDS, FAVORITES_ID, SEARCH_FIELDS, ownViews, readMyChannels, songsIn, useMyChannels, withoutCopies, type MyChannel, type Selection } from '@/app/lib/myChannels'
+import { BROWSE_FIELDS, FAVORITES_ID, SEARCH_FIELDS, isEmpty, ownViews, readMyChannels, songsIn, useMyChannels, withoutCopies, type MyChannel, type Selection } from '@/app/lib/myChannels'
 import MyChannels from './MyChannels'
 import AskForMusic from './AskForMusic'
 
@@ -94,12 +94,30 @@ function selectionsFor(songs: FlatSong[], { artist, channel, set }: Asked): Part
   return inChannel && { channelGroup: inChannel.channelGroup, channel: inChannel.channel }
 }
 
-/** Their own channel, if one is on in the player: it opens here, to look at or change, unless something else was asked for. */
-function ownChannelOn({ artist, channel, set }: Asked): MyChannel | null {
-  if (artist || channel || set) return null
+/** What is in the filters, and which of their own channels is open. */
+type Chosen = { selection: Selection; openId: string | null; own: Limits | null }
+
+const channelsOn = () => localStorage.getItem('earprint-channels-on')
+/** What someone chose here before going to another page, and the channels that were on in the player then. */
+let left: (Chosen & { channels: string | null }) | null = null
+
+/**
+ * What to open with, unless something else was asked for: what they chose here last, as long as the song in the player
+ * is in it or the channels are still the same; otherwise their own channel that is on in the player, to look at or change.
+ */
+function chosenBefore({ artist, channel, set }: Asked, songs: FlatSong[]): Chosen | null {
+  if (artist || channel || set || !songs.length) return null
   try {
-    const id = localStorage.getItem(ACTIVE_CHANNEL_KEY)
-    return readMyChannels().find(c => c.id === id) ?? null
+    const mine = readMyChannels()
+    if (left) {
+      const song = songInPlayer(songs)
+      if (left.channels === channelsOn() || (song && songsIn(left.selection, songs, readFavorites()).some(s => s.videoId === song.videoId))) {
+        return { ...left, openId: mine.some(c => c.id === left?.openId) ? left.openId : null }
+      }
+      left = null
+    }
+    const on = mine.find(c => c.id === localStorage.getItem(ACTIVE_CHANNEL_KEY))
+    return on ? { selection: on.selection, openId: on.id, own: ownViews(on) } : null
   } catch {
     return null
   }
@@ -197,15 +215,16 @@ export default function BrowsePage() {
   const favorites = useFavorites()
   // At the end, so that in any other list the songs stay where they are when one is added.
   const allSongs = useMemo(() => [...collection, ...favoritesAsSet(collection, favorites)], [collection, favorites])
-  /** One of their own channels, brought back into the filters. */
-  const [opened, setOpened] = useState<MyChannel | null>(() => (collection.length ? ownChannelOn(asked) : null))
-  const [openId, setOpenId] = useState<string | null>(opened?.id ?? null)
+  const [start] = useState(() => chosenBefore(asked, collection))
+  /** What was brought back into the filters: one of their own channels, or what they chose here before. */
+  const [opened, setOpened] = useState<Selection | null>(start && start.selection)
+  const [openId, setOpenId] = useState<string | null>(start && start.openId)
   /** What is ticked in the filters, by field. */
   const [ticked, setTicked] = useState<Record<string, string[]>>({})
-  const [search, setSearch] = useState('')
+  const [search, setSearch] = useState(opened?.search ?? '')
   const limitsNow = useLimits()
   /** The Views of the open channel, if it has its own. The ones chosen for everything stay as they are. */
-  const [own, setOwn] = useState<Limits | null>(() => opened && ownViews(opened))
+  const [own, setOwn] = useState<Limits | null>(start && start.own)
   const chosenLimits = own ?? limitsNow
   const selection = useMemo<Selection>(() => ({ ticks: ticked, search }), [ticked, search])
   const myChannels = useMyChannels()
@@ -215,7 +234,7 @@ export default function BrowsePage() {
     try { return localStorage.getItem('earprint-now-playing-id') } catch { return null }
   })
   const [initialSelections, setInitialSelections] = useState(() => (opened ? undefined : selectionsFor(allSongs, asked)))
-  const [filteredSongs, setFilteredSongs] = useState<FlatSong[]>(() => (opened ? songsIn(opened.selection, collection, favorites) : matching(allSongs, initialSelections)))
+  const [filteredSongs, setFilteredSongs] = useState<FlatSong[]>(() => (opened ? songsIn(opened, collection, favorites) : matching(allSongs, initialSelections)))
   /** Counts up to rebuild the filters around a selection made outside them. */
   const [filtersVersion, setFiltersVersion] = useState(0)
   const [asking, setAsking] = useState(false)
@@ -234,25 +253,35 @@ export default function BrowsePage() {
   /** Whether someone has chosen something here; from then on the ticks are theirs. */
   const touchedRef = useRef(false)
 
-  const open = (channel: MyChannel, songs = collection) => {
+  /** Whether the ticks or the search are someone's choice, to keep for when they come back. */
+  const choseRef = useRef(start !== null)
+  const openWith = ({ selection, openId, own }: Chosen, songs: FlatSong[]) => {
     touchedRef.current = true
-    setFilteredSongs(songsIn(channel.selection, songs, readFavorites()))
+    setFilteredSongs(songsIn(selection, songs, readFavorites()))
     setInitialSelections(undefined)
-    setOpened(channel)
-    setOpenId(channel.id)
-    setSearch(channel.selection.search)
-    setOwn(ownViews(channel))
+    setOpened(selection)
+    setOpenId(openId)
+    setSearch(selection.search)
+    setOwn(own)
     setFiltersVersion(v => v + 1)
   }
+  const open = (channel: MyChannel) => openWith({ selection: channel.selection, openId: channel.id, own: ownViews(channel) }, collection)
+
+  const chosenRef = useRef<Chosen | null>(null)
+  useEffect(() => { chosenRef.current = { selection, openId, own } })
+  useEffect(() => () => {
+    const chosen = chosenRef.current
+    if (choseRef.current) left = chosen && !isEmpty(chosen.selection) ? { ...chosen, channels: channelsOn() } : null
+  }, [])
 
   useEffect(() => {
     if (getCachedBrowseCatalog() === collection) return
     loadBrowseCatalog()
       .then(loaded => {
         setCollection(loaded)
-        const on = ownChannelOn(asked)
-        if (on) {
-          open(on, loaded)
+        const before = chosenBefore(asked, loaded)
+        if (before) {
+          openWith(before, loaded)
           return
         }
         const data = [...loaded, ...favoritesAsSet(loaded, readFavorites())]
@@ -311,7 +340,7 @@ export default function BrowsePage() {
   }, [])
 
   const show = useCallback(async (sel: Partial<FlatSong>) => {
-    touchedRef.current = true
+    touchedRef.current = choseRef.current = true
     let songs = allSongs
     if (!matching(songs, sel).length) {
       songs = await refreshBrowseCatalog().catch(() => collection)
@@ -406,8 +435,8 @@ export default function BrowsePage() {
         {/* FilterPanel sidebar + drag handle */}
         <div className="fp_dark shrink-0 border-r border-zinc-800 bg-zinc-950 sm:w-[var(--sidebar-w)] sm:max-w-[45%] [scrollbar-gutter:stable] sm:overflow-y-auto"
           ref={sidebarRef}
-          onClickCapture={() => { touchedRef.current = true }}
-          onSubmitCapture={() => { touchedRef.current = true }}
+          onClickCapture={() => { touchedRef.current = choseRef.current = true }}
+          onSubmitCapture={() => { touchedRef.current = choseRef.current = true }}
           style={{ '--sidebar-w': sidebarWidth ? `${sidebarWidth}px` : 'max-content' } as React.CSSProperties}>
           <button
             type="button"
@@ -446,7 +475,7 @@ export default function BrowsePage() {
                 translate={t}
                 only={withinLimits}
                 callback={handleFilterChange}
-                query={opened?.selection.search ?? ''}
+                query={opened?.search ?? ''}
                 searchFields={[...SEARCH_FIELDS]}
                 onSearch={setSearch}
                 // One of their own stays open, to choose again for it.
@@ -455,7 +484,7 @@ export default function BrowsePage() {
                   ...f, ...FILTERS[f.field],
                   onChoose: (values: string[]) => setTicked(now => ({ ...now, [f.field]: values })),
                 }))}
-                initialSelections={opened?.selection.ticks ?? (initialSelections as Record<string, string> | undefined)}
+                initialSelections={opened?.ticks ?? (initialSelections as Record<string, string> | undefined)}
               />
             )}
           </div>
