@@ -1563,7 +1563,8 @@
           "album": "Alexandre Tharaud Plays Scarlatti",
           "year": 2011,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Keyboard Sonata in G Minor, K. 8: Allegro",
@@ -1595,7 +1596,8 @@
           "album": "Alexandre Tharaud Plays Scarlatti",
           "year": 2011,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Keyboard Sonata in C Major, K. 420: Allegro",
@@ -1603,7 +1605,8 @@
           "album": "Alexandre Tharaud Plays Scarlatti",
           "year": 2011,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Keyboard Sonata in F Minor, K. 481: Andante è cantabile",
@@ -1619,7 +1622,8 @@
           "album": "Alexandre Tharaud Plays Scarlatti",
           "year": 2011,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Keyboard Sonata in D Minor, K. 64: Gavota - Allegro",
@@ -1643,7 +1647,8 @@
           "album": "Alexandre Tharaud Plays Scarlatti",
           "year": 2011,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Keyboard Sonata in B-Flat Major, K. 472: Andante",
@@ -1683,7 +1688,8 @@
           "album": "Alexandre Tharaud Plays Scarlatti",
           "year": 2011,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         }
       ]
     },
@@ -1778,7 +1784,8 @@
           "album": "Mozart & Contemporaries",
           "year": 2021,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         }
       ]
     },
@@ -2184,7 +2191,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 1 in D Minor, BWV 812: II. Courante",
@@ -2192,7 +2200,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 1 in D Minor, BWV 812: III. Sarabande",
@@ -2200,7 +2209,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 1 in D Minor, BWV 812: IV. Menuet I-II",
@@ -2208,7 +2218,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 1 in D Minor, BWV 812: V. Gigue",
@@ -2216,7 +2227,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 2 in C Minor, BWV 813: I. Allemande",
@@ -2224,7 +2236,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 2 in C Minor, BWV 813: II. Courante",
@@ -2232,7 +2245,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 2 in C Minor, BWV 813: III. Sarabande",
@@ -2240,7 +2254,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 2 in C Minor, BWV 813: IV. Air",
@@ -2248,7 +2263,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 2 in C Minor, BWV 813: V. Menuet I-II",
@@ -2256,7 +2272,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 2 in C Minor, BWV 813: VI. Gigue",
@@ -2264,7 +2281,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 3 in B Minor, BWV 814: I. Allemande",
@@ -2272,7 +2290,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 3 in B Minor, BWV 814: II. Courante",
@@ -2280,7 +2299,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 3 in B Minor, BWV 814: III. Sarabande",
@@ -2288,7 +2308,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 3 in B Minor, BWV 814: IV. Anglaise",
@@ -2296,7 +2317,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 3 in B Minor, BWV 814: V. Menuet",
@@ -2304,7 +2326,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 3 in B Minor, BWV 814: VI. Gigue",
@@ -2312,7 +2335,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 4 in E-Flat Major, BWV 815: I. Allemande",
@@ -2320,7 +2344,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 4 in E-Flat Major, BWV 815: II. Courante",
@@ -2328,7 +2353,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 4 in E-Flat Major, BWV 815: III. Sarabande",
@@ -2336,7 +2362,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 4 in E-Flat Major, BWV 815: IV. Gavotte",
@@ -2344,7 +2371,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 4 in E-Flat Major, BWV 815: V. Menuet",
@@ -2352,7 +2380,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 4 in E-Flat Major, BWV 815: VI. Air",
@@ -2360,7 +2389,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 4 in E-Flat Major, BWV 815: VII. Gigue",
@@ -2368,7 +2398,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 5 in G Major, BWV 816: I. Allemande",
@@ -2376,7 +2407,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 5 in G Major, BWV 816: II. Courante",
@@ -2384,7 +2416,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 5 in G Major, BWV 816: III. Sarabande",
@@ -2392,7 +2425,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 5 in G Major, BWV 816: IV. Gavotte",
@@ -2400,7 +2434,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 5 in G Major, BWV 816: V. Bourrée",
@@ -2408,7 +2443,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 5 in G Major, BWV 816: VI. Loure",
@@ -2416,7 +2452,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 5 in G Major, BWV 816: VII. Gigue",
@@ -2424,7 +2461,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 6 in E Major, BWV 817: I. Allemande",
@@ -2432,7 +2470,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 6 in E Major, BWV 817: II. Courante",
@@ -2440,7 +2479,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 6 in E Major, BWV 817: III. Sarabande",
@@ -2448,7 +2488,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 6 in E Major, BWV 817: IV. Gavotte",
@@ -2456,7 +2497,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 6 in E Major, BWV 817: V. Polonaise",
@@ -2464,7 +2506,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 6 in E Major, BWV 817: VI. Menuet",
@@ -2472,7 +2515,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 6 in E Major, BWV 817: VII. Bourrée",
@@ -2480,7 +2524,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "French Suite No. 6 in E Major, BWV 817: VIII. Gigue",
@@ -2488,7 +2533,8 @@
           "album": "Bach: The French Suites",
           "year": 2016,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         }
       ]
     },
@@ -2503,7 +2549,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Chorale Prelude, BWV 734, \"Nun freut euch, lieben Christen g'mein\"",
@@ -2511,7 +2558,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Prelude and Fugue in E Minor, BWV 855: I. Prelude",
@@ -2519,7 +2567,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Prelude and Fugue in E Minor, BWV 855: II. Fugue",
@@ -2527,7 +2576,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Organ Sonata No. 4 in E Minor, BWV 528: II. Adagio",
@@ -2535,7 +2585,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Prelude and Fugue in D Major, BWV 850: I. Prelude",
@@ -2543,7 +2594,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Prelude and Fugue in D Major, BWV 850: II. Fugue",
@@ -2551,7 +2603,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Chorale Prelude, BWV 659, \"Nun komm der Heiden Heiland\"",
@@ -2559,7 +2612,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Prelude and Fugue in C Minor, BWV 847: I. Prelude",
@@ -2567,7 +2621,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Prelude and Fugue in C Minor, BWV 847: II. Fugue",
@@ -2575,7 +2630,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "\"Widerstehe doch der Sünde\", BWV 54, Aria",
@@ -2583,7 +2639,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Aria variata in A Minor, BWV 989: I. Aria",
@@ -2591,7 +2648,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Invention No. 12 in A Major, BWV 783",
@@ -2599,7 +2657,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Sinfonia No. 12 in A Major, BWV 798",
@@ -2607,7 +2666,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Partita No. 3 for Violin Solo in E Major, BWV 1006, 3. Gavotte",
@@ -2615,7 +2675,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Prelude and Fugue in E Minor, BWV 855a, Prelude",
@@ -2623,7 +2684,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Sinfonia No. 15 in B Minor, BWV 801",
@@ -2631,7 +2693,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Invention No. 15 in B Minor, BWV 786",
@@ -2639,7 +2702,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Harpsichord Concerto in D Minor, BWV 974: I. Andante",
@@ -2647,7 +2711,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Harpsichord Concerto in D Minor, BWV 974: II. Adagio",
@@ -2655,7 +2720,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Harpsichord Concerto in D Minor, BWV 974: III. Presto",
@@ -2663,7 +2729,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Chorale Prelude, BWV 639, \"Ich ruf zu dir, Her Jesu Christ\"",
@@ -2671,7 +2738,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Fantasia and Fugue in A Minor, BWV 904: I. Fantasia",
@@ -2679,7 +2747,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         },
         {
           "title": "Fantasia and Fugue in A Minor, BWV 904: II. Fugue",
@@ -2687,7 +2756,8 @@
           "album": "Johann Sebastian Bach",
           "year": 2018,
           "note": "",
-          "videoId": null
+          "videoId": null,
+          "missed": 1
         }
       ]
     },

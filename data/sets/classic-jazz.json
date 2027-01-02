@@ -2870,6 +2870,629 @@
           "videoId": "Sek1vLw3s20"
         }
       ]
+    },
+    {
+      "title": "Coleman Hawkins and Ben Webster",
+      "description": "The tenor saxophone as a big man with a soft voice.",
+      "flow": "",
+      "songs": [
+        {
+          "title": "The Man I Love",
+          "artist": "Coleman Hawkins",
+          "album": "Coleman Hawkins: The Bebop Years",
+          "year": 1944,
+          "note": ""
+        },
+        {
+          "title": "Woody 'n' You",
+          "artist": "Coleman Hawkins",
+          "album": "Coleman Hawkins: The Bebop Years",
+          "year": 1944,
+          "note": ""
+        },
+        {
+          "title": "Picasso",
+          "artist": "Coleman Hawkins",
+          "album": "Picasso",
+          "year": 1948,
+          "note": "Alone. No rhythm section, in 1948."
+        },
+        {
+          "title": "Blues for Yolande",
+          "artist": "Coleman Hawkins & Ben Webster",
+          "album": "Coleman Hawkins Encounters Ben Webster",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "It Never Entered My Mind",
+          "artist": "Coleman Hawkins & Ben Webster",
+          "album": "Coleman Hawkins Encounters Ben Webster",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Prisoner of Love",
+          "artist": "Coleman Hawkins & Ben Webster",
+          "album": "Coleman Hawkins Encounters Ben Webster",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Tangerine",
+          "artist": "Coleman Hawkins & Ben Webster",
+          "album": "Coleman Hawkins Encounters Ben Webster",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Shine On, Harvest Moon",
+          "artist": "Coleman Hawkins & Ben Webster",
+          "album": "Coleman Hawkins Encounters Ben Webster",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Soulville",
+          "artist": "Ben Webster",
+          "album": "Soulville",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Time on My Hands",
+          "artist": "Ben Webster",
+          "album": "Soulville",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Where Are You",
+          "artist": "Ben Webster",
+          "album": "Soulville",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Makin' Whoopee",
+          "artist": "Ben Webster",
+          "album": "Soulville",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Chelsea Bridge",
+          "artist": "Gerry Mulligan & Ben Webster",
+          "album": "Gerry Mulligan Meets Ben Webster",
+          "year": 1960,
+          "note": ""
+        },
+        {
+          "title": "The Cat Walk",
+          "artist": "Gerry Mulligan & Ben Webster",
+          "album": "Gerry Mulligan Meets Ben Webster",
+          "year": 1960,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Lester Young and Teddy Wilson",
+      "description": "Light, cool and ten years ahead.",
+      "flow": "In order of release.",
+      "songs": [
+        {
+          "title": "Shoe Shine Boy",
+          "artist": "Count Basie & His Orchestra",
+          "album": "The Complete Decca Recordings",
+          "year": 1936,
+          "note": ""
+        },
+        {
+          "title": "Oh! Lady Be Good",
+          "artist": "Count Basie & His Orchestra",
+          "album": "The Complete Decca Recordings",
+          "year": 1936,
+          "note": ""
+        },
+        {
+          "title": "Mean to Me",
+          "artist": "Teddy Wilson & Billie Holiday",
+          "album": "Teddy Wilson & His Orchestra",
+          "year": 1937,
+          "note": ""
+        },
+        {
+          "title": "Foolin' Myself",
+          "artist": "Teddy Wilson & Billie Holiday",
+          "album": "Teddy Wilson & His Orchestra",
+          "year": 1937,
+          "note": ""
+        },
+        {
+          "title": "I'll Never Be the Same",
+          "artist": "Teddy Wilson & Billie Holiday",
+          "album": "Teddy Wilson & His Orchestra",
+          "year": 1937,
+          "note": ""
+        },
+        {
+          "title": "Don't Blame Me",
+          "artist": "Teddy Wilson",
+          "album": "Piano Solos",
+          "year": 1937,
+          "note": ""
+        },
+        {
+          "title": "Between the Devil and the Deep Blue Sea",
+          "artist": "Teddy Wilson",
+          "album": "Piano Solos",
+          "year": 1937,
+          "note": ""
+        },
+        {
+          "title": "I Want a Little Girl",
+          "artist": "Kansas City Six",
+          "album": "Kansas City Six",
+          "year": 1938,
+          "note": ""
+        },
+        {
+          "title": "Way Down Yonder in New Orleans",
+          "artist": "Kansas City Six",
+          "album": "Kansas City Six",
+          "year": 1938,
+          "note": ""
+        },
+        {
+          "title": "D.B. Blues",
+          "artist": "Lester Young",
+          "album": "The Complete Aladdin Recordings",
+          "year": 1945,
+          "note": ""
+        },
+        {
+          "title": "These Foolish Things",
+          "artist": "Lester Young",
+          "album": "The Complete Aladdin Recordings",
+          "year": 1945,
+          "note": ""
+        },
+        {
+          "title": "There Will Never Be Another You",
+          "artist": "Lester Young",
+          "album": "The President Plays with the Oscar Peterson Trio",
+          "year": 1954,
+          "note": ""
+        },
+        {
+          "title": "I Can't Get Started",
+          "artist": "Lester Young",
+          "album": "The President Plays with the Oscar Peterson Trio",
+          "year": 1954,
+          "note": ""
+        },
+        {
+          "title": "All of Me",
+          "artist": "Lester Young & Teddy Wilson",
+          "album": "Pres and Teddy",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Prisoner of Love",
+          "artist": "Lester Young & Teddy Wilson",
+          "album": "Pres and Teddy",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Louise",
+          "artist": "Lester Young & Teddy Wilson",
+          "album": "Pres and Teddy",
+          "year": 1959,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Django Reinhardt and Stéphane Grappelli",
+      "description": "The Hot Club of France: three guitars, a violin, a bass, and no drums.",
+      "flow": "In order of release.",
+      "songs": [
+        {
+          "title": "Dinah",
+          "artist": "Quintet of the Hot Club of France",
+          "album": "Quintette du Hot Club de France",
+          "year": 1934,
+          "note": ""
+        },
+        {
+          "title": "Tiger Rag",
+          "artist": "Quintet of the Hot Club of France",
+          "album": "Quintette du Hot Club de France",
+          "year": 1934,
+          "note": ""
+        },
+        {
+          "title": "Minor Swing",
+          "artist": "Quintet of the Hot Club of France",
+          "album": "Quintette du Hot Club de France",
+          "year": 1937,
+          "note": ""
+        },
+        {
+          "title": "Daphne",
+          "artist": "Quintet of the Hot Club of France",
+          "album": "Quintette du Hot Club de France",
+          "year": 1937,
+          "note": ""
+        },
+        {
+          "title": "Ain't Misbehavin'",
+          "artist": "Quintet of the Hot Club of France",
+          "album": "Quintette du Hot Club de France",
+          "year": 1937,
+          "note": ""
+        },
+        {
+          "title": "Honeysuckle Rose",
+          "artist": "Quintet of the Hot Club of France",
+          "album": "Quintette du Hot Club de France",
+          "year": 1938,
+          "note": ""
+        },
+        {
+          "title": "Swing from Paris",
+          "artist": "Quintet of the Hot Club of France",
+          "album": "Quintette du Hot Club de France",
+          "year": 1938,
+          "note": ""
+        },
+        {
+          "title": "J'attendrai",
+          "artist": "Quintet of the Hot Club of France",
+          "album": "Quintette du Hot Club de France",
+          "year": 1939,
+          "note": ""
+        },
+        {
+          "title": "Hungaria",
+          "artist": "Quintet of the Hot Club of France",
+          "album": "Quintette du Hot Club de France",
+          "year": 1939,
+          "note": ""
+        },
+        {
+          "title": "Les Yeux noirs",
+          "artist": "Django Reinhardt",
+          "album": "Nuages",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Swing 42",
+          "artist": "Django Reinhardt",
+          "album": "Nuages",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Djangology",
+          "artist": "Django Reinhardt",
+          "album": "Djangology",
+          "year": 1949,
+          "note": ""
+        },
+        {
+          "title": "I'll See You in My Dreams",
+          "artist": "Django Reinhardt",
+          "album": "Djangology",
+          "year": 1949,
+          "note": ""
+        },
+        {
+          "title": "Beyond the Sea (La Mer)",
+          "artist": "Django Reinhardt",
+          "album": "Djangology",
+          "year": 1949,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Swing Soloists",
+      "description": "The players who stood up in front of the big bands.",
+      "flow": "",
+      "songs": [
+        {
+          "title": "A Monday Date",
+          "artist": "Earl Hines",
+          "album": "Piano Solos",
+          "year": 1928,
+          "note": ""
+        },
+        {
+          "title": "Blues in Thirds",
+          "artist": "Earl Hines",
+          "album": "Piano Solos",
+          "year": 1928,
+          "note": ""
+        },
+        {
+          "title": "Boogie Woogie on St. Louis Blues",
+          "artist": "Earl Hines",
+          "album": "The Father Jumps",
+          "year": 1940,
+          "note": ""
+        },
+        {
+          "title": "Jeep's Blues",
+          "artist": "Johnny Hodges",
+          "album": "Johnny Hodges & His Orchestra",
+          "year": 1938,
+          "note": ""
+        },
+        {
+          "title": "Empty Ballroom Blues",
+          "artist": "Johnny Hodges",
+          "album": "Johnny Hodges & His Orchestra",
+          "year": 1938,
+          "note": ""
+        },
+        {
+          "title": "Heckler's Hop",
+          "artist": "Roy Eldridge",
+          "album": "Heckler's Hop",
+          "year": 1937,
+          "note": ""
+        },
+        {
+          "title": "Wabash Stomp",
+          "artist": "Roy Eldridge",
+          "album": "Heckler's Hop",
+          "year": 1937,
+          "note": ""
+        },
+        {
+          "title": "After You've Gone",
+          "artist": "Roy Eldridge",
+          "album": "Heckler's Hop",
+          "year": 1937,
+          "note": ""
+        },
+        {
+          "title": "Rockin' Chair",
+          "artist": "Gene Krupa & Roy Eldridge",
+          "album": "Gene Krupa & His Orchestra",
+          "year": 1941,
+          "note": ""
+        },
+        {
+          "title": "Let Me Off Uptown",
+          "artist": "Gene Krupa & Roy Eldridge",
+          "album": "Gene Krupa & His Orchestra",
+          "year": 1941,
+          "note": "Anita O'Day sings and talks Eldridge into a solo."
+        },
+        {
+          "title": "Wabash Blues",
+          "artist": "Duke Ellington & Johnny Hodges",
+          "album": "Back to Back",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Weary Blues",
+          "artist": "Duke Ellington & Johnny Hodges",
+          "album": "Back to Back",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "St. Louis Blues",
+          "artist": "Duke Ellington & Johnny Hodges",
+          "album": "Back to Back",
+          "year": 1959,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Carmen McRae and Anita O'Day",
+      "description": "Two singers who never sang a tune the same way twice.",
+      "flow": "",
+      "songs": [
+        {
+          "title": "Honeysuckle Rose",
+          "artist": "Anita O'Day",
+          "album": "Anita",
+          "year": 1956,
+          "note": ""
+        },
+        {
+          "title": "A Nightingale Sang in Berkeley Square",
+          "artist": "Anita O'Day",
+          "album": "Anita",
+          "year": 1956,
+          "note": ""
+        },
+        {
+          "title": "Just One of Those Things",
+          "artist": "Anita O'Day",
+          "album": "Anita O'Day Swings Cole Porter with Billy May",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "What Is This Thing Called Love?",
+          "artist": "Anita O'Day",
+          "album": "Anita O'Day Swings Cole Porter with Billy May",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Sweet Georgia Brown",
+          "artist": "Anita O'Day",
+          "album": "Jazz on a Summer's Day",
+          "year": 1960,
+          "note": ""
+        },
+        {
+          "title": "Tea for Two",
+          "artist": "Anita O'Day",
+          "album": "Jazz on a Summer's Day",
+          "year": 1960,
+          "note": "Newport, 1958, in white gloves and a feathered hat."
+        },
+        {
+          "title": "Easy to Love",
+          "artist": "Carmen McRae",
+          "album": "Carmen McRae",
+          "year": 1954,
+          "note": ""
+        },
+        {
+          "title": "Misery",
+          "artist": "Carmen McRae",
+          "album": "Carmen McRae",
+          "year": 1954,
+          "note": ""
+        },
+        {
+          "title": "Satin Doll",
+          "artist": "Carmen McRae",
+          "album": "The Great American Songbook",
+          "year": 1972,
+          "note": ""
+        },
+        {
+          "title": "I Only Have Eyes for You",
+          "artist": "Carmen McRae",
+          "album": "The Great American Songbook",
+          "year": 1972,
+          "note": ""
+        },
+        {
+          "title": "At Long Last Love",
+          "artist": "Carmen McRae",
+          "album": "The Great American Songbook",
+          "year": 1972,
+          "note": ""
+        },
+        {
+          "title": "'Round Midnight",
+          "artist": "Carmen McRae",
+          "album": "Carmen Sings Monk",
+          "year": 1990,
+          "note": ""
+        },
+        {
+          "title": "In Walked Bud",
+          "artist": "Carmen McRae",
+          "album": "Carmen Sings Monk",
+          "year": 1990,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Abbey Lincoln, Betty Carter and Shirley Horn",
+      "description": "Time stretched, words weighed.",
+      "flow": "",
+      "songs": [
+        {
+          "title": "Moonlight in Vermont",
+          "artist": "Betty Carter & Ray Bryant",
+          "album": "Meet Betty Carter and Ray Bryant",
+          "year": 1955,
+          "note": ""
+        },
+        {
+          "title": "Tell Him I Said Hello",
+          "artist": "Betty Carter & Ray Bryant",
+          "album": "Meet Betty Carter and Ray Bryant",
+          "year": 1955,
+          "note": ""
+        },
+        {
+          "title": "Sounds (Movin' On)",
+          "artist": "Betty Carter",
+          "album": "The Audience with Betty Carter",
+          "year": 1980,
+          "note": ""
+        },
+        {
+          "title": "Tight",
+          "artist": "Betty Carter",
+          "album": "The Audience with Betty Carter",
+          "year": 1980,
+          "note": ""
+        },
+        {
+          "title": "Spring Can Really Hang You Up the Most",
+          "artist": "Betty Carter",
+          "album": "The Audience with Betty Carter",
+          "year": 1980,
+          "note": ""
+        },
+        {
+          "title": "Straight Ahead",
+          "artist": "Abbey Lincoln",
+          "album": "Straight Ahead",
+          "year": 1961,
+          "note": ""
+        },
+        {
+          "title": "Blue Monk",
+          "artist": "Abbey Lincoln",
+          "album": "Straight Ahead",
+          "year": 1961,
+          "note": ""
+        },
+        {
+          "title": "Bird Alone",
+          "artist": "Abbey Lincoln",
+          "album": "You Gotta Pay the Band",
+          "year": 1991,
+          "note": ""
+        },
+        {
+          "title": "You Gotta Pay the Band",
+          "artist": "Abbey Lincoln",
+          "album": "You Gotta Pay the Band",
+          "year": 1991,
+          "note": ""
+        },
+        {
+          "title": "You Won't Forget Me",
+          "artist": "Shirley Horn",
+          "album": "You Won't Forget Me",
+          "year": 1991,
+          "note": "Miles Davis came to play on it."
+        },
+        {
+          "title": "Beautiful Love",
+          "artist": "Shirley Horn",
+          "album": "You Won't Forget Me",
+          "year": 1991,
+          "note": ""
+        },
+        {
+          "title": "Here's to Life",
+          "artist": "Shirley Horn",
+          "album": "Here's to Life",
+          "year": 1992,
+          "note": ""
+        },
+        {
+          "title": "Where Do You Start?",
+          "artist": "Shirley Horn",
+          "album": "Here's to Life",
+          "year": 1992,
+          "note": ""
+        }
+      ]
     }
   ]
 }

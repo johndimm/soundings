@@ -1179,6 +1179,182 @@
           "videoId": "i6wZK_cGz-w"
         }
       ]
+    },
+    {
+      "title": "Jim Hall and Joe Pass",
+      "description": "Two guitars that never raise their voices.",
+      "flow": "In order of release.",
+      "songs": [
+        {
+          "title": "My Funny Valentine",
+          "artist": "Bill Evans & Jim Hall",
+          "album": "Undercurrent",
+          "year": 1962,
+          "note": ""
+        },
+        {
+          "title": "Romain",
+          "artist": "Bill Evans & Jim Hall",
+          "album": "Undercurrent",
+          "year": 1962,
+          "note": ""
+        },
+        {
+          "title": "Skating in Central Park",
+          "artist": "Bill Evans & Jim Hall",
+          "album": "Undercurrent",
+          "year": 1962,
+          "note": "",
+          "videoId": "qGF7873UxTw"
+        },
+        {
+          "title": "For Django",
+          "artist": "Joe Pass",
+          "album": "For Django",
+          "year": 1964,
+          "note": ""
+        },
+        {
+          "title": "Nuages",
+          "artist": "Joe Pass",
+          "album": "For Django",
+          "year": 1964,
+          "note": ""
+        },
+        {
+          "title": "Rosetta",
+          "artist": "Joe Pass",
+          "album": "For Django",
+          "year": 1964,
+          "note": ""
+        },
+        {
+          "title": "Night and Day",
+          "artist": "Joe Pass",
+          "album": "Virtuoso",
+          "year": 1973,
+          "note": ""
+        },
+        {
+          "title": "Stella by Starlight",
+          "artist": "Joe Pass",
+          "album": "Virtuoso",
+          "year": 1973,
+          "note": ""
+        },
+        {
+          "title": "Have You Met Miss Jones?",
+          "artist": "Joe Pass",
+          "album": "Virtuoso",
+          "year": 1973,
+          "note": ""
+        },
+        {
+          "title": "Cherokee",
+          "artist": "Joe Pass",
+          "album": "Virtuoso",
+          "year": 1973,
+          "note": ""
+        },
+        {
+          "title": "Take Love Easy",
+          "artist": "Ella Fitzgerald & Joe Pass",
+          "album": "Take Love Easy",
+          "year": 1973,
+          "note": ""
+        },
+        {
+          "title": "Lush Life",
+          "artist": "Ella Fitzgerald & Joe Pass",
+          "album": "Take Love Easy",
+          "year": 1973,
+          "note": ""
+        },
+        {
+          "title": "Angel Eyes",
+          "artist": "Jim Hall",
+          "album": "Jim Hall Live!",
+          "year": 1975,
+          "note": ""
+        },
+        {
+          "title": "Scrapple from the Apple",
+          "artist": "Jim Hall",
+          "album": "Jim Hall Live!",
+          "year": 1975,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Zoot Sims, Al Cohn and Jimmy Giuffre",
+      "description": "Lester Young's grandchildren.",
+      "flow": "In order of release.",
+      "songs": [
+        {
+          "title": "Four Brothers",
+          "artist": "Woody Herman",
+          "album": "The Thundering Herds",
+          "year": 1948,
+          "note": ""
+        },
+        {
+          "title": "Keen and Peachy",
+          "artist": "Woody Herman",
+          "album": "The Thundering Herds",
+          "year": 1948,
+          "note": ""
+        },
+        {
+          "title": "The Train and the River",
+          "artist": "Jimmy Giuffre 3",
+          "album": "The Jimmy Giuffre 3",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Gotta Dance",
+          "artist": "Jimmy Giuffre 3",
+          "album": "The Jimmy Giuffre 3",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "You 'n' Me",
+          "artist": "Al Cohn & Zoot Sims",
+          "album": "You 'n' Me",
+          "year": 1960,
+          "note": ""
+        },
+        {
+          "title": "Improvisation for Unaccompanied Saxophones",
+          "artist": "Al Cohn & Zoot Sims",
+          "album": "You 'n' Me",
+          "year": 1960,
+          "note": ""
+        },
+        {
+          "title": "Jesus Maria",
+          "artist": "Jimmy Giuffre 3",
+          "album": "Fusion",
+          "year": 1961,
+          "note": ""
+        },
+        {
+          "title": "The Man I Love",
+          "artist": "Zoot Sims",
+          "album": "Zoot Sims and the Gershwin Brothers",
+          "year": 1975,
+          "note": ""
+        },
+        {
+          "title": "Embraceable You",
+          "artist": "Zoot Sims",
+          "album": "Zoot Sims and the Gershwin Brothers",
+          "year": 1975,
+          "note": ""
+        }
+      ]
     }
   ]
 }

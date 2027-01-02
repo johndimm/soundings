@@ -1521,6 +1521,132 @@
           "videoId": "sbfY465lgUY"
         }
       ]
+    },
+    {
+      "title": "Piano Trios of the Fifties",
+      "description": "Oscar Peterson, Red Garland, Wynton Kelly and Tommy Flanagan.",
+      "flow": "In order of release.",
+      "songs": [
+        {
+          "title": "A Foggy Day",
+          "artist": "Red Garland Trio",
+          "album": "A Garland of Red",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "What Is This Thing Called Love?",
+          "artist": "Red Garland Trio",
+          "album": "A Garland of Red",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "C Jam Blues",
+          "artist": "Red Garland Trio",
+          "album": "Groovy",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Will You Still Be Mine?",
+          "artist": "Red Garland Trio",
+          "album": "Groovy",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Relaxin' at Camarillo",
+          "artist": "Tommy Flanagan Trio",
+          "album": "Overseas",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Eclypso",
+          "artist": "Tommy Flanagan Trio",
+          "album": "Overseas",
+          "year": 1957,
+          "note": ""
+        },
+        {
+          "title": "Kelly Blue",
+          "artist": "Wynton Kelly",
+          "album": "Kelly Blue",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "Softly, as in a Morning Sunrise",
+          "artist": "Wynton Kelly",
+          "album": "Kelly Blue",
+          "year": 1959,
+          "note": ""
+        },
+        {
+          "title": "I've Never Been in Love Before",
+          "artist": "Oscar Peterson Trio",
+          "album": "The Trio",
+          "year": 1961,
+          "note": ""
+        },
+        {
+          "title": "Sometimes I'm Happy",
+          "artist": "Oscar Peterson Trio",
+          "album": "The Trio",
+          "year": 1961,
+          "note": ""
+        },
+        {
+          "title": "Night Train",
+          "artist": "Oscar Peterson Trio",
+          "album": "Night Train",
+          "year": 1963,
+          "note": ""
+        },
+        {
+          "title": "C Jam Blues",
+          "artist": "Oscar Peterson Trio",
+          "album": "Night Train",
+          "year": 1963,
+          "note": ""
+        },
+        {
+          "title": "Hymn to Freedom",
+          "artist": "Oscar Peterson Trio",
+          "album": "Night Train",
+          "year": 1963,
+          "note": ""
+        },
+        {
+          "title": "Georgia on My Mind",
+          "artist": "Oscar Peterson Trio",
+          "album": "Night Train",
+          "year": 1963,
+          "note": ""
+        },
+        {
+          "title": "You Look Good to Me",
+          "artist": "Oscar Peterson Trio",
+          "album": "We Get Requests",
+          "year": 1964,
+          "note": ""
+        },
+        {
+          "title": "Corcovado",
+          "artist": "Oscar Peterson Trio",
+          "album": "We Get Requests",
+          "year": 1964,
+          "note": ""
+        },
+        {
+          "title": "The Girl from Ipanema",
+          "artist": "Oscar Peterson Trio",
+          "album": "We Get Requests",
+          "year": 1964,
+          "note": ""
+        }
+      ]
     }
   ]
 }
