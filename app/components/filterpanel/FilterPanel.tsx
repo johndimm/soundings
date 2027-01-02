@@ -5,6 +5,7 @@ import FeatureFilter, { type FeatureFilterHandle } from './FeatureFilter'
 import RangeFilter, { type RangeFilterHandle } from './RangeFilter'
 import SearchFilter from './SearchFilter'
 import { inEnglish, type Translate } from './translate'
+import { ancestors as ancestorsOf, widened } from './widened'
 import GlobalStyles from './GlobalStyles'
 
 interface FilterField {
@@ -34,6 +35,8 @@ interface FilterPanelProps {
   filterFields: FilterField[]
   /** Without any there is no search row, and no clear button in it. */
   searchFields?: string[]
+  onSearch?: (query: string) => void
+  onClear?: () => void
   /** A slider for a number field; values under `from` share its first stop. */
   rangeField?: {
     title: string; field: string; from: number
@@ -49,7 +52,7 @@ interface FilterPanelProps {
   only?: boolean[]
 }
 
-const FilterPanel = ({ originalArray, callback, query = '', filterFields, searchFields, rangeField, debug, initialSelections, only, translate = inEnglish }: FilterPanelProps) => {
+const FilterPanel = ({ originalArray, callback, query = '', filterFields, searchFields, onSearch, onClear, rangeField, debug, initialSelections, only, translate = inEnglish }: FilterPanelProps) => {
   const numFilters = filterFields.length + 2
   const searchIdx = filterFields.length
   const rangeIdx = searchIdx + 1
@@ -103,24 +106,7 @@ const FilterPanel = ({ originalArray, callback, query = '', filterFields, search
     if (applied) initialApplied.current = true
   }, [initialSelections, originalArray, filterFields, refs])
 
-  /** The fields that a field divides up, nearest first. */
-  const ancestors = (idx: number): number[] => {
-    const parent = filterFields.findIndex(f => f.field === filterFields[idx]?.within)
-    return parent < 0 ? [] : [parent, ...ancestors(parent)]
-  }
-
-  /** Something ticked with nothing ticked inside it counts whole, also when there are ticks inside its neighbors. */
-  const widened = (masks: boolean[][]) => {
-    const wide = [...masks]
-    filterFields.forEach((_f, idx) => {
-      const above = ancestors(idx).find(a => masks[a].includes(false))
-      if (above === undefined || !masks[idx].includes(false)) return
-      const { field } = filterFields[above]
-      const divided = new Set(originalArray.filter((_r, i) => masks[idx][i]).map(r => r[field]))
-      wide[idx] = masks[idx].map((on, i) => on || (wide[above][i] && !divided.has(originalArray[i][field])))
-    })
-    return wide
-  }
+  const ancestors = (idx: number) => ancestorsOf(filterFields, idx)
 
   const aggregateMasks = (sourceIdx: number, outputMask: boolean[]) => {
     if (masksForArray.current !== originalArray) {
@@ -133,7 +119,7 @@ const FilterPanel = ({ originalArray, callback, query = '', filterFields, search
 
     om[sourceIdx] = outputMask
 
-    const masks = widened(om)
+    const masks = widened(originalArray, filterFields, om)
     const newInputMasks = masks.map((_mask, filterIdx) => {
       const others = masks.filter((_m, i) => i !== filterIdx && !ancestors(i).includes(filterIdx))
       return originalArray.map((_val, idx) => (!only || only[idx]) && others.every(m => m[idx]))
@@ -152,6 +138,8 @@ const FilterPanel = ({ originalArray, callback, query = '', filterFields, search
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the filters report their own changes
   }, [only])
 
+  /** Counts up to empty the search box. */
+  const [cleared, setCleared] = useState(0)
   const clearInterface = (e: React.MouseEvent) => {
     e.preventDefault()
     const masks: boolean[][] = []
@@ -160,13 +148,16 @@ const FilterPanel = ({ originalArray, callback, query = '', filterFields, search
     setInputMasks(masks.map(() => only ?? allIn))
     refs.forEach((ref) => ref.current?.clear())
     rangeRef.current?.clear()
+    setCleared(n => n + 1)
+    onSearch?.('')
+    onClear?.()
   }
 
   /** A new search looks through everything, not only what was ticked before it; ticks made after it narrow it. */
-  const search = (mask: boolean[], again = false) => {
-    if (again) {
-      // The same search in other rows, unless the clear button has ended it.
-      aggregateMasks(searchIdx, outputMasksRef.current[searchIdx].includes(false) ? mask : allIn)
+  const search = (mask: boolean[], query: string, keepsTicks = false) => {
+    onSearch?.(query)
+    if (keepsTicks) {
+      aggregateMasks(searchIdx, mask)
       return
     }
     if (mask.includes(false)) {
@@ -221,10 +212,11 @@ const FilterPanel = ({ originalArray, callback, query = '', filterFields, search
       <GlobalStyles />
       {searchFields && <div className="fp_top_row">
         <SearchFilter
+          key={cleared}
           title={translate('Search')}
           originalArray={originalArray}
           callback={search}
-          query={query}
+          query={cleared ? '' : query}
           searchFields={searchFields}
         />
         <div className="fp_clear_button" onClick={clearInterface}>

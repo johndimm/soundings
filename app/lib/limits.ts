@@ -21,9 +21,12 @@ export type Limits = {
 export const FAVORITE = '♥ My favorites'
 
 /** What the limits look at. */
-export type Limited = { videoId?: string | null; year?: string | number; honors?: string; views?: string; video?: string; loved?: string; moves?: string; picture?: string }
+export type Limited = { videoId?: string | null; year?: string | number; honors?: string; views?: string; video?: string; loved?: string; moves?: string; picture?: string; /** It comes from a channel with Views of its own, so these don't count. */ settled?: boolean }
 
+/** The fields that are lists of choices. */
+export const LIMIT_LISTS = ['honors', 'views', 'video', 'loved', 'moves', 'picture', 'favorite'] as const
 const NONE: Limits = { low: null, high: null, honors: [], views: [], video: [], loved: [], moves: [], picture: [], favorite: [] }
+export const allLimits = (some?: Partial<Limits>): Limits => ({ ...NONE, ...some })
 const CHANNELS_KEY = 'earprint-channels-on'
 const LIMITS_KEY = 'earprint-limits'
 const FAVORITES_KEY = 'earprint-favorites'
@@ -31,7 +34,7 @@ const OLD_START_KEY = 'earprint-old-start'
 const CHANGED = 'earprint-limits-changed'
 
 /** Reads a stored value again only when it has changed, so that React sees the same object until then. */
-function stored<T>(key: string, parse: (v: unknown) => T) {
+export function stored<T>(key: string, parse: (v: unknown) => T) {
   let raw: string | null | undefined
   let value = parse(null)
   return () => {
@@ -49,7 +52,7 @@ function stored<T>(key: string, parse: (v: unknown) => T) {
 export const readLimits = stored<Limits>(LIMITS_KEY, v => ({ ...NONE, ...(v as Partial<Limits> | null) }))
 export const readFavorites = stored(FAVORITES_KEY, v => new Set(Array.isArray(v) ? (v as string[]) : []))
 
-function save(key: string, value: unknown) {
+export function save(key: string, value: unknown) {
   try { localStorage.setItem(key, JSON.stringify(value)) } catch {}
   window.dispatchEvent(new Event(CHANGED))
 }
@@ -104,7 +107,7 @@ export function toggleFavorite(videoId: string) {
   save(FAVORITES_KEY, [...next])
 }
 
-const subscribe = (changed: () => void) => {
+export const subscribe = (changed: () => void) => {
   window.addEventListener(CHANGED, changed)
   window.addEventListener('storage', changed)
   return () => {
@@ -118,8 +121,10 @@ export const useFavorites = () => useSyncExternalStore(subscribe, readFavorites,
 
 
 const ALL = ['All']
-/** Event: All was chosen outside the player. */
+/** Event: All was chosen outside the player, or the channels whose ids are its detail. */
 export const ALL_CHOSEN = 'earprint-all-chosen'
+/** Event: one channel was chosen outside the player, its id is the detail. Starts one of its songs, as on the player. */
+export const CHANNEL_CHOSEN = 'earprint-channel-chosen'
 const readChannelsOn = stored(CHANNELS_KEY, v => (Array.isArray(v) && v.length ? (v as string[]) : ALL))
 /** Names of the channels that the player picks from. */
 export const useChannelsOn = () => useSyncExternalStore(subscribe, readChannelsOn, () => ALL)
@@ -146,6 +151,7 @@ export function describeLimits({ low, high, honors, views, video, loved, moves, 
 }
 
 export function fitsLimits(song: Limited, { low, high, honors, views, video, loved, moves, picture, favorite }: Limits, favorites: Set<string>): boolean {
+  if (song.settled) return true
   const year = Number(song.year) || null
   if ((low || high) && (!year || year < (low ?? -Infinity) || year > (high ?? Infinity))) return false
   if (honors.length && !song.honors?.split(', ').some(h => honors.includes(h))) return false

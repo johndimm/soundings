@@ -22,6 +22,8 @@ export function channelInPlayer(): string | undefined {
 
 /** False while the player still has a song from before another channel was chosen. */
 export function fitsChannelOn(channel: string): boolean {
+  // One of their own can have songs from anywhere.
+  if (localStorage.getItem('earprint-active-channel')?.startsWith('mine-')) return true
   const on = channelInPlayer()
   return !on || on === 'All' || on === channel
 }

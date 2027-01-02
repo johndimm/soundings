@@ -54,9 +54,14 @@
     "Afrobeat",
     "Reggae",
     "World Classical",
-    "Field Recordings",
     "Bollywood & Punjabi",
     "World Pop"
+  ],
+  "Field Recordings": [
+    "American South",
+    "Africa",
+    "Caribbean & Latin America",
+    "Europe & Asia"
   ],
   "Electronic": [
     "Ambient & Electronic",

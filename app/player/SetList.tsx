@@ -1,9 +1,10 @@
 'use client'
 
-import { getCachedBrowseCatalog, loadBrowseCatalog } from '@/app/lib/browseCatalog'
+import { FAVORITES_SET, getCachedBrowseCatalog, loadBrowseCatalog } from '@/app/lib/browseCatalog'
 import { useT } from '@/app/components/Language'
 import { markHeard, pickFrom, unheard } from '@/app/lib/heard'
-import { fitsLimits, readFavorites, readLimits, type Limited } from '@/app/lib/limits'
+import { fitsLimits, readFavorites, readLimits, useFavorites, type Limited } from '@/app/lib/limits'
+import { readMyChannels, songsOf, useMyChannels } from '@/app/lib/myChannels'
 import { useCallback, useEffect, useImperativeHandle, forwardRef, useRef, useState, useMemo } from 'react'
 
 type SetSong = {
@@ -55,13 +56,20 @@ function readSkippedSets(): SkippedSets {
   try { return JSON.parse(localStorage.getItem(SKIPPED_SETS_KEY) ?? '{}') ?? {} } catch { return {} }
 }
 
-type PoolSong = SetSong & { videoId: string; channelSlug: string; channel: string; setTitle: string }
-type ChannelData = SetListData & { allPlayable: PoolSong[] }
+type PoolSong = SetSong & { videoId: string; channelSlug: string; channel: string; setTitle: string; /** Sets that are off don't count in a channel of their own. */ always?: boolean; settled?: boolean }
+type ChannelData = SetListData & { allPlayable: PoolSong[]; own?: boolean }
 
 /** The channel that plays from every other one. */
 const ALL = 'All'
 
 async function loadChannel(name: string): Promise<ChannelData | null> {
+  const own = readMyChannels().find(c => c.name === name)
+  if (own) {
+    const songs = songsOf(own, await loadBrowseCatalog(), readFavorites())
+      .filter(s => s.videoId)
+      .map(s => ({ ...s, videoId: s.videoId!, year: Number(s.year) || 0, setTitle: s.set, always: true }))
+    return { category: name, slug: own.id, sets: [], allPlayable: songs, own: true }
+  }
   const r = await fetch(`/api/set-list?channel=${encodeURIComponent(name)}`)
   const d: SetListData | null = r.ok ? await r.json() : null
   if (!d?.slug) return null
@@ -82,7 +90,7 @@ async function loadEverything(): Promise<ChannelData[]> {
 
 /** Songs in the sets that are on. With every set off there would be silence, so then all of them count. */
 function inChosenSets(songs: PoolSong[], skipped: SkippedSets): PoolSong[] {
-  const chosen = songs.filter(s => !skipped[s.channelSlug]?.includes(s.setTitle))
+  const chosen = songs.filter(s => s.always || !skipped[s.channelSlug]?.includes(s.setTitle))
   return chosen.length > 0 ? chosen : songs
 }
 
@@ -119,7 +127,11 @@ export const SetList = forwardRef<SetListHandle, {
   const leftOutRef = useRef(leftOut)
   useEffect(() => { leftOutRef.current = leftOut }, [leftOut])
 
-  const channelNamesKey = channelNames.slice().sort().join('\0')
+  const mine = useMyChannels()
+  const favorites = useFavorites()
+  // One of their own loads again when its choices change, and Favorites with every heart.
+  const own = JSON.stringify(mine.filter(c => channelNames.includes(c.name)).map(c => c.selection))
+  const channelNamesKey = channelNames.slice().sort().join('\0') + (own === '[]' ? '' : own + (own.includes(FAVORITES_SET) ? [...favorites].join() : ''))
 
   useEffect(() => {
     if (channelNames.length === 0) { setChannels([]); return }
@@ -190,7 +202,7 @@ export const SetList = forwardRef<SetListHandle, {
   // Hundreds of sets are too many to list; the ones left out in their own channels stay out.
   if (channelNames.includes(ALL)) return null
 
-  const shown = channels.map(ch => ({
+  const shown = channels.filter(ch => !ch.own).map(ch => ({
     ...ch,
     titles: [...new Set(ch.allPlayable.map(s => s.setTitle))],
   })).filter(ch => ch.titles.length > 0)

@@ -1,15 +1,18 @@
 'use client'
 
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { useAsked } from '@/app/lib/ask'
 import AppHeader from '@/app/components/AppHeader'
 import FilterPanel from '@/app/components/filterpanel/FilterPanel'
 import { FAVORITES_SET, MY_SETS, artistKey, favoritesAsSet, getCachedBrowseCatalog, loadBrowseCatalog, refreshBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
-import { clearLimits, describeLimits, fitsLimits, readFavorites, useFavorites, useLimits } from '@/app/lib/limits'
+import { CHANNEL_CHOSEN, clearLimits, describeLimits, fitsLimits, readFavorites, useFavorites, useLimits, type Limits } from '@/app/lib/limits'
 import { SONG_SHOWN, channelInPlayer, fitsChannelOn, songInPlayer } from '@/app/lib/inPlayer'
 import Heart from '@/app/components/Heart'
 import ViewsLine from '@/app/player/ViewsLine'
 import { useT } from '@/app/components/Language'
+import { BROWSE_FIELDS, FAVORITES_ID, SEARCH_FIELDS, ownViews, readMyChannels, songsIn, useMyChannels, withoutCopies, type MyChannel, type Selection } from '@/app/lib/myChannels'
+import MyChannels from './MyChannels'
 import AskForMusic from './AskForMusic'
 
 const CHANNELS_STORAGE_KEY = 'earprint-channels'
@@ -64,21 +67,42 @@ function switchToChannel(channelId: string) {
   } catch {}
 }
 
+const FILTERS = {
+  channelGroup: { title: 'Group', translated: true, first: MY_SETS },
+  channel: { title: 'Channel', translated: true, first: MY_SETS },
+  set: { title: 'Set', first: FAVORITES_SET },
+  artistName: { title: 'Artist' },
+}
+
 type Asked = { artist: string | null; channel: string | null; set: string | null }
 
 /** What to tick on arrival: the artist, set or channel asked for (/browse?channel=Field+Recordings), otherwise the set of the song in the player, or just its channel. */
 function selectionsFor(songs: FlatSong[], { artist, channel, set }: Asked): Partial<FlatSong> | undefined {
   const byArtist = artist && songs.find(s => artistKey(s.artist) === artistKey(artist))
   if (byArtist) return { artistName: byArtist.artistName }
-  const inSet = set && songs.find(s => s.channel === channel && s.set === set)
+  const inSet = set && songs.find(s => (s.channel === channel || s.channelGroup === channel) && s.set === set)
   if (inSet) return { channelGroup: inSet.channelGroup, channel: inSet.channel, set: inSet.set }
   const whole = channel && songs.find(s => s.channel.toLowerCase() === channel.trim().toLowerCase())
   if (whole) return { channelGroup: whole.channelGroup, channel: whole.channel }
+  // Field Recordings was a channel once, and links to it are still around.
+  const group = channel && songs.find(s => s.channelGroup.toLowerCase() === channel.trim().toLowerCase())
+  if (group) return { channelGroup: group.channelGroup }
   const song = songInPlayer(songs)
   if (song) return { channelGroup: song.channelGroup, channel: song.channel, set: song.set }
   const on = channelInPlayer()
   const inChannel = songs.find(s => s.channel === on)
   return inChannel && { channelGroup: inChannel.channelGroup, channel: inChannel.channel }
+}
+
+/** Their own channel, if one is on in the player: it opens here, to look at or change, unless something else was asked for. */
+function ownChannelOn({ artist, channel, set }: Asked): MyChannel | null {
+  if (artist || channel || set) return null
+  try {
+    const id = localStorage.getItem(ACTIVE_CHANNEL_KEY)
+    return readMyChannels().find(c => c.id === id) ?? null
+  } catch {
+    return null
+  }
 }
 
 function matching(songs: FlatSong[], sel: Partial<FlatSong> | undefined) {
@@ -173,19 +197,29 @@ export default function BrowsePage() {
   const favorites = useFavorites()
   // At the end, so that in any other list the songs stay where they are when one is added.
   const allSongs = useMemo(() => [...collection, ...favoritesAsSet(collection, favorites)], [collection, favorites])
+  /** One of their own channels, brought back into the filters. */
+  const [opened, setOpened] = useState<MyChannel | null>(() => (collection.length ? ownChannelOn(asked) : null))
+  const [openId, setOpenId] = useState<string | null>(opened?.id ?? null)
   /** What is ticked in the filters, by field. */
   const [ticked, setTicked] = useState<Record<string, string[]>>({})
+  const [search, setSearch] = useState('')
+  const limitsNow = useLimits()
+  /** The Views of the open channel, if it has its own. The ones chosen for everything stay as they are. */
+  const [own, setOwn] = useState<Limits | null>(() => opened && ownViews(opened))
+  const chosenLimits = own ?? limitsNow
+  const selection = useMemo<Selection>(() => ({ ticks: ticked, search }), [ticked, search])
+  const myChannels = useMyChannels()
+  const router = useRouter()
   const [loading, setLoading] = useState(() => !getCachedBrowseCatalog())
   const [nowPlayingId, setNowPlayingId] = useState<string | null>(() => {
     try { return localStorage.getItem('earprint-now-playing-id') } catch { return null }
   })
-  const [initialSelections, setInitialSelections] = useState(() => selectionsFor(allSongs, asked))
-  const [filteredSongs, setFilteredSongs] = useState<FlatSong[]>(() => matching(allSongs, initialSelections))
+  const [initialSelections, setInitialSelections] = useState(() => (opened ? undefined : selectionsFor(allSongs, asked)))
+  const [filteredSongs, setFilteredSongs] = useState<FlatSong[]>(() => (opened ? songsIn(opened.selection, collection, favorites) : matching(allSongs, initialSelections)))
   /** Counts up to rebuild the filters around a selection made outside them. */
   const [filtersVersion, setFiltersVersion] = useState(0)
   const [asking, setAsking] = useState(false)
   const [filtersOpen, setFiltersOpen] = useState(true)
-  const chosenLimits = useLimits()
   const limits = describeLimits(chosenLimits, t)
   const withinLimits = useMemo(() => {
     // Sets someone asked for and favorites are always there.
@@ -200,11 +234,27 @@ export default function BrowsePage() {
   /** Whether someone has chosen something here; from then on the ticks are theirs. */
   const touchedRef = useRef(false)
 
+  const open = (channel: MyChannel, songs = collection) => {
+    touchedRef.current = true
+    setFilteredSongs(songsIn(channel.selection, songs, readFavorites()))
+    setInitialSelections(undefined)
+    setOpened(channel)
+    setOpenId(channel.id)
+    setSearch(channel.selection.search)
+    setOwn(ownViews(channel))
+    setFiltersVersion(v => v + 1)
+  }
+
   useEffect(() => {
     if (getCachedBrowseCatalog() === collection) return
     loadBrowseCatalog()
       .then(loaded => {
         setCollection(loaded)
+        const on = ownChannelOn(asked)
+        if (on) {
+          open(on, loaded)
+          return
+        }
         const data = [...loaded, ...favoritesAsSet(loaded, readFavorites())]
         const sel = selectionsFor(data, asked)
         setFilteredSongs(matching(data, sel))
@@ -225,8 +275,8 @@ export default function BrowsePage() {
 
   // Opened before the player had a song from the chosen channel: show its set when it comes.
   useEffect(() => {
-    if (!allSongs.length || initialSelections?.artistName || asked.set) return
-    if (asked.channel && initialSelections?.channel?.toLowerCase() === asked.channel.trim().toLowerCase()) return
+    if (!allSongs.length || opened || initialSelections?.artistName || asked.set) return
+    if (asked.channel && [initialSelections?.channel, initialSelections?.channelGroup].some(c => c?.toLowerCase() === asked.channel!.trim().toLowerCase())) return
     if (initialSelections?.set && fitsChannelOn(initialSelections.channel!)) return
     const follow = () => {
       if (touchedRef.current || !songInPlayer(allSongs)) return
@@ -239,7 +289,7 @@ export default function BrowsePage() {
     follow()
     window.addEventListener(SONG_SHOWN, follow)
     return () => window.removeEventListener(SONG_SHOWN, follow)
-  }, [allSongs, initialSelections])
+  }, [allSongs, initialSelections, opened])
 
   /** A heart was clicked: the list stays where it is. */
   const heartedRef = useRef(false)
@@ -252,13 +302,9 @@ export default function BrowsePage() {
   }, [nowPlayingId, filteredSongs])
 
   const favoritesTicked = [ticked.channelGroup, ticked.channel, ticked.set].some(v => v?.includes(MY_SETS) || v?.includes(FAVORITES_SET))
-  /** A favorite is in the list once: from its own set, or from Favorites when that is ticked. */
-  const shownSongs = useMemo(() => {
-    const isFavorites = (s: FlatSong) => s.channelSlug === 'favorites'
-    if (!favoritesTicked) return filteredSongs.filter(s => !isFavorites(s))
-    const elsewhere = new Set(filteredSongs.filter(s => !isFavorites(s)).map(s => s.videoId))
-    return filteredSongs.filter(s => !isFavorites(s) || !elsewhere.has(s.videoId))
-  }, [filteredSongs, favoritesTicked])
+  const shownSongs = useMemo(
+    () => withoutCopies(favoritesTicked ? filteredSongs : filteredSongs.filter(s => s.channelSlug !== 'favorites')),
+    [filteredSongs, favoritesTicked])
 
   const handleFilterChange = useCallback((filtered: FlatSong[]) => {
     setFilteredSongs(filtered)
@@ -273,6 +319,10 @@ export default function BrowsePage() {
     }
     setInitialSelections(sel)
     setFilteredSongs(matching(songs, sel))
+    setOpened(null)
+    setOpenId(null)
+    setOwn(null)
+    setSearch('')
     setFiltersVersion(v => v + 1)
   }, [allSongs, collection])
 
@@ -345,6 +395,7 @@ export default function BrowsePage() {
     )
   }
 
+  const openName = myChannels.find(c => c.id === openId)?.name
   const readyCount = shownSongs.filter(s => s.videoId).length
   const totalCount = shownSongs.length
 
@@ -367,6 +418,27 @@ export default function BrowsePage() {
             <span>{filtersOpen ? '▲' : '▼'}</span>
           </button>
           <div className={`${filtersOpen ? 'max-h-[35dvh]' : 'max-h-0'} sm:max-h-none overflow-y-auto overflow-x-hidden transition-[max-height] duration-200 p-2 text-sm`}>
+            <MyChannels
+              channels={myChannels}
+              selection={selection}
+              openId={openId}
+              catalog={collection}
+              onOpen={channel => (channel.id === openId ? show({}) : open(channel))}
+              own={own}
+              onOwn={setOwn}
+              onSaved={(id, views) => {
+                setOpenId(id)
+                setOwn(views)
+              }}
+              onDeleted={() => {
+                setOpenId(null)
+                setOwn(null)
+              }}
+              onPlay={id => {
+                window.dispatchEvent(new CustomEvent(CHANNEL_CHOSEN, { detail: id }))
+                router.push('/player')
+              }}
+            />
             {allSongs.length > 0 && (
               <FilterPanel
                 key={filtersVersion}
@@ -374,15 +446,16 @@ export default function BrowsePage() {
                 translate={t}
                 only={withinLimits}
                 callback={handleFilterChange}
-                query=""
-                searchFields={['title', 'artist', 'album', 'note']}
-                filterFields={[
-                  { title: 'Group', field: 'channelGroup', translated: true, first: MY_SETS, onChoose: v => setTicked(now => ({ ...now, channelGroup: v })) },
-                  { title: 'Channel', field: 'channel', within: 'channelGroup', translated: true, first: MY_SETS, onChoose: v => setTicked(now => ({ ...now, channel: v })) },
-                  { title: 'Set', field: 'set', within: 'channel', first: FAVORITES_SET, onChoose: v => setTicked(now => ({ ...now, set: v })) },
-                  { title: 'Artist', field: 'artistName' },
-                ]}
-                initialSelections={initialSelections as Record<string, string> | undefined}
+                query={opened?.selection.search ?? ''}
+                searchFields={[...SEARCH_FIELDS]}
+                onSearch={setSearch}
+                // One of their own stays open, to choose again for it.
+                onClear={() => setOpenId(id => (id === FAVORITES_ID ? null : id))}
+                filterFields={BROWSE_FIELDS.map(f => ({
+                  ...f, ...FILTERS[f.field],
+                  onChoose: (values: string[]) => setTicked(now => ({ ...now, [f.field]: values })),
+                }))}
+                initialSelections={opened?.selection.ticks ?? (initialSelections as Record<string, string> | undefined)}
               />
             )}
           </div>
@@ -408,15 +481,6 @@ export default function BrowsePage() {
               <span className="mr-auto text-[0.625rem] sm:text-xs text-zinc-400">
                 {t('{ready} ready / {all} total tracks', { ready: t.n(readyCount), all: t.n(totalCount) })}
               </span>
-              {favorites.size > 0 && (
-                <button
-                  type="button"
-                  onClick={() => show({ channelGroup: MY_SETS, channel: MY_SETS, set: FAVORITES_SET })}
-                  className="shrink-0 rounded-2xl border border-rose-400/60 px-3 py-1 text-xs font-medium text-rose-300 hover:bg-rose-950"
-                >
-                  {t(FAVORITES_SET)}
-                </button>
-              )}
               <button
                 type="button"
                 aria-expanded={asking}
@@ -426,7 +490,7 @@ export default function BrowsePage() {
                 {t(asking ? 'Close' : 'Ask for music')}
               </button>
             </div>
-            <ViewsLine className="text-xs sm:text-sm" />
+            <ViewsLine own={own && openName ? { name: openName, limits: own } : undefined} className="text-xs sm:text-sm" />
             {asking && <AskForMusic songs={allSongs} onShow={show} />}
           </div>
           {totalCount === 0 && favoritesTicked && (
@@ -437,7 +501,7 @@ export default function BrowsePage() {
               {t('Nothing here fits {limits}.', { limits })}{' '}
               <button
                 type="button"
-                onClick={clearLimits}
+                onClick={() => (own ? setOwn(null) : clearLimits())}
                 className="font-medium text-indigo-300 underline"
               >
                 {t('Clear Views')}

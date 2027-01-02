@@ -5,6 +5,7 @@ import FilterPanel from '@/app/components/filterpanel/FilterPanel'
 import { chooseAll, clearLimits, describeLimits, fitsLimits, readLimits, saveLimits } from '@/app/lib/limits'
 import { LOVED_STEPS, MOVES, PICTURES } from '@/app/lib/songFactNames'
 import { useT } from '@/app/components/Language'
+import { ownViews, useMyChannels } from '@/app/lib/myChannels'
 import FamousStrip from './FamousStrip'
 import { useFitting } from './useFitting'
 
@@ -30,6 +31,7 @@ export default memo(function LimitsPanel({ channelNames, playingId, onClose }: {
   const t = useT()
   const { catalog, songs, fitting, limits, favorites } = useFitting(channelNames)
   const chosen = describeLimits(limits, t)
+  const mine = useMyChannels()
 
   /** Songs the strip can choose from, given everything else that is chosen. */
   const counts = useMemo(() => {
@@ -63,6 +65,7 @@ export default memo(function LimitsPanel({ channelNames, playingId, onClose }: {
 
   if (songs.length === 0) return null
   const names = channelNames.split('\n')
+  const withOwn = mine.filter(c => names.includes(c.name) && ownViews(c)).map(c => c.name)
 
   return (
     <div data-guide="limits" className="fp_dark fp_wide rounded-2xl border border-zinc-800 bg-zinc-950 text-sm text-zinc-200">
@@ -102,6 +105,9 @@ export default memo(function LimitsPanel({ channelNames, playingId, onClose }: {
             {t('See all choices')}
           </button>
         </p>
+      )}
+      {withOwn.length > 0 && (
+        <p className="px-[16px] pb-1 text-amber-300">{t('{channel} has Views of its own. These don’t change it.', { channel: withOwn.join(t(' and ')) })}</p>
       )}
       <FamousStrip chosen={limits.views} counts={counts} playing={playing?.views} playingViews={playing?.count} />
       <div className="border-t border-zinc-800 px-[12px] pb-2">

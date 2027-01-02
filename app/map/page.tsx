@@ -7,6 +7,7 @@ import AppHeader from '@/app/components/AppHeader'
 import { getCachedBrowseCatalog, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import { SONG_SHOWN, songInPlayer } from '@/app/lib/inPlayer'
 import { clearLimits, describeLimits, fitsLimits, useChannelsOn, useFavorites, useLimits } from '@/app/lib/limits'
+import { ownViews, songsIn, useMyChannels } from '@/app/lib/myChannels'
 import LimitsPanel from '@/app/player/LimitsPanel'
 import { useT } from '@/app/components/Language'
 import { arrange } from './arrange'
@@ -70,13 +71,24 @@ export default function MapPage() {
   const limits = useLimits()
   const favorites = useFavorites()
   const channelsOn = useChannelsOn()
+  const mine = useMyChannels()
   const [inPlayer, setInPlayer] = useState<FlatSong | null>(null)
   /** The sets of the chosen channels with a song that fits Views, with only those songs. */
-  const fitting = useMemo(() => everything.flatMap(p => {
-    if (!channelsOn.includes('All') && !channelsOn.includes(p.channel)) return []
-    const songs = p.songs.filter(s => fitsLimits(s, limits, favorites))
-    return songs.length ? [{ ...p, songs, of: p.songs.length }] : []
-  }), [everything, limits, favorites, channelsOn])
+  const fitting = useMemo(() => {
+    /** The songs of their own channels: whether Views count for them. A favorite is known by its video. */
+    const own = new Map<FlatSong | string, boolean>()
+    for (const c of mine.filter(c => channelsOn.includes(c.name))) {
+      for (const s of songsIn(c.selection, everything.flatMap(p => p.songs), favorites)) {
+        const key = s.channelSlug === 'favorites' ? s.videoId! : s
+        own.set(key, own.get(key) || !!ownViews(c))
+      }
+    }
+    return everything.flatMap(p => {
+      const whole = channelsOn.includes('All') || channelsOn.includes(p.channel)
+      const songs = p.songs.filter(s => own.get(s) || ((whole || own.has(s) || own.has(s.videoId!)) && fitsLimits(s, limits, favorites)))
+      return songs.length ? [{ ...p, songs, of: p.songs.length }] : []
+    })
+  }, [everything, limits, favorites, channelsOn, mine])
   /** The set of the song in the player is on the map even if nothing in it fits, so that it can be found. */
   const alsoKey = inPlayer && !fitting.some(p => p.key === setKey(inPlayer)) ? setKey(inPlayer) : null
   /** The same, moved together. */

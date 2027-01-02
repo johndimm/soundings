@@ -6,8 +6,8 @@ interface SearchFilterProps {
   title: string
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   originalArray: any[]
-  /** `again`: the same search, because the rows have changed. */
-  callback: (mask: boolean[], again?: boolean) => void
+  /** `keepsTicks`: nobody searched just now; the panel opened with it, or the rows have changed. */
+  callback: (mask: boolean[], query: string, keepsTicks?: boolean) => void
   query: string
   searchFields: string[]
 }
@@ -15,13 +15,13 @@ interface SearchFilterProps {
 const LETTERS: Record<string, string> = { ø: 'o', æ: 'ae', œ: 'oe', ß: 'ss', ł: 'l', đ: 'd', ð: 'd', þ: 'th', ı: 'i', '’': "'", '‘': "'", '“': '"', '”': '"', '–': '-', '‐': '-' }
 
 /** As people type it: without accents, and with plain quotes and dashes. */
-const plain = (text: unknown) =>
+export const plain = (text: unknown) =>
   String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[øæœßłđðþı’‘“”–‐]/g, c => LETTERS[c])
 
 const SearchFilter = ({ title, originalArray, callback, query, searchFields }: SearchFilterProps) => {
   const [queryString, setQueryString] = useState(query)
 
-  const exactMatch = (q: string, again = false) => {
+  const exactMatch = (q: string, keepsTicks = false) => {
     let searchMask: boolean[]
     if (q === '') {
       searchMask = originalArray.map(() => true)
@@ -35,12 +35,12 @@ const SearchFilter = ({ title, originalArray, callback, query, searchFields }: S
       })
       setQueryString(q)
     }
-    callback(searchMask, again)
+    callback(searchMask, q, keepsTicks)
   }
 
   useEffect(() => {
     if (query && query.length > 0) {
-      exactMatch(query)
+      exactMatch(query, true)
     }
   }, [query])
 

@@ -1,31 +1,34 @@
 import { useT } from '@/app/components/Language'
 import { useEffect, useState } from 'react'
 import { MY_SETS, getCachedBrowseCatalog, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
+import { songsOf, useMyChannels, type MyChannel } from '@/app/lib/myChannels'
 import { fitsLimits, useFavorites, useLimits, type Limits } from '@/app/lib/limits'
 
 type Counts = Map<string, { fitting: number; total: number }>
 
 /** Every name a song counts for: its channel, its group and All. A video in several sets counts once. */
-function count(catalog: FlatSong[], limits: Limits, favorites: Set<string>): Counts {
+function count(catalog: FlatSong[], limits: Limits, favorites: Set<string>, mine: MyChannel[]): Counts {
   const seen = new Map<string, { fitting: Set<string>; total: Set<string> }>()
-  for (const song of catalog) {
-    if (!song.videoId || song.channel === MY_SETS) continue
+  const add = (song: FlatSong, names: string[]) => {
+    if (!song.videoId) return
     const fits = fitsLimits(song, limits, favorites)
-    for (const name of [`channel ${song.channel}`, `group ${song.channelGroup}`, 'channel All']) {
+    for (const name of names) {
       let songs = seen.get(name)
       if (!songs) seen.set(name, (songs = { fitting: new Set(), total: new Set() }))
       songs.total.add(song.videoId)
       if (fits) songs.fitting.add(song.videoId)
     }
   }
+  for (const song of catalog) if (song.channel !== MY_SETS) add(song, [`channel ${song.channel}`, `group ${song.channelGroup}`, 'channel All'])
+  for (const c of mine) for (const song of songsOf(c, catalog, favorites)) add(song, [`channel ${c.name}`, `group ${MY_SETS}`])
   return new Map([...seen].map(([name, { fitting, total }]) => [name, { fitting: fitting.size, total: total.size }]))
 }
 
 /** All the buttons show the same moment, so they share one count. */
-let last: { catalog: FlatSong[]; limits: Limits; favorites: Set<string>; counts: Counts } | undefined
-function counted(catalog: FlatSong[], limits: Limits, favorites: Set<string>): Counts {
-  if (last?.catalog !== catalog || last.limits !== limits || last.favorites !== favorites) {
-    last = { catalog, limits, favorites, counts: count(catalog, limits, favorites) }
+let last: { catalog: FlatSong[]; limits: Limits; favorites: Set<string>; mine: MyChannel[]; counts: Counts } | undefined
+function counted(catalog: FlatSong[], limits: Limits, favorites: Set<string>, mine: MyChannel[]): Counts {
+  if (last?.catalog !== catalog || last.limits !== limits || last.favorites !== favorites || last.mine !== mine) {
+    last = { catalog, limits, favorites, mine, counts: count(catalog, limits, favorites, mine) }
   }
   return last.counts
 }
@@ -36,8 +39,9 @@ export default function SongCount({ channel, group, className = 'text-right' }: 
   const t = useT()
   const limits = useLimits()
   const favorites = useFavorites()
+  const mine = useMyChannels()
   useEffect(() => { loadBrowseCatalog().then(setCatalog).catch(() => {}) }, [])
-  const songs = catalog && counted(catalog, limits, favorites).get(group ? `group ${group}` : `channel ${channel}`)
+  const songs = catalog && counted(catalog, limits, favorites, mine).get(group ? `group ${group}` : `channel ${channel}`)
   if (!songs) return null
   return (
     <span

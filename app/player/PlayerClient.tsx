@@ -19,11 +19,12 @@ import { writeNowPlayingSnapshot } from '@/app/lib/nowPlayingBridge'
 import { askPage } from '@/app/lib/ask'
 import { markHeard } from '@/app/lib/heard'
 import { SetList, type SetListHandle, type PlayableSong } from './SetList'
-import { MY_SETS, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
+import { FAVORITES_ID, isMine, isNameFree, ownViews, readMyChannels, saveMyChannel, songsIn, useMyChannels } from '@/app/lib/myChannels'
+import { MY_SETS, getCachedBrowseCatalog, loadBrowseCatalog, type FlatSong } from '@/app/lib/browseCatalog'
 import { rememberSongShown } from '@/app/lib/inPlayer'
 import { PlayerViewsLine } from './ViewsLine'
 import SongCount from './SongCount'
-import { ALL_CHOSEN, saveChannelsOn, useFavorites, awaitFirstPlayer, firstPlayer, readLimits, replaceLimits, replaceOldStart, startWithTheBest } from '@/app/lib/limits'
+import { ALL_CHOSEN, CHANNEL_CHOSEN, saveChannelsOn, useFavorites, awaitFirstPlayer, firstPlayer, readLimits, replaceLimits, replaceOldStart, startWithTheBest } from '@/app/lib/limits'
 import { sharedLimits } from '@/app/lib/sharedLimits'
 import Heart from '@/app/components/Heart'
 import { useT } from '@/app/components/Language'
@@ -79,12 +80,16 @@ function readSettingsGlobalNotes(): string {
 
 const CHANNELS_STORAGE_KEY = 'earprint-channels'
 const ACTIVE_CHANNEL_KEY = 'earprint-active-channel'
+/** Channels that were divided, and the channels their sets went to. */
+const DIVIDED_CHANNELS: Record<string, string[]> = {
+  'builtin-field-recordings': ['builtin-american-south', 'builtin-africa', 'builtin-caribbean-latin-america', 'builtin-europe-asia'],
+}
 /** Ids of the channels taken out of All. */
 const LEFT_OUT_KEY = 'earprint-left-out'
 function readLeftOut(): string[] {
   try {
     const ids: unknown = JSON.parse(localStorage.getItem(LEFT_OUT_KEY) ?? '[]')
-    return Array.isArray(ids) ? ids.filter(id => typeof id === 'string') : []
+    return Array.isArray(ids) ? ids.filter(id => typeof id === 'string').flatMap(id => DIVIDED_CHANNELS[id] ?? [id]) : []
   } catch { return [] }
 }
 
@@ -298,10 +303,13 @@ function withFixedDiscovery(c: Channel): Channel {
 }
 
 /** Channels whose sets have moved to other channels. */
-const RETIRED_CHANNEL_IDS = ['builtin-essential-albums', 'builtin-boxed-sets']
+const RETIRED_CHANNEL_IDS = ['builtin-essential-albums', 'builtin-boxed-sets', ...Object.keys(DIVIDED_CHANNELS)]
 
-/** Until 2026 people made channels of their own, with any name. Nothing can play in those now. */
-const isRetired = (c: Channel) => c.id !== ALL_CHANNEL_ID && (!c.id.startsWith('builtin-') || RETIRED_CHANNEL_IDS.includes(c.id))
+/** What to choose, once they are there, in place of a channel that was on and has been divided. */
+let chooseInstead: string[] | undefined
+
+/** Until 2026 people made channels another way, with any name. Nothing can play in those now, nor in one that was deleted. */
+const isRetired = (c: Channel) => c.id !== ALL_CHANNEL_ID && !readMyChannels().some(m => m.id === c.id) && (!c.id.startsWith('builtin-') || RETIRED_CHANNEL_IDS.includes(c.id))
 
 /** Drops retired channels. Their history, and whatever was playing in them, goes on in All. */
 function withoutRetiredChannels(channels: Channel[]): Channel[] {
@@ -311,7 +319,9 @@ function withoutRetiredChannels(channels: Channel[]): Channel[] {
   if (resume && retired.some(c => c.id === resume.channelId)) {
     localStorage.setItem(RESUME_KEY, JSON.stringify({ ...resume, channelId: ALL_CHANNEL_ID }))
   }
-  if (retired.some(c => c.id === localStorage.getItem(ACTIVE_CHANNEL_KEY))) {
+  const active = localStorage.getItem(ACTIVE_CHANNEL_KEY)
+  if (retired.some(c => c.id === active)) {
+    chooseInstead = DIVIDED_CHANNELS[active!]
     localStorage.setItem(ACTIVE_CHANNEL_KEY, ALL_CHANNEL_ID)
   }
   return saveChannels(
@@ -359,6 +369,18 @@ function withoutDoubles(channels: Channel[]): Channel[] {
   )
 }
 
+/** With the channels made in Browse, under the names they have now. */
+function withMyChannels(channels: Channel[]): Channel[] {
+  const mine = readMyChannels()
+  const named = channels.map(c => {
+    const name = mine.find(m => m.id === c.id)?.name
+    return name && name !== c.name ? { ...c, name } : c
+  })
+  const missing = mine.filter(m => !channels.some(c => c.id === m.id))
+  if (!missing.length && named.every((c, i) => c === channels[i])) return channels
+  return saveChannels([...named, ...missing.map(({ id, name }) => ({ ...makeAllChannel(), id, name, userCreated: false }))].map(withFixedDiscovery))
+}
+
 function loadChannels(): Channel[] {
   try {
     const raw = localStorage.getItem(CHANNELS_STORAGE_KEY)
@@ -370,7 +392,7 @@ function loadChannels(): Channel[] {
         .filter((c): c is Channel => c !== null)
         .map(withFixedDiscovery)
       // Doubles first: a retired one's history then goes to the built-in channel of that name.
-      return withoutRetiredChannels(withoutDoubles(ensureAllChannel(mapped)))
+      return withMyChannels(withoutRetiredChannels(withoutDoubles(ensureAllChannel(mapped))))
     }
   } catch {}
   /** No stored list yet (first visit). System reset stores a single empty All row instead. */
@@ -980,6 +1002,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
   channels,
   activeChannelId,
   playingChannel,
+  playingIn,
   onSelectGroup,
   leftOut,
   onLeaveOut,
@@ -1001,6 +1024,8 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
   activeChannelId: string
   /** Name of the channel the song that is on comes from. */
   playingChannel: string | undefined
+  /** Names of their own channels that have the song that is on. */
+  playingIn: string[]
   /** Chooses these channels for the next song. With `adding`, the active channel stays active if it is one of them. */
   onSelectGroup: (ids: string[], adding?: boolean) => void
   /** Ids of the channels taken out of All, and how to change them. */
@@ -1021,7 +1046,11 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
   starterChannelsTitle: string
 }) {
   const t = useT()
-  const [channelGroups, setChannelGroups] = useState<Record<string, string[]>>({})
+  const [builtInGroups, setChannelGroups] = useState<Record<string, string[]>>({})
+  const ownNames = channels.filter(c => isMine(c.id)).map(c => c.name).join('\n')
+  const channelGroups = useMemo(
+    () => (ownNames && Object.keys(builtInGroups).length ? { [MY_SETS]: ownNames.split('\n'), ...builtInGroups } : builtInGroups),
+    [builtInGroups, ownNames])
   const [selectedGroup, setSelectedGroup] = useState<string | null>(null)
   const groupChannelsRef = useRef<HTMLDivElement>(null)
 
@@ -1046,7 +1075,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
   const toggleInAll = (ids: string[]) => {
     const next = ids.some(id => leftOut.includes(id)) ? leftOut.filter(id => !ids.includes(id)) : [...leftOut, ...ids]
     // Not the last one: there would be nothing to play.
-    if (channels.some(c => c.id !== ALL_CHANNEL_ID && !next.includes(c.id))) onLeaveOut(next)
+    if (channels.some(c => c.id !== ALL_CHANNEL_ID && !isMine(c.id) && !next.includes(c.id))) onLeaveOut(next)
   }
   const channelButtonProps = {
     editingChannelId, editingChannelName, onEditingChannelNameChange,
@@ -1055,6 +1084,8 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
   }
   const channelBox = (ch: Channel) => {
     if (ch.id === ALL_CHANNEL_ID) return { box: null, label: allButtonName() }
+    // All has their songs already, from the built-in channels.
+    if (allOn && isMine(ch.id)) return { box: null }
     if (!allOn) return {}
     return { box: leftOut.includes(ch.id) ? 'none' as const : 'all' as const, onToggleBox: () => toggleInAll([ch.id]) }
   }
@@ -1092,8 +1123,8 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
     if (whole) return t('All, except {names}', { names: groups.length === 1 ? t(groups[0]) : t('{n} groups', { n: groups.length }) })
     return t('All, except {names}', { names: out.length === 1 ? t(out[0].name) : t('{n} channels', { n: out.length }) })
   }
-  const isOut = (group: string) => allOn && !grouped[group].some(ticked)
-  const groupBox = (group: string) => (
+  const isOut = (group: string) => allOn && group !== MY_SETS && !grouped[group].some(ticked)
+  const groupBox = (group: string) => allOn && group === MY_SETS ? <span className="w-2.5 lg:w-1" /> : (
     <MixBox
       name={t('All of {group}', { group: t(group) })}
       state={grouped[group].every(ticked) ? 'all' : grouped[group].some(ticked) ? 'some' : 'none'}
@@ -1122,7 +1153,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
           <div className="flex flex-wrap gap-1 px-1 pb-1">
             {/* All, which belongs to no group */}
             {ungrouped.map(ch => (
-              <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} isPlaying={ch.name === playingChannel} {...channelButtonProps} {...channelBox(ch)} />
+              <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} isPlaying={ch.name === playingChannel || playingIn.includes(ch.name)} {...channelButtonProps} {...channelBox(ch)} />
             ))}
             {groupOrder.filter(g => grouped[g]?.length).map(group => {
               const isSelected = selectedGroup === group
@@ -1155,7 +1186,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
             <div ref={groupChannelsRef} role="group" aria-label={t(selectedGroup)} className="mx-1 mb-1 mt-1 flex scroll-mb-[8px] flex-wrap gap-1 rounded-xl border border-zinc-600 bg-zinc-950 p-2">
               <p className="w-full text-[15px] font-bold text-zinc-200">{t('{group} channels', { group: t(selectedGroup) })}</p>
               {grouped[selectedGroup].map(ch => (
-                <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} isPlaying={ch.name === playingChannel} {...channelButtonProps} {...channelBox(ch)} />
+                <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} isPlaying={ch.name === playingChannel || playingIn.includes(ch.name)} {...channelButtonProps} {...channelBox(ch)} />
               ))}
             </div>
           )}
@@ -1184,7 +1215,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
           {ungrouped.length > 0 && (
             <div className="mb-3 flex break-inside-avoid flex-wrap gap-1 rounded-lg border border-zinc-700 p-1 lg:flex-col lg:gap-0.5">
               {ungrouped.map(ch => (
-                <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} isPlaying={ch.name === playingChannel} {...channelButtonProps} {...channelBox(ch)} />
+                <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} isPlaying={ch.name === playingChannel || playingIn.includes(ch.name)} {...channelButtonProps} {...channelBox(ch)} />
               ))}
             </div>
           )}
@@ -1205,7 +1236,7 @@ const PlayerChannelsToolbar = memo(function PlayerChannelsToolbar({
               </button>
               </div>
               {grouped[group].map(ch => (
-                <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} isPlaying={ch.name === playingChannel} {...channelButtonProps} {...channelBox(ch)} />
+                <ChannelButton key={ch.id} ch={ch} isActive={ch.id === activeChannelId} isPlaying={ch.name === playingChannel || playingIn.includes(ch.name)} {...channelButtonProps} {...channelBox(ch)} />
               ))}
             </div>
           ))}
@@ -1855,8 +1886,22 @@ export default function PlayerClient({
     channelsRef.current = saved
     loadChannelIntoState(saved.find(c => c.id === target.id) ?? target, { keepCurrentSong: currentCardRef.current !== null })
   }, [snapshotCurrentChannel, loadChannelIntoState, saveLeftOut, endList])
+  // One of their own was made, changed or deleted, or the first heart was given or the last one taken back.
+  const myChannels = useMyChannels()
+  const knownOwn = useRef(myChannels)
   useEffect(() => {
-    const choose = () => chooseForNext([ALL_CHANNEL_ID])
+    if (isGuideDemo || !channelsRef.current.length || knownOwn.current === myChannels) return
+    knownOwn.current = myChannels
+    if (window.location.pathname.startsWith('/player')) saveChannels(snapshotCurrentChannel())
+    const gone = isMine(activeChannelIdRef.current) && !myChannels.some(c => c.id === activeChannelIdRef.current)
+    const chs = loadChannels()
+    setChannels(chs)
+    channelsRef.current = chs
+    setShuffleChannelIds(prev => new Set([...prev].filter(id => chs.some(c => c.id === id))))
+    if (gone) chooseForNext([ALL_CHANNEL_ID])
+  }, [myChannels, isGuideDemo, snapshotCurrentChannel, chooseForNext])
+  useEffect(() => {
+    const choose = (e: Event) => chooseForNext((e as CustomEvent<string[] | null>).detail ?? [ALL_CHANNEL_ID])
     window.addEventListener(ALL_CHOSEN, choose)
     return () => window.removeEventListener(ALL_CHOSEN, choose)
   }, [chooseForNext])
@@ -1900,6 +1945,12 @@ export default function PlayerClient({
   }, [snapshotCurrentChannel, loadChannelIntoState, isGuideDemo, fadeOutCurrentPlayback])
 
   const renameChannel = useCallback((id: string, name: string) => {
+    if (isMine(id)) {
+      const own = readMyChannels().find(c => c.id === id)
+      const clean = name.replace(/\s+/g, ' ').trim()
+      if (own && id !== FAVORITES_ID && clean && isNameFree(clean, getCachedBrowseCatalog() ?? [], id)) saveMyChannel({ ...own, name: clean })
+      return
+    }
     setChannels(prev => {
       const updated = prev.map(ch => ch.id === id ? { ...ch, name: name.trim() || ch.name, isAutoNamed: false } : ch)
       const sorted = saveChannels(updated)
@@ -2093,7 +2144,9 @@ export default function PlayerClient({
       return
     }
     const activeId = activeChannelIdRef.current
-    const activeCh = channelsRef.current.find(c => c.id === activeId)
+    // Someone else doesn't have a channel made here. They get its Views, if it has its own.
+    const own = readMyChannels().find(c => c.id === activeId)
+    const activeCh = channelsRef.current.find(c => c.id === (isMine(activeId) ? ALL_CHANNEL_ID : activeId))
     if (!activeCh) {
       showShareToast('err', 'No active channel.')
       return
@@ -2132,7 +2185,7 @@ export default function PlayerClient({
           },
           track: cur,
           source: srcForShare,
-          limits: readLimits(),
+          limits: (own && ownViews(own)) ?? readLimits(),
         }),
       })
       const data = (await r.json().catch(() => ({}))) as { ok?: boolean; id?: string; error?: string; hint?: string }
@@ -2352,6 +2405,9 @@ export default function PlayerClient({
         stripShareParam()
         return
       }
+      // A link from before the channel was retired or divided.
+      const instead = DIVIDED_CHANNELS[sharedCh.id]
+      if (isRetired(sharedCh)) Object.assign(sharedCh, { id: ALL_CHANNEL_ID, name: 'All' })
       // parseChannelsImport forces `discovery` to the bounded default; carry source through.
       if (!sharedCh.source) sharedCh.source = sharedSource
 
@@ -2426,6 +2482,8 @@ export default function PlayerClient({
       // leaving the prior iframe paused with stale state.
       setPlayGeneration(g => g + 1)
       lastPlayedUriRef.current = null
+
+      if (instead) window.dispatchEvent(new CustomEvent(ALL_CHOSEN, { detail: instead }))
 
       stripShareParam()
       if (isStale()) return
@@ -3041,6 +3099,8 @@ export default function PlayerClient({
           setChannels(sorted)
           channelsRef.current = sorted
         }
+        if (chooseInstead) window.dispatchEvent(new CustomEvent(ALL_CHOSEN, { detail: chooseInstead }))
+        chooseInstead = undefined
       } catch {}
     })()
   }, [dedupeHistory, isGuideDemo, youtubeOnly])
@@ -4262,13 +4322,50 @@ export default function PlayerClient({
     listings.find(s => s.channel === activeName) ?? listings[0]
   // Favorites and sets someone asked for aren't channels here; the song has its own.
   const playingChannel = (from?.channel !== MY_SETS && from?.channel) || listing?.channel
+  /** Their own channels that have the song that is on. */
+  const playingIn = useMemo(() => {
+    const id = currentCard?.track.id
+    if (!id) return []
+    const songs = [...songsByVideo.values()].flat()
+    return myChannels.filter(c => songsIn(c.selection, songs, favorites).some(s => s.videoId === id)).map(c => c.name)
+  }, [currentCard?.track.id, songsByVideo, myChannels, favorites])
+  const isFrom = (id: string) => {
+    const name = channels.find(c => c.id === id)?.name
+    return !!name && (name === playingChannel || playingIn.includes(name))
+  }
+  /** Someone clicked a channel's name: from now on just that one. */
+  const selectChannel = (id: string) => {
+    const others = [...shuffleChannelIds].filter(x => x !== activeChannelId)
+    if (currentCard && (id === ALL_CHANNEL_ID || isFrom(id))) {
+      // The song that is playing is from there (every song is in All), so it carries on.
+      chooseForNext([id])
+    } else {
+      setShuffleChannelIds(new Set())
+      saveLeftOut([])
+      if (id !== activeChannelId) switchChannel(id)
+      else if (currentCard) {
+        // Chosen already, through its group, but the song is from elsewhere.
+        endList()
+        if (others.length) channelPickedRef.current = true // SetList plays one when it has just this channel
+        else advance()
+      }
+    }
+  }
+  const selectChannelRef = useRef(selectChannel)
+  useEffect(() => { selectChannelRef.current = selectChannel })
+  useEffect(() => {
+    const select = (e: Event) => selectChannelRef.current((e as CustomEvent<string>).detail)
+    window.addEventListener(CHANNEL_CHOSEN, select)
+    return () => window.removeEventListener(CHANNEL_CHOSEN, select)
+  }, [])
+
   /** The channels the next song comes from. */
   const chosenNames = [activeName, ...[...shuffleChannelIds].filter(id => id !== activeChannelId).map(id => channels.find(c => c.id === id)?.name)]
     .filter((n): n is string => !!n)
   const leftOutNames = useMemo(
     () => (activeChannelId === ALL_CHANNEL_ID && shuffleChannelIds.size === 0 ? channels.filter(c => leftOut.includes(c.id)).map(c => c.name) : []),
     [activeChannelId, shuffleChannelIds, channels, leftOut])
-  const channelsOn = (leftOutNames.length ? channels.map(c => c.name).filter(n => n !== 'All' && !leftOutNames.includes(n)) : chosenNames).join('\n')
+  const channelsOn = (leftOutNames.length ? channels.filter(c => !isMine(c.id)).map(c => c.name).filter(n => n !== 'All' && !leftOutNames.includes(n)) : chosenNames).join('\n')
   // The map shows them too.
   useEffect(() => {
     if (channelsOn) saveChannelsOn(channelsOn.split('\n'))
@@ -4510,22 +4607,10 @@ export default function PlayerClient({
                       else next.add(id)
                       return next
                     })
-                  } else if (currentCard && (id === ALL_CHANNEL_ID || channels.find(c => c.id === id)?.name === playingChannel)) {
-                    // The song that is playing is from there (every song is in All), so it carries on.
-                    chooseForNext([id])
-                  } else {
-                    setShuffleChannelIds(new Set())
-                    saveLeftOut([])
-                    if (id !== activeChannelId) switchChannel(id)
-                    else if (currentCard) {
-                      // Chosen already, through its group, but the song is from elsewhere.
-                      endList()
-                      if (others.length) channelPickedRef.current = true // SetList plays one when it has just this channel
-                      else advance()
-                    }
-                  }
+                  } else selectChannel(id)
                 }}
                 playingChannel={playingChannel}
+                playingIn={playingIn}
                 leftOut={leftOut}
                 onLeaveOut={ids => chooseForNext([ALL_CHANNEL_ID], undefined, ids)}
                 onSelectGroup={(ids, adding) => chooseForNext(ids, adding ? undefined : playingChannel)}
